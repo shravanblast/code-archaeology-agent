@@ -12,21 +12,24 @@ history records no reason at all.
 | **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
 | **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
 | **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |
+| **Agent versions (v1 to v5) and experiments** | [`docs/VERSIONS.md`](docs/VERSIONS.md) |
 
 **Results.** These come from 100 fresh random code windows, with the agent
 frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md`, section 10).
 95% intervals are in brackets.
 
-| | Agent v4 (Haiku 5.5) | Agent v3 | Baseline: top commit subject |
-| --- | --- | --- | --- |
-| Finds the recorded reason when one exists | **89%** (78–95) | 71% | 5% |
-| Answers that give a real reason | **86%** (76–92) | 71% | 4% |
-| Declines when no reason is recorded | **68%** (53–80) | 64% | 0% |
+| | Agent v5 (final) | Agent v4 | Agent v3 | Baseline: top commit subject |
+| --- | --- | --- | --- | --- |
+| Finds the recorded reason when one exists | **86%** (74–93) | 89% | 71% | 5% |
+| Answers that give a real reason | **90%** (79–95) | 86% | 71% | 4% |
+| Declines when no reason is recorded | **80%** (66–89) | 68% | 64% | 0% |
 
-Both agent versions answered the same 100 fresh windows (seed 9090) and were
-graded together, blind, by Claude Sonnet 5.5. v4 also reads the issues a commit
-links to and the diff behind the lines, and a second Haiku call checks each
-answer before it is returned.
+All versions answered the same 100 fresh windows (seed 9090) and were graded
+together, blind, by Claude Sonnet 5.5. v4 reads the issues a commit links to and
+the diff behind the lines, and a second Haiku call checks each answer. v5 adds a
+**reason gate** before the agent: a Sonnet call reads the code and its full
+history (never a draft answer) and, if no reason is recorded for any of the
+lines, the tool abstains without running the agent.
 
 On the keyword-labelled regression set, the agent passes every gate
 (abstention accuracy 0.97, citation precision 1.0, 0 cross-repo leaks). With
@@ -218,6 +221,7 @@ The image installs `git`, because blame is the retrieval layer.
 | `.env.example` | Template for the two credentials; copy to `.env` |
 | `docs/SYSTEM_OVERVIEW.md` | High-level design and the pipeline diagram (`docs/architecture.svg`) |
 | `docs/DESIGN.md` | Architecture, evaluation, failure modes, limits |
+| `docs/VERSIONS.md` | Every agent version and experiment, with scores |
 | `docs/PROBLEM_DATA_EVALUATION.md` | Problem definition, data processing, evaluation criteria and results |
 
 Data the corpus is drawn from: `psf/requests` (Apache-2.0), `pallets/click`

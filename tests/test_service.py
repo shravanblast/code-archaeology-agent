@@ -67,7 +67,8 @@ class ServiceTest(unittest.TestCase):
                "gates": {}}
         cls.model = scripted_model(cls.sha)
         env = {"DATA_DIR": str(data), "API_KEYS": "good-key:ws-a,other-key:ws-b",
-               "RATE_LIMIT_PER_HOUR": "100", "MODEL": "test-model"}
+               "RATE_LIMIT_PER_HOUR": "100", "MODEL": "test-model",
+               "AGENT_VERSION": "v3"}   # these tests pin v3's flow; v5's gate is tested below
         cls.app = App(cfg, env, call_model=cls.model, start_threads=False)
         ingest_repo(cls.app.store, "o/lib", repo, ["src"])
         threading.Thread(target=cls.app._worker, daemon=True).start()
@@ -163,6 +164,22 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(job["result"]["kind"], "answer")
         self.assertEqual(job["result"]["citations"][0]["quote"], "five made the CI job time out")
         self.assertEqual(job["request_id"], headers["X-Request-ID"])
+
+    def test_v5_abstains_when_the_reason_gate_finds_nothing(self):
+        def gate(system, messages, tools):
+            self.assertIn("Pin retries to 3", messages[0]["text"])   # it reads the history
+            return {"text": "", "tool_calls": [{"id": "g", "name": "record_gate", "args": {
+                "coverage": "none", "explanation": "only says what changed"}}]}, 4
+        v5 = App(self.app.cfg, {"DATA_DIR": self.dir.name, "API_KEYS": "good-key:ws-a",
+                                "MODEL": "test-model", "AGENT_VERSION": "v5"},
+                 call_model=lambda *a: self.fail("the agent must not run"),
+                 call_gate=gate, start_threads=False)
+        request, job = {"repo": "o/lib", "path": "src/net.py", "start": 5, "end": 8}, "v5-job"
+        v5.store.put_job(job, "req", "good-key", "ws-a", request)
+        v5.run_job(job, "req", "good-key", "ws-a", request)
+        result = v5.store.job(job, "good-key")["result"]
+        self.assertEqual(result["kind"], "abstain")
+        self.assertEqual(result["stop"], "gate")
 
     def test_memory_serves_the_same_lines_without_calling_the_model(self):
         _, first, _ = self.ask(start=2, end=5)

@@ -1,0 +1,480 @@
+{
+ "gate_model": "claude-sonnet-5-5",
+ "gate_tokens": 0,
+ "scores": {
+  "agent_v5": {
+   "answers": 54,
+   "answer_precision": {
+    "value": 0.852,
+    "low": 0.734,
+    "high": 0.923,
+    "n": 54,
+    "hits": 46
+   },
+   "reason_recall": {
+    "value": 0.82,
+    "low": 0.692,
+    "high": 0.902,
+    "n": 50,
+    "hits": 41
+   },
+   "abstention_accuracy": {
+    "value": 0.8,
+    "low": 0.67,
+    "high": 0.888,
+    "n": 50,
+    "hits": 40
+   }
+  },
+  "agent_v4": {
+   "answers": 63,
+   "answer_precision": {
+    "value": 0.762,
+    "low": 0.644,
+    "high": 0.85,
+    "n": 63,
+    "hits": 48
+   },
+   "reason_recall": {
+    "value": 0.82,
+    "low": 0.692,
+    "high": 0.902,
+    "n": 50,
+    "hits": 41
+   },
+   "abstention_accuracy": {
+    "value": 0.64,
+    "low": 0.501,
+    "high": 0.759,
+    "n": 50,
+    "hits": 32
+   }
+  },
+  "agent_v3": {
+   "answers": 57,
+   "answer_precision": {
+    "value": 0.684,
+    "low": 0.555,
+    "high": 0.79,
+    "n": 57,
+    "hits": 39
+   },
+   "reason_recall": {
+    "value": 0.72,
+    "low": 0.583,
+    "high": 0.825,
+    "n": 50,
+    "hits": 36
+   },
+   "abstention_accuracy": {
+    "value": 0.7,
+    "low": 0.562,
+    "high": 0.809,
+    "n": 50,
+    "hits": 35
+   }
+  }
+ },
+ "gate": {
+  "requests-help-52": {
+   "coverage": "some",
+   "explanation": "The original commit and PR only give a general goal for the whole help module: collect the details maintainers keep asking bug reporters for. Nothing explains why the PyPy releaselevel is appended or why Jython and IronPython are \"Complete Guess\". The flake8 cleanup only says what changed. The typing PRs give a goal for the added `type: ignore` and `pyright: ignore` comments on a few lines, namely strict type checking and resolving third-party imports. That is a minor part of the selection, and no reason is recorded for the main logic."
+  },
+  "click-core-2204": {
+   "coverage": "some",
+   "explanation": "The selection covers two unrelated things. The first is the tail of the chain-mode check that raises RuntimeError on optional arguments. The second is the start of `to_info_dict`. The `to_info_dict` lines have a recorded goal. Issue #461, which PR #1623 closes, wants a way to export a command structure as data for external tools, such as generated documentation. The chain-mode lines have no recorded reason. Commits 1c7e1d3f41 and e68766c35a only say what the restriction is and that it was relaxed for required arguments. They don't say why chain mode can't have optional arguments. Commit 238ee070af only reworded the message, and ec258fef82 only changed type annotations. A reason covers only part of the selection, so the answer is \"some\"."
+  },
+  "urllib3-connectionpool-689": {
+   "coverage": "some",
+   "explanation": "Most of the selected lines (689-695) are docstring text for `chunked` and `body_pos`. Their commits record only what was added: \"adding body_pos docstring\", \"Minor code review updates\", and the initial import. The PR #1039 description and the reviewer comments on it don't say why this documentation is written this way. Line 696 is different. It is the start of the comment added in ed0ed075c6, and PR #5260 records the reason: repeated normalization of IPv6 zone identifiers on retries. That covers only this one line, not the main purpose of the selection."
+  },
+  "urllib3-_collections-279": {
+   "coverage": "none",
+   "explanation": "The developer-written text gives no reason for this `__eq__` logic. The main commit, 6d799ce26a, is \"Add type hints\", and its PR description only says it is a first step toward inline types. That describes what changed, not why `__eq__` converts `other` through `ensure_can_construct_http_header_dict`. The explanations about trusting Mappings and Iterables, and about dropping runtime attribute checks, appear only in review comments, which don't count. The 2015 \"Faster headers\" PR is about speed and the lost header case, not this comparison. The Python 2 removal commit only rewrote dict() calls as dict comprehensions, which is a syntax change."
+  },
+  "click-_winconsole-8": {
+   "coverage": "some",
+   "explanation": "Only the `from __future__ import annotations` line has a recorded reason. The PR #2270 description, written by the developer, says it reduces import-time startup cost by deferring evaluation of annotations. The other lines have none. The `io`, `sys`, `time` imports and the typo fix have only \"what changed\" messages or none. `typing as t` comes from \"add typing annotations\", which says only what changed. `collections.abc as cabc` comes from \"use modern typing features\", which is also only a what-changed message."
+  },
+  "requests-models-1028": {
+   "coverage": "most",
+   "explanation": "The selected lines are the tail of iter_lines(): `yield from lines` and the final `yield pending`. They also include the `content` property header, which has only a typing change and a refactor. Two commits give reasons for the iter_lines part. Commit 228c5e68ae says it fixes iter_lines by dropping rstrip(), because rstrip() would throw away meaningful whitespace. That bears directly on `yield pending`. Commit 95911f059a (PR #331) says it reads chunks instead of single bytes to fix universal line ending handling. That bears on yielding the split lines and the pending last line. Other lines here have no reason: the content property comes from a refactor, and the type annotation has none."
+  },
+  "urllib3-response-991": {
+   "coverage": "none",
+   "explanation": "No developer-written text gives a reason for lines 991-998. Commit 40486b3c54 says only \"Pull cleanup code into finally.\" Its PR says \"As discussed in #805.\" Both describe what changed. The only text about the underlying problem, a connection pool exhausted by gevent timeouts, is in issue #805, and the reporter wrote that, not a developer. The older commits (caf123994a, d0fde3672e) and the read1 commit (ac6ca9983b) either describe refactoring or cover other parts of their changes."
+  },
+  "click-termui-980": {
+   "coverage": "some",
+   "explanation": "The main purpose of these lines is the lazy import of getchar, the global cache and the raw_terminal wrapper. None of the history explains that design. The typing commit 0103c95706 and the \"Added click.pause\" commit only say what changed. The PR #1856 notes are about type annotations in general. Two minor pieces have some reason. \"Fixed some 3.x problems\" points to a Python 3 compatibility need for the relative import. PR #2270 gives a startup-time reason for the typing change on the raw_terminal signature. Neither one covers most of the lines."
+  },
+  "click-core-3423": {
+   "coverage": "most",
+   "explanation": "The history records reasons for the main lines of `get_error_hint`. Commit 782389c043 and issues #704 and #598 explain why the hint is computed from the param itself: error messages should show the metavar, not the argument name. Commit e3e1691620 and issue #1869 explain the f-string `'{x}'` instead of `repr`: `repr` was escaping ANSI codes in the hint. PR #2805 explains the `ctx` can be `None` note: it was always possible, and the PR makes it explicit in the typing. The `spec` rename is only a rename. The `shell_complete` lines at the end of the range are mostly context and add little."
+  },
+  "requests-utils-530": {
+   "coverage": "most",
+   "explanation": "The deprecation warning (lines 527-534, the bulk of the selected lines) has a recorded reason. Commit d505b94fa4 and issue #2266 say requests is an HTTP library, not an HTML library. They say these utilities will be removed in 3.0 and moved to requests-toolbelt, and the warnings give users advance notice. The regex lines 536-537 are covered less well. Commit b9b5be7c4c explains pragma_re as support for more HTML and XHTML encoding declaration formats. The warning is the main purpose of the selection, so coverage is \"most\"."
+  },
+  "urllib3-retry-220": {
+   "coverage": "some",
+   "explanation": "Only the DEFAULT_RETRY_AFTER_MAX constant (line 220) has a recorded reason. PR #3743 says huge Retry-After values overflow time.sleep and raise OverflowError, so they are capped. The other selected lines have no recorded reason. These are the `DEFAULT` ClassVar annotation, the start of `__init__` and the `total` parameter. Their commits only say what changed: type hints, the typing namespace, or adding a `status` counter. The status-counter issue explains the `status` argument, which is not among the selected lines."
+  },
+  "urllib3-fetch-311": {
+   "coverage": "none",
+   "explanation": "Lines 311-318 are docstring parameter descriptions for `timeout`, `request` and `response`. They were added in the JSPI support commit. The commit message and PR description explain why the feature exists: JSPI lets Python call async JavaScript fetch directly. They don't explain why these parameter docs are written this way. The only comment about docstring style is a reviewer's request to use the Sphinx format, and reviewers' comments don't count as a recorded reason."
+  },
+  "click-testing-325": {
+   "coverage": "most",
+   "explanation": "Commit 0e0c00324a (PR #2523, fixing #2522) owns most of the selected lines. The developer's PR description says why `result.stderr` is written this way. It should always hold the pure `<stderr>` output and never raise an error. That is the reason the old \"stderr not separately captured\" ValueError was removed. The `mix_stderr` parameter was also removed, and `output` now holds the mix of stdout and stderr. The other commits only add the property and type annotations."
+  },
+  "click-termui-422": {
+   "coverage": "some",
+   "explanation": "Only the `hidden: bool = False` line has a recorded developer reason. PR #2727 and issue #2609 say users want to hide the progress bar conditionally, for example with a `--silent` option. The other lines are the `@t.overload` decorator and the shared parameters (`iterable`, `length`, `label`, `show_eta`, `show_percent`). Their commits say only what changed: \"use modern typing features\", \"add typing annotations\", and the original function addition. The overload commit's message, \"specialize progressbar(length=...) as ProgressBar[int]\", describes the change and not the problem behind it. The only explanation of why the overloads are split is asottile's review comment, and reviewer comments don't count as a recorded reason."
+  },
+  "urllib3-response-96": {
+   "coverage": "none",
+   "explanation": "The selected lines are a generic `stream()` read loop and the signature of `_init_length`. The Emscripten commit and PR explain why the Emscripten backend exists. They cover XMLHttpRequest, fetch, web-worker streaming and timeouts. None of that says why this loop is written this way. The review comments are from reviewers or are about other parts of the PR. The typing commit only changed annotation syntax, which is a \"what changed\" note and not a reason."
+  },
+  "click-shell_completion-478": {
+   "coverage": "none",
+   "explanation": "The selected lines are the FishComplete class header, its name and source_template attributes, and the get_completion_args signature. The redesign PR (#1622) and issue #1484 give general goals: make completion extensible and give the shell metadata about each completion. They don't say why a Fish-specific class is written this way, or why it uses these attributes and this method. The later commits only added type annotations (ClassVar, and modern generics like tuple[list[str], str]), and they record no reason. The only note is a reviewer comment, which doesn't count."
+  },
+  "requests-models-265": {
+   "coverage": "none",
+   "explanation": "The history gives no reason for lines 265-272. The 2012 commit \"hooks and things\" only adds the code. The 2018 commit moves Callable from collections to collections.abc. That reason is about one import and doesn't explain why the hook code is written this way. The 2026 commits are a type-annotation pass and a lint-rule change. The \"defensive runtime filter\" comment says what the filter does, not why it's needed. No commit says what bug or requirement the single-or-iterable hook handling addresses."
+  },
+  "urllib3-timeout-25": {
+   "coverage": "none",
+   "explanation": "The selected lines are the `class Timeout:` declaration, the start of its docstring and the first lines of the example code block. The history for them is about refactoring and documentation. Commit 04cb87bdbe split util.py into submodules and says \"No code changes\". The 41eae6450d commit fixed autodoc and intersphinx links. The Python 2 removal changed `Timeout(object)` to `Timeout`. The c55e0840b1 commit applied documentation guidelines to the examples. These describe what changed. None gives a bug, limitation or requirement that these lines address. The retry reasoning in #326 and #260 belongs to other parts of the code."
+  },
+  "urllib3-socks-194": {
+   "coverage": "most",
+   "explanation": "Two parts of the selection have recorded reasons. The socks5/socks5h branches with `rdns` come from a019c5e9e8, whose message and issue #1035 say socks5h means the SOCKS server resolves the hostname and socks5 means it is resolved locally. The `auth_decoded` lines come from 5cf0247049 and issue #4945, which says `parse_url` didn't %-decode the user and password. The original commit 2671352ee8 only says it adds SOCKS support, so it gives no reason for its lines."
+  },
+  "requests-models-988": {
+   "coverage": "most",
+   "explanation": "Issue #7271, written by the change's author, gives a limitation these overloads address. Type stubs can't express cases like `iter_content` having different return typing based on input, and inline annotations can. The `iter_lines` overloads split the return type on `decode_unicode`, which is the same pattern. The issue names `iter_content`, not `iter_lines`, so the match is by analogy. The generic PR text (\"add inline types\") and the reviewer's question about overloads don't count as reasons."
+  },
+  "click-core-1217": {
+   "coverage": "most",
+   "explanation": "Most of the selected lines are the `versionchanged:: 8.5.0` docstring note. Commit 3495fba163 added it. Its message says it fixes parsing when a parameter is named `help` (closes #2819). The PR and issue explain the problem: a user's `help` argument or option conflicted with the built-in `--help` option's internal name. The fix was to store the help value under a reserved name. The other lines in the range are blank lines or the older \"Skipped if...\" line, which are minor."
+  },
+  "requests-models-239": {
+   "coverage": "most",
+   "explanation": "Commit 8546a15587 (PR #4050) states why the `elif fp is None: continue` branch and the `else: fdata = fp` fallback exist. `files={\"name\": None}` raised AttributeError on `.read()`, and skipping None makes files consistent with params and json, where None values are left out. Commit ec700a9a13 also gives a reason for the str/bytes passthrough and `fp.read()`: avoiding duplicate copies of the data. The RequestField lines come from commit af4fb8cedc, which added per-file headers. Together these cover the main purpose of the selected lines."
+  },
+  "urllib3-response-55": {
+   "coverage": "none",
+   "explanation": "The only commit that owns these lines is \"Add native Emscripten support\". Its message and PR description explain why Emscripten support was added and how streaming works. Neither says why `url` is a property with a getter and setter. The review comments are from reviewers, so they don't count, and none of them mention these lines. Nothing in the history records a reason for these lines."
+  },
+  "click-core-1500": {
+   "coverage": "most",
+   "explanation": "The PR #3924 description gives a reason for most of these lines. It says the new parser errors when a normalized option name collapses onto another option, which makes one of them unreachable. That is the purpose of the TypeError message tail, \"stay distinct after 'token_normalize_func'\" (lines 1500-1504). It also covers the `claimed[name] = ...` bookkeeping on line 1506 that detects the collision. Only line 1507, `_split_opt(name)`, has no recorded reason. The review comments are from reviewers and don't count."
+  },
+  "click-testing-601": {
+   "coverage": "none",
+   "explanation": "None of the commits records why these lines were written this way. The lines are the environment set/restore logic: delete a key when its value is None, ignore errors on delete, otherwise set it. They come from the original commit \"Moved the test code into the API\", which only says what moved. The 2024 commit changed only the yielded tuple (stdout, stderr, output). That reason, from PR #2523, belongs to the yield line, not the env handling. The 2020 commit only swapped iteritems for .items(), which is a py2 cleanup. So no recorded reason covers the selected lines."
+  },
+  "requests-help-74": {
+   "coverage": "most",
+   "explanation": "The commit that created these lines (567e12bfb8, PR #4079) says why they exist. It adds a debugging submodule that collects platform and implementation details, so bug reporters don't have to be asked for them again and again. That goal covers the platform info, implementation info and version collection in the selected lines. The history doesn't say why the `except` fallback to \"Unknown\" was added. The later Pyright commit only removed a `# type: ignore`, so it gives no reason for these lines."
+  },
+  "requests-structures-96": {
+   "coverage": "none",
+   "explanation": "The developer-labeled text (commit message \"Add inline types\", PR #7272 description and RFC #7271) only says that type annotations were added, and gives general typing goals. It says nothing specific about why LookupDict is generic or has `name: Any`. The only specific explanation is in the review comments, where the PR author says static type checkers can't see the attributes that setattr adds for `codes`. Those comments sit under the [anyone] label, so I don't count them. The 2011 commit \"supporting codes class\" only says what was added."
+  },
+  "urllib3-socks-32": {
+   "coverage": "none",
+   "explanation": "The selected lines are docstring text on SOCKS5 username/password authentication, plus the closing quotes. The commits that own them say only what changed. These are the \"Update urllib3.contrib.socks documentation\" commit, the docs re-theme that switched `::` to `code-block`, and the original module. Issue #1565 asks for doc updates about socks4a, DNS resolution with socks5 versus socks5h, and IPv6 support. It never mentions the username/password passage. The re-theme description is about formatting, and the other comments are reviewer discussion. No recorded reason covers these lines."
+  },
+  "requests-sessions-615": {
+   "coverage": "some",
+   "explanation": "The history gives reasons only for the docstring lines. Commit aca91e06f2 restored the `Session.request` docstring because issue #1251 said the method was undocumented. Commit 2981366f56 added `:rtype:` to help PyCharm. The `bytes` URL decode (lines 619-620) came from the typing PR (#7272). That PR's description mentions `str` vs `bytes` URL handling only as an open discussion point. It doesn't say why this decode was added. The comment on line 622 and the whitespace fix in commit 0838685dab give no reason either."
+  },
+  "requests-sessions-216": {
+   "coverage": "none",
+   "explanation": "No recorded reason covers these lines. Commit 0bee888f73 only says \"redirects work!\". Commit 45c2e679e0 only changes the string formatting. Commit 70f31a3166 changes the redirect check from `i` to `len(resp.history)`. Its PR and issue are about pluggable redirect handling for bad URL shorteners, and they don't explain why the max-redirect check or `resp.close()` is written this way."
+  },
+  "requests-utils-1140": {
+   "coverage": "most",
+   "explanation": "The developer's PR #3655 description for commit 40402cd0dd gives the reason for these lines. Requests hung when a POST with a file-like body hit a temporary redirect (#3079). The stream had already been consumed, so the body has to be rewound to its recorded position before it is re-sent. That reason covers the main purpose of the lines: the seek lookup and the check that the recorded position is an integer. The later commits (the inline types and the Pyright lint change) only touched type-ignore comments and record no reason for these lines."
+  },
+  "urllib3-poolmanager-175": {
+   "coverage": "none",
+   "explanation": "The selected lines are the PoolManager class declaration and the start of its docstring. The commits that own them only say what changed. They added a first PoolManager, added the RequestMethods mixin, converted the docstring to Sphinx format, and made a pep8 rewrap. None of them gives a bug, requirement or goal behind these lines. The pull request text about the Accept header and the issue about header ordering belong to other parts of those changes."
+  },
+  "urllib3-connection-381": {
+   "coverage": "none",
+   "explanation": "No recorded reason covers these lines. Commit e18a0d1a15 added the header validation. Its message (\"Reject CR/LF in HTTP tunnel request headers\") and its PR description (\"ports fixes from CPython\") only describe what changed. They don't give a bug, failure or requirement behind it. Commit d03fe327a7 owns the single send() call at the end, but its stated reason (IPv6 tunneling failing on older Python) belongs to the `_wrap_ipv6` change, not to these lines. The explanation for batching into one send() appears only as a code comment, not in any commit message, PR description or developer issue. The reviewer comments about `idna` vs `ascii` and the Python version checks aren't developer-recorded reasons for these lines."
+  },
+  "click-shell_completion-35": {
+   "coverage": "most",
+   "explanation": "PR #1683 (commit 7e4a27fc27) gives a reason for the key line, the `shell, _, instruction = instruction.partition(\"_\")` line. The shell is now always required, with no Bash default, and the instruction is now `{shell}_source` or `{shell}_complete`. Because the old completion instructions were already invalid after the rewrite, the shell was moved first. That also explains the shell lookup and the `return 1` for an unknown shell. The redesign PR #1622 adds a general goal of extensible completion classes. The remaining lines are docstring text and a guard that the history doesn't separately explain."
+  },
+  "requests-adapters-515": {
+   "coverage": "most",
+   "explanation": "PR #6710 explains why the DEPRECATED notice was added. It introduces the public `get_connection_with_tls_context` API so custom adapters can work with the CVE-2024-35195 fix, and it deprecates `get_connection` so adapters migrate to the new method. That covers the deprecation lines, which are the distinctive part of this docstring. The rest of the docstring (the \"should not be called from user code\" text and the param docs) comes from a 2013 docs-only commit that says nothing about why."
+  },
+  "urllib3-ssl_-331": {
+   "coverage": "some",
+   "explanation": "Issue #2789 gives a reason for `@typing.overload`. It says to use the `typing.` namespace consistently so modules aren't polluted by `from typing import X`. That covers only the decorator line. The parameter annotations were rewritten from `Optional[str]` to `str | None` in the same commit. Its message names `from __future__ import annotations` but gives no reason for it, and #2779 is only a title from a non-developer. The other lines (the `def` line and the `sock: socket.socket` parameter) come from older commits that say only \"add type hints\" or add the function without a reason."
+  },
+  "urllib3-response-38": {
+   "coverage": "some",
+   "explanation": "Only one selected line has a recorded reason. Line 39, `_uncached_read_occurred`, comes from commit dcd149acf3 (PR #4967). That PR says it stops a partial read from leaving only part of the content cached. The other lines are plain constructor setup from the original Emscripten support commit. Its PR description covers the feature as a whole (XMLHttpRequest, streaming, web workers) and doesn't say why these attributes or `super().__init__` arguments are set this way. The review comments there don't explain them either."
+  },
+  "urllib3-response-36": {
+   "coverage": "most",
+   "explanation": "Most of the selected lines are the start of `assert_header_parsing`. Commit 65d2515579 and PR #642 give a developer-written reason for adding it: warn when header parsing fails, which is \"useful for broken servers like in kennethreitz/requests#2622\". The `raise ValueError` line in the selection has no recorded reason of its own. The other commits that touched these lines (the util split, type hints, the rename to use exceptions) only describe what changed."
+  },
+  "requests-models-599": {
+   "coverage": "most",
+   "explanation": "Commit 6404f345e5, with PR #7433 and issue #7432, gives the reason for the main lines (602-603 and the stream branch). Version 2.34.0 changed stream detection to isinstance(Iterable). That broke file-like wrappers such as tqdm.wrapattr, which expose __iter__ through __getattr__. As a result, _body_position was never recorded and the body couldn't be rewound on 307/308 redirects. The hasattr fallback restores the 2.33.1 behavior. The try/except around super_len has only a \"move computation\" rationale from 71a05cf289, which is a minor part. The JSON encode line has its own reason, which is that bodies should be bytes."
+  },
+  "click-core-2927": {
+   "coverage": "most",
+   "explanation": "The developer's commit message and PR #3866 description say why the warning exists. Click 9.0 (#3827) will refuse parameter names that are not valid Python identifiers, are keywords, or are not lower-cased. This PR adds a DeprecationWarning ahead of that change. That covers the warnings.warn call and its message, which says the usage is deprecated and will raise a TypeError later. The later commit 7a81527cb4 only reworded \"Click 9.0\" to \"a future Click release\" and gave no separate reason."
+  },
+  "click-utils-491": {
+   "coverage": "most",
+   "explanation": "The PR #1106 description and issue #712 give the reason for the docstring lines about proxying all calls and attributes. The wrapper is there to stop BrokenPipeError and exit code 120 at shutdown. It proxies everything so it has minimal impact on other cleanup code, and so it still works when the EPIPE isn't from stdout or stderr. The `wrapped` annotation has a stated goal in PR #3422, which is higher type coverage. The `:meta private:` line has only a weak reason in issue #3099. The docstring is the main part of the selection, so the recorded reason covers most of it."
+  },
+  "urllib3-connectionpool-1059": {
+   "coverage": "some",
+   "explanation": "The set_tunnel(...) call with scheme/host/port/headers is the main purpose of these lines. Its commit (e0243ada1a, \"Create BaseHTTPConnection APIs\") records only a general goal of defining a connection API and tidying the proxy handling. It gives no specific reason for passing the tunnel scheme, host, port and headers this way. The _new_conn return type change is a typing or annotation change with no reason given. The only recorded reason is for the early conn.connect() on proxied connections (commit 8bdac9c94e and PR #505). That PR says the timeout was previously applied too late for proxy connection attempts. This covers about one line, so the coverage is minor."
+  },
+  "requests-exceptions-90": {
+   "coverage": "some",
+   "explanation": "The developer text (commit c2aeaa3959 and PR #2176) only states the goal of supporting separate connect and read timeouts. That explains why a ConnectTimeout class exists. It doesn't explain why the class inherits from both ConnectionError and Timeout. The backward-compatibility reason for that inheritance appears only in reviewer comments by Lukasa and sigmavirus24, which are [anyone] text. The message for commit 8f9ce13e43, \"ConnectTimeout multiple inheritance\", only says what changed. The docstring tweaks in dfa41afd43 are documentation edits with no reason recorded."
+  },
+  "click-types-1034": {
+   "coverage": "none",
+   "explanation": "The selected lines are docstring parameter descriptions for exists, file_okay, dir_okay, readable and writable. None of the commits that own them records a reason for these lines. Commit 99bf3ccfdd (PR #2107) rewrote the docstring. Its stated reasons are issue #2105, which says the allow_dash docs are unclear, and issue #2106, which is about open_file and Path(\"-\"). Both concern allow_dash and open_file, not these parameter lines. Commit 06b158831f added the executable check. That reason belongs to the `executable` parameter, which is outside the selected lines. Its edits to the readable and writable lines are only rewording and reordering. Commit e5f36f3e7e only fixed a typo, which is not a reason."
+  },
+  "click-core-1595": {
+   "coverage": "none",
+   "explanation": "The commits only say what changed: \"Factor into _scan_tokens\" and \"Unwind factor into own function due to circular imports\". The PR description is about the whole parser rewrite and doesn't say why the token-stack loop, the \"--\" handling or the reversed-stack extend are written this way. The review comments are from reviewers, and the developer replies don't address these lines. So no recorded reason covers lines 1595-1602."
+  },
+  "click-types-277": {
+   "coverage": "some",
+   "explanation": "Only the `self.fail(message, param, ctx)` line has a recorded reason. PR #3211 and issue #3105 say `FuncParamType` discarded the `ValueError` message, so users lost context about why the conversion failed. The fix passes that message on and falls back to the input value if the message is empty. The rest of the selection has no recorded reason. The `UnprocessedParamType` class and `name = \"text\"` came from \"Implemented UNPROCESSED type\", which only says what was added. The `decode(\"utf-8\", \"replace\")` fallback came from the package split. The `t.cast` was added by a typing-only change."
+  },
+  "requests-sessions-92": {
+   "coverage": "most",
+   "explanation": "Commit 98114245c6 (PR #1343) owns the Mapping bypass and the merged_setting construction on lines 92-97. The developer says it refactors merge_kwargs to fix #1321, where a lowercase header key set to None raised KeyError. It also fixes a bug where non-header arguments were merged case-insensitively. This reason covers the main purpose of these lines. Commit 4947cd01ae explains line 99, which collects the keys first to avoid a RuntimeError from changing the dict size during iteration. The 2026 typing commit only adds type-ignore comments."
+  },
+  "urllib3-_base_connection-122": {
+   "coverage": "some",
+   "explanation": "The lines are a Protocol (BaseHTTPSConnection) attribute declaration. The originating commit's issue #1985 gives a goal: create a BaseHTTPSConnection API that urllib3 components use, so HTTPSConnection can inherit from it, and the PR says it distances urllib3 from http.client. This only loosely covers the specific attributes. The later commits are only a typing-namespace change and a Literal import change, and the history gives no reason for the specific attribute types. I'm rating it \"some\" because the API-creation goal is recorded, but the specific attribute choices have no recorded reason."
+  },
+  "click-testing-572": {
+   "coverage": "most",
+   "explanation": "The selected lines are part of a docstring in the commit that patches pdb in CliRunner. The commit message, PR #3235 description and issue #654 all give the reason. CliRunner captures stdout, which breaks pdb.set_trace() and interactive debuggers. The docstring's explanation is that debuggers need the original terminal streams, `sys.__stdin__` and `sys.__stdout__`, while click.echo output is still captured. These sources cover the main purpose of the lines."
+  },
+  "urllib3-response-42": {
+   "coverage": "some",
+   "explanation": "The selected lines are mostly imports. Only a few of them have a recorded reason. ReadTimeoutError relates to #296, where socket.timeout wasn't wrapped. SSLError comes from #1939/#1764, which wrapped BaseSSLError during reads. ResponseNotChunked comes from the chunked-response generator work (#550/#560). The other lines have no reason. These are `is_fp_closed` and `is_response_to_head` (\"move helper to utils\"), `Retry` (type hints only), and the `typing.TYPE_CHECKING` guard (a namespace refactor). The history gives no reason for the block as a whole."
+  },
+  "urllib3-response-143": {
+   "coverage": "none",
+   "explanation": "The history doesn't record a developer-written reason for these lines. The `flush()` method came in with the BaseHTTPResponse commit. Its message and PR text only describe adding the base types and changing `getheaders()`. Neither explains why the decoder needs `flush()`. The `GzipDecoderState` constants came from \"Handle gzip responses with multiple members\". That message only says what changed, and the PR description is just a sign-off. The explanation of why (multi-member gzip files and ignoring trailing garbage) appears only in review-thread comments, which are marked [anyone]. The later Python 2 removal commit only dropped `(object)` from the class definition."
+  },
+  "click-shell_completion-612": {
+   "coverage": "some",
+   "explanation": "Only the \"versionchanged:: 9.0 Available as click.split_arg_string\" note has a recorded reason. PR #3924 says the function is now public because it was already half public (the docs import it to show how to write custom shell completion) and it is small. The other selected lines have no reason. They are the \"8.2 Moved to shell_completion\" note, the closing docstring quotes and `import shlex`. Their commit, \"deprecate OptionParser\", only describes the move and gives no reason for it."
+  },
+  "urllib3-fetch-494": {
+   "coverage": "some",
+   "explanation": "Only the JSPI branch in send_request (lines 500-501) has a recorded reason. PR #3427 and issue #3400 say JSPI lets WebAssembly call the async fetch API directly, which makes urllib3 simpler and works in Node.js. The other selected lines have no reason of their own: the `console.warn` call that ends the streaming-warning helper, and the `send_request` signature. PR #3195 explains the fallback to non-streaming requests in general. It doesn't say why the message is sent through `console.warn`."
+  },
+  "requests-sessions-601": {
+   "coverage": "most",
+   "explanation": "The history records reasons for most of these docstring lines. The proxies lines were reworded because the proxy dict now accepts scheme+hostname keys. The PR and issue #2722 say this is needed for networks with several proxies. The hooks lines were added because the `request` docstring was missing that parameter. The stream lines replaced stale parameters that `Session.request` doesn't have (issue #1280). The verify wording is tied to issue #3926, where a string such as 'true' was mistaken for a CA bundle path."
+  },
+  "urllib3-_collections-178": {
+   "coverage": "some",
+   "explanation": "Most of the selected lines (181-185) are the class docstring's closing text, the blank lines and the start of the typed class body. They came from the type-hints commit 6d799ce26a. Its message and PR description say what changed (\"add type hints\", a first step toward inline types). They give no reason for the docstring wording. Only line 178, the `('B', 'bar')` example output, comes from commit 68d17f4f12. That commit has a recorded reason: configurable header combining, to resolve #2242 (repeated headers such as Impersonate-Group). This covers only that one example line. It does not explain the MutableMapping and iteration-behaviour paragraph."
+  },
+  "requests-models-1006": {
+   "coverage": "some",
+   "explanation": "Only minor parts of the selected lines have a recorded reason. The `.. note:: This method is not reentrant safe.` line comes from commit 4497a26c37, \"Document Response.iter_lines() reentrancy issues\". That message names a limitation, but only briefly, and PR #2478 has no description. The docstring blank line sits next to the decode_unicode note from #7365, which does say why: the encoding-detection corner case belongs in the docstring. The main lines are the `pending` initialisation and the `iter_content` loop call. Their commits give no reason. \"iter_lines!\" and the whitespace and cleanup commits only say what changed. The typing commit's `pending` annotation is also only \"add inline types\". Its TODO about the cast belongs to a different line."
+  },
+  "urllib3-pyopenssl-540": {
+   "coverage": "some",
+   "explanation": "Most of the selected lines are the type annotations added in 563f28a2c1 and fe39ebfb94. Those commits only record what changed, and the mypy error list in the PR doesn't explain these lines. The only stated reason is in PR #835, which introduced the method. It says the PyOpenSSL wrapper context should have an interface similar to the builtin context, so users get the same experience. That loosely explains the `wrap_socket` signature and the `Connection` creation, but only two lines trace to it, and the PR doesn't say anything specific about them."
+  },
+  "requests-utils-982": {
+   "coverage": "none",
+   "explanation": "The developer text only says what was added: a link handler \"as per issue #711\", basic link handling, and examples of inputs and outputs. It gives no reason for the split on \";\" with a fallback when no params exist, or for stripping the URL characters. The motivation for Link header parsing is in issue #711, but that was written by someone else ([anyone]). Later commits only reformatted quotes and added a type annotation, and the typing PR's rationale doesn't explain these lines."
+  },
+  "click-types-738": {
+   "coverage": "some",
+   "explanation": "Only the class line, 739, has a recorded reason. Commit 77bd81f3f0 (PR #3450) changed its generic parameters to fix variance. It says invariant type parameters caused unexpected type errors for downstream users, such as ParamType[bool] not being assignable to ParamType[int]. The other lines are `name`, `_number_class` and `__repr__`. The d77a0aefad refactor message only says what changed, since it introduced common bases. Its open-interval reason belongs to the FloatRange and `_clamp` code. The 2be592314d reason, wanting a FloatRange like IntRange, also belongs to FloatRange. The 0103c95706 PR adds type annotations and says nothing about why these lines look as they do."
+  },
+  "requests-utils-1118": {
+   "coverage": "most",
+   "explanation": "The two pieces of real code in the selection each have a recorded developer reason. (1) The `urldefragauth` definition comes from commit 6e1db21733 (fix #2247). That commit says urllib3 must get the URL without authentication information, because httplib would otherwise parse it as a netloc and put it in the request line and Host header. (2) The InvalidHeader message line comes from PR #6154. That PR says it adds header-name validation so requests raises InvalidHeader consistently instead of http.client's ValueError. The other lines are blank lines, the docstring and a closing parenthesis. Their commits only add or reformat docs, types or pep8, which gives no reason."
+  },
+  "click-shell_completion-589": {
+   "coverage": "none",
+   "explanation": "The selected lines are the `get_completion_class` docstring and its one-line lookup. They came from the shell completion redesign (commit 3c4cacb1bb, PR #1622). The PR and the two linked issues give the reasons for the redesign as a whole: extensibility, shell metadata, and file/path completion. None of them says why this lookup function is written this way. The review comments are from reviewers only, and they don't cover these lines. The docstring just says what the function does."
+  },
+  "requests-auth-206": {
+   "coverage": "none",
+   "explanation": "No recorded reason covers these lines. The 2012 commit's reason (keeping digest credentials on the auth object) belongs to other lines, and these lines only moved with it. The 2026 typing commit only says what changed: KD went from a lambda to a typed def. The PR text says the package should pass strict type checking, but it gives no specific reason for this function. The MD5-sess fix (#1623) touched a different part of the code, and f65b790e9d was a whitespace cleanup."
+  },
+  "requests-compat-13": {
+   "coverage": "some",
+   "explanation": "The selected lines are mostly stdlib imports, blank lines and the \"urllib3\" section header. A few of them have a recorded reason, but those are minor parts, and the main lines have none. The `import importlib` line comes from PR #6702. Its description says character detection libraries should be optional, so repackagers such as pip can drop them. The urllib3 header comes from PR #6757, which detects the urllib3 major version to fix the problem in #6734 with urllib3 1.26. The `ModuleType` import in the typing PR #7272 only says types were added. The `TYPE_CHECKING` import in #7496 is tied to better typing of third-party imports. The `sys` import and the blank lines come from the original 2012 \"compat\" commit and have no reason recorded."
+  },
+  "click-core-806": {
+   "coverage": "most",
+   "explanation": "The guard `if not self._default_map_has(name): return None` and the following assert come from commit 6de2121518 (PR #3240). That PR explains why: `UNSET` in a `default_map` has to be treated as absent. Default handling is spread across `lookup_default`, `get_default` and `consume_value`, and each of them misread `UNSET` as a truthy value. The new `_default_map_has` helper is meant to be the single source of truth. Issues #3145 and #3224 add to this by describing `UNSET` leaking out of `lookup_default()`. The docstring lines (`versionchanged`, `call` parameter) have a weaker reason, but the guard is the main purpose of the selected lines."
+  },
+  "requests-models-157": {
+   "coverage": "most",
+   "explanation": "The executable lines 161-164 have recorded reasons. Commit fc8fa1aa26 and issue #2930 explain why str/bytes are returned unchanged: converting with to_native_string broke binary request bodies. PR #7505 explains why the read check uses has_read: file-like proxy objects that expose read through __getattr__ were being missed by the isinstance check. The docstring lines 157-159 have no reason beyond typo fixes and a description of behaviour, but they are not the main purpose of the selection."
+  },
+  "click-core-366": {
+   "coverage": "most",
+   "explanation": "Commit d5da63588c owns 7 of the 8 lines. These are the instance attribute annotations on `Context`. The PR and linked issues give a goal for them: bring `click` to 100% type coverage, which the author measured with typestats. The commit message alone would only say what changed. The PR text supplies the reason. It covers the main purpose of the lines, even though it doesn't explain each attribute's type. The other commit, 4101de3daf, isn't in the store and adds nothing."
+  },
+  "urllib3-socks-60": {
+   "coverage": "most",
+   "explanation": "The five relative imports (lines 63-67) come from commit a75d048d39. Its linked issue #772, written by the developer, gives the reason. The earlier absolute `urllib3.` imports broke the SOCKS contrib module when urllib3 was vendored, so the imports were made relative. The `import typing` line also has a recorded reason: issue #2789 asks for the `typing.` namespace to be used consistently. The `socket.timeout` import has no recorded reason. The relative imports are the main purpose of these lines, so a reason covers most of them."
+  },
+  "requests-models-52": {
+   "coverage": "some",
+   "explanation": "Most of the selected lines are the multi-line `.cookies` import (52-56). Commit 561e4b6889 reformatted it as part of the typing PR, and the shown PR text gives no reason for this import. The later change only dropped a lint-suppression comment, which isn't a reason either. The `ConnectionError` import (line 59) came from a commit about a different part of the code, so it has no reason. One line does have a weak reason: `ChunkedEncodingError` (line 58). Commit 79f3e69f5e added it when wrapping `IncompleteRead`. Its PR says this should \"improve the user experience from #1397\", which was a bug about an unhandled `IncompleteRead`. That covers only this one import and not the main lines."
+  },
+  "requests-models-227": {
+   "coverage": "most",
+   "explanation": "The history records goals for the tuple-unpacking branches. Commit af4fb8cedc and PR #1640 add the 4-tuple form so users can send per-file headers in multipart uploads, which is why the `elif len(v) == 3` and `else` branches exist. Commit 20b10aed1b and PR #1091 add the 3-tuple form to expose urllib3's explicit file content type. The plain 2-tuple and `guess_filename` lines come from the original commit f3ad56f103, whose message gives a reason only for encoding multipart data at request creation, not for these lines. Even so, the recorded goals cover the main purpose of the selected block."
+  },
+  "requests-models-211": {
+   "coverage": "most",
+   "explanation": "The developer-written history records reasons for the selected lines. Commit 003c795afe, with PR #1373 and issue #1371, explains why field names are decoded to unicode: urllib3's encode_multipart_formdata expects unicode field names, and bytes field names showed up as \"b'stuff'\" on Python 3. Commit e7247ce3f6, with PR #1279, explains the encode(\"utf-8\") on values: a UnicodeEncodeError occurred when posting files together with unicode data. Commit f44b86e039 covers the str() conversion, but only one line of the selected range. The first two reasons cover the tuple construction, which is the main purpose of the selected lines."
+  },
+  "click-utils-536": {
+   "coverage": "most",
+   "explanation": "The history gives a reason for the main code lines. Commit 8106446140 added the `if _main is None: _main = sys.modules[\"__main__\"]` lines. Its PR says that reading `sys.modules[\"__main__\"]` at import time broke anyio and multiprocessing, so the lookup was postponed until call time. Commit faaec8294e added the `if not path: path = sys.argv[0]` fallback. It did so as part of fixing issue #1603, where the program name was detected wrongly when run with `python -m`, and the issue discusses `sys.argv[0]`. The remaining selected lines are the docstring end and blank lines, which need no reason."
+  },
+  "requests-models-936": {
+   "coverage": "most",
+   "explanation": "The history records reasons for the main parts of these lines. Commit c6c8d649af says the `hasattr(self.raw, \"stream\")` check replaced a `try/except AttributeError` so the code would not blindly catch all AttributeErrors (urllib3#618). Commit 47d0517d66 says urllib3 changed and now raises different exceptions, so requests had to catch `ProtocolError` and the other new exceptions and re-raise them as requests exceptions (closes #2045). Commits aad828704d and 79f3e69f5e add the `DecodeError` and `ChunkedEncodingError` wrapping. Their stated reasons are thinner: aad828704d mostly says what changed, and 79f3e69f5e only says it improves the user experience. The `yield from` line has only a performance reason (#6170), which is minor."
+  },
+  "click-types-1329": {
+   "coverage": "none",
+   "explanation": "No recorded reason covers these lines. The 94cc293e1b reasons (tuple/list default type inference with multiple=True, #1649) belong to the inference logic that now lives in `_guess_type`. On these lines it only touched the docstring wording. The d2e4a42ff4 commit and PR #3372 describe the extraction and overloads as a refactor and typing split-out, which says what changed, not why. The 2014 package-split commit gives no reason either."
+  },
+  "urllib3-ssl_match_hostname-36": {
+   "coverage": "none",
+   "explanation": "No developer-written history gives a reason for lines 36-43. Commit 4bfcc1cf1a only vendors the match_hostname fallback, and the review comments on it are about where to put the import. Commit 0b83c98804 says it applied the patch from #227 and links a bug tracker issue, which is a bare reference. Issue #227 was written by someone else ([anyone]), so it doesn't count. The only stated reason is the in-code comment about denial of service from multiple wildcards. That comment is part of the code, not recorded history, and you can read it without the history."
+  },
+  "urllib3-response-218": {
+   "coverage": "none",
+   "explanation": "Lines 218-225 are docstring text about the raised exceptions, the \"Read more\" reference and the :returns: field. The commit message, \"Update docs for `.json()`\", only says what changed. PR #3342 discusses why the body is decoded as UTF-8, which belongs to the RFC 8259 lines above the selection. It gives no reason for documenting the exceptions or the return value. The original Emscripten commit and the other history are unrelated to these lines."
+  },
+  "click-_winconsole-161": {
+   "coverage": "some",
+   "explanation": "Only line 168 has a recorded reason. In PR #2902, the `_(\"Windows error: {error}\").format(...)` form exists so more strings can be localised. The PR also says PyBabel can't extract f-strings, which is why `.format` is used. The rest of the selected lines (the staticmethod, the signature, and the ERROR_SUCCESS and ERROR_NOT_ENOUGH_MEMORY branches) come from the original Python 2 console commit and the typing commit. Those only say what changed (\"Implemented basic unicode console support\", \"Improve typing\"). They give no reason for the helper's structure."
+  },
+  "requests-sessions-825": {
+   "coverage": "most",
+   "explanation": "The core lines are `if not stream: r.content` and `return r`. Commit 59c8d81381 (PR #1944, fixing #1939) gives a reason for them. A redirect body with a falsely claimed gzip encoding raised a decoding error in Adapter.send. Reading the content at the end of Session.send, only for the final response, avoids decoding redirect bodies that are never returned. The `merge_environment_settings` signature lines come from the typing commit, which only adds annotations and gives no reason for these lines. The other commits (`Response.next`, early `send` additions) do not explain them either."
+  },
+  "click-decorators-202": {
+   "coverage": "most",
+   "explanation": "The developer commit 74e7f7079c, \"command and group decorator parentheses are optional\", closes issue #1359. That issue is about a confusing TypeError when `@command` is used without parentheses. The commit added the `func` variable and the `if callable(name)` branch, which are the main purpose of these lines. The asserts came later in e234cf958d, where the developer's text only mentions fixing a mypy typing failure. Only reviewer comments explain the asserts, so they don't count as a recorded reason. The main lines still have a recorded reason."
+  },
+  "requests-cookies-473": {
+   "coverage": "some",
+   "explanation": "Only part of the selected lines has a recorded reason. Commit 36093e69c7 explains why `_copy_cookie_jar` exists. Jars that aren't a RequestsCookieJar have no `copy` method, so a helper is needed to copy a PreparedRequest's jar reliably (closes #2527). That covers only the `_copy_cookie_jar` signature and the `None` check. The `get_policy` lines, which are most of the selection, have only \"Add a public method to get the cookie policy\" from commit 10915e3b0d. That says what was added, not why. The 2026 typing commit gives a general goal of adding annotations. The `# type: ignore` comment only says the function is used across modules. Neither explains why these lines are written this way."
+  },
+  "click-exceptions-43": {
+   "coverage": "most",
+   "explanation": "Commit 8c842a43e8 (PR #2273, fixing #2193) explains the color caching in __init__. The context is popped before the error is printed, so resolve_color_default would return None and strip color. The color setting is therefore cached at construction. This covers the show_color assignment and its comment, which are the main purpose of the selected lines. The remaining lines (super().__init__ and message) are basic plumbing."
+  },
+  "click-core-4084": {
+   "coverage": "most",
+   "explanation": "PR #2509 (a6e0d29368) says why the `prompt_kwargs` / `show_default` lines exist. Before it, a default value could still show in the prompt when `show_default` was False. The PR wants sensitive values to be hideable from prompts. That covers the main block, lines 4084-4086. The reviewer exchange adds the type reason: `show_default` can be a bool, str or None, but `prompt` takes only a bool. The `return prompt(` and `self.prompt` lines carry no separate reason. The `None` comment on lines 4090-4091 is only partly explained. The comment gives a purpose, to make the prompt repeat until the user gives a value when there is no default. The commit message for b64ea07128 only says what changed."
+  },
+  "urllib3-exceptions-213": {
+   "coverage": "most",
+   "explanation": "The main purpose of the selected lines is the ResponseError class. Commit 8790f4186c records why it was added. It covers erroneous states after a response has been downloaded, such as repeated 500s that a Retry object forbids or a redirect cycle over the limit. It also makes sure the `reason` passed to MaxRetryError is an Exception object. The `self.scheme = scheme` line has a recorded reason in commit 3ba4755960, which fixes the KeyError raised for unknown URL schemes (#1871). The two message constants come from commit dd9a013618 (\"go hard or go home\"), which gives no reason of its own. They are still part of the class whose purpose is recorded. The later docstring change in 41eae6450d is documentation only."
+  },
+  "click-_compat-154": {
+   "coverage": "none",
+   "explanation": "The history for lines 154-161 (`_is_binary_reader`) has no recorded reason. The commits only removed py2 code, added generic type parameters, applied black, and handled a missing `msvcrt` import. The `msvcrt` change is about a different part of the file. None of them explains why the function tries `stream.read(0)` and falls back to a default on exception."
+  },
+  "click-types-887": {
+   "coverage": "none",
+   "explanation": "The selected lines are a docstring. The only recorded history is a commit that isn't in the store and a punctuation or docstring cleanup (\"Miscellaneous documentation & docstring changes\"). Neither gives a reason, such as a bug, requirement or limitation, for how the docstring is written."
+  },
+  "requests-sessions-732": {
+   "coverage": "some",
+   "explanation": "The selected lines are the docstring of Session.patch. Two small parts have a recorded reason. Commit 2d1b4482c5 says the `data` param now lists \"list of tuples\" because the docs were inconsistent with what `_encode_params` accepts. Commit 44277441d6 says the `\\*\\*kwargs` stars are escaped because Sphinx throws an error otherwise. The rest of the docstring (the summary line, the url and rtype lines, and the docstring itself) only has \"what changed\" messages from the original method additions. The rtype commit, 2981366f56, explains a change in `session.request`, not in patch, so it does not apply here."
+  },
+  "urllib3-connectionpool-191": {
+   "coverage": "some",
+   "explanation": "Two recorded reasons cover only parts of the selection. Commit dfe0ea1f96 (fixes #99) explains the `RequestMethods.__init__(self, headers)` call. The pool's default headers were being lost, so `RequestMethods` was made headers-aware and each inheriting class calls it. Commit fe39ebfb94 (issue #2789) gives a goal for the `typing.` annotation style on the `_proxy_headers`, `_proxy_config` and `**conn_kw` lines. The goal is to use the typing namespace consistently and not pollute module namespaces. No developer-written reason covers the rest. That includes the `ConnectionPool.__init__` call and the `isinstance(timeout, Timeout)` check. Commit 85886d53c0 has only reviewer comments, and the other commits only describe what changed."
+  },
+  "requests-utils-250": {
+   "coverage": "some",
+   "explanation": "Only the `for f in netrc_locations` line has a recorded reason. Commit ba543713d3 and issue #4318 say the loop iterates over a list of locations so the NETRC environment variable is respected. The other lines have no reason. The 2012 App Engine commit only wrapped the code in a try block. The 2014 cleanup commit says what changed (stop iterating, bare return), and the efficiency point comes from a reviewer. The 2025 commit only removed a workaround."
+  },
+  "urllib3-connection-1086": {
+   "coverage": "none",
+   "explanation": "No developer-written history text gives a reason for these lines. The TLS-in-TLS PR (#1923) and issue #1662 are about HTTPS proxy support, and the review comments are from reviewers. The proxy TLS flow commit (#2529, issue #2190) is about matching the destination TLS flow and porting the CVE fix. Neither explains why default certs are loaded only when no CA settings are given, or why the hasattr() check is there. The SecureTransport removal (#3146) only trims a code comment and states no reason for the condition. The only explanation is the in-code comment, which you can read directly."
+  },
+  "urllib3-connection-41": {
+   "coverage": "none",
+   "explanation": "The only developer-written history text is the commit message (\"Add support for sending a request body with HTTP/2\") and the PR description. The PR description says header validation patterns were \"borrowed and re-implemented\" from the built-in http library. That only says what was done, not why. The explanation that the stdlib checks are too lenient appears only in review comments, which are marked [anyone], so I don't count it. The RFC quote is in the code's own docstring, so reading the code already gives it."
+  },
+  "requests-sessions-316": {
+   "coverage": "none",
+   "explanation": "The selected lines are local variable setup plus two prepared-state asserts, added in the typing PR (#7272) and, originally, in the move of auth rebuilding to its own method (#1951). The typing PR gives general goals: type narrowing and a type contract. It says it uses `cast()` rather than `assert/isinstance`, and that it adds no runtime assertions. It gives no reason for these specific asserts or local variables. The 2014 commit message only says what moved. The PR description for that commit explains why the method was split out, and that reason belongs to the refactor, not to these lines. The review comments come from reviewers, so they don't count as recorded reasons."
+  },
+  "urllib3-connection-18": {
+   "coverage": "some",
+   "explanation": "Only the `T = typing.TypeVar(\"T\")` line has a recorded developer reason. It supports the generic `_LockedObject` wrapper from PR #3318. That PR says the wrapper makes it impossible to use the connection without taking the lock, and lets one parameter pass the connection to another object. The regexes, the logger and `orig_HTTPSConnection` have no developer-stated reason. For the header regexes, the PR #3421 description only says the patterns were \"borrowed and re-implemented\" from `http`, which describes what changed, not why. The explanation that `http`'s checks are too lenient comes from a review comment labeled [anyone], so it doesn't count. The commit that added `orig_HTTPSConnection` gives no reason for it. The logger has no reason either."
+  },
+  "urllib3-fetch-270": {
+   "coverage": "none",
+   "explanation": "The commit message (\"Add native Emscripten support\"), the PR description and issue #2951 describe the feature as a whole. They say nothing about why the response header is decoded from the shared buffer and parsed as JSON, or why the EmscriptenResponse is built this way. The only stated reason is the inline code comment about slice copying. That comment is part of the code, not a commit, PR or issue text. The review comments come from reviewers, so they don't count either."
+  },
+  "urllib3-connectionpool-356": {
+   "coverage": "most",
+   "explanation": "The developer's PR #231 description gives the goal these lines serve. Users can now pass a `Timeout` object, such as `Timeout(connect=5, read=20)`, in addition to the usual float or int. The `isinstance(timeout, Timeout)` branch handles the new form. The `Timeout.from_float` fallback keeps the old float/int form working. The commit message for ea13ad8032 only says the timeout is now set at a higher level, so it adds no further reason for these lines. The in-code comment about backwards compatibility was prompted by a reviewer."
+  },
+  "click-types-533": {
+   "coverage": "some",
+   "explanation": "Two minor parts of the selected lines have a recorded reason. Line 533 is the \"%Y-%m-%d %H:%M:%S\" default format. PR #1099 says it was added because it is \"pretty commonly used\". `to_info_dict` (lines 536-537) came from the export-to-dictionary work. Issue #461 gives the goal: external tools want to export a command's structure. The rest has no recorded reason. That covers the closing bracket and `get_metavar`. The typing commits (9149ebcc78, 5989375dc3, 77bd81f3f0) only describe typing changes, and the f-string commit only says what changed."
+  },
+  "click-exceptions-307": {
+   "coverage": "some",
+   "explanation": "Most of the selected lines are the docstring text from commit 67b13494c6. Its message, \"Implemented NoSuchOption and BadOptionUsage exceptions\", only says what was added. Two lines, the `:param option_name:` documentation, come from f41b71ccd7. That commit and issue #474 give a reason: `option_name` should be restored and stored on the instance so it can be read programmatically. The `option_name: t.Final[str]` annotation comes from 9207bdc073. Its stated goal is to raise type coverage, which is a weak reason. The rest of the selected lines have no recorded reason."
+  },
+  "urllib3-fields-239": {
+   "coverage": "none",
+   "explanation": "No recorded reason covers these lines. They are the end of the `cls(...)` call, `make_multipart`, `return request_param`, and the start of the `_render_part` docstring.\n\n- 58f2295bc3 (indentation), 8e7f3142b5 (code style) and 13e82da1d6 (type hints) only describe what changed.\n- 21db327270 introduced `RequestField` for per-part headers (issue #215). That reason belongs to the class as a whole, not to these lines.\n- The reason for HTML5 encoding in 46331f9427 (UTF-8 filenames failing) belongs to the `header_formatter` argument on line 238, which is outside the selection.\n- The \"overridable hook\" rationale in 7daa44a241 appears only in a review comment, not in developer-written text.\n- 8e8272efda says `_render_part` was made public API and `header_formatter` deprecated. That states what changed and gives no why."
+  },
+  "requests-utils-731": {
+   "coverage": "most",
+   "explanation": "The PR description for commit 8aff6f5ed0, which added most of these lines, gives the goal. no_proxy needed to support IP ranges such as 192.168.0.0/24, so requests to hosts in that range skip the proxy. The commit message adds that the function uses only stdlib functions. That covers the main purpose of address_in_network. The other commits only add a docstring and an rtype, with no reason."
+  },
+  "requests-utils-633": {
+   "coverage": "none",
+   "explanation": "The selected lines are the signature and the first part of the docstring of get_unicode_from_response. No commit gives a reason for them. The 2011 commits only say what changed: they moved the function into utils, added docstrings, and fixed a typo. The 2026 typing commit adds annotations. Its description covers type annotations in general and says nothing about why this function's signature or docstring is written this way."
+  },
+  "requests-hooks-1": {
+   "coverage": "none",
+   "explanation": "The selected lines are a module docstring (title, description, \"Available hooks:\" header). The commit messages, \"new hooks system #118\" and \"hook plans\", only say what was added. Issue #118 is by a non-developer and is about Session cookie handling, so it gives no reason for this docstring. No recorded history says why the docstring is written this way."
+  },
+  "click-formatting-102": {
+   "coverage": "most",
+   "explanation": "Commit 4e2a329161 says it \"Fixed a bug with whitespace preservation\". Its diff adds the `if indent is None` block (lines 102-105). That block takes the indent from the first line of a paragraph and resets it after a blank line. So the message names a bug that these lines address, though only vaguely. The other commits (981172fbb4, 24d400f880, f516eeecf7) only describe what changed, so they give no reason."
+  }
+ }
+}

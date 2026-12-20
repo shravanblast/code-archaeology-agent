@@ -15,6 +15,8 @@ services:
         sync: false             # optional: enriches commits newer than the seed
       - key: MODEL
         value: claude-haiku-5-5
+      - key: AGENT_VERSION
+        value: v5               # v3, v4 or v5; v5 also calls Sonnet for the reason gate
       - key: RATE_LIMIT_PER_HOUR
         value: "20"
       - key: DAILY_TOKEN_BUDGET

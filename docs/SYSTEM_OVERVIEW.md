@@ -206,11 +206,15 @@ to test prompt injection.
 
 **Results on the fresh test set:**
 
-| | Agent v4 | Agent v3 | Baseline |
-| --- | --- | --- | --- |
-| Recall | 89% | 71% | 5% |
-| Precision | 86% | 71% | 4% |
-| Abstention accuracy | 68% | 64% | 0% |
+| | Agent v5 | Agent v4 | Agent v3 | Baseline |
+| --- | --- | --- | --- | --- |
+| Recall | 86% | 89% | 71% | 5% |
+| Precision | 90% | 86% | 71% | 4% |
+| Abstention accuracy | 80% | 68% | 64% | 0% |
+
+v5 adds a reason gate before the agent: a Sonnet call that reads the code and
+its full history and, when no reason is recorded for any of the lines, abstains
+without running the agent.
 
 On the regression set every gate passes, and planted instructions changed 0 of 60
 answers.

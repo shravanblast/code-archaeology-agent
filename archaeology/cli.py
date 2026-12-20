@@ -13,6 +13,7 @@ from .agent import run_agent
 from .evaluate import (build_questions, candidate_shas, calibration_sample, check_gates,
                        cross_repo_leak_probe, judge, make_judge,
                        rationale_density, run_baseline, score)
+from .gate import GATE_MODEL, check_reason, gated, window_view
 from .github import GitHub
 from . import holdout as ho
 from . import llm_grader
@@ -214,7 +215,9 @@ def cmd_holdout(args, cfg):
                       "skipped": skipped}))
 
     # The grader needs the full record: descriptions and review comments for every owner.
-    features = V4_FEATURES if args.agent_version == "v4" else frozenset()
+    features = V4_FEATURES if args.agent_version in ("v4", "v5") else frozenset()
+    call_gate = (models.anthropic_caller(GATE_MODEL, max_tokens=cfgmod.MAX_OUTPUT_TOKENS)
+                 if args.agent_version == "v5" else None)
     if not args.no_enrich:
         github = GitHub(token=os.environ.get("GITHUB_TOKEN"))
         for repo in repos:
@@ -237,7 +240,11 @@ def cmd_holdout(args, cfg):
         code = code_lines(path, w["path"], w["start"], w["end"])
         evidence = gather(store, repo, path, w["path"], w["start"], w["end"], allowed,
                           ignore_revs=ignored, features=features)
-        agent = run_agent(evidence, question, code, call_model)
+        if call_gate:
+            view = window_view(store, repo, allowed, path, w["path"], w["start"], w["end"], ignored)
+            agent = gated(view, call_gate, lambda: run_agent(evidence, question, code, call_model))
+        else:
+            agent = run_agent(evidence, question, code, call_model)
         results = {"agent": agent}
         if args.with_v3:
             # The previous agent on the same window, graded blind alongside, for a
@@ -285,6 +292,51 @@ def cmd_holdout(args, cfg):
     (out / "run.json").write_text(json.dumps({**summary, "skipped": skipped,
                                               "model": args.model, "seed": args.seed}, indent=2))
     print(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_gate(args, cfg):
+    """Score v5 on a finished, judged v4 run without re-running the agent or the judge.
+
+    The gate runs before the agent and sees the same history the judge's Step 1
+    does, so on each window v5 is exactly v4's graded answer, or an abstention
+    where the gate found no recorded reason.
+    """
+    out = Path(args.out)
+    items = llm_grader.load_items(out)
+    key = json.loads((out / "key.json").read_text())
+    grades = {r["id"]: r for r in csv.DictReader((out / "judge-grades.csv").open())}
+    call_gate = models.anthropic_caller(GATE_MODEL, max_tokens=cfgmod.MAX_OUTPUT_TOKENS)
+    gate, tokens = {}, 0
+    for i, item in enumerate(items, 1):
+        coverage, why, spent = check_reason(llm_grader.render(item), call_gate)
+        gate[item["id"]] = {"coverage": coverage, "explanation": why}
+        tokens += spent
+        print(f"[{i}/{len(items)}] {item['id']}: {coverage}", file=sys.stderr)
+
+    def mark(qid, system, use_gate):
+        letters = [l for l, s in key[qid]["letters"].items() if system in s]
+        if not letters or (use_gate and gate[qid]["coverage"] == "none"):
+            return "abstain"
+        return grades[qid][letters[0]]
+
+    yes = [q for q in key if grades[q]["reason"] == "yes"]
+    no = [q for q in key if grades[q]["reason"] == "no"]
+    systems = {"agent_v5": ("agent", True), "agent_v4": ("agent", False)}
+    if any("agent_v3" in s for k in key.values() for s in k["letters"].values()):
+        systems["agent_v3"] = ("agent_v3", False)
+    scores = {}
+    for name, (system, use_gate) in systems.items():
+        marks = {q: mark(q, system, use_gate) for q in key}
+        answered = [q for q in key if marks[q] != "abstain"]
+        scores[name] = {
+            "answers": len(answered),
+            "answer_precision": ho.wilson(sum(marks[q] == "correct" for q in answered), len(answered)),
+            "reason_recall": ho.wilson(sum(marks[q] == "correct" for q in yes), len(yes)),
+            "abstention_accuracy": ho.wilson(sum(marks[q] == "abstain" for q in no), len(no))}
+    result = {"gate_model": GATE_MODEL, "gate_tokens": tokens, "scores": scores, "gate": gate}
+    (out / "gate-v5.json").write_text(json.dumps(result, indent=1))
+    print(json.dumps({"gate_tokens": tokens, "scores": scores}, indent=2))
     return 0
 
 
@@ -426,8 +478,8 @@ def main(argv=None):
     hold = subs.add_parser("holdout", help="draw held-out questions and write a grading page")
     hold.add_argument("--n", type=int, default=100)
     hold.add_argument("--seed", type=int, default=2026)
-    hold.add_argument("--agent-version", choices=["v3", "v4"], default="v4",
-                      help="v4 adds linked issues, diffs and the answer check")
+    hold.add_argument("--agent-version", choices=["v3", "v4", "v5"], default="v5",
+                      help="v5 adds the reason gate; v4 adds linked issues, diffs and the answer check")
     hold.add_argument("--with-v3", action="store_true",
                       help="also run the v3 agent on every window, graded blind alongside")
     hold.add_argument("--out", default="reports/holdout")
@@ -446,6 +498,9 @@ def main(argv=None):
     jud.add_argument("--limit", type=int, default=0, help="grade only the first N questions")
     jud.add_argument("--out", default="reports/holdout")
 
+    gat = subs.add_parser("gate", help="score v5 (reason gate + v4) on a judged v4 run")
+    gat.add_argument("--out", default="reports/holdout")
+
     agr = subs.add_parser("agree", help="agreement between two graders' CSVs")
     agr.add_argument("first")
     agr.add_argument("second")
@@ -459,7 +514,7 @@ def main(argv=None):
     commands = {"fetch": cmd_fetch, "ingest": cmd_ingest, "survey": cmd_survey,
                 "ask": cmd_ask, "eval": cmd_eval,
                 "holdout": cmd_holdout, "grade": cmd_grade,
-                "judge": cmd_judge, "agree": cmd_agree,
+                "judge": cmd_judge, "gate": cmd_gate, "agree": cmd_agree,
                 "serve": cmd_serve, "seed": cmd_seed}
     try:
         return commands[args.command](args, cfgmod.load(args.config))

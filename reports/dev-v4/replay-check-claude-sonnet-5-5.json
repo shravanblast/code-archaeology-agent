@@ -1,0 +1,258 @@
+{
+ "model": "claude-sonnet-5-5",
+ "tokens": 116008,
+ "checks": {
+  "click-_winconsole-161": {
+   "verdict": "motive",
+   "why": "The developer passages say strings weren't wrapped in gettext and that f-strings don't work with PyBabel, and the diff shows the return line changed from an f-string to a gettext-wrapped .format call, so these lines are part of that change."
+  },
+  "click-_winconsole-8": {
+   "verdict": "motive",
+   "why": "The developer's passage states the goal (reduce import-time startup cost by delaying type import evaluation), and the diff shows the `from __future__ import annotations` line being added in that commit."
+  },
+  "click-core-1217": {
+   "verdict": "motive",
+   "why": "The developer's text says the change fixes #2819, where help did not resolve if a user argument or option was named help, and the diff adds the versionchanged note documenting this fix."
+  },
+  "click-core-1500": {
+   "verdict": "motive",
+   "why": "The developer's commit text states the goal (error when a normalized option collapses into another so one is unreachable, but not for alternate names of the same option), and the diff shows these lines are the tail of the raise and the claimed record that implements that check."
+  },
+  "click-core-2204": {
+   "verdict": "change_only",
+   "why": "The only quoted passage says the commit relaxes the earlier restriction to allow required arguments with command groups again, which describes the change but gives no problem, bug or requirement it addresses."
+  },
+  "click-core-2927": {
+   "verdict": "motive",
+   "why": "The developer says the DeprecationWarning prepares for #3827, which will refuse parameter names that aren't valid Python identifiers, and the diff shows these lines are that warning."
+  },
+  "click-core-3423": {
+   "verdict": "motive",
+   "why": "The ddede214 passage says `ctx` could always be `None` but the typing didn't show it, and being explicit is better. The diff shows the versionchanged note in the asked lines was added by that commit, so the passage states the motive for those lines."
+  },
+  "click-core-4084": {
+   "verdict": "motive",
+   "why": "The developer's commit message says the change lets sensitive values be hidden from prompts when show_default is False, and the diff adds the prompt_kwargs show_default block that passes this setting to prompt()."
+  },
+  "click-core-806": {
+   "verdict": "motive",
+   "why": "The developer states the problem (default handling spread across lookup_default, get_default and consume_value leaking because UNSET is truthy) and the goal of _default_map_has as the single source of truth, and the diff shows these lines replacing the direct default_map check with that helper."
+  },
+  "click-decorators-202": {
+   "verdict": "motive",
+   "why": "The quoted text says the error came from using `click.command` without parentheses, and the commit title makes that form optional. The diff shows the `func`/`callable(name)` lines doing this. The asserts come from a later commit, and the draft already leaves them uncovered."
+  },
+  "click-exceptions-307": {
+   "verdict": "motive",
+   "why": "The f41b71cc passages say the change restores programmatic access to the misused option's name, and the diff adds the documented `option_name` param and stores it on the instance, so these lines are part of that fix."
+  },
+  "click-exceptions-43": {
+   "verdict": "motive",
+   "why": "The developer states the problem: the context is popped by print time, so resolve_color_default returns None and strips color. The diff shows the added show_color caching lines in __init__ address this."
+  },
+  "click-shell_completion-35": {
+   "verdict": "motive",
+   "why": "The developer's passage says the shell is now always required and the old instructions were already invalid after the rewrite, so it moved the shell first. The diff shows the partition line is the line that swapped the order."
+  },
+  "click-shell_completion-478": {
+   "verdict": "motive",
+   "why": "The ec258fef developer passage states a goal (reducing import-time startup cost by delaying evaluation of type imports), and the diff shows the get_completion_args signature changing from t.Tuple/t.List to builtin generics as part of that change."
+  },
+  "click-shell_completion-589": {
+   "verdict": "motive",
+   "why": "The developer states the goal of redesigning completion to be more extensible so users can add their own ShellComplete classes, and the diff shows get_completion_class is the lookup half of that registry."
+  },
+  "click-shell_completion-612": {
+   "verdict": "motive",
+   "why": "The developer's message says the function was already half public, because the docs import it, but it wasn't available at the top level for people writing their own shell completion. The diff adds the 9.0 versionchanged note for that change, so the passage gives the motive for those lines."
+  },
+  "click-termui-422": {
+   "verdict": "motive",
+   "why": "The fcd85032 author says they often want to conditionally hide the progressbar, and the diff shows the `hidden: bool = False` line in the asked-about signature was added to meet that need."
+  },
+  "click-testing-325": {
+   "verdict": "motive",
+   "why": "The developer's commit text states the goal that result.stderr should always hold the pure stderr output and never raise, and the diff shows these lines (removal of the ValueError and the docstring note) implement exactly that."
+  },
+  "click-testing-572": {
+   "verdict": "motive",
+   "why": "The developer's quoted text says CliRunner's stdout capture breaks pdb and interactive debuggers, and the diff shows these docstring lines describing the fix for that problem."
+  },
+  "click-testing-601": {
+   "verdict": "motive",
+   "why": "The developer passages state the goal (result.stdout and result.stderr must hold only their own pure streams), and the diff shows the changed yield line is what supplies those separate stdout, stderr and mixed output values."
+  },
+  "click-types-277": {
+   "verdict": "motive",
+   "why": "The fc6c7c47 passages state the problem (the ValueError message was discarded, so users lost context about why the conversion failed), and the diff shows the `self.fail(message, param, ctx)` line and the empty-message fallback, including the decode line, were added to fix it."
+  },
+  "click-types-533": {
+   "verdict": "motive",
+   "why": "The developer text gives a goal, that external tools want to export a click command's data as JSON, and the diff shows `to_info_dict` being added in that same commit to serve it."
+  },
+  "click-types-738": {
+   "verdict": "change_only",
+   "why": "The quoted 77bd81f3 passage only says the change uses appropriate variance and refers to \"these issues\" without naming them (the invariance and type-error details appear only in the draft, not the quote), and the d77a0aef passage about open intervals concerns FloatRange rather than these lines."
+  },
+  "click-utils-491": {
+   "verdict": "motive",
+   "why": "The 4da5e93c passages give the problem (BrokenPipeError when piping, plus odd interactions with cleanup after sys.exit), and the diff shows the docstring lines about proxying and minimal impact on other cleanup were added in that same commit as part of the wrapper that addresses it."
+  },
+  "click-utils-536": {
+   "verdict": "motive",
+   "why": "The developer's passage says the earlier behavior broke anyio and similar multiprocessing code just from importing click, and the diff adds the call-time `_main` lookup lines that address this."
+  },
+  "requests-adapters-515": {
+   "verdict": "motive",
+   "why": "The developer's passage says the new get_connection_with_tls_context API exists to help custom adapters after the CVE-2024-35195 fix, and that get_connection is being deprecated. The diff shows these docstring lines adding the DEPRECATED note, so they are part of that change."
+  },
+  "requests-compat-13": {
+   "verdict": "motive",
+   "why": "The developer passages say the change lets repackagers like pip drop the character-detection dependency, which slims the package and avoids importing an unneeded module, and the diff shows `import importlib` was added as part of that change."
+  },
+  "requests-cookies-473": {
+   "verdict": "motive",
+   "why": "The developer passages say non-RequestsCookieJar jars lack a copy method and PreparedRequest.copy called it unchecked, and the diff shows _copy_cookie_jar being added to address this."
+  },
+  "requests-help-52": {
+   "verdict": "motive",
+   "why": "The developer's PR text states the goal of passing strict pyright checking with 0 errors, and the diff shows the added `# type: ignore[attr-defined]` comments on these sys.pypy_version_info lines are part of meeting that goal."
+  },
+  "requests-help-74": {
+   "verdict": "motive",
+   "why": "The developer passages say Pyright codes were disabled globally to cut `# type: ignore` noise, because they were opinionated lints, and the diff shows the `urllib3_info` line losing its `# type: ignore[reportPrivateImportUsage]` comment as part of that change."
+  },
+  "requests-models-1028": {
+   "verdict": "motive",
+   "why": "The developer's passages say rstrip() was dropped because it would discard meaningful whitespace and because the code shouldn't assume which characters count as line terminators, and the diff shows `yield pending.rstrip()` becoming `yield pending`, which is one of the asked-about lines."
+  },
+  "requests-models-157": {
+   "verdict": "motive",
+   "why": "The fc8fa1aa passage says binary payloads failed because of the to_native_string call, and the diff removes that call from the str/bytes return. The 6f66281a passage gives a goal (typing that scopes correctly for proxy objects) for the new has_read line."
+  },
+  "requests-models-211": {
+   "verdict": "motive",
+   "why": "The developer says encode_multipart_formdata expects unicode fieldnames but requests was encoding them to bytes, and the diff shows the field.decode line, which is among the asked lines, replacing the field.encode line to fix this."
+  },
+  "requests-models-227": {
+   "verdict": "motive",
+   "why": "The 20b10aed passages give a goal: urllib3 already supports explicit content types for file data, and the patch exposes that. The diff shows the tuple-length branches and `fn, fp, ft = v` are the code that does this."
+  },
+  "requests-models-239": {
+   "verdict": "motive",
+   "why": "The developer text states the problem (NoneType error when fp is None) and the goal (consistency with params/JSON None handling), and the diff shows the `elif fp is None: continue` and surrounding branch lines are the fix."
+  },
+  "requests-models-265": {
+   "verdict": "motive",
+   "why": "The developer text says Pyright lint rules were disabled globally to cut `# type: ignore` noise, and the diff shows these lines losing the `# type: ignore[reportUnnecessaryIsInstance]` comment as part of that change."
+  },
+  "requests-models-52": {
+   "verdict": "motive",
+   "why": "Commit 561e4b68 says the package was changed to pass strict pyright, and its diff rewrites the cookies import into a parenthesized block with a type-ignore on `_copy_cookie_jar`, so a stated goal covers these lines."
+  },
+  "requests-models-599": {
+   "verdict": "motive",
+   "why": "The developer's commit text says isinstance(Iterable) breaks file-like wrappers such as tqdm.wrapattr that delegate via __getattr__, and the diff shows the added hasattr(data, \"__iter__\") check on these lines fixes that."
+  },
+  "requests-models-936": {
+   "verdict": "motive",
+   "why": "Commit 47d0517d says urllib3 changed and now catches the exceptions requests was working around, so the patch updates which exceptions are caught and rethrown, and its diff swaps IncompleteRead for ProtocolError in these lines. Commit c6c8d649 adds the hasattr check so that AttributeErrors aren't caught blindly."
+  },
+  "requests-models-988": {
+   "verdict": "motive",
+   "why": "The developer says return typing that varies with input, such as `iter_content`, couldn't be easily expressed, and the diff shows these lines are `iter_lines` overloads that tie the return type to `decode_unicode`, which is that same kind of fix."
+  },
+  "requests-sessions-601": {
+   "verdict": "motive",
+   "why": "The developer text in 2c872154 states a limitation (\"proxies dictionary supports only schemes as keys\") and a goal (allow host-specific entries), and the diff rewrites the proxies docstring lines. The text in fecf3dc4 (\"misses parameter hooks in docstring\") states a problem, and the diff adds the hooks lines."
+  },
+  "requests-sessions-732": {
+   "verdict": "motive",
+   "why": "Commit 44277441 says Sphinx throws an error if ** isn't escaped, and its diff changes `:param **kwargs:` to `:param \\*\\*kwargs:`, which is one of the asked-about lines."
+  },
+  "requests-sessions-825": {
+   "verdict": "motive",
+   "why": "The developer's passages give a reason for the diff's added `if not stream: r.content` lines: a decoding error was already raised in Adapter.send, and decoding redirect bodies that are never returned is pointless (fixes #1939)."
+  },
+  "requests-sessions-92": {
+   "verdict": "motive",
+   "why": "The developer passages say the change avoids altering the dictionary size during iteration, which caused a RuntimeError on Python 3. The diff shows the \"Remove keys that are set to None. Extract keys first...\" comment, which is among the asked lines, was written as part of that fix. The draft also correctly says the other lines are not explained by this commit."
+  },
+  "requests-utils-1118": {
+   "verdict": "motive",
+   "why": "The developer passages say urllib3 must get the URL without auth info or httplib will parse it as a netloc and put it in the request line, and the diff shows urldefragauth being added to do that stripping."
+  },
+  "requests-utils-1140": {
+   "verdict": "motive",
+   "why": "The developer states the commit fixes Requests hanging when a POST with a file-like body hits a temporary redirect, and the diff shows rewind_body (these lines) is the added mechanism that rewinds the body for redirects."
+  },
+  "requests-utils-731": {
+   "verdict": "motive",
+   "why": "The developer states the requirement (needing to exclude a whole IP range like 172.28.1.0/24 rather than only domains or single IPs), and the diff shows these lines are the address_in_network function that implements the range check."
+  },
+  "requests-utils-982": {
+   "verdict": "change_only",
+   "why": "The passages only show a doctest example and say the new function \"handles the syntax of link headers\", which describes what was added. They give no problem or requirement behind the try/except, and the issue #711 reference isn't in the quoted text."
+  },
+  "urllib3-connection-381": {
+   "verdict": "change_only",
+   "why": "The passages only say that a CPython change (\"Reject CR/LF in HTTP tunnel request headers\") was ported to urllib3's copies of the code, and they don't say what problem it solves, so they describe the change and not its motive."
+  },
+  "urllib3-connectionpool-1059": {
+   "verdict": "motive",
+   "why": "The developer says they want to fix the \"super complicated proxy situation\" and that urllib3 \"owns\" the HTTPConnection API, and the diff shows these set_tunnel lines replacing the old tls_in_tls_required flag as part of that proxy cleanup."
+  },
+  "urllib3-connectionpool-191": {
+   "verdict": "motive",
+   "why": "A developer passage in dfe0ea1f names a bug (request_encode_body emptied the headers set at pool init), and the diff shows the added RequestMethods.__init__(self, headers) line is part of the fix. The 85886d53 passage also states a goal for the timeout check: accepting float/int timeouts alongside Timeout objects."
+  },
+  "urllib3-connectionpool-689": {
+   "verdict": "motive",
+   "why": "The developer commit message says it fixed repeated normalization of IPv6 zone identifiers on retries, and the diff shows these lines saving original_url to prevent that."
+  },
+  "urllib3-exceptions-213": {
+   "verdict": "motive",
+   "why": "The developer passages say the class covers erroneous states after a response is downloaded and that it makes every `reason` passed to MaxRetryError an Exception, and the diff shows this commit adding the ResponseError class itself, although the string constants came later and the draft says so."
+  },
+  "urllib3-fetch-494": {
+   "verdict": "motive",
+   "why": "The developer's passages say the PR adds JSPI support so Python in WebAssembly can call async JavaScript APIs like fetch, and that this makes urllib3 work more simply through the browser fetch API. The diff adds the `if has_jspi(): return send_jspi_request(...)` lines that carry out that goal."
+  },
+  "urllib3-fields-239": {
+   "verdict": "motive",
+   "why": "The second passage gives a reason: `_render_part` was meant to be overridden but wasn't shown in the docs, so it became part of the documented API. The diff rewrites that method's docstring to say \"Override this method...\", so these lines are part of that change."
+  },
+  "urllib3-poolmanager-175": {
+   "verdict": "motive",
+   "why": "The developer message \"pep8 conformity\" gives a goal, meeting the pep8 style rules. The diff rewraps the over-long `:param num_pools:` line, so these lines are part of that change."
+  },
+  "urllib3-response-38": {
+   "verdict": "motive",
+   "why": "The developer text says a partial read could leave data in `_decoded_buffer` that the next full read with `amt=None` ignored, and the diff adds `self._uncached_read_occurred = False` as part of the fix for that bug."
+  },
+  "urllib3-response-42": {
+   "verdict": "motive",
+   "why": "The developer's quote that namespaces are good and module namespaces shouldn't be polluted states a goal, and the diff shows `if TYPE_CHECKING:` becoming `if typing.TYPE_CHECKING:` as part of that change."
+  },
+  "urllib3-retry-220": {
+   "verdict": "motive",
+   "why": "The developer's text in 13f0bfd5 says the problem: unchecked Retry-After values passed to time.sleep() can exceed PyTime_MAX and raise OverflowError. The diff adds the DEFAULT_RETRY_AFTER_MAX line to address that problem."
+  },
+  "urllib3-socks-194": {
+   "verdict": "motive",
+   "why": "The a019c5e9 passage says socks5h:// and socks4a:// mean the socks server resolves the hostname, and the diff adds the socks5h branch and the rdns flags that implement this, so it states a goal for those lines. The 5cf02470 passage is weaker for the auth_decoded line, because the removed code already decoded the credentials."
+  },
+  "urllib3-socks-32": {
+   "verdict": "motive",
+   "why": "The developer-written passage says `socks5h://` is recommended for secure use, which gives the reason for the socks5h example, and the diff adds that exact example line in the SOCKS5 docs."
+  },
+  "urllib3-socks-60": {
+   "verdict": "motive",
+   "why": "The developer passage states the problem (SOCKS module fails when vendored because of absolute imports), and the diff shows these exact import lines changing from urllib3.* to relative imports."
+  },
+  "urllib3-ssl_-331": {
+   "verdict": "motive",
+   "why": "The developer says namespaces are preferable to polluting module namespaces, and the diff shows `@overload` becoming `@typing.overload`, so these lines are part of that change."
+  }
+ }
+}

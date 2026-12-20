@@ -49,6 +49,7 @@ from urllib.parse import parse_qs, urlparse
 from . import config as cfgmod
 from . import models
 from .agent import run_agent
+from .gate import GATE_MODEL, gated, window_view
 from .github import GitHub
 from .ingest import enrich_commits, enrich_issues, git, ingest_repo
 from .retrieve import V4_FEATURES, code_lines, gather
@@ -181,7 +182,7 @@ class TokenBudget:
 class App:
     """Everything the HTTP handler needs, built once at startup."""
 
-    def __init__(self, cfg, env=None, call_model=None, start_threads=True):
+    def __init__(self, cfg, env=None, call_model=None, start_threads=True, call_gate=None):
         env = env if env is not None else os.environ
         self.cfg = cfg
         self.data = Path(env.get("DATA_DIR", "."))
@@ -189,10 +190,13 @@ class App:
         self.store = Store(str(self.data / "store" / "evidence.db"))
         self.keys = parse_keys(env.get("API_KEYS", ""))
         self.model = env.get("MODEL", "claude-haiku-5-5")
-        # v4 adds linked issues, diffs and the answer check. Memory is keyed by
-        # version too, so switching never serves an answer the other version gave.
-        self.agent_version = env.get("AGENT_VERSION", "v3")
-        self.features = V4_FEATURES if self.agent_version == "v4" else frozenset()
+        # v4 adds linked issues, diffs and the answer check; v5 adds the reason gate
+        # before the agent. Memory is keyed by version too, so switching never
+        # serves an answer the other version gave.
+        self.agent_version = env.get("AGENT_VERSION", "v5")
+        self.features = V4_FEATURES if self.agent_version in ("v4", "v5") else frozenset()
+        self.gate_model = env.get("GATE_MODEL", GATE_MODEL)
+        self._call_gate = call_gate
         self.memory_key = f"{self.model}:{self.agent_version}"
         self.github_token = env.get("GITHUB_TOKEN")
         self.cost_per_mtok = float(env.get("TOKEN_COST_PER_MILLION", "0") or 0)
@@ -213,6 +217,13 @@ class App:
             self.ready.set()
 
     # -- model access, created lazily so the service starts without a key ------
+
+    def call_gate(self):
+        """The reason gate's model (v5): a stronger reader than the agent's."""
+        if self._call_gate is None:
+            self._call_gate = models.anthropic_caller(self.gate_model,
+                                                      max_tokens=cfgmod.MAX_OUTPUT_TOKENS)
+        return self._call_gate
 
     def call_model(self):
         if self._call_model is None:
@@ -326,7 +337,13 @@ class App:
             question = request.get("question") or (
                 f"Why is the code at {path} lines {start}-{end} written this way?")
             code = code_lines(repo_dir, path, start, end)
-            result = run_agent(evidence, question, code, self._logged_model(job_id))
+            run = lambda: run_agent(evidence, question, code, self._logged_model(job_id))
+            if self.agent_version == "v5":
+                view = window_view(self.store, repo, allowed, repo_dir, path, start, end,
+                                   self.ignored(repo))
+                result = gated(view, self.call_gate(), run)
+            else:
+                result = run()
             public = {k: v for k, v in result.items() if k != "trace"}
             public["tools"] = [{"step": t.get("step"), "tool": t.get("tool"), "args": t.get("args", "")}
                                for t in result["trace"] if t.get("tool")]
@@ -467,7 +484,8 @@ class Handler(BaseHTTPRequestHandler):
             ready = app.ready.is_set()
             return self._send(200, {"status": "ok" if ready else "starting", "ready": ready,
                                     "ingest": app.ingest_state, "queue_depth": app.jobs.qsize(),
-                                    "model_key_present": bool(os.environ.get("ANTHROPIC_API_KEY"))})
+                                    "model_key_present": bool(os.environ.get("ANTHROPIC_API_KEY")),
+                                    "agent_version": app.agent_version})
         if method == "GET" and route == "/metrics":
             return self._send(200, app.metrics.prometheus(app.gauges()), "text/plain")
         if method == "GET" and route == "/metrics.json":

@@ -148,16 +148,22 @@ to test prompt injection.
 
 ## 4. Results
 
-### Main evaluation: agent v4 against v3 (fresh 100 windows, seed 9090)
+### Main evaluation: v5, v4 and v3 (fresh 100 windows, seed 9090)
 
-Both versions answered the same 100 new windows, and the judge graded them
-together without knowing which answer came from which.
+v4 and v3 answered the same 100 new windows, and the judge graded them together
+without knowing which answer came from which.
 
-| | Agent v4 (final) | Agent v3 | Baseline |
-| --- | --- | --- | --- |
-| Recall | **89%** (78–95) | 71% (58–82) | 5% |
-| Precision | **86%** (76–92) | 71% (59–81) | 4% |
-| Abstention accuracy | **68%** (53–80) | 64% (49–76) | 0% |
+| | Agent v5 (final) | Agent v4 | Agent v3 | Baseline |
+| --- | --- | --- | --- | --- |
+| Recall | **86%** (74–93) | 89% (78–95) | 71% (58–82) | 5% |
+| Precision | **90%** (79–95) | 86% (76–92) | 71% (59–81) | 4% |
+| Abstention accuracy | **80%** (66–89) | 68% (53–80) | 64% (49–76) | 0% |
+
+**How v5 was scored.** v5 is v4 plus a reason gate that runs *before* the agent
+(see below). On each window v5 is therefore exactly v4's graded answer, or an
+abstention where the gate found no recorded reason. So v5 was scored by running
+only the gate on these windows (`cli gate`), with no new agent or judge calls.
+The gate was designed and tuned on the development set only.
 
 Numbers in brackets are 95% confidence intervals. The always-abstain system
 scores 0% recall and 100% abstention, as expected. Window by window, v4 was
@@ -177,6 +183,26 @@ What v4 adds over v3:
 
 Cost: about 22,500 Haiku tokens per question for v4, against about 16,300 for
 v3.
+
+What v5 adds over v4:
+
+- **A reason gate.** Before the agent runs, a Sonnet call reads the code and the
+  full history of the commits that own it (messages, PR text, linked issues,
+  diffs), but never a draft answer, and says whether a reason is recorded for
+  most of the lines, only a minor part, or none. On "none" the tool abstains and
+  the agent never runs. It blocks only on "none": also blocking on "only a minor
+  part" raised development abstention to 94% but cut recall to 56%.
+- **Why a gate and not a stricter answer check.** We first tried the answer
+  check with Sonnet instead of Haiku. On the development set it moved abstention
+  only from 64% to 68%, because a checker that reads the draft sees one argument
+  and the quotes chosen for it, and tends to agree. The gate reads the history
+  cold. On the development set it raised abstention from 64% to 80% and
+  precision from 76% to 85%, with recall unchanged at 82%.
+- **Cost.** About 5,700 Sonnet tokens per question (roughly 1.5 cents), and the
+  agent is skipped whenever the gate blocks.
+- **Caveat.** The gate and the judge are both Sonnet and read the same history,
+  so some of the gain may come from the two agreeing with each other rather than
+  with the truth. A human check of the grades would settle this.
 
 ### Earlier result: agent v3 alone (fresh 100 windows, seed 4242)
 
@@ -201,14 +227,16 @@ answers changed.
 
 ### What this means
 
-- **It finds reasons well.** 89% recall against 5% for the baseline. A commit
+- **It finds reasons well.** 86% recall against 5% for the baseline. A commit
   subject usually says *what* changed, not *why*.
 - **It never invents quotes.** Its mistakes are misreadings of real text. v3's
   most common mistake was treating an issue link ("fixes #914") as the reason.
   v4 reads the linked issue, and "only says what changed" answers fell from 15
   to 5.
-- **Abstaining is still the weak spot.** v4 abstains correctly about two times
-  in three, because many commits describe a change in detail without saying why.
+- **Abstaining improved most in v5.** v4 abstained correctly about two times in
+  three, because many commits describe a change in detail without saying why. The
+  reason gate lifts that to four in five, and still costs about 3 points of recall
+  (two windows with a real reason that the gate blocked).
 - **Development vs test.** v4 was tuned on the 100 development windows, where
   it beat v3 by less (76% vs 68% precision). A stricter version of the answer
   check was tried there and did worse (71%), so it was dropped before the test
@@ -230,6 +258,7 @@ python -m archaeology.cli fetch
 python -m archaeology.cli ingest --enrich-descriptions
 python -m archaeology.cli --model claude-haiku-5-5 holdout --n 100 --seed 9090 --with-v3 --out reports/test-v4
 python -m archaeology.cli judge --out reports/test-v4
+python -m archaeology.cli gate --out reports/test-v4
 python -m archaeology.cli --model claude-haiku-5-5 eval --extractor agent --out reports/haiku-final
 ```
 
