@@ -83,6 +83,7 @@ button,input,select{font:inherit;color:inherit}
 .ex-label span{font-weight:400;color:var(--mute)}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .examples .btn{max-width:100%}
+.examples .btn.on{background:var(--blue-tint);border-color:var(--blue);color:var(--blue-dark)}
 .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:18px}
 .proj{display:block;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .proj:hover{border-color:var(--line2);background:var(--sunk)}
@@ -345,6 +346,15 @@ function showExamples() {
     : `No examples for <b>${esc(repo)}</b>; pick a file below`;
   $("examples").innerHTML = list.map(([e, i]) =>
     `<button class="btn quiet" data-i="${i}" title="${esc(e[2])} lines ${e[3]}–${e[4]}">${esc(e[0])}</button>`).join("");
+  markExample();
+}
+function markExample() {
+  const repo = $("repo").value, path = $("path").value, s = +$("start").value, en = +$("end").value;
+  document.querySelectorAll("#examples [data-i]").forEach(b => {
+    const e = exampleList[+b.dataset.i];
+    const on = !!e && e[1] === repo && e[2] === path && e[3] === s && e[4] === en;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
 }
 function markProject() {
   document.querySelectorAll(".proj").forEach(b => b.classList.toggle("on", b.dataset.repo === $("repo").value));
@@ -455,6 +465,7 @@ function setRange(a, b, scroll) {
   if (lines.length) { s = Math.max(1, Math.min(s, lines.length)); e = Math.max(1, Math.min(e, lines.length)); }
   $("start").value = s; $("end").value = e;
   paint(s, e);
+  markExample();
   const row = scroll && $("code").querySelector(`[data-n="${s}"]`);
   if (row) $("code").scrollTop = row.offsetTop - $("code").clientHeight / 3;   // scroll the box, not the page
   canAsk();
@@ -558,7 +569,7 @@ $("projects").addEventListener("click", e => {
 });
 $("repo").addEventListener("change", markProject);
 $("repo").addEventListener("change", () => { $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`; loadFiles(); canAsk(); });
-$("path").addEventListener("change", () => loadCode($("path").value));
+$("path").addEventListener("change", () => { markExample(); loadCode($("path").value); });
 ["start", "end"].forEach(id => {
   $(id).addEventListener("input", () => fromBoxes(false, id));
   $(id).addEventListener("change", () => fromBoxes(true, id));
@@ -581,7 +592,35 @@ $("code").addEventListener("mouseover", e => {
   if (n !== dragFrom) dragged = true;
   if (dragged) { pending = null; anchor = dragFrom; setRange(dragFrom, n); }
 });
+// While dragging, follow the pointer; near or past the box's top or bottom edge,
+// scroll the box (faster the further out) and keep extending the selection.
+let dragY = null, dragFrame = null;
+document.addEventListener("mousemove", e => {
+  if (dragFrom === null) return;
+  dragY = e.clientY;
+  if (!dragFrame) dragFrame = requestAnimationFrame(dragStep);
+});
+function dragStep() {
+  dragFrame = null;
+  if (dragFrom === null || dragY === null) return;
+  const box = $("code"), r = box.getBoundingClientRect(), edge = 32;
+  const top = Math.max(r.top, 0), bottom = Math.min(r.bottom, innerHeight);   // the part on screen
+  let v = 0;
+  if (dragY < top + edge) v = -(top + edge - dragY) / 3;
+  else if (dragY > bottom - edge) v = (dragY - (bottom - edge)) / 3;
+  v = Math.max(-40, Math.min(40, Math.round(v)));
+  if (v) box.scrollTop += v;
+  const y = Math.min(Math.max(dragY, top + 8), bottom - 8);
+  const d = document.elementFromPoint(r.left + r.width / 2, y)?.closest("#code [data-n]");
+  if (d) {
+    const n = +d.dataset.n;
+    if (n !== dragFrom) dragged = true;
+    if (dragged) { pending = null; anchor = dragFrom; setRange(dragFrom, n); }
+  }
+  if (v && dragFrom !== null) dragFrame = requestAnimationFrame(dragStep);
+}
 document.addEventListener("mouseup", () => {
+  dragY = null;
   if (dragFrom === null) return;
   const from = dragFrom; dragFrom = null;
   $("code").classList.remove("dragging");
