@@ -14,7 +14,7 @@ history records no reason at all.
 | **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |
 
 **Results.** These come from 100 fresh random code windows, with the agent
-frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md` §9).
+frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md`, section 10).
 95% intervals are in brackets.
 
 | | Agent (Haiku 5.5) | Baseline: top commit subject |
