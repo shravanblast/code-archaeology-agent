@@ -8,7 +8,7 @@ history records no reason at all.
 
 | | |
 | --- | --- |
-| **Live service** | **https://code-archaeology-gzmz.onrender.com**. API key: **`capstone-demo-2026`**. Click *Use demo key*, pick an example, then *Ask the agent*. On the free plan, the first load after idle takes about a minute. |
+| **Live service** | **https://code-archaeology-gzmz.onrender.com**. Access key: **`capstone-demo-2026`**. Enter the key on the sign-in screen, pick an example or your own lines, then *Ask the agent*. On the free plan, the first load after idle takes about a minute. |
 | **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
 | **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
 | **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |

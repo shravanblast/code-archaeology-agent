@@ -3,103 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code Archaeology Agent</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<title>Code Archaeology</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--raise:#2e1d36;--ink:#fff;--soft:#d9cfe0;--mute:#a897b5;--line:#3d2a47;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#7ee0b0;--warn:#ffc46b;--dev:#8fd3ff;--rev:#d2a8ff}
+/* Colour has one job each: neutrals for structure, blue for what you can act on
+   and what you selected, green for "a recorded reason was found", slate for
+   "no recorded reason", amber for warnings, red for errors. */
+:root{
+  color-scheme:light;
+  --bg:#f6f7f9;--panel:#ffffff;--sunk:#f9fafb;--line:#e5e7eb;--line2:#d1d5db;
+  --ink:#111827;--soft:#374151;--mute:#6b7280;--faint:#9ca3af;
+  --blue:#2563eb;--blue-dark:#1d4ed8;--blue-tint:#eff6ff;--blue-sel:#dbeafe;
+  --green:#15803d;--green-tint:#f0fdf4;--slate:#475569;--slate-tint:#f1f5f9;
+  --amber:#b45309;--red:#dc2626;
+  --radius:12px;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 14px}
-h1{font-weight:300;font-size:clamp(30px,4.5vw,46px)}
-h1 b{font-weight:700}
-.lede{color:var(--soft);max-width:72ch;margin:10px 0 0}
-.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:12px 0 40px;align-items:start}
-.card{background:var(--panel);border-radius:12px;padding:16px 18px}
-.card h2{font-size:20px;font-weight:500;margin-bottom:12px}
-label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
-input,select,button{font:16px Inter,sans-serif}
-input,select{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
-.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
-button{border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
-.go{background:var(--rose);color:#2a0d18}
-.ghost{background:var(--raise);color:var(--soft);border:1px solid var(--line)}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-.ex{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.ex button{font-size:14px;font-weight:500;min-height:38px;padding:6px 12px}
-.code{font:13px/1.55 "JetBrains Mono",monospace;background:var(--bg);border-radius:8px;padding:6px 0;max-height:440px;overflow:auto}
-.code div{display:flex;white-space:pre;color:var(--mute);cursor:pointer;padding-right:12px}
-.code div:hover{background:#2a1a31}
-.code div.sel{background:#3a2040;color:var(--ink)}
-.code div.anchor{background:#5a2a4a;color:var(--ink);box-shadow:inset 3px 0 0 var(--rose)}
-.code.dragging{user-select:none}
-.code.dragging div{cursor:ns-resize}
-.selinfo{font-size:14px;color:var(--soft);margin:8px 0 0;min-height:20px}
-.selinfo b{color:var(--ink)}
-.selinfo.warn{color:var(--warn)}
-.code span{width:52px;flex:none;text-align:right;padding-right:14px;color:var(--dusk);user-select:none}
-.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
-.status{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft);margin-bottom:10px}
-.pulse{width:10px;height:10px;border-radius:50%;background:var(--warn);animation:p 1s infinite alternate}
-@keyframes p{to{opacity:.3}}
-@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
-.kind{display:inline-block;font-weight:600;padding:3px 10px;border-radius:20px;font-size:14px}
-.kind.answer{background:#1f3b30;color:var(--ok)}.kind.abstain{background:#1d2f3d;color:var(--dev)}
-.text{white-space:pre-wrap;color:var(--soft);margin:10px 0}
-.quote{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--dev);background:var(--raise);border-radius:0 8px 8px 0;font-size:15px}
-.quote.reviewers{border-color:var(--rev)}
-.quote small{display:block;color:var(--mute);font-size:13px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}
-details{margin-top:12px}summary{cursor:pointer;color:var(--soft);min-height:40px;display:flex;align-items:center}
-ol.steps{margin:4px 0 0;padding-left:22px;font:13px/1.6 "JetBrains Mono",monospace;color:var(--soft)}
-.owners div{font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
-.owners code{color:var(--dusk)}
-.fb{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.err{color:var(--rose);font-size:15px}
-.empty{color:var(--mute)}
-.key{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px;max-width:640px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.015em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hidden{display:none !important}
+
+/* ---------- sign-in ---------- */
+.gate{min-height:100%;display:grid;place-items:center;padding:24px}
+.gate-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 32px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(17,24,39,.06)}
+.mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--ink)}
+.mark svg{width:22px;height:22px}
+.gate h1{font-size:24px;font-weight:700;margin:20px 0 8px}
+.gate p.sub{color:var(--mute);margin:0 0 24px}
+.field{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:0 0 6px}
+.input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;min-height:42px;transition:border-color .15s,box-shadow .15s}
+.input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-sel)}
+.btn{border:1px solid transparent;border-radius:8px;min-height:42px;padding:9px 16px;font-weight:600;cursor:pointer;transition:background .15s}
+.btn:disabled{opacity:.45;cursor:default}
+.primary{background:var(--blue);color:#fff}
+.primary:hover:not(:disabled){background:var(--blue-dark)}
+.quiet{background:var(--panel);border-color:var(--line2);color:var(--soft)}
+.quiet:hover{background:var(--sunk)}
+.gate .btn{width:100%;margin-top:14px}
+.gate-err{color:var(--red);font-size:14px;min-height:22px;margin:10px 0 0}
+.gate-foot{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.gate-foot a{color:var(--blue)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- app ---------- */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
+.top .mark{width:30px;height:30px;border-radius:8px}.top .mark svg{width:17px;height:17px}
+.brand{font-weight:600}
+.chip{font-size:12px;color:var(--soft);background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.spacer{flex:1}
+.top .btn{min-height:34px;padding:5px 12px;font-size:14px}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
+.hero h1{font-size:clamp(24px,3vw,32px);font-weight:700}
+.hero p{color:var(--mute);max-width:70ch;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:24px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.panel-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--ink);color:#fff}
+.panel-h h2{font-size:16px;font-weight:600}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.examples .btn{min-height:32px;padding:4px 12px;font-size:13px;font-weight:500;border-radius:999px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:12px}
+.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.7fr) minmax(0,.7fr);gap:12px;margin-bottom:14px}
+@media(max-width:560px){.row,.row3{grid-template-columns:minmax(0,1fr)}}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.code{position:relative;font:12.5px/1.65 "JetBrains Mono",monospace;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:6px 0;max-height:460px;overflow:auto}
+.code div{display:flex;white-space:pre;color:var(--soft);cursor:pointer;padding-right:14px;border-left:3px solid transparent}
+.code div:hover{background:#f1f5f9}
+.code div.sel{background:var(--blue-sel);color:var(--ink);border-left-color:var(--blue)}
+.code div.anchor{background:#bfdbfe;color:var(--ink);border-left-color:var(--blue-dark)}
+.code span{width:54px;flex:none;text-align:right;padding-right:16px;color:var(--faint);user-select:none}
+.code.dragging{user-select:none}.code.dragging div{cursor:ns-resize}
+.code .empty{cursor:default;padding:28px 16px;text-align:center;color:var(--faint);border:0}
+.below{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.selinfo{font-size:13px;color:var(--soft);margin:0;min-height:20px}
+.selinfo b{color:var(--ink);font-weight:600}
+.selinfo.warn{color:var(--amber)}
+.hint{font-size:12.5px;color:var(--faint);margin:6px 0 0}
+.status{display:flex;align-items:center;gap:12px;color:var(--soft);padding:22px 0}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.shake{animation:none}}
+.placeholder{color:var(--faint);padding:30px 4px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.answer{background:var(--green-tint);color:var(--green)}.badge.abstain{background:var(--slate-tint);color:var(--slate)}
+.answer-text{white-space:pre-wrap;color:var(--ink);margin:14px 0 6px;font-size:15px}
+.quote{margin:10px 0 0;padding:10px 14px;background:var(--sunk);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;font-size:14px;color:var(--soft)}
+.quote.reviewers{border-left-color:var(--line2)}
+.quote small{display:block;font-size:12px;color:var(--mute);margin-bottom:3px;font-family:"JetBrains Mono",monospace}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mute);margin-top:14px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--panel)}
+summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:40px;display:flex;align-items:center}
+details[open] summary{border-bottom:1px solid var(--line)}
+ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",monospace;color:var(--soft)}
+.owners{padding:6px 0 10px}.owners div{font-size:13px;padding:5px 0;color:var(--soft)}
+.owners code{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:500}
+.fb{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.fb .btn{min-height:32px;padding:4px 14px;font-size:13px}
+.err{color:var(--red)}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <h1>Why is this code <b>written this way?</b></h1>
-  <p class="lede">Pick lines in requests, click or urllib3 and ask. A Claude agent reads the commits that wrote those lines, answers only with quotes it can verify in the developer's own words, and says so when no reason was recorded. Answers take 10–40 seconds.</p>
-  <div class="key">
-    <div><label for="apikey">API key</label><input id="apikey" type="password" autocomplete="off" placeholder="Paste your API key"></div>
-    <button class="ghost" id="connect">Connect</button>
+
+<!-- Sign-in: nothing else is reachable without a key. -->
+<section class="gate" id="gate">
+  <div class="gate-card" id="gatecard">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
+    <h1>Code Archaeology</h1>
+    <p class="sub">Why is this code written this way? A Claude agent reads the history behind any lines you pick and answers only with the developer's own, verified words.</p>
+    <label class="field" for="apikey">Access key</label>
+    <input class="input" id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your access key">
+    <button class="btn primary" id="connect">Continue</button>
+    <p class="gate-err" id="keyerr" role="alert"></p>
+    <div class="gate-foot">Access is by key so usage can be limited and each key only sees its own projects. The demo key is in the project's <a href="https://github.com/shravanblast/code-archaeology-agent#readme" target="_blank" rel="noopener">README on GitHub</a>.</div>
   </div>
-  <p class="hint" style="margin-top:10px">Trying the demo? Use the key <code style="color:var(--ink)">capstone-demo-2026</code>. <button class="ghost" id="usedemo" style="min-height:36px;padding:4px 12px;font-size:14px">Use demo key</button></p>
-  <p class="err" id="keyerr"></p>
-</header>
+</section>
 
-<main class="wrap grid">
-  <section class="card">
-    <h2>1 · Choose code</h2>
-    <div class="ex" id="examples"></div>
-    <div class="row">
-      <div><label for="repo">Repository</label><select id="repo" disabled></select></div>
-      <div><label for="path">File</label><input id="path" list="files" placeholder="src/…" disabled><datalist id="files"></datalist></div>
+<!-- The app, shown once a key is accepted. -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="top-in">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
+      <span class="brand">Code Archaeology</span>
+      <span class="chip" id="wschip"></span>
+      <span class="spacer"></span>
+      <button class="btn quiet" id="signout">Sign out</button>
     </div>
-    <div class="row3">
-      <div><label for="question">Question (optional)</label><input id="question" maxlength="300" placeholder="Why is this written this way?"></div>
-      <div><label for="start">From line</label><input id="start" type="number" min="1" inputmode="numeric"></div>
-      <div><label for="end">To line</label><input id="end" type="number" min="1" inputmode="numeric"></div>
-    </div>
-    <div class="code" id="code"><div class="empty" style="cursor:default;padding:8px 14px">Connect, then pick a file.</div></div>
-    <p class="selinfo" id="selinfo" aria-live="polite"></p>
-    <p class="hint">Click the first line, then click the last line. Or drag across the lines. Up to 80 lines.</p>
-    <p style="margin-top:12px"><button class="go" id="ask" disabled>Ask the agent</button></p>
-  </section>
+  </header>
 
-  <section class="card" aria-live="polite">
-    <h2>2 · Answer</h2>
-    <div id="out"><p class="empty">The answer, its verified quotes and every tool call the agent made appear here.</p></div>
-  </section>
-</main>
+  <main class="wrap">
+    <div class="hero">
+      <h1>Why is this code <span>written this way?</span></h1>
+      <p>Pick lines and ask. The agent reads the commits that wrote them and quotes the reason the developer recorded, or tells you no reason was recorded. Answers take 10–40 seconds.</p>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-h"><span class="num">1</span><h2>Choose code</h2></div>
+        <div class="examples" id="examples"></div>
+        <div class="row">
+          <div><label class="field" for="repo">Repository</label><select class="input" id="repo"></select></div>
+          <div><label class="field" for="path">File</label><input class="input" id="path" list="files" placeholder="Start typing a path…"><datalist id="files"></datalist></div>
+        </div>
+        <div class="row3">
+          <div><label class="field" for="question">Question <span style="color:var(--faint)">(optional)</span></label><input class="input" id="question" maxlength="300" placeholder="Why is this written this way?"></div>
+          <div><label class="field" for="start">From line</label><input class="input" id="start" type="number" min="1" inputmode="numeric"></div>
+          <div><label class="field" for="end">To line</label><input class="input" id="end" type="number" min="1" inputmode="numeric"></div>
+        </div>
+        <div class="code" id="code"><div class="empty">Choose a file, or try an example above.</div></div>
+        <div class="below">
+          <p class="selinfo" id="selinfo" aria-live="polite"></p>
+          <button class="btn primary" id="ask" disabled>Ask the agent</button>
+        </div>
+        <p class="hint">Click the first line, then the last line, or drag across them. Up to 80 lines.</p>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <div class="panel-h"><span class="num">2</span><h2>Answer</h2></div>
+        <div id="out"><p class="placeholder">The answer, its verified quotes and every step the agent took will appear here.</p></div>
+      </section>
+    </div>
+  </main>
+</div>
 
 <script>
 {
@@ -112,7 +184,6 @@ const EXAMPLES = [
 ];
 let key = "", lines = [], anchor = null, poll = null, lastJob = null;
 try { key = localStorage.getItem("arch-key") || ""; } catch (e) {}
-$("apikey").value = key;
 
 async function api(path, opts = {}) {
   const r = await fetch(path, {...opts, headers: {"Authorization": "Bearer " + key, "Content-Type": "application/json", ...(opts.headers || {})}});
@@ -121,23 +192,46 @@ async function api(path, opts = {}) {
   return body;
 }
 
-async function connect() {
-  key = $("apikey").value.trim();
-  $("keyerr").textContent = "";
+function showGate(message) {
+  $("app").classList.add("hidden");
+  $("gate").classList.remove("hidden");
+  $("keyerr").textContent = message || "";
+  if (message) { const c = $("gatecard"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); }
+  $("apikey").focus();
+}
+
+async function connect(silent) {
+  const typed = $("apikey").value.trim();
+  if (typed) key = typed;
+  if (!key) { if (!silent) showGate("Enter an access key."); return; }
+  $("connect").disabled = true; $("keyerr").textContent = "";
   try {
     const {repos, workspace} = await api("/v1/repos");
     try { localStorage.setItem("arch-key", key); } catch (e) {}
+    $("wschip").textContent = `${workspace} · ${repos.length} repositor${repos.length > 1 ? "ies" : "y"}`;
     $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
-    $("repo").disabled = $("path").disabled = false;
-    $("keyerr").textContent = `Connected to workspace ${workspace}: ${repos.length} repositor${repos.length > 1 ? "ies" : "y"}.`;
-    $("keyerr").style.color = "var(--ok)";
-    $("examples").innerHTML = EXAMPLES.filter(e => repos.includes(e[1])).map((e, i) =>
-      `<button class="ghost" data-i="${EXAMPLES.indexOf(e)}">${esc(e[0])}</button>`).join("");
+    $("examples").innerHTML = EXAMPLES.filter(e => repos.includes(e[1])).map(e =>
+      `<button class="btn quiet" data-i="${EXAMPLES.indexOf(e)}">${esc(e[0])}</button>`).join("");
+    $("gate").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("apikey").value = "";
     await loadFiles();
   } catch (err) {
-    $("keyerr").style.color = "var(--rose)";
-    $("keyerr").textContent = err.status === 401 ? "That key was not accepted." : "Could not connect: " + err.message;
-  }
+    key = "";
+    try { localStorage.removeItem("arch-key"); } catch (e) {}
+    showGate(silent ? "" : err.status === 401 ? "That key wasn't accepted." : "Couldn't connect: " + err.message);
+  } finally { $("connect").disabled = false; }
+}
+
+function signOut() {
+  key = ""; lines = []; lastJob = null;
+  if (poll) { clearInterval(poll); poll = null; }
+  try { localStorage.removeItem("arch-key"); } catch (e) {}
+  $("code").innerHTML = `<div class="empty">Choose a file, or try an example above.</div>`;
+  $("out").innerHTML = `<p class="placeholder">The answer, its verified quotes and every step the agent took will appear here.</p>`;
+  $("path").value = $("start").value = $("end").value = $("question").value = "";
+  $("selinfo").textContent = "";
+  showGate();
 }
 
 async function loadFiles() {
@@ -152,7 +246,7 @@ async function loadCode(path, start, end) {
     $("code").innerHTML = lines.map((t, i) => `<div data-n="${i + 1}"><span>${i + 1}</span>${esc(t)}</div>`).join("");
     if (start) setRange(start, end, true);
   } catch (err) {
-    $("code").innerHTML = `<div class="empty" style="padding:8px 14px">${esc(err.message)}</div>`;
+    $("code").innerHTML = `<div class="empty err">${esc(err.message)}</div>`;
     lines = [];
   }
   canAsk();
@@ -161,13 +255,13 @@ async function loadCode(path, start, end) {
 const MAX_LINES = 80;
 let pending = null;   // first line clicked, waiting for the second click
 
-// Highlight a range and, unless the user is typing in a box, write it to the boxes.
-function setRange(a, b, scroll, fromBox) {
+function setRange(a, b, scroll) {
   let s = Math.min(a, b), e = Math.max(a, b);
   if (lines.length) { s = Math.max(1, Math.min(s, lines.length)); e = Math.max(1, Math.min(e, lines.length)); }
-  if (!fromBox) { $("start").value = s; $("end").value = e; }
+  $("start").value = s; $("end").value = e;
   paint(s, e);
-  if (scroll) $("code").querySelector(`[data-n="${s}"]`)?.scrollIntoView({block: "center"});
+  const row = scroll && $("code").querySelector(`[data-n="${s}"]`);
+  if (row) $("code").scrollTop = row.offsetTop - $("code").clientHeight / 3;   // scroll the box, not the page
   canAsk();
 }
 
@@ -180,9 +274,9 @@ function paint(s, e) {
   const info = $("selinfo"), count = e - s + 1;
   info.classList.remove("warn");
   if (!lines.length || !s) { info.textContent = ""; return; }
-  if (pending !== null) { info.innerHTML = `Start: line <b>${pending}</b>. Now click the last line.`; return; }
+  if (pending !== null) { info.innerHTML = `Start at line <b>${pending}</b>. Now click the last line.`; return; }
   if (count > MAX_LINES) { info.classList.add("warn"); info.textContent = `${count} lines selected. Pick at most ${MAX_LINES}.`; return; }
-  info.innerHTML = `Selected lines <b>${s}–${e}</b> (${count} line${count === 1 ? "" : "s"})`;
+  info.innerHTML = `Lines <b>${s}–${e}</b> · ${count} line${count === 1 ? "" : "s"}`;
 }
 
 // While typing, only the box being typed in changes. When the user leaves a box,
@@ -210,7 +304,7 @@ function fromBoxes(tidy, edited) {
 
 function canAsk() {
   const s = +$("start").value, e = +$("end").value;
-  $("ask").disabled = !(lines.length && s >= 1 && e >= s && e <= lines.length && e - s < 80 && !poll);
+  $("ask").disabled = !(lines.length && s >= 1 && e >= s && e <= lines.length && e - s < MAX_LINES && !poll);
 }
 
 async function ask() {
@@ -220,15 +314,17 @@ async function ask() {
     const {job_id} = await api("/v1/ask", {method: "POST", body: JSON.stringify(req)});
     lastJob = job_id;
     const t0 = Date.now();
+    const waiting = label => `<div class="status"><span class="spin"></span>${label}… ${Math.round((Date.now() - t0) / 1000)}s</div>`;
+    $("out").innerHTML = waiting("Queued");
     poll = setInterval(async () => {
       try {
         const job = await api("/v1/jobs/" + job_id);
         if (job.status === "done" || job.status === "failed") { clearInterval(poll); poll = null; render(job); canAsk(); }
-        else $("out").innerHTML = `<div class="status"><span class="pulse"></span>${job.status === "queued" ? "Queued" : "The agent is reading the history"}… ${Math.round((Date.now() - t0) / 1000)}s</div>`;
+        else $("out").innerHTML = waiting(job.status === "queued" ? "Queued" : "Reading the history");
       } catch (err) { clearInterval(poll); poll = null; $("out").innerHTML = `<p class="err">${esc(err.message)}</p>`; canAsk(); }
     }, 1500);
-    $("out").innerHTML = `<div class="status"><span class="pulse"></span>Queued…</div>`;
   } catch (err) {
+    if (err.status === 401) { signOut(); return; }
     const msg = err.status === 429 ? `Rate limit reached. Try again in ${Math.ceil((+err.retry || 60) / 60)} min.` : err.message;
     $("out").innerHTML = `<p class="err">${esc(msg)}</p>${err.rid ? `<p class="meta">request ${esc(err.rid)}</p>` : ""}`;
     canAsk();
@@ -242,24 +338,24 @@ function render(job) {
   }
   const r = job.result;
   const quotes = (r.citations || []).map(c => `<blockquote class="quote ${esc(c.tier)}"><small>${esc(c.sha.slice(0, 8))} · verified in ${c.tier === "reviewers" ? "a review comment" : "the developer's own words"}</small>${esc(c.quote)}</blockquote>`).join("");
-  const owners = (r.owners || []).map(o => `<div><code>${esc(o.sha.slice(0, 8))}</code> owns ${o.lines_owned} line${o.lines_owned > 1 ? "s" : ""} · ${esc(o.subject)}</div>`).join("");
+  const owners = (r.owners || []).map(o => `<div><code>${esc(o.sha.slice(0, 8))}</code> &nbsp;${o.lines_owned} line${o.lines_owned > 1 ? "s" : ""} · ${esc(o.subject)}</div>`).join("");
   const steps = (r.tools || []).map(t => `<li>${esc(t.tool)} ${esc(t.args && t.args !== "{}" ? t.args : "")}</li>`).join("");
   $("out").innerHTML = `
-    <span class="kind ${esc(r.kind)}">${r.kind === "answer" ? "Recorded reason found" : "No recorded reason"}</span>
-    <p class="text">${esc(r.text)}</p>${quotes}
+    <span class="badge ${esc(r.kind)}">${r.kind === "answer" ? "Recorded reason found" : "No recorded reason"}</span>
+    <p class="answer-text">${esc(r.text)}</p>${quotes}
     <div class="meta"><span>${job.cached ? "From memory: same lines, same commits" : `${r.steps} tool calls · ${job.tokens.toLocaleString()} tokens`}</span>
       ${r.rejected_quotes ? `<span>${r.rejected_quotes} quote${r.rejected_quotes > 1 ? "s" : ""} rejected by the citation check</span>` : ""}
       <span>request ${esc(job.request_id)}</span></div>
-    ${owners ? `<details><summary>Commits that own these lines</summary><div class="owners">${owners}</div></details>` : ""}
+    ${owners ? `<details><summary>Commits that wrote these lines</summary><div class="owners">${owners}</div></details>` : ""}
     ${steps ? `<details><summary>What the agent did</summary><ol class="steps">${steps}</ol></details>` : ""}
-    <div class="fb"><span class="meta" style="margin:0">Was this right?</span>
-      <button class="ghost" data-r="1">Yes</button><button class="ghost" data-r="-1">No</button><span id="fbmsg" class="meta" style="margin:0"></span></div>`;
+    <div class="fb">Was this right?
+      <button class="btn quiet" data-r="1">Yes</button><button class="btn quiet" data-r="-1">No</button><span id="fbmsg"></span></div>`;
 }
 
-$("connect").addEventListener("click", connect);
-$("usedemo").addEventListener("click", () => { $("apikey").value = "capstone-demo-2026"; connect(); });
-$("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
-$("repo").addEventListener("change", () => { $("path").value = ""; lines = []; loadFiles(); canAsk(); });
+$("connect").addEventListener("click", () => connect(false));
+$("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(false); });
+$("signout").addEventListener("click", signOut);
+$("repo").addEventListener("change", () => { $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`; loadFiles(); canAsk(); });
 $("path").addEventListener("change", () => loadCode($("path").value));
 ["start", "end"].forEach(id => {
   $(id).addEventListener("input", () => fromBoxes(false, id));
@@ -283,16 +379,13 @@ $("code").addEventListener("mouseover", e => {
   if (n !== dragFrom) dragged = true;
   if (dragged) { pending = null; anchor = dragFrom; setRange(dragFrom, n); }
 });
-document.addEventListener("mouseup", e => {
+document.addEventListener("mouseup", () => {
   if (dragFrom === null) return;
   const from = dragFrom; dragFrom = null;
   $("code").classList.remove("dragging");
-  if (dragged) return;                       // a drag already set the range
-  if (pending !== null) {                    // second click: finish the range
-    const a = pending; pending = null; anchor = a; setRange(a, from);
-  } else {                                   // first click: start a new range
-    pending = from; anchor = from; setRange(from, from);
-  }
+  if (dragged) return;
+  if (pending !== null) { const a = pending; pending = null; anchor = a; setRange(a, from); }
+  else { pending = from; anchor = from; setRange(from, from); }
 });
 $("examples").addEventListener("click", async e => {
   const b = e.target.closest("[data-i]"); if (!b) return;
@@ -306,7 +399,8 @@ $("out").addEventListener("click", async e => {
   try { await api(`/v1/jobs/${lastJob}/feedback`, {method: "POST", body: JSON.stringify({rating: +b.dataset.r})}); $("fbmsg").textContent = "Thanks, recorded."; }
   catch (err) { $("fbmsg").textContent = err.message; }
 });
-if (key) connect();
+
+if (key) connect(true); else showGate();
 }
 </script>
 </body>
