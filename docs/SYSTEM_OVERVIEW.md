@@ -32,7 +32,7 @@ Operations:
 - a scheduled GitHub Action opens an issue if the deployed service stops
   answering.
 
-**Deployment:** a Docker image containing the code, the web UI, full clones of the
+**Live at https://code-archaeology-gzmz.onrender.com.** Deployment is a Docker image containing the code, the web UI, full clones of the
 three repositories and a seed store. It is deployed on Render from
 [`render.yaml`](../render.yaml). Render deploys automatically, but only after CI
 passes on `main`.

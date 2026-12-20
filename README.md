@@ -8,7 +8,7 @@ history records no reason at all.
 
 | | |
 | --- | --- |
-| **Live service** | Deployed on Render (see [Deploy to Render](#deploy-to-render)) |
+| **Live service** | **https://code-archaeology-gzmz.onrender.com**: open it, enter the demo API key from the submission, pick lines, ask. On the free plan, the first load after idle takes about a minute. |
 | **Results explorer** | [Browse the 100 test questions and the agent's answers](https://claude.ai/artifact/D9EWGNTVakms765sUHgoav) |
 | **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
 | **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
