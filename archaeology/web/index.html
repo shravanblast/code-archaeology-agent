@@ -69,7 +69,8 @@ button,input,select{font:inherit;color:inherit}
 .panel-h h2{font-size:16px;font-weight:600}
 .ex-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .ex-label span{font-weight:400;color:var(--mute)}
-.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+@media(max-width:560px){.examples{grid-template-columns:minmax(0,1fr)}}
 .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:18px}
 .proj{display:block;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .proj:hover{border-color:var(--line2);background:var(--sunk)}
@@ -78,7 +79,7 @@ button,input,select{font:inherit;color:inherit}
 .proj.on{border-color:var(--blue);background:var(--blue-tint)}
 .proj.on b{color:var(--blue-dark)}
 .proj .yours{display:inline-block;font-size:10.5px;font-weight:600;color:var(--blue-dark);background:var(--blue-sel);border-radius:999px;padding:0 7px;margin-left:6px;font-family:Inter,system-ui,sans-serif;vertical-align:1px}
-.examples .btn{min-height:32px;padding:4px 12px;font-size:13px;font-weight:500;border-radius:999px}
+.examples .btn{min-height:32px;padding:4px 10px;font-size:12.5px;font-weight:500;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:12px}
 .row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.7fr) minmax(0,.7fr);gap:12px;margin-bottom:14px}
 @media(max-width:560px){.row,.row3{grid-template-columns:minmax(0,1fr)}}
@@ -239,9 +240,9 @@ const ABOUT = {
   "urllib3/urllib3": "The low-level HTTP library that requests is built on",
 };
 const EXAMPLES = [
-  ["urllib3: loading a private key", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
-  ["click: docstring version notes", "pallets/click", "src/click/termui.py", 223, 230],
-  ["urllib3: 6-hour retry wait limit", "urllib3/urllib3", "src/urllib3/util/retry.py", 218, 220],
+  ["urllib3: private key loading", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
+  ["click: version notes", "pallets/click", "src/click/termui.py", 223, 230],
+  ["urllib3: retry wait limit", "urllib3/urllib3", "src/urllib3/util/retry.py", 218, 220],
 ];
 let key = "", lines = [], anchor = null, poll = null, lastJob = null, ownPoll = null;
 let browserId = "";
