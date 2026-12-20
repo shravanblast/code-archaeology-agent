@@ -4,11 +4,11 @@ Answers "why is this code the way it is?" from a project's own recorded history,
 with a quote-verified citation for every claim — and says so plainly when the
 history records no reason at all.
 
-![How the pipeline works](docs/architecture.svg)
+![Architecture of agent v5: interface, answering one question, data](docs/architecture.svg)
 
 | | |
 | --- | --- |
-| **Live service** | **https://code-archaeology-gzmz.onrender.com**. Access key: **`capstone-demo-2026`**. Enter the key on the sign-in screen, pick an example or your own lines, then *Ask the agent*. On the free plan, the first load after idle takes about a minute. |
+| **Live service** | **https://code-archaeology-gzmz.onrender.com**. Access key: **`capstone-demo-2026`**. Enter the key on the sign-in screen, pick an example or your own lines, then *Ask the agent*. You can also **test a public GitHub project of your own**: the site checks it first and only lets it run if its pull requests record reasons. On the free plan, the first load after idle takes about a minute. |
 | **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
 | **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
 | **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |
@@ -45,6 +45,32 @@ belongs to a different part of the same commit.
 The keyword survey (`python -m archaeology.cli survey --files 60`) finds an
 explicit reason word in only 2.0% of commits. That is a strict floor: most
 reasons are worded without such a marker, or sit in the pull-request description.
+
+## Test your own project
+
+Paste a public GitHub link into **Or test a public GitHub project** on the live
+site. Before anything is downloaded, the site checks the project with a few free
+GitHub API calls, and shows each check with a pass or fail:
+
+| Check | Rule |
+| --- | --- |
+| Public repository | Exists on GitHub and is public; not a fork |
+| Small enough to index | Under 250 MB |
+| Uses pull requests | At least 20 merged among its 50 most recent closed pull requests |
+| Pull requests explain themselves | At least half of those have a real description (100+ characters) |
+
+Why these rules: in the three evaluated projects, only 2–4% of commit messages
+state a reason, while 88–95% of merged pull requests have a real description.
+Reasons live in pull requests, so a project without described pull requests would
+get "no recorded reason" for almost every question. If a check fails, the site
+says why and does not let the project run.
+
+A project that passes is cloned and indexed in the background, with a status bar
+(Check, Download, Index, Ready), and then appears in the Repository list. Any
+common programming language works. Added projects are visible only in the
+browser that added them, at most three per browser, and are cleared when the
+server restarts. Accuracy was measured only on the three Python projects; on
+others it is unmeasured.
 
 ## Setup
 
@@ -206,7 +232,9 @@ The image installs `git`, because blame is the retrieval layer.
 | `archaeology/github.py` | GitHub client: disk cache, rate-limit handling, backoff |
 | `archaeology/ingest.py` | Git history into the store, idempotently |
 | `archaeology/retrieve.py` | Blame-driven retrieval, lexical search, injection scanning |
-| `archaeology/agent.py` | The tool loop and its citation guard |
+| `archaeology/agent.py` | The tool loop, its citation guard and the v4 answer check |
+| `archaeology/gate.py` | v5's reason gate: abstain before the agent runs when no reason is recorded |
+| `archaeology/candidate.py` | The suitability check for a public GitHub project a user wants to add |
 | `archaeology/models.py` | Anthropic wire format, headers and response cache |
 | `archaeology/evaluate.py` | Keyword-labelled regression set, metrics, gates, baseline |
 | `archaeology/holdout.py` | Random held-out windows, blind answers, scoring with Wilson intervals |
@@ -214,14 +242,14 @@ The image installs `git`, because blame is the retrieval layer.
 | `archaeology/grade_template.html` | The hand-grading page `holdout` writes |
 | `archaeology/service.py` | The production service: secure API, job workers, background ingestion, memory, metrics |
 | `archaeology/web/index.html` | The live web UI the service serves at `/` |
-| `archaeology/cli.py` | `fetch`, `ingest`, `survey`, `ask`, `eval`, `holdout`, `judge`, `grade`, `agree`, `serve`, `seed` |
+| `archaeology/cli.py` | `fetch`, `ingest`, `survey`, `ask`, `eval`, `holdout`, `judge`, `gate`, `grade`, `agree`, `serve`, `seed` |
 | `seed/evidence.db` | Compact evidence store baked into the image (`cli seed`) |
 | `render.yaml` | Render blueprint; auto-deploys after CI passes |
 | `.github/workflows/` | `ci.yml` (tests, image build, scheduled evaluation), `uptime.yml` (outage alerts) |
 | `.env.example` | Template for the two credentials; copy to `.env` |
 | `docs/SYSTEM_OVERVIEW.md` | High-level design and the pipeline diagram (`docs/architecture.svg`) |
 | `docs/DESIGN.md` | Architecture, evaluation, failure modes, limits |
-| `docs/VERSIONS.md` | Every agent version and experiment, with scores |
+| `docs/VERSIONS.md` | Every agent version and experiment, with scores, and the version-history diagram (`docs/architecture-history.svg`) |
 | `docs/PROBLEM_DATA_EVALUATION.md` | Problem definition, data processing, evaluation criteria and results |
 
 Data the corpus is drawn from: `psf/requests` (Apache-2.0), `pallets/click`

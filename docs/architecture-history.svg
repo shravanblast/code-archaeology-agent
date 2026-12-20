@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Architecture. Left, the live system in three layers. Interface: web UI with access key, HTTP API with workspace keys, rate limit and token cap, job queue with saved answers. Answering one question: git blame finds the commits that wrote the lines; their text is sorted into developer text (commit message, PR description, issues the developer opened or closed) and anyone else&#x27;s; the diff behind the lines is added. A Sonnet reason gate reads this history and abstains if no reason is recorded. Otherwise a Haiku agent with tools drafts an answer; every answer must pass checks: real quote, right commit, a developer quote, no hedging, and a Haiku answer check; two refusals force abstention. Data: git clones and GitHub are ingested every 6 hours into a SQLite evidence store with full-text search. Right, development: versions v1 to v5 with development and test scores, dropped experiments, and the blind two-step Sonnet judge used to score each version.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#44403c"/></marker></defs>
+<rect width="1400" height="980" fill="#ffffff"/>
+<text x="24" y="36" font-size="20" font-weight="700" fill="#1c1917" text-anchor="start">Code Archaeology Agent: how it works, and how it was developed</text>
+<text x="24" y="58" font-size="12" font-weight="400" fill="#78716c" text-anchor="start">Left: the live system, layer by layer. Right: the versions that built it. Each badge shows the version that added that part.</text>
+<rect x="16" y="74" width="912" height="838" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+<text x="32" y="98" font-size="12" font-weight="700" fill="#78716c" text-anchor="start">RUNTIME · LIVE SERVICE (AGENT v5)</text>
+<rect x="28" y="110" width="888" height="100" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+<text x="40" y="130" font-size="11" font-weight="700" fill="#a8a29e" text-anchor="start">1  INTERFACE</text>
+<rect x="44" y="140" width="250" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="54" y="159" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="start">Web UI</text>
+<text x="54" y="176" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">sign in with access key · pick the lines</text>
+<rect x="334" y="140" width="270" height="58" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="344" y="159" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">HTTP API</text>
+<text x="344" y="176" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">key → workspace · rate limit · daily token cap</text>
+<rect x="644" y="140" width="258" height="58" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="654" y="159" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Job queue + workers</text>
+<text x="654" y="176" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">same lines asked again → saved answer</text>
+<path d="M294 169 H330" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M604 169 H640" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="28" y="222" width="888" height="470" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+<text x="40" y="242" font-size="11" font-weight="700" fill="#a8a29e" text-anchor="start">2  ANSWERING ONE QUESTION</text>
+<path d="M773 198 V232 H260 V250" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="40" y="254" width="272" height="424" rx="8" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="50" y="272" font-size="10.5" font-weight="600" fill="#78716c" text-anchor="start">EVIDENCE FOR THESE LINES</text>
+<rect x="50" y="280" width="252" height="50" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="60" y="299" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">② git blame -M -C</text>
+<text x="60" y="316" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">which commits wrote these lines?</text>
+<rect x="272" y="287" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="284" y="298" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="50" y="342" width="252" height="50" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="60" y="361" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">③ Owning commits = the chunks</text>
+<text x="60" y="378" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">usually 3–4 commits per question</text>
+<rect x="272" y="349" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="284" y="360" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<path d="M176 330 V338" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="50" y="404" width="252" height="164" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="60" y="423" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Text sorted by who wrote it</text>
+<rect x="272" y="411" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="284" y="422" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="60" y="432" width="232" height="74" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+<text x="70" y="449" font-size="11" font-weight="700" fill="#166534" text-anchor="start">Developer: can carry an answer</text>
+<text x="70" y="464" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">commit message · PR description</text>
+<text x="70" y="478" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">issue the developer opened or</text>
+<text x="70" y="492" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">closed with this commit</text>
+<rect x="262" y="480" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="274" y="491" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<rect x="60" y="514" width="232" height="46" rx="6" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.2"/>
+<text x="70" y="531" font-size="11" font-weight="700" fill="#57534e" text-anchor="start">Anyone: can only support</text>
+<text x="70" y="546" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">review comments · issues only mentioned</text>
+<path d="M176 392 V400" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="50" y="580" width="252" height="50" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="60" y="599" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Diff behind the lines</text>
+<text x="60" y="616" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">the change that produced them</text>
+<rect x="272" y="587" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="284" y="598" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<text x="50" y="650" font-size="10.5" font-weight="400" fill="#78716c" text-anchor="start">Search: SQLite FTS5 over all</text>
+<text x="50" y="664" font-size="10.5" font-weight="400" fill="#78716c" text-anchor="start">history, developer text first</text>
+<rect x="336" y="254" width="196" height="96" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="346" y="273" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="start">④ Reason gate</text>
+<text x="346" y="290" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">Sonnet reads the full history,</text>
+<text x="346" y="304" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">never a draft answer:</text>
+<text x="346" y="318" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">is any reason recorded?</text>
+<rect x="502" y="261" width="24" height="15" rx="7.5" fill="#2563eb"/>
+<text x="514" y="272" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v5</text>
+<path d="M312 300 H332" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="434" y="368" font-size="10.5" font-weight="600" fill="#57534e" text-anchor="middle">most / some</text>
+<path d="M434 350 V392" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="336" y="396" width="196" height="222" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="346" y="415" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="start">⑤ Agent loop</text>
+<text x="346" y="432" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">Claude Haiku, up to 12 steps</text>
+<text x="346" y="446" font-size="11" font-weight="400" fill="#57534e" text-anchor="start"></text>
+<text x="346" y="460" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">tools:</text>
+<text x="346" y="474" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· blame_lines</text>
+<text x="346" y="488" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· read_commit</text>
+<text x="346" y="502" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· search_discussions</text>
+<text x="346" y="516" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· cite(sha, quote)</text>
+<text x="346" y="530" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· answer(text, not_covered)</text>
+<text x="346" y="544" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· abstain(reason)</text>
+<text x="346" y="558" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">partial answers allowed</text>
+<rect x="502" y="403" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="514" y="414" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="500" y="598" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="512" y="609" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v3</text>
+<path d="M312 460 H332" fill="none" stroke="#44403c" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<rect x="556" y="254" width="196" height="424" rx="8" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="566" y="272" font-size="10.5" font-weight="600" fill="#78716c" text-anchor="start">CHECKS ON EVERY ANSWER</text>
+<rect x="566" y="280" width="176" height="62" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="576" y="299" font-size="12" font-weight="700" fill="#1c1917" text-anchor="start">Quote is real</text>
+<text x="576" y="316" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">matches the history word</text>
+<text x="576" y="330" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">for word</text>
+<rect x="712" y="287" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="724" y="298" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="566" y="350" width="176" height="62" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="576" y="369" font-size="12" font-weight="700" fill="#1c1917" text-anchor="start">Right commit</text>
+<text x="576" y="386" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">only from commits that</text>
+<text x="576" y="400" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">wrote these lines</text>
+<rect x="712" y="357" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="724" y="368" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="566" y="420" width="176" height="50" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="576" y="439" font-size="12" font-weight="700" fill="#1c1917" text-anchor="start">Developer quote</text>
+<text x="576" y="456" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">at least one, or no answer</text>
+<rect x="712" y="427" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="724" y="438" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="566" y="478" width="176" height="62" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="576" y="497" font-size="12" font-weight="700" fill="#1c1917" text-anchor="start">No hedging</text>
+<text x="576" y="514" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">&quot;does not explicitly say&quot;</text>
+<text x="576" y="528" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">→ refused, abstain instead</text>
+<rect x="712" y="485" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="724" y="496" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v2</text>
+<rect x="566" y="548" width="176" height="62" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="576" y="567" font-size="12" font-weight="700" fill="#9a3412" text-anchor="start">⑥ Answer check</text>
+<text x="576" y="584" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">Haiku: do the quotes say</text>
+<text x="576" y="598" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">why, about these lines?</text>
+<rect x="712" y="555" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="724" y="566" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<text x="566" y="630" font-size="11" font-weight="600" fill="#9a3412" text-anchor="start">2 refusals → must abstain</text>
+<rect x="718" y="619" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="730" y="630" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<path d="M532 500 H552" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M566 520 H540" fill="none" stroke="#9a3412" stroke-width="1.1" stroke-dasharray="3 3" marker-end="url(#a)"/>
+<text x="500" y="640" font-size="10" font-weight="400" fill="#57534e" text-anchor="start"></text>
+<rect x="776" y="280" width="128" height="168" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="786" y="299" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Answer</text>
+<text x="786" y="316" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">the reason, in</text>
+<text x="786" y="330" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">plain words</text>
+<text x="786" y="344" font-size="11" font-weight="400" fill="#57534e" text-anchor="start"></text>
+<text x="786" y="358" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">verified quotes</text>
+<text x="786" y="372" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">with commit and</text>
+<text x="786" y="386" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">who wrote them</text>
+<text x="786" y="400" font-size="11" font-weight="400" fill="#57534e" text-anchor="start"></text>
+<text x="786" y="414" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">+ “no recorded</text>
+<text x="786" y="428" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">reason” for the rest</text>
+<rect x="874" y="287" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="886" y="298" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="776" y="470" width="128" height="92" rx="8" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.3"/>
+<text x="786" y="489" font-size="12.5" font-weight="700" fill="#57534e" text-anchor="start">Abstain</text>
+<text x="786" y="506" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">no recorded</text>
+<text x="786" y="520" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">reason for</text>
+<text x="786" y="534" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">these lines</text>
+<path d="M752 360 H772" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M752 520 H772" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M532 330 H545 V672 H840 V566" fill="none" stroke="#57534e" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<text x="690" y="688" font-size="10.5" font-weight="600" fill="#57534e" text-anchor="middle">none: abstain, the agent never runs</text>
+<rect x="28" y="704" width="888" height="196" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+<text x="40" y="724" font-size="11" font-weight="700" fill="#a8a29e" text-anchor="start">3  DATA · PREPROCESSED, REFRESHED EVERY 6 HOURS</text>
+<rect x="44" y="736" width="200" height="64" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+<text x="54" y="755" font-size="12.5" font-weight="700" fill="#166534" text-anchor="start">Git clones</text>
+<text x="54" y="772" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">3 Python projects,</text>
+<text x="54" y="786" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">full history</text>
+<rect x="280" y="736" width="270" height="78" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="290" y="755" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Ingest</text>
+<text x="290" y="772" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">git log → one record per commit</text>
+<text x="290" y="786" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">GitHub API → PR text, reviews</text>
+<text x="290" y="800" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">+ linked issues</text>
+<rect x="520" y="743" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="532" y="754" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<rect x="484" y="788" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="496" y="799" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<rect x="590" y="736" width="312" height="150" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+<text x="600" y="755" font-size="12.5" font-weight="700" fill="#166534" text-anchor="start">Evidence store · SQLite</text>
+<text x="600" y="772" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">commits: message, author, date</text>
+<text x="600" y="786" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">discussions: PR body · review · issue</text>
+<text x="600" y="800" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">FTS5 search index (porter stemming)</text>
+<text x="600" y="814" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">jobs · saved answers per version</text>
+<text x="600" y="828" font-size="11" font-weight="400" fill="#57534e" text-anchor="start"></text>
+<text x="600" y="842" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">No chunking step: each commit is one</text>
+<text x="600" y="856" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">record; blame picks them per question.</text>
+<path d="M244 768 H276" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M550 768 H586" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M640 736 V700" fill="none"/>
+<path d="M600 736 V700 H176 V684" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<text x="388" y="696" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle">evidence read per question</text>
+<rect x="944" y="74" width="440" height="838" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+<text x="960" y="98" font-size="12" font-weight="700" fill="#78716c" text-anchor="start">DEVELOPMENT · OFFLINE</text>
+<text x="960" y="120" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Tuned on 100 development windows; each final</text>
+<text x="960" y="134" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">version run once on 100 fresh test windows.</text>
+<text x="1368" y="158" font-size="10.5" font-weight="700" fill="#78716c" text-anchor="end">dev  P / R / A</text>
+<rect x="960" y="166" width="408" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+<rect x="970" y="176" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="982" y="187" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v1</text>
+<text x="1002" y="188" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Trust tiers + verified quotes</text>
+<text x="1002" y="204" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">first working agent</text>
+<text x="1358" y="188" font-size="12" font-weight="700" fill="#1c1917" text-anchor="end">59 / 85 / 59</text>
+<path d="M1164 230 V242" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="960" y="242" width="408" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+<rect x="970" y="252" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="982" y="263" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v2</text>
+<text x="1002" y="264" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Stricter prompt, hedging refused</text>
+<text x="1002" y="280" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">abstained more, lost recall</text>
+<text x="1358" y="264" font-size="12" font-weight="700" fill="#1c1917" text-anchor="end">68 / 69 / 80</text>
+<path d="M1164 306 V318" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="960" y="318" width="408" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+<rect x="970" y="328" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="982" y="339" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v3</text>
+<text x="1002" y="340" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Partial answers</text>
+<text x="1002" y="356" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">answer what a reason covers</text>
+<text x="1358" y="340" font-size="12" font-weight="700" fill="#1c1917" text-anchor="end">70 / 90 / 72</text>
+<text x="1358" y="370" font-size="11" font-weight="600" fill="#15803d" text-anchor="end">test 61 / 92 / 53</text>
+<path d="M1164 382 V394" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="960" y="394" width="408" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.2"/>
+<rect x="970" y="404" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="982" y="415" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<text x="1002" y="416" font-size="12.5" font-weight="700" fill="#1c1917" text-anchor="start">Linked issues, diffs, answer check</text>
+<text x="1002" y="432" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">big precision and recall gain</text>
+<text x="1358" y="416" font-size="12" font-weight="700" fill="#1c1917" text-anchor="end">76 / 82 / 64</text>
+<text x="1358" y="446" font-size="11" font-weight="600" fill="#15803d" text-anchor="end">test 86 / 89 / 68</text>
+<path d="M1164 458 V470" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="960" y="470" width="408" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="970" y="480" width="24" height="15" rx="7.5" fill="#2563eb"/>
+<text x="982" y="491" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v5</text>
+<text x="1002" y="492" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="start">Reason gate before the agent</text>
+<text x="1002" y="508" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">abstention up, final version</text>
+<text x="1358" y="492" font-size="12" font-weight="700" fill="#1c1917" text-anchor="end">85 / 82 / 80</text>
+<text x="1358" y="522" font-size="11" font-weight="600" fill="#15803d" text-anchor="end">test 90 / 86 / 80</text>
+<rect x="960" y="550" width="408" height="92" rx="8" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.3"/>
+<text x="970" y="569" font-size="12.5" font-weight="700" fill="#57534e" text-anchor="start">Tried and dropped</text>
+<text x="970" y="586" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· stricter answer check: lost recall</text>
+<text x="970" y="600" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· line-coverage rule: lost 25 correct answers</text>
+<text x="970" y="614" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· Sonnet answer check, Haiku gate: too small</text>
+<text x="970" y="628" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">· gate blocking “some”: recall fell to 56%</text>
+<text x="960" y="658" font-size="10.5" font-weight="600" fill="#78716c" text-anchor="start">Details and scores: docs/VERSIONS.md</text>
+<text x="960" y="678" font-size="11" font-weight="700" fill="#a8a29e" text-anchor="start">HOW EACH VERSION IS JUDGED</text>
+<rect x="960" y="688" width="196" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="970" y="707" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">Random windows</text>
+<text x="970" y="724" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">8 lines, at least 4 of code,</text>
+<text x="970" y="738" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">no overlap, not hand-picked</text>
+<rect x="1172" y="688" width="196" height="64" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="1.3"/>
+<text x="1182" y="707" font-size="12" font-weight="700" fill="#1c1917" text-anchor="start">Run the systems</text>
+<text x="1182" y="724" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">agent versions, subject-line</text>
+<text x="1182" y="738" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">baseline, always-abstain</text>
+<rect x="960" y="768" width="196" height="76" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="970" y="787" font-size="12" font-weight="700" fill="#9a3412" text-anchor="start">Sonnet judge, step 1</text>
+<text x="970" y="804" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">sees only code + history:</text>
+<text x="970" y="818" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">is a reason recorded?</text>
+<text x="970" y="832" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">(quote checked)</text>
+<rect x="1172" y="768" width="196" height="76" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
+<text x="1182" y="787" font-size="12" font-weight="700" fill="#9a3412" text-anchor="start">Sonnet judge, step 2</text>
+<text x="1182" y="804" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">grades answers under</text>
+<text x="1182" y="818" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">shuffled letters A/B/C,</text>
+<text x="1182" y="832" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">no system names</text>
+<path d="M1156 720 H1168" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1270 752 V764" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M1058 752 V764" fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="960" y="868" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">Scores: precision, recall, abstention, each with a</text>
+<text x="960" y="882" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">95% Wilson interval. CI also runs 60 labelled</text>
+<text x="960" y="896" font-size="11" font-weight="400" fill="#57534e" text-anchor="start">questions and a prompt-injection check.</text>
+<rect x="16" y="924" width="1368" height="40" rx="8" fill="#ffffff" stroke="#e7e5e4" stroke-width="1"/>
+<rect x="32" y="936" width="22" height="14" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="62" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">Claude model call</text>
+<rect x="199.1" y="936" width="22" height="14" rx="3" fill="#ffffff" stroke="#44403c" stroke-width="1.4"/>
+<text x="229.1" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">plain code (no model)</text>
+<rect x="391.4" y="936" width="22" height="14" rx="3" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+<text x="421.4" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">stored data</text>
+<rect x="520.7" y="936" width="22" height="14" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="550.7" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">what a user or evaluator starts from</text>
+<rect x="807.5" y="936" width="24" height="15" rx="7.5" fill="#1c1917"/>
+<text x="819.5" y="947" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v4</text>
+<text x="839.5" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">version that added it</text>
+<rect x="977.5" y="936" width="24" height="15" rx="7.5" fill="#2563eb"/>
+<text x="989.5" y="947" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">v5</text>
+<text x="1009.5" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">newest</text>
+<path d="M1067.5 943 H1097.5" stroke="#57534e" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="1105.5" y="947" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">abstain path / data read</text>
+</svg>

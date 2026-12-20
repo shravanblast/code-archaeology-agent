@@ -66,6 +66,8 @@ button,input,select{font:inherit;color:inherit}
 .panel-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--ink);color:#fff}
 .panel-h h2{font-size:16px;font-weight:600}
+.ex-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.ex-label span{font-weight:400;color:var(--mute)}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .examples .btn{min-height:32px;padding:4px 12px;font-size:13px;font-weight:500;border-radius:999px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:12px}
@@ -108,6 +110,28 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
 .fb{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .fb .btn{min-height:32px;padding:4px 14px;font-size:13px}
 .err{color:var(--red)}
+/* ---------- your own project ---------- */
+.own{border:1px dashed var(--line2);border-radius:10px;padding:12px 14px;margin-bottom:16px;background:var(--sunk)}
+.own-row{display:flex;gap:8px;margin-top:8px}
+.own-row .input{flex:1}
+.own-note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.checks{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:var(--soft)}
+.checks li{display:flex;gap:8px;padding:2px 0}
+.checks li::before{width:14px;flex:none;font-weight:700}
+.checks li.ok::before{content:"\2713";color:var(--green)}
+.checks li.no::before{content:"\2717";color:var(--red)}
+.checks b{color:var(--ink);font-weight:600}
+.own-msg{font-size:13px;margin:8px 0 0}
+.own-msg.ok{color:var(--green)}.own-msg.no{color:var(--red)}
+.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.seg i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.seg span{display:block;font-size:12px;color:var(--faint);margin-top:4px;text-align:center}
+.seg.done i{background:var(--green)}.seg.done span{color:var(--green)}
+.seg.active i{background:linear-gradient(90deg,var(--blue) 0 40%,var(--blue-sel) 40% 60%,var(--blue) 60%);background-size:40px 6px;animation:slide 1s linear infinite}
+.seg.active span{color:var(--blue);font-weight:600}
+.seg.fail i{background:var(--red)}.seg.fail span{color:var(--red);font-weight:600}
+@keyframes slide{to{background-position:40px 0}}
+@media(prefers-reduced-motion:reduce){.seg.active i{animation:none}}
 </style>
 </head>
 <body>
@@ -147,7 +171,17 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
     <div class="grid">
       <section class="panel">
         <div class="panel-h"><span class="num">1</span><h2>Choose code</h2></div>
+        <div class="ex-label">Try an example <span>(fills in the file and lines below; then press <b>Ask the agent</b>)</span></div>
         <div class="examples" id="examples"></div>
+        <div class="own" id="own">
+          <div class="ex-label">Or test a public GitHub project <span>(checked first; only projects that record their reasons can run)</span></div>
+          <div class="own-row">
+            <input class="input" id="ownurl" placeholder="https://github.com/owner/project" spellcheck="false" autocomplete="off">
+            <button class="btn quiet" id="owncheck">Check</button>
+          </div>
+          <div id="ownstat" aria-live="polite"></div>
+          <p class="own-note">A project passes only if it uses pull requests with real descriptions, because that is where developers explain why. Accuracy was measured on three Python projects; on others it is unmeasured. Added projects are visible only in this browser and are cleared when the server restarts.</p>
+        </div>
         <div class="row">
           <div><label class="field" for="repo">Repository</label><select class="input" id="repo"></select></div>
           <div><label class="field" for="path">File</label><input class="input" id="path" list="files" placeholder="Start typing a path…"><datalist id="files"></datalist></div>
@@ -178,17 +212,23 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const EXAMPLES = [
-  ["A recorded reason", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
-  ["No recorded reason", "pallets/click", "src/click/termui.py", 223, 230],
-  ["Retry-After cap", "urllib3/urllib3", "src/urllib3/util/retry.py", 220, 227],
+  ["urllib3: loading a private key", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
+  ["click: docstring version notes", "pallets/click", "src/click/termui.py", 223, 230],
+  ["urllib3: 6-hour retry wait limit", "urllib3/urllib3", "src/urllib3/util/retry.py", 218, 220],
 ];
-let key = "", lines = [], anchor = null, poll = null, lastJob = null;
+let key = "", lines = [], anchor = null, poll = null, lastJob = null, ownPoll = null;
+let browserId = "";
+try { browserId = localStorage.getItem("arch-browser") || ""; } catch (e) {}
+if (!/^[A-Za-z0-9-]{8,64}$/.test(browserId)) {
+  browserId = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+  try { localStorage.setItem("arch-browser", browserId); } catch (e) {}
+}
 try { key = localStorage.getItem("arch-key") || ""; } catch (e) {}
 
 async function api(path, opts = {}) {
-  const r = await fetch(path, {...opts, headers: {"Authorization": "Bearer " + key, "Content-Type": "application/json", ...(opts.headers || {})}});
+  const r = await fetch(path, {...opts, headers: {"Authorization": "Bearer " + key, "X-Browser-Id": browserId, "Content-Type": "application/json", ...(opts.headers || {})}});
   const body = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(body.error || r.statusText), {status: r.status, rid: body.request_id, retry: r.headers.get("Retry-After")});
+  if (!r.ok) throw Object.assign(new Error(body.error || r.statusText), {status: r.status, body, rid: body.request_id, retry: r.headers.get("Retry-After")});
   return body;
 }
 
@@ -208,8 +248,7 @@ async function connect(silent) {
   try {
     const {repos, workspace} = await api("/v1/repos");
     try { localStorage.setItem("arch-key", key); } catch (e) {}
-    $("wschip").textContent = `${workspace} · ${repos.length} repositor${repos.length > 1 ? "ies" : "y"}`;
-    $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
+    showRepos(repos, workspace);
     $("examples").innerHTML = EXAMPLES.filter(e => repos.includes(e[1])).map(e =>
       `<button class="btn quiet" data-i="${EXAMPLES.indexOf(e)}">${esc(e[0])}</button>`).join("");
     $("gate").classList.add("hidden");
@@ -223,9 +262,80 @@ async function connect(silent) {
   } finally { $("connect").disabled = false; }
 }
 
+function showRepos(repos, workspace, select) {
+  const current = select || $("repo").value;
+  if (workspace) $("wschip").dataset.ws = workspace;
+  $("wschip").textContent = `${$("wschip").dataset.ws} · ${repos.length} repositor${repos.length > 1 ? "ies" : "y"}`;
+  $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
+  if (repos.includes(current)) $("repo").value = current;
+}
+
+/* ---------- your own project: check, then download and index ---------- */
+const STAGES = ["Check", "Download", "Index", "Ready"];
+function stepper(at, failed) {
+  return `<div class="stepper">${STAGES.map((name, i) =>
+    `<div class="seg ${i < at ? "done" : i === at ? (failed ? "fail" : at === 3 ? "done" : "active") : ""}"><i></i><span>${name}</span></div>`).join("")}</div>`;
+}
+function checkList(r) {
+  return `<ul class="checks">${r.checks.map(c => `<li class="${c.ok ? "ok" : "no"}"><span><b>${esc(c.label)}</b>: ${esc(c.detail)}</span></li>`).join("")}</ul>`;
+}
+async function ownCheck() {
+  const url = $("ownurl").value.trim();
+  if (!url) { $("ownstat").innerHTML = `<p class="own-msg no">Paste a GitHub link first.</p>`; return; }
+  if (ownPoll) { clearInterval(ownPoll); ownPoll = null; }
+  $("owncheck").disabled = true;
+  $("ownstat").innerHTML = stepper(0) + `<p class="own-msg">Checking the project on GitHub…</p>`;
+  let r;
+  try { r = await api("/v1/repos/check", {method: "POST", body: JSON.stringify({url})}); }
+  catch (err) {
+    if (err.status === 422 && err.body && err.body.checks) r = err.body;
+    else { $("ownstat").innerHTML = stepper(0, true) + `<p class="own-msg no">${esc(err.message)}</p>`; if (err.status === 401) signOut(); return; }
+  } finally { $("owncheck").disabled = false; }
+  if (!r.ok) {
+    $("ownstat").innerHTML = stepper(0, true) + checkList(r) + `<p class="own-msg no">Not suitable: ${esc(r.reason)}</p>`;
+    return;
+  }
+  $("ownstat").innerHTML = stepper(1) .replace("seg active", "seg") + checkList(r) +
+    `<p class="own-msg ok">Suitable. Downloading and indexing takes about a minute.</p>
+     <button class="btn primary" id="ownadd" style="margin-top:8px">Add ${esc(r.repo)}</button>`;
+  $("ownadd").addEventListener("click", () => ownAdd(url, r));
+}
+async function ownAdd(url, checked) {
+  $("ownadd").disabled = true;
+  let r;
+  try { r = await api("/v1/repos/add", {method: "POST", body: JSON.stringify({url})}); }
+  catch (err) {
+    const body = err.body && err.body.checks ? err.body : null;
+    $("ownstat").innerHTML = stepper(0, true) + (body ? checkList(body) : "") +
+      `<p class="own-msg no">${esc(body ? "Not suitable: " + body.reason : err.message)}</p>`;
+    return;
+  }
+  const list = checkList(r);
+  const show = (at, msg, failed) => { $("ownstat").innerHTML = stepper(at, failed) + list + msg; };
+  show(1, `<p class="own-msg">Downloading the full history…</p>`);
+  ownPoll = setInterval(async () => {
+    let repos, added;
+    try { ({repos, added} = await api("/v1/repos")); } catch (err) { return; }
+    const me = (added || []).find(a => a.repo === r.repo);
+    if (!me) return;
+    if (me.status === "cloning") show(1, `<p class="own-msg">Downloading the full history…</p>`);
+    else if (me.status === "indexing") show(2, `<p class="own-msg">Reading the commit history…</p>`);
+    else {
+      clearInterval(ownPoll); ownPoll = null;
+      if (me.status === "failed") { show(1, `<p class="own-msg no">Could not add it: ${esc(me.detail)}</p>`, true); return; }
+      show(3, `<p class="own-msg ok">Ready: ${esc(me.detail)}. It is selected in the Repository list; pick a file below.</p>`);
+      showRepos(repos, null, r.repo);
+      $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`;
+      await loadFiles(); canAsk();
+    }
+  }, 2000);
+}
+
 function signOut() {
   key = ""; lines = []; lastJob = null;
   if (poll) { clearInterval(poll); poll = null; }
+  if (ownPoll) { clearInterval(ownPoll); ownPoll = null; }
+  $("ownstat").innerHTML = ""; $("ownurl").value = "";
   try { localStorage.removeItem("arch-key"); } catch (e) {}
   $("code").innerHTML = `<div class="empty">Choose a file, or try an example above.</div>`;
   $("out").innerHTML = `<p class="placeholder">The answer, its verified quotes and every step the agent took will appear here.</p>`;
@@ -353,6 +463,8 @@ function render(job) {
 }
 
 $("connect").addEventListener("click", () => connect(false));
+$("owncheck").addEventListener("click", ownCheck);
+$("ownurl").addEventListener("keydown", e => { if (e.key === "Enter") ownCheck(); });
 $("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(false); });
 $("signout").addEventListener("click", signOut);
 $("repo").addEventListener("change", () => { $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`; loadFiles(); canAsk(); });

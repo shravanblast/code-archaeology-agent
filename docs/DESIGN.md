@@ -274,17 +274,23 @@ answers changed.
 | 5 | Caching, rate limits, async | Response cache, memory, 20 per hour per key, async jobs |
 | 5 | Outage alerts | Uptime check that opens a GitHub issue |
 | 6 | Production app with live workflow | https://code-archaeology-gzmz.onrender.com |
+| 2, 4, 6 | User-supplied data, validated | Users can add a public GitHub project; a suitability check (`candidate.py`) refuses ones whose pull requests do not record reasons, then a background worker clones and indexes it, visible only to that browser |
 
 
 ## 13. Limits and next steps
 
-- **Linked issues are not fetched.** Many commits say "fixes #914", and the
-  reason is in that issue. Fetching issue text is the most valuable next step.
-- **Abstaining is still weak on real code.** The agent answers about half of the
-  windows that have no recorded reason, usually by restating what changed as if
-  it were why.
 - **Grades come from a model.** No person has checked them yet. The tools for
-  doing so (`grade.html` and `agree`) are ready.
+  doing so (`grade.html` and `agree`) are ready. The v5 reason gate and the judge
+  are both Sonnet and read the same history, which makes a human check more
+  important.
+- **Abstention is better, not solved.** v5 declines correctly on 80% of windows
+  with no recorded reason (v3: 53%). The rest are mostly answers that restate
+  what changed as if it were why.
+- **Other projects and languages are unmeasured.** Scores come from three Python
+  projects. Users can add their own public project, but how well the agent does
+  there is not measured; the site says so.
+- **Added projects are temporary.** They are kept in memory, so a restart clears
+  them, and on Render's free plan the disk does not survive one either.
 - **Public projects.** The model may have seen these commits during training.
 - **Small sample.** 100 windows give intervals of about ±10–15 points.
 - **One instance.** The job queue lives in memory, so it does not scale across

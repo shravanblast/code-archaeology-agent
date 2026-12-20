@@ -8,7 +8,7 @@ guessing.
 
 Live demo: https://code-archaeology-gzmz.onrender.com (API key `capstone-demo-2026`)
 
-![Pipeline overview](architecture.svg)
+![Architecture of agent v5: interface, answering one question, data](architecture.svg)
 
 The system has four parts:
 
@@ -234,6 +234,17 @@ The web app at https://code-archaeology-gzmz.onrender.com works like this:
    Otherwise it runs the agent.
 4. The page polls the job every 1.5 seconds and shows the answer, its verified
    quotes and every tool call. The user can rate the answer up or down.
+
+**Testing your own project.** A user can paste a public GitHub link. Before
+anything is downloaded, the server asks GitHub a few free questions: is it public
+and not a fork, is it under 250 MB, does it use pull requests (at least 20 merged
+among the last 50 closed), and do at least half of them have a real description.
+These rules exist because reasons live in pull requests: in the evaluated projects
+only 2–4% of commit messages give one. A failing project is refused with the
+reason. A passing one is cloned and indexed by a background thread (one at a
+time, with a time limit), and the page shows its progress. Added projects are
+visible only to the browser that added them (a random id kept in the browser),
+up to three per browser, and are kept in memory, so a restart clears them.
 
 For operations, every request gets an id that appears in all of its log lines.
 `/metrics` counts requests, errors, tokens and feedback, and `/healthz` reports

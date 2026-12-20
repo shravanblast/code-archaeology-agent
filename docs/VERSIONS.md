@@ -14,6 +14,11 @@ All scores come from the blind Claude Sonnet 5.5 judge described in
 
 The agent is Claude Haiku 5.5 in every version.
 
+![Every part of the system with the version that added it, and the path from v1 to v5](architecture-history.svg)
+
+In this diagram each part carries a badge for the version that added it. The
+simpler diagram of the current system (v5) is [architecture.svg](architecture.svg).
+
 
 ## Summary
 

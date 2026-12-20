@@ -46,6 +46,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from . import candidate
 from . import config as cfgmod
 from . import models
 from .agent import run_agent
@@ -61,6 +62,15 @@ MAX_SPAN = 80              # lines per question
 MAX_QUESTION = 300         # characters
 REQUEST_ID = contextvars.ContextVar("request_id", default="-")
 LOG_ENABLED = True
+MAX_ADDED = 3              # projects one browser may add
+CLONE_TIMEOUT = 300        # seconds
+SOURCE_EXTENSIONS = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".go", ".rs", ".java", ".kt",
+                     ".scala", ".rb", ".php", ".c", ".h", ".cc", ".cpp", ".hpp", ".cs", ".swift",
+                     ".m", ".lua", ".dart", ".ex", ".exs", ".clj", ".hs", ".ml", ".jl", ".r",
+                     ".sh", ".sql", ".vue", ".svelte"}
+SKIP_PARTS = ("test", "tests", "spec", "vendor", "node_modules", "third_party", "dist", "build")
+MAX_FILES = 5000
+BROWSER_ID = re.compile(r"[A-Za-z0-9-]{8,64}")
 
 
 def log(event, level="info", **fields):
@@ -209,6 +219,16 @@ class App:
         self.ingest_state = {"last_run": None, "last_error": None, "commits": {}}
         self._call_model = call_model
         self._files = {}
+        # Projects added from the page: {owner: {repo: {"status", "detail"}}}, where the
+        # owner is one key in one browser. Kept in memory: on Render's free plan the
+        # disk does not survive a restart either, so they are re-added after one.
+        self.added = defaultdict(dict)
+        self.added_lock = threading.Lock()
+        self.clone_lock = threading.Lock()
+        self.check_limiter = RateLimiter(int(env.get("REPO_CHECKS_PER_HOUR", "30")))
+        self.github = lambda: GitHub(token=self.github_token,
+                                     cache_dir=str(self.data / "cache" / "github"))
+        self.clone_url = lambda repo: f"https://github.com/{repo}.git"
         if start_threads:
             for i in range(int(env.get("WORKERS", "2"))):
                 threading.Thread(target=self._worker, name=f"worker-{i}", daemon=True).start()
@@ -244,18 +264,91 @@ class App:
         return cfgmod.entitled_repos(self.cfg, workspace)
 
     def repo_path(self, repo):
-        return self.repos_root / repo.split("/")[1]
+        if repo in self.cfg["repos"]:
+            return self.repos_root / repo.split("/")[1]
+        return self.repos_root / "added" / repo.replace("/", "__")
 
     def ignored(self, repo):
         return self.cfg["repos"].get(repo, {}).get("blame_ignore_revs", [])
 
     def files(self, repo):
         """Tracked non-test source files, cached until the next ingest."""
+        if repo not in self._files and repo not in self.cfg["repos"]:
+            listed = git(self.repo_path(repo), "ls-files").splitlines()
+            self._files[repo] = [
+                f for f in listed
+                if Path(f).suffix.lower() in SOURCE_EXTENSIONS
+                and not any(part.lower() in SKIP_PARTS for part in Path(f).parts[:-1])
+                and not Path(f).name.lower().startswith(("test_", "test."))
+                and not f.endswith(".min.js")][:MAX_FILES]
         if repo not in self._files:
             paths = self.cfg["repos"][repo]["paths"]
             listed = git(self.repo_path(repo), "ls-files", *[f"{p}/*.py" for p in paths]).splitlines()
             self._files[repo] = [f for f in listed if "/tests/" not in f and "/test_" not in f]
         return self._files[repo]
+
+    # -- projects added from the page -------------------------------------------------
+
+    def ready_added(self, owner):
+        with self.added_lock:
+            return {r for r, v in self.added.get(owner, {}).items() if v["status"] == "ready"}
+
+    def added_list(self, owner):
+        with self.added_lock:
+            return [{"repo": r, **v} for r, v in self.added.get(owner, {}).items()]
+
+    def check_repo(self, text):
+        """Run the suitability check. Raises ValueError with a message for the user."""
+        repo = candidate.parse_repo(text)
+        if not self.github_token:
+            raise ValueError("This server has no GitHub token, so it cannot fetch pull-request text.")
+        return candidate.assess(self.github(), repo, known=self.cfg["repos"])
+
+    def add_repo(self, owner, text):
+        """Check, then clone and index in the background. Returns the check's result."""
+        result = self.check_repo(text)
+        if not result["ok"]:
+            return result
+        repo = result["repo"]
+        with self.added_lock:
+            mine = self.added[owner]
+            if repo not in mine and len(mine) >= MAX_ADDED:
+                raise ValueError(f"You can add up to {MAX_ADDED} projects.")
+            if mine.get(repo, {}).get("status") in ("cloning", "indexing", "ready"):
+                return result
+            mine[repo] = {"status": "cloning", "detail": "downloading the full history"}
+        threading.Thread(target=self._clone_and_index, args=(owner, repo), daemon=True).start()
+        return result
+
+    def _set_added(self, owner, repo, status, detail):
+        with self.added_lock:
+            self.added[owner][repo] = {"status": status, "detail": detail}
+
+    def _clone_and_index(self, owner, repo):
+        """One clone at a time, so a large project cannot starve the questions."""
+        REQUEST_ID.set("add-repo")
+        path = self.repo_path(repo)
+        try:
+            with self.clone_lock:
+                if not (path / ".git").exists():
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    log("added_clone_started", repo=repo)
+                    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"}
+                    subprocess.run(["git", "clone", "--quiet", "--no-tags", self.clone_url(repo), str(path)],
+                                   check=True, capture_output=True, timeout=CLONE_TIMEOUT, env=env)
+                self._set_added(owner, repo, "indexing", "reading the commit history")
+                result = ingest_repo(self.store, repo, path, ["."])
+                self._files.pop(repo, None)
+                files = len(self.files(repo))
+            if not files:
+                raise ValueError("no source files found")
+            self._set_added(owner, repo, "ready", f"{result['commits']:,} commits · {files:,} source files")
+            log("added_repo_ready", repo=repo, commits=result["commits"], files=files)
+        except subprocess.TimeoutExpired:
+            self._set_added(owner, repo, "failed", "downloading took too long")
+        except Exception as err:
+            self._set_added(owner, repo, "failed", f"{type(err).__name__}: {err}"[:200])
+            log("added_repo_failed", "warning", repo=repo, error=str(err)[:200])
 
     # -- background ingestion -----------------------------------------------------
 
@@ -320,7 +413,7 @@ class App:
         repo, path = request["repo"], request["path"]
         start, end = request["start"], request["end"]
         try:
-            allowed = self.allowed(workspace)
+            allowed = self.allowed(workspace) | ({repo} if request.get("added") else set())
             repo_dir = self.repo_path(repo)
             evidence = gather(self.store, repo, repo_dir, path, start, end, allowed,
                               ignore_revs=self.ignored(repo), features=self.features)
@@ -485,7 +578,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"status": "ok" if ready else "starting", "ready": ready,
                                     "ingest": app.ingest_state, "queue_depth": app.jobs.qsize(),
                                     "model_key_present": bool(os.environ.get("ANTHROPIC_API_KEY")),
-                                    "agent_version": app.agent_version})
+                                    "agent_version": app.agent_version,
+                                    "github_token_present": bool(app.github_token)})
         if method == "GET" and route == "/metrics":
             return self._send(200, app.metrics.prometheus(app.gauges()), "text/plain")
         if method == "GET" and route == "/metrics.json":
@@ -503,11 +597,17 @@ class Handler(BaseHTTPRequestHandler):
             app.metrics.inc("auth_failures_total")
             return self._error(401, "missing or invalid API key", {"WWW-Authenticate": "Bearer"})
         self._client = client_id(key)
-        allowed = app.allowed(workspace)
+        browser = self.headers.get("X-Browser-Id", "")
+        self._owner = f"{self._client}:{browser if BROWSER_ID.fullmatch(browser) else '-'}"
+        added = app.ready_added(self._owner)
+        allowed = app.allowed(workspace) | added
         query = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
 
         if method == "GET" and route == "/v1/repos":
-            return self._send(200, {"workspace": workspace, "repos": sorted(allowed)})
+            return self._send(200, {"workspace": workspace, "repos": sorted(allowed),
+                                    "added": app.added_list(self._owner)})
+        if method == "POST" and route in ("/v1/repos/check", "/v1/repos/add"):
+            return self._repo_request(route.endswith("add"))
         if method == "GET" and route == "/v1/files":
             repo = query.get("repo", "")
             if repo not in allowed:
@@ -522,7 +622,7 @@ class Handler(BaseHTTPRequestHandler):
             lines = git(app.repo_path(repo), "show", f"HEAD:{path}").splitlines()
             return self._send(200, {"repo": repo, "path": path, "lines": lines})
         if method == "POST" and route == "/v1/ask":
-            return self._ask(workspace, allowed)
+            return self._ask(workspace, allowed, added)
         found = re.fullmatch(r"/v1/jobs/([0-9a-f]{16})(/feedback)?", route)
         if found and method == "GET" and not found.group(2):
             job = app.store.job(found.group(1), self._client)
@@ -543,7 +643,25 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("body must be a JSON object")
         return body
 
-    def _ask(self, workspace, allowed):
+    def _repo_request(self, add):
+        app = self.app
+        wait = app.check_limiter.check(self._client)
+        if wait:
+            return self._error(429, "too many repository checks; try again later", {"Retry-After": str(wait)})
+        try:
+            text = str(self._body().get("url", ""))[:300]
+            result = app.add_repo(self._owner, text) if add else app.check_repo(text)
+        except ValueError as err:
+            return self._error(400, str(err))
+        except Exception as err:                        # GitHub down or rate limited
+            log("repo_check_failed", "warning", error=str(err)[:200])
+            return self._error(502, "could not reach GitHub to check this repository; try again")
+        app.metrics.inc("repo_checks_total", outcome="pass" if result["ok"] else "fail")
+        if add and result["ok"]:
+            return self._send(202, {**result, "status": "cloning"})
+        return self._send(200 if result["ok"] else 422, result)
+
+    def _ask(self, workspace, allowed, added=frozenset()):
         app = self.app
         try:
             body = self._body()
@@ -570,7 +688,8 @@ class Handler(BaseHTTPRequestHandler):
             app.metrics.inc("rate_limited_total")
             return self._error(429, "rate limit reached", {"Retry-After": str(wait)})
         job_id = app.submit(self._client, workspace,
-                            {"repo": repo, "path": path, "start": start, "end": end, "question": question})
+                            {"repo": repo, "path": path, "start": start, "end": end, "question": question,
+                             "added": repo in added})
         return self._send(202, {"job_id": job_id, "status": "queued", "poll": f"/v1/jobs/{job_id}"})
 
     def _feedback(self, job_id):

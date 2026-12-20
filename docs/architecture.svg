@@ -1,103 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Pipeline. 1, preprocess: clone three projects, git log stores one record per commit, GitHub adds pull-request text and the issues commits link to, all saved in a SQLite evidence store. 2, answer: you pick the lines, git blame finds the commits that wrote them, those commits are the chunks, their evidence is fetched with linked issues and the diff behind the lines, a Sonnet reason gate abstains early if no reason is recorded, a Claude agent drafts an answer with verified quotes, and a separate answer check accepts it only if the quotes say why, otherwise the agent abstains. 3, evaluate: 100 random windows as a fair sample, agent v5, v4, v3 and two baselines run through steps 2 to 6, graded blind by a Sonnet judge, scored.">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#44403c"/>
-    </marker>
-  </defs>
-  <rect width="1000" height="520" fill="#ffffff"/>
-
-  <!-- 1 PREPROCESS -->
-  <rect x="0" y="0" width="1000" height="160" fill="#f5f5f4"/>
-  <text x="20" y="26" font-size="12" font-weight="700" fill="#78716c" letter-spacing="0.5">1 · PREPROCESS: once, refreshed every 6 hours</text>
-  <g fill="#ffffff" stroke="#44403c" stroke-width="1.4">
-    <rect x="30" y="44" width="200" height="72" rx="8"/>
-    <rect x="270" y="44" width="200" height="72" rx="8"/>
-    <rect x="510" y="44" width="200" height="72" rx="8"/>
-    <rect x="750" y="44" width="220" height="72" rx="8"/>
-  </g>
-  <g font-size="11.5" fill="#57534e" text-anchor="middle">
-    <text x="130" y="74" font-size="13" font-weight="700" fill="#1c1917">Clone 3 projects</text>
-    <text x="130" y="94">full git history</text>
-    <text x="370" y="74" font-size="13" font-weight="700" fill="#1c1917">git log</text>
-    <text x="370" y="94">one record per commit</text>
-    <text x="610" y="74" font-size="13" font-weight="700" fill="#1c1917">GitHub API</text>
-    <text x="610" y="94">adds PR text, comments</text>
-    <text x="610" y="110">+ linked issues</text>
-    <text x="860" y="74" font-size="13" font-weight="700" fill="#1c1917">Evidence store</text>
-    <text x="860" y="94">SQLite + search index</text>
-  </g>
-  <g fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)">
-    <path d="M230 80 H266"/>
-    <path d="M470 80 H506"/>
-    <path d="M710 80 H746"/>
-  </g>
-  <text x="30" y="142" font-size="11.5" fill="#78716c">No chunking here: each commit is stored as one record.</text>
-
-  <!-- 2 ANSWER -->
-  <rect x="0" y="170" width="1000" height="170" fill="#fafaf9"/>
-  <text x="20" y="196" font-size="12" font-weight="700" fill="#78716c" letter-spacing="0.5">2 · ANSWER ONE QUESTION: live</text>
-  <g fill="#ffffff" stroke="#44403c" stroke-width="1.4">
-    <rect x="30" y="230" width="138" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-    <rect x="190" y="230" width="138" height="76" rx="8"/>
-    <rect x="350" y="230" width="138" height="76" rx="8"/>
-    <rect x="510" y="230" width="138" height="76" rx="8"/>
-    <rect x="670" y="230" width="138" height="76" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
-    <rect x="830" y="230" width="138" height="76" rx="8"/>
-  </g>
-  <g font-size="11" fill="#57534e" text-anchor="middle">
-    <text x="99" y="260" font-size="13" font-weight="700" fill="#1d4ed8">① You pick the lines</text>
-    <text x="99" y="280">file + line range</text>
-    <text x="259" y="260" font-size="13" font-weight="700" fill="#1c1917">② git blame</text>
-    <text x="259" y="280">owning commits</text>
-    <text x="259" y="295">= the chunks (3–4)</text>
-    <text x="419" y="260" font-size="13" font-weight="700" fill="#1c1917">③ Fetch evidence</text>
-    <text x="419" y="280">PR text, linked issues,</text>
-    <text x="419" y="295">diff behind the lines</text>
-    <text x="579" y="260" font-size="13" font-weight="700" fill="#1c1917">④ Reason gate</text>
-    <text x="579" y="280">Sonnet reads the history:</text>
-    <text x="579" y="295">no reason? abstain</text>
-    <text x="739" y="260" font-size="13" font-weight="700" fill="#c2410c">⑤ Claude agent</text>
-    <text x="739" y="280">drafts an answer</text>
-    <text x="739" y="295">with verified quotes</text>
-    <text x="899" y="260" font-size="13" font-weight="700" fill="#1c1917">⑥ Answer check</text>
-    <text x="899" y="280">Haiku: does the quote</text>
-    <text x="899" y="295">say why? If not, abstain</text>
-  </g>
-  <g fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)">
-    <path d="M168 268 H186"/>
-    <path d="M328 268 H346"/>
-    <path d="M488 268 H506"/>
-    <path d="M648 268 H666"/>
-    <path d="M808 268 H826"/>
-  </g>
-  <path d="M860 126 V150 H985 V214 H419 V226" fill="none" stroke="#44403c" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#a)"/>
-  <path d="M899 306 V322 H739 V310" fill="none" stroke="#44403c" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#a)"/>
-  <text x="819" y="334" font-size="10.5" fill="#78716c" text-anchor="middle">refused: try again (twice at most)</text>
-
-  <!-- 3 EVALUATE -->
-  <rect x="0" y="350" width="1000" height="170" fill="#f5f5f4"/>
-  <text x="20" y="376" font-size="12" font-weight="700" fill="#78716c" letter-spacing="0.5">3 · EVALUATE: offline</text>
-  <g fill="#ffffff" stroke="#44403c" stroke-width="1.4">
-    <rect x="30" y="400" width="200" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-    <rect x="270" y="400" width="200" height="72" rx="8"/>
-    <rect x="510" y="400" width="200" height="72" rx="8"/>
-    <rect x="750" y="400" width="220" height="72" rx="8"/>
-  </g>
-  <g font-size="11.5" fill="#57534e" text-anchor="middle">
-    <text x="130" y="430" font-size="13" font-weight="700" fill="#1d4ed8">100 random windows</text>
-    <text x="130" y="450">stand in for ①: a fair sample</text>
-    <text x="370" y="430" font-size="13" font-weight="700" fill="#1c1917">Run steps ②–⑥</text>
-    <text x="370" y="450">agent v5, v4, v3 + 2 baselines</text>
-    <text x="610" y="430" font-size="13" font-weight="700" fill="#1c1917">Sonnet judge</text>
-    <text x="610" y="450">blind, in two steps</text>
-    <text x="860" y="430" font-size="13" font-weight="700" fill="#1c1917">Scores</text>
-    <text x="860" y="450">v5: precision 90% · recall 86%</text>
-    <text x="860" y="466">abstention 80%</text>
-  </g>
-  <g fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)">
-    <path d="M230 436 H266"/>
-    <path d="M470 436 H506"/>
-    <path d="M710 436 H746"/>
-  </g>
-  <text x="30" y="500" font-size="11.5" fill="#78716c">Plus a CI regression check: 60 labelled questions with pass/fail gates.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 626" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Architecture of agent v5 in three layers. Preprocessing: git history and GitHub are ingested every 6 hours into a SQLite evidence store with a full-text index. Using the website: sign in with the access key from the README, pick a file and lines, an example, or a public GitHub project that passes a suitability check, press Ask the agent, read the answer. What happens when you ask: gather evidence with git blame (commit messages, PR text, linked issues, diff); a Sonnet reason gate abstains if no reason is recorded; otherwise a Haiku agent quotes the developer&#x27;s words; checks confirm the quotes are real, from the right commits and say why; refused answers are retried, twice at most, then the tool abstains.">
+<defs><marker id="a9a3412" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a3412"/></marker><marker id="a44403c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#44403c"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#15803d"/></marker><marker id="a57534e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#57534e"/></marker></defs>
+<rect width="1200" height="626" fill="#ffffff"/>
+<text x="24" y="36" font-size="21" font-weight="700" fill="#1c1917" text-anchor="start">Code Archaeology Agent</text>
+<text x="24" y="58" font-size="12.5" font-weight="400" fill="#78716c" text-anchor="start">How the history is prepared, what you do on the website, and what happens when you ask.</text>
+<rect x="20" y="74" width="1160" height="116" rx="12" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1"/>
+<text x="36" y="96" font-size="11.5" font-weight="700" fill="#a8a29e" text-anchor="start">1 · PREPROCESSING  (once, then refreshed every 6 hours)</text>
+<rect x="44" y="112" width="300" height="64" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+<text x="194.0" y="132.0" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">Git history + GitHub</text>
+<text x="194.0" y="150.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">3 Python projects: commits,</text>
+<text x="194.0" y="166.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">PR text, reviews, linked issues</text>
+<rect x="434" y="112" width="332" height="64" rx="10" fill="#ffffff" stroke="#44403c" stroke-width="1.4"/>
+<text x="600.0" y="132.0" font-size="14" font-weight="700" fill="#1c1917" text-anchor="middle">Ingest</text>
+<text x="600.0" y="150.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">one record per commit;</text>
+<text x="600.0" y="166.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">no chunking, blame picks them later</text>
+<rect x="856" y="112" width="300" height="64" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+<text x="1006.0" y="140.0" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">Evidence store</text>
+<text x="1006.0" y="158.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">SQLite + full-text search index</text>
+<path d="M344 144 H430" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<path d="M766 144 H852" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<rect x="20" y="204" width="1160" height="100" rx="12" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1"/>
+<text x="36" y="226" font-size="11.5" font-weight="700" fill="#a8a29e" text-anchor="start">2 · USING THE WEBSITE</text>
+<rect x="44" y="232" width="248" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+<text x="168.0" y="250.0" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">1. Sign in</text>
+<text x="168.0" y="268.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">enter the access key</text>
+<text x="168.0" y="284.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">from the project README</text>
+<path d="M292 262 H328" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<rect x="332" y="232" width="248" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+<text x="456.0" y="250.0" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">2. Pick code</text>
+<text x="456.0" y="268.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">an example, or a file and lines;</text>
+<text x="456.0" y="284.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">or check your own GitHub project</text>
+<path d="M580 262 H616" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<rect x="620" y="232" width="248" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+<text x="744.0" y="250.0" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">3. Ask</text>
+<text x="744.0" y="268.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">press “Ask the agent”;</text>
+<text x="744.0" y="284.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">it takes 10–40 seconds</text>
+<path d="M868 262 H904" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<rect x="908" y="232" width="248" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+<text x="1032.0" y="250.0" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">4. Read the answer</text>
+<text x="1032.0" y="268.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">the reason with verified quotes,</text>
+<text x="1032.0" y="284.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">or “no recorded reason”</text>
+<rect x="20" y="318" width="1160" height="262" rx="12" fill="#fafaf9" stroke="#e7e5e4" stroke-width="1"/>
+<text x="36" y="340" font-size="11.5" font-weight="700" fill="#a8a29e" text-anchor="start">3 · WHAT HAPPENS WHEN YOU ASK</text>
+<rect x="44" y="380" width="220" height="112" rx="10" fill="#ffffff" stroke="#44403c" stroke-width="1.4"/>
+<text x="154.0" y="408.0" font-size="14" font-weight="700" fill="#1c1917" text-anchor="middle">Gather evidence</text>
+<text x="154.0" y="426.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">git blame finds the commits</text>
+<text x="154.0" y="442.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">that wrote these lines, plus</text>
+<text x="154.0" y="458.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">their messages, PR text,</text>
+<text x="154.0" y="474.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">linked issues and diff</text>
+<rect x="294" y="380" width="196" height="112" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.7"/>
+<text x="392.0" y="416.0" font-size="14" font-weight="700" fill="#9a3412" text-anchor="middle">Reason gate</text>
+<text x="392.0" y="434.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">Claude Sonnet reads</text>
+<text x="392.0" y="450.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">the history: is any</text>
+<text x="392.0" y="466.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">reason recorded?</text>
+<rect x="520" y="380" width="196" height="112" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.7"/>
+<text x="618.0" y="416.0" font-size="14" font-weight="700" fill="#9a3412" text-anchor="middle">Agent</text>
+<text x="618.0" y="434.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">Claude Haiku reads the</text>
+<text x="618.0" y="450.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">commits and quotes the</text>
+<text x="618.0" y="466.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">developer&#x27;s own words</text>
+<rect x="746" y="380" width="196" height="112" rx="10" fill="#ffffff" stroke="#44403c" stroke-width="1.4"/>
+<text x="844.0" y="416.0" font-size="14" font-weight="700" fill="#1c1917" text-anchor="middle">Checks</text>
+<text x="844.0" y="434.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">quotes are real and from</text>
+<text x="844.0" y="450.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">the right commits, and</text>
+<text x="844.0" y="466.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">they say why</text>
+<rect x="972" y="380" width="184" height="50" rx="10" fill="#ffffff" stroke="#44403c" stroke-width="1.4"/>
+<text x="1064.0" y="401.0" font-size="14" font-weight="700" fill="#1c1917" text-anchor="middle">Answer</text>
+<text x="1064.0" y="419.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">reason + verified quotes</text>
+<rect x="972" y="442" width="184" height="50" rx="10" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.4"/>
+<text x="1064.0" y="463.0" font-size="14" font-weight="700" fill="#44403c" text-anchor="middle">Abstain</text>
+<text x="1064.0" y="481.0" font-size="12" font-weight="400" fill="#57534e" text-anchor="middle">no recorded reason</text>
+<path d="M264 436 H290" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<path d="M490 436 H516" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<path d="M716 436 H742" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<path d="M942 412 H968" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<path d="M942 466 H968" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<text x="955" y="504" font-size="10.5" font-weight="600" fill="#78716c" text-anchor="middle">refused twice</text>
+<path d="M844 492 V510 H618 V496" fill="none" stroke="#9a3412" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a9a3412)"/>
+<text x="731" y="524" font-size="11" font-weight="600" fill="#9a3412" text-anchor="middle">refused: the agent tries again</text>
+<path d="M392 492 V544 H1064 V496" fill="none" stroke="#57534e" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#a57534e)"/>
+<text x="728" y="562" font-size="11" font-weight="600" fill="#57534e" text-anchor="middle">no reason recorded: abstain without running the agent</text>
+<path d="M1006 176 V196 H30 V436 H40" fill="none" stroke="#15803d" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#a15803d)"/>
+<path d="M744 292 V352 H154 V376" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<path d="M1064 380 V296" fill="none" stroke="#44403c" stroke-width="1.5" marker-end="url(#a44403c)"/>
+<rect x="24" y="600" width="20" height="13" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="52" y="611" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">what you do on the website</text>
+<rect x="250.4" y="600" width="20" height="13" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<text x="278.4" y="611" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">Claude model call</text>
+<rect x="419.20000000000005" y="600" width="20" height="13" rx="3" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<text x="447.20000000000005" y="611" font-size="11.5" font-weight="400" fill="#57534e" text-anchor="start">stored data</text>
 </svg>

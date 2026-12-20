@@ -1,0 +1,97 @@
+"""Is a public GitHub repository worth asking about? Checked before anything is cloned.
+
+The tool can only answer from reasons developers wrote down. In the projects it
+was measured on, commit messages almost never state one (2-4% of commits); the
+reasons live in pull-request descriptions and the issues they link. So the check
+asks GitHub a few cheap questions about the project's pull requests, and refuses
+a project whose history would only ever produce "no recorded reason".
+
+Thresholds are calibrated on the three evaluated projects, where 88-95% of
+recent merged pull requests have a real description. They are judgment calls,
+not measured cut-offs.
+"""
+import re
+
+MIN_MERGED_PRS = 20          # of the most recent closed pull requests looked at
+PRS_SAMPLED = 50
+MIN_DESCRIBED_SHARE = 0.5    # share of merged PRs with a real description
+MIN_DESCRIPTION_CHARS = 100
+MAX_SIZE_MB = 250
+NAME = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})"
+REPO = r"[A-Za-z0-9._-]{1,100}"
+URL = re.compile(rf"^(?:https?://)?(?:www\.)?github\.com/({NAME})/({REPO}?)(?:\.git)?/?$")
+SHORT = re.compile(rf"^({NAME})/({REPO})$")
+ISSUE_LINK = re.compile(r"(?:#\d+|/issues/\d+)")
+
+
+def parse_repo(text):
+    """'owner/name' from a GitHub link or 'owner/name'; ValueError says what is wrong."""
+    text = (text or "").strip()
+    found = URL.match(text) or SHORT.match(text)
+    if not found or found.group(2) in (".", ".."):
+        raise ValueError("Paste a GitHub repository link, like https://github.com/owner/project")
+    return f"{found.group(1)}/{found.group(2)}"
+
+
+def _check(label, ok, detail):
+    return {"label": label, "ok": bool(ok), "detail": detail}
+
+
+def assess(github, repo, known=()):
+    """Run the checks in order and stop at the first failure.
+
+    Returns {"repo", "ok", "checks": [...], "reason", "stats"}. `github.get`
+    returns parsed JSON, or None for 404.
+    """
+    checks, stats = [], {}
+
+    def result(reason=None):
+        return {"repo": repo, "ok": reason is None, "checks": checks, "reason": reason, "stats": stats}
+
+    if repo.lower() in {k.lower() for k in known}:
+        checks.append(_check("A new project", False, "already one of the projects on this site"))
+        return result(f"{repo} is already available in the Repository list.")
+
+    meta = github.get(f"/repos/{repo}")
+    if not meta:
+        checks.append(_check("Public repository", False, "not found on GitHub"))
+        return result("GitHub has no public repository at that address.")
+    if meta.get("private"):
+        checks.append(_check("Public repository", False, "this repository is private"))
+        return result("Only public repositories can be added.")
+    checks.append(_check("Public repository", True, meta.get("full_name", repo)))
+    repo = meta.get("full_name", repo)
+
+    if meta.get("fork"):
+        parent = (meta.get("parent") or {}).get("full_name", "the original project")
+        checks.append(_check("Not a fork", False, f"a fork of {parent}"))
+        return result(f"This is a fork; its pull requests live in {parent}. Add that project instead.")
+    size_mb = round((meta.get("size") or 0) / 1024, 1)
+    stats["size_mb"] = size_mb
+    if size_mb > MAX_SIZE_MB:
+        checks.append(_check("Small enough to index", False, f"{size_mb} MB (limit {MAX_SIZE_MB} MB)"))
+        return result(f"The repository is {size_mb} MB; the limit is {MAX_SIZE_MB} MB.")
+    checks.append(_check("Small enough to index", True, f"{size_mb} MB"))
+
+    closed = github.get(f"/repos/{repo}/pulls?state=closed&per_page={PRS_SAMPLED}") or []
+    merged = [p for p in closed if p.get("merged_at")]
+    stats["merged_prs_sampled"] = len(merged)
+    if len(merged) < MIN_MERGED_PRS:
+        checks.append(_check("Uses pull requests", False,
+                             f"{len(merged)} merged in the last {PRS_SAMPLED} closed (need {MIN_MERGED_PRS})"))
+        return result("Changes here mostly go straight into the main branch, so there are no "
+                      "pull-request descriptions where developers explain why.")
+    checks.append(_check("Uses pull requests", True, f"{len(merged)} recent merged pull requests"))
+
+    described = [p for p in merged if len((p.get("body") or "").strip()) >= MIN_DESCRIPTION_CHARS]
+    linking = [p for p in merged if ISSUE_LINK.search(p.get("body") or "")]
+    share = len(described) / len(merged)
+    stats.update(described_share=round(share, 2), issue_link_share=round(len(linking) / len(merged), 2))
+    if share < MIN_DESCRIBED_SHARE:
+        checks.append(_check("Pull requests explain themselves", False,
+                             f"{share:.0%} have a real description (need {MIN_DESCRIBED_SHARE:.0%})"))
+        return result("Most pull requests have little or no description, so the tool would answer "
+                      "\"no recorded reason\" to almost every question.")
+    checks.append(_check("Pull requests explain themselves", True,
+                         f"{share:.0%} have a real description; {len(linking) / len(merged):.0%} link an issue"))
+    return result()
