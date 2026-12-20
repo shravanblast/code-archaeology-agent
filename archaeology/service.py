@@ -67,7 +67,9 @@ CLONE_TIMEOUT = 300        # seconds
 SOURCE_EXTENSIONS = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".go", ".rs", ".java", ".kt",
                      ".scala", ".rb", ".php", ".c", ".h", ".cc", ".cpp", ".hpp", ".cs", ".swift",
                      ".m", ".lua", ".dart", ".ex", ".exs", ".clj", ".hs", ".ml", ".jl", ".r",
-                     ".sh", ".sql", ".vue", ".svelte"}
+                     ".sh", ".sql", ".vue", ".svelte", ".ql", ".qll", ".kts", ".groovy", ".pl",
+                     ".pm", ".ps1", ".zig", ".nim", ".erl", ".fs", ".vb", ".cxx", ".hh", ".mm",
+                     ".elm", ".purs", ".proto", ".tf"}
 SKIP_PARTS = ("test", "tests", "spec", "vendor", "node_modules", "third_party", "dist", "build")
 MAX_FILES = 5000
 BROWSER_ID = re.compile(r"[A-Za-z0-9-]{8,64}")
