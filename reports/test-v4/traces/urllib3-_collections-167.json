@@ -1,0 +1,185 @@
+{
+  "window": {
+    "id": "urllib3-_collections-167",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/_collections.py",
+    "start": 167,
+    "end": 174,
+    "owners": [
+      "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+      "6d799ce26a6a565c1921a930e1dbd41de1f45f62"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The docstring lines describe the opt-in combining behavior added in commit 68d17f4f. That commit's developer text says that when `combine=True` is passed to `add`, iterating over the HTTPHeaderDict merges duplicate header values into one comma-separated value. It also says this fixes an inconsistency where GET requests (which repeated header values on multiple lines) and POST requests (which merged them with a comma) behaved differently for the same HTTPHeaderDict; both now match. The linked issue #2242 asked for HTTPHeaderDict to support repeated headers in requests, which is the underlying problem.\n\nThe example lines (the `d = HTTPHeaderDict(...)`, `d.add(..., combine=True)` and `d.add(\"B\", \"bar\")` calls and the `('A', '1, 2')` output) were added by that commit, and the prose \"we will optionally combine these values\" replaces the older text that said items always yield one entry per value. The recorded reason covers the description of the combining behavior; I did not find a separate recorded reason for the exact wording of the example.\n\nNo recorded reason: The specific example values and the exact wording of the docstring example have no recorded reason beyond the general combining behavior.",
+      "citations": [
+        {
+          "sha": "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+          "quote": "When passing in `combine=True` during calls to `add`, iteration over the `HTTPHeaderDict` will merge duplicate header values into one with a comma.",
+          "tier": "developer"
+        },
+        {
+          "sha": "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+          "quote": "This also resolves an issue where GET requests and POST requests using the same `HTTPHeaderDict` would exhibit different header merging behavior.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+        "6d799ce26a6a565c1921a930e1dbd41de1f45f62"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19885,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The second quoted developer passage says the commit resolves an issue where GET and POST requests merged header values differently, and the docstring lines document that combine=True merging during items() iteration, which is the behavior that commit changed."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"lines_owned\": 5, \"subject\": \"Add support for configuring header combining with HTTPHeaderDict\"}, {\"sha\": \"6d799ce26a6a565c1921a930e1dbd41de1f45f62\", \"lines_owned\": 3, \"subject\": \"Add type hints to collections and exceptions modules\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\"}",
+          "result": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"developer\": \"Add support for configuring header combining with HTTPHeaderDict\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\nThis is a second attempt to resolve #2242, as an alternative to #2652.\\r\\n\\r\\n When passing in `combi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6d799ce26a6a565c1921a930e1dbd41de1f45f62\"}",
+          "result": "{\"sha\": \"6d799ce26a6a565c1921a930e1dbd41de1f45f62\", \"developer\": \"Add type hints to collections and exceptions modules\\nThis is a first step towards moving towards inline types for all of `urllib3`. For now, this just fixes and extends the existing types for the `exceptions` module, but adds typing "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"quote\": \"When passing in `combine=True` during calls to `add`, iteration over the `HTTPHeaderDict` will merge duplicate header values into one with",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"quote\": \"This also resolves an issue where GET requests and POST requests using the same `HTTPHeaderDict` would exhibit different header merging be",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The docstring lines describe the opt-in combining behavior added in commit 68d17f4f. That commit's developer text says that when `combine=True` is passed to `add`, iterating over the HTTPHea",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The docstring example shows how HTTPHeaderDict iteration behaves when values were added with combine=True. That behavior exists because of the commit that added combine support (68d17f4). Its stated purpose is that, when combine=True is passed to add, iterating over the HTTPHeaderDict merges duplicate header values into one comma-separated value. It also fixed an inconsistency: GET requests and POST requests using the same HTTPHeaderDict previously merged headers differently (GET repeated them over multiple lines, POST merged them with a comma), and now both match.\n\nNo recorded reason: The lines owned by the type-hints commit (6d799ce, \"Add type hints to collections and exceptions modules\") have no recorded reason tied to this example. I did not confirm which exact lines that commit owns in the range.",
+      "citations": [
+        {
+          "sha": "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+          "quote": "When passing in `combine=True` during calls to `add`, iteration over the `HTTPHeaderDict` will merge duplicate header values into one with a comma.",
+          "tier": "developer"
+        },
+        {
+          "sha": "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+          "quote": "This also resolves an issue where GET requests and POST requests using the same `HTTPHeaderDict` would exhibit different header merging behavior.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+        "6d799ce26a6a565c1921a930e1dbd41de1f45f62"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15703,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"lines_owned\": 5, \"subject\": \"Add support for configuring header combining with HTTPHeaderDict\"}, {\"sha\": \"6d799ce26a6a565c1921a930e1dbd41de1f45f62\", \"lines_owned\": 3, \"subject\": \"Add type hints to collections and exceptions modules\"}]"
+        },
+        {
+          "step": 0,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"HTTPHeaderDict combine=True\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This is a second attempt to resolve #2242, as an alternative to #2652.\\r\\n\\r\\n When passing in `combine=True` during calls to `add`, iteration over the `HTTPHeaderDict` "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\"}",
+          "result": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"developer\": \"Add support for configuring header combining with HTTPHeaderDict\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\nThis is a second attempt to resolve #2242, as an alternative to #2652.\\r\\n\\r\\n When passing in `combi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6d799ce26a6a565c1921a930e1dbd41de1f45f62\"}",
+          "result": "{\"sha\": \"6d799ce26a6a565c1921a930e1dbd41de1f45f62\", \"developer\": \"Add type hints to collections and exceptions modules\\nThis is a first step towards moving towards inline types for all of `urllib3`. For now, this just fixes and extends the existing types for the `exceptions` module, but adds typing "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"quote\": \"When passing in `combine=True` during calls to `add`, iteration over the `HTTPHeaderDict` will merge duplicate header values into one with",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5\", \"quote\": \"This also resolves an issue where GET requests and POST requests using the same `HTTPHeaderDict` would exhibit different header merging be",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The docstring example shows how HTTPHeaderDict iteration behaves when values were added with combine=True. That behavior exists because of the commit that added combine support (68d17f4). It",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for configuring header combining with HTTPHeaderDict",
+      "citations": [
+        {
+          "sha": "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5",
+          "quote": "Add support for configuring header combining with HTTPHeaderDict",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "68d17f4f12dc69afc5b8a8d8924aaf7773a1f9e5"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

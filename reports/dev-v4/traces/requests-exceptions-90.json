@@ -1,0 +1,155 @@
+{
+  "window": {
+    "id": "requests-exceptions-90",
+    "repo": "psf/requests",
+    "path": "src/requests/exceptions.py",
+    "start": 90,
+    "end": 97,
+    "owners": [
+      "c2aeaa3959b5754f5b39a45bceff91b196b6c986",
+      "dfa41afd43a15222eb7a2db35feadd36dba4b445",
+      "8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The lines (class ConnectTimeout(ConnectionError, Timeout) and its docstring) were last written in commit 8f9ce13 (\"ConnectTimeout multiple inheritance\"). Its developer-tier text describes the tuple (connect, read) timeout interface and the new advanced docs, and never says why ConnectTimeout subclasses ConnectionError. The commit subject only names the change. The reasoning about backwards compatibility (a ConnectTimeout would otherwise escape existing \"except ConnectionError\" handlers) appears only in reviewer comments on the pull request, which I can use only as supporting context, not as the recorded reason. The docstring edit in dfa41af (\"Requests that produced this error are safe to retry\") only rewords the text and gives no reason. So the history has no developer-stated reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed",
+        "dfa41afd43a15222eb7a2db35feadd36dba4b445",
+        "c2aeaa3959b5754f5b39a45bceff91b196b6c986"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 16180,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c2aeaa3959b5754f5b39a45bceff91b196b6c986\", \"lines_owned\": 5, \"subject\": \"Add support for connect timeouts\"}, {\"sha\": \"dfa41afd43a15222eb7a2db35feadd36dba4b445\", \"lines_owned\": 2, \"subject\": \"Document Timeout behaviour\"}, {\"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\", \"lines_owned\": 1,"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\"}",
+          "result": "{\"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\", \"developer\": \"ConnectTimeout multiple inheritance\\nModifies the timeout interface to also accept a tuple (connect, read) which\\nwould be used to set individual connect and read timeouts for Requests. Adds\\nAdvanced documentation explaining the inte"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dfa41afd43a15222eb7a2db35feadd36dba4b445\"}",
+          "result": "{\"sha\": \"dfa41afd43a15222eb7a2db35feadd36dba4b445\", \"developer\": \"Document Timeout behaviour\\nAdds better documentation of `timeout` behavior\\n- \\\"How long to wait for the server to send data before giving up, as a float, or a (connect timeout, read timeout) tuple.\\\" was as short as I could get to a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c2aeaa3959b5754f5b39a45bceff91b196b6c986\"}",
+          "result": "{\"sha\": \"c2aeaa3959b5754f5b39a45bceff91b196b6c986\", \"developer\": \"Add support for connect timeouts\\nModifies the timeout interface to also accept a tuple (connect, read) which\\nwould be used to set individual connect and read timeouts for Requests. Adds\\nAdvanced documentation explaining the interfa"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ConnectTimeout ConnectionError inheritance backwards compatibility\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"So I agree 100% that the fact this is a breaking change is important. Sub-classing `ConnectionError` is definitely the way to have backwards compatibility, but I'm not c"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (class ConnectTimeout(ConnectionError, Timeout) and its docstring) were last written in commit 8f9ce13 (\\\"ConnectTimeout multiple inheritance\\\"). Its developer-tier text describe",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The lines (class ConnectTimeout(ConnectionError, Timeout) and its docstring) are owned by commits c2aeaa3 \"Add support for connect timeouts\", dfa41af \"Document Timeout behaviour\", and 8f9ce13 \"ConnectTimeout multiple inheritance\". Their developer-tier text (commit messages and PR descriptions) describes the tuple timeout interface and documentation, and does not say why ConnectTimeout inherits from ConnectionError. The only explanation is in reviewer comments, which discuss backwards compatibility: subclassing ConnectionError keeps existing code that catches ConnectionError working, since the new exception would otherwise escape those handlers. Per the evidence rules, reviewer comments cannot supply the recorded reason, so I am abstaining.",
+      "citations": [],
+      "read_shas": [
+        "8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed",
+        "c2aeaa3959b5754f5b39a45bceff91b196b6c986",
+        "dfa41afd43a15222eb7a2db35feadd36dba4b445"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 5474,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c2aeaa3959b5754f5b39a45bceff91b196b6c986\", \"lines_owned\": 5, \"subject\": \"Add support for connect timeouts\"}, {\"sha\": \"dfa41afd43a15222eb7a2db35feadd36dba4b445\", \"lines_owned\": 2, \"subject\": \"Document Timeout behaviour\"}, {\"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\", \"lines_owned\": 1,"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\"}",
+          "result": "{\"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\", \"developer\": \"ConnectTimeout multiple inheritance\\nModifies the timeout interface to also accept a tuple (connect, read) which\\nwould be used to set individual connect and read timeouts for Requests. Adds\\nAdvanced documentation explaining the inte"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c2aeaa3959b5754f5b39a45bceff91b196b6c986\"}",
+          "result": "{\"sha\": \"c2aeaa3959b5754f5b39a45bceff91b196b6c986\", \"developer\": \"Add support for connect timeouts\\nModifies the timeout interface to also accept a tuple (connect, read) which\\nwould be used to set individual connect and read timeouts for Requests. Adds\\nAdvanced documentation explaining the interfa"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dfa41afd43a15222eb7a2db35feadd36dba4b445\"}",
+          "result": "{\"sha\": \"dfa41afd43a15222eb7a2db35feadd36dba4b445\", \"developer\": \"Document Timeout behaviour\\nAdds better documentation of `timeout` behavior\\n- \\\"How long to wait for the server to send data before giving up, as a float, or a (connect timeout, read timeout) tuple.\\\" was as short as I could get to a"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ConnectTimeout ConnectionError backwards compatibility\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"8f9ce13e433013cd9bd4dbe9cf61c5b5f14b65ed\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"So I agree 100% that the fact this is a breaking change is important. Sub-classing `ConnectionError` is definitely the way to have backwards compatibility, but I'm not c"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (class ConnectTimeout(ConnectionError, Timeout) and its docstring) are owned by commits c2aeaa3 \\\"Add support for connect timeouts\\\", dfa41af \\\"Document Timeout behaviour\\\", and ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for connect timeouts",
+      "citations": [
+        {
+          "sha": "c2aeaa3959b5754f5b39a45bceff91b196b6c986",
+          "quote": "Add support for connect timeouts",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c2aeaa3959b5754f5b39a45bceff91b196b6c986"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

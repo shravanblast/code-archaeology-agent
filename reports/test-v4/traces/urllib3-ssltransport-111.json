@@ -1,0 +1,134 @@
+{
+  "window": {
+    "id": "urllib3-ssltransport-111",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssltransport.py",
+    "start": 111,
+    "end": 118,
+    "owners": [
+      "51f4c679e5e6f4e3121c21b768517e92a9deb87d",
+      "3671b807e83e28971cfe2ae75de7a9fb2742cee3"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines are owned by two commits. Commit 51f4c679 (\"Add type hints for proxy, ssl_, ssltransport and wait modules\") only added type annotations to the send and makefile signatures, a file-wide goal that does not explain the code. Commit 3671b807 (\"Add SSLTransport to support TLS in TLS connections\") introduced the send method and its flags check, but its developer-written message and PR description explain why SSLTransport exists (TLS within TLS needs wrap_bio) and never mention the non-zero flags rejection or why send is written this way. The reviewer comments do not discuss send or flags either. The history records no reason for these specific lines.",
+      "citations": [],
+      "read_shas": [
+        "3671b807e83e28971cfe2ae75de7a9fb2742cee3",
+        "51f4c679e5e6f4e3121c21b768517e92a9deb87d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11067,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\", \"lines_owned\": 4, \"subject\": \"Add type hints for proxy, ssl_, ssltransport and wait modules\"}, {\"sha\": \"3671b807e83e28971cfe2ae75de7a9fb2742cee3\", \"lines_owned\": 4, \"subject\": \"Add SSLTransport to support TLS in TLS connections\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3671b807e83e28971cfe2ae75de7a9fb2742cee3\"}",
+          "result": "{\"sha\": \"3671b807e83e28971cfe2ae75de7a9fb2742cee3\", \"developer\": \"Add SSLTransport to support TLS in TLS connections\\nTLS within TLS is not supported easily within the ssl library. The\\nSSLSocket actually takes over the existing socket\\n(https://github.com/python/cpython/blob/master/Lib/ssl.py#L999-"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\"}",
+          "result": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\", \"developer\": \"Add type hints for proxy, ssl_, ssltransport and wait modules\\nContinuation of #2162 \\r\\n\\r\\nAdded type hints for modules that `connection.py` uses, i.e. `util/proxy.py`, `util/ssl_.py`, `util/ssltransport.py` and `util/wait.py`.\\r\\n\\"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are owned by two commits. Commit 51f4c679 (\\\"Add type hints for proxy, ssl_, ssltransport and wait modules\\\") only added type annotations to the send and makefile signatures, a f",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "No recorded reason covers the flags check or the send() body. The lines are owned by two commits. 51f4c679 only added type hints to the signature, and its description is a general type-hint goal. 3671b807 introduced SSLTransport and explains why the class uses wrap_bio instead of SSLSocket, but it says nothing about rejecting non-zero flags in send(). A search for send/flags history found no developer-tier explanation either. Only reviewer comments touch this area, and they do not discuss send().",
+      "citations": [],
+      "read_shas": [
+        "3671b807e83e28971cfe2ae75de7a9fb2742cee3",
+        "51f4c679e5e6f4e3121c21b768517e92a9deb87d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13700,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\", \"lines_owned\": 4, \"subject\": \"Add type hints for proxy, ssl_, ssltransport and wait modules\"}, {\"sha\": \"3671b807e83e28971cfe2ae75de7a9fb2742cee3\", \"lines_owned\": 4, \"subject\": \"Add SSLTransport to support TLS in TLS connections\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3671b807e83e28971cfe2ae75de7a9fb2742cee3\"}",
+          "result": "{\"sha\": \"3671b807e83e28971cfe2ae75de7a9fb2742cee3\", \"developer\": \"Add SSLTransport to support TLS in TLS connections\\nTLS within TLS is not supported easily within the ssl library. The\\nSSLSocket actually takes over the existing socket\\n(https://github.com/python/cpython/blob/master/Lib/ssl.py#L999-"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\"}",
+          "result": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\", \"developer\": \"Add type hints for proxy, ssl_, ssltransport and wait modules\\nContinuation of #2162 \\r\\n\\r\\nAdded type hints for modules that `connection.py` uses, i.e. `util/proxy.py`, `util/ssl_.py`, `util/ssltransport.py` and `util/wait.py`.\\r\\n\\"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"SSLTransport send flags non-zero\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"089176c179a8173188bda92ab5eef796b12f57fc\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"`SSLTransport._wrap_ssl_read` returns the integer `0` on a suppressed ragged EOF whether or not a buffer was passed, so `recv()` and `read()` hand an `int` to callers th"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"No recorded reason covers the flags check or the send() body. The lines are owned by two commits. 51f4c679 only added type hints to the signature, and its description is a general type-hin",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add type hints for proxy, ssl_, ssltransport and wait modules",
+      "citations": [
+        {
+          "sha": "51f4c679e5e6f4e3121c21b768517e92a9deb87d",
+          "quote": "Add type hints for proxy, ssl_, ssltransport and wait modules",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "51f4c679e5e6f4e3121c21b768517e92a9deb87d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

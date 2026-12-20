@@ -1,0 +1,135 @@
+{
+  "window": {
+    "id": "requests-models-397",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 397,
+    "end": 404,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e",
+      "366e8e849877aea44ce96abebd4f26f5bcce12fb"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "Lines 397-404 are the class-level attribute annotations on PreparedRequest. They were added in commit 561e4b6 (\"Add inline types to Requests (#7271)\"). Its developer text gives only general goals for the whole type-annotation effort: to \"codify the type contract alongside the code\" and to \"establish what APIs are intended to support.\" Nothing in the developer evidence explains why these particular attributes are declared at class level or why they carry these specific types. The reviewer comments discuss kwargs typing and public access to type hints, which do not cover these lines. The history therefore records no specific reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10434,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 6, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e\", \"lines_owned\": 1, \"subject\": \"prepared request docs\"}, {\"sha\": \"366e8e849877aea44ce96abebd4f26f5bcce12fb\", \"lines_owned\": 1, "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e\"}",
+          "result": "{\"sha\": \"5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e\", \"developer\": \"prepared request docs\", \"change_to_these_lines\": \" \\n class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):\\n-    \\\"\\\"\\\"The :class:`PreparedRequest <PreparedRequest>` object.\\\"\\\"\\\"\\n+    \\\"\\\"\\\"The fully mutable :class:`Prepa"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Lines 397-404 are the class-level attribute annotations on PreparedRequest. They were added in commit 561e4b6 (\\\"Add inline types to Requests (#7271)\\\"). Its developer text gives only gene",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The lines are class-level type annotations for PreparedRequest attributes. They were introduced in 561e4b6 \"Add inline types to Requests (#7272)\", whose developer description gives only a file-wide goal: adding type annotations throughout Requests to codify the type contract. That goal is not specific to these lines, and it does not explain why these particular types (e.g. the _cookies union or hooks dict shape) were chosen. The other owning commits (366e8e8 \"basics working\", 5f9fecd \"prepared request docs\") have no reasons recorded. Searching found nothing specific to these attributes. The history does not record a reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11561,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 6, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e\", \"lines_owned\": 1, \"subject\": \"prepared request docs\"}, {\"sha\": \"366e8e849877aea44ce96abebd4f26f5bcce12fb\", \"lines_owned\": 1, "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e\"}",
+          "result": "{\"sha\": \"5f9fecd3aa0ce584eeb1ab7d8211e0f8b510a73e\", \"developer\": \"prepared request docs\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"PreparedRequest inline type annotations _cookies hooks body\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are class-level type annotations for PreparedRequest attributes. They were introduced in 561e4b6 \\\"Add inline types to Requests (#7272)\\\", whose developer description gives only ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

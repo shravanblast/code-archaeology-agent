@@ -1,0 +1,198 @@
+{
+  "window": {
+    "id": "urllib3-ssl_-331",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssl_.py",
+    "start": 331,
+    "end": 338,
+    "owners": [
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "c8899f5df928db667d068089d0b381b4356ff0a1",
+      "287052a16a59bcaba5772387de36fa9a49eb8378"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The `@typing.overload` decorator is written with the `typing.` prefix as part of a project-wide move away from importing names directly from `typing`. The PR's stated aim was to replace `import typing.X; X` with `import typing; typing.X`, and the linked issue #2789 asks to \"Use the `typing.` namespace consistently throughout the project\". The developer's rationale was that namespaces are preferable to polluting module namespaces: \"Namespaces are a honking good idea, we should have been using them instead of polluting our module namespaces.\"\n\nNo recorded reason: The `str | None` / `None | str | bytes` annotation syntax on the parameters: the developer evidence names the typing-namespace goal and the `from __future__ import annotations` change, but gives no stated reason for the union syntax itself.",
+      "citations": [
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "this PR replaces `import typing.X; X` with `import typing; typing.X`",
+          "tier": "developer"
+        },
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Let's change all occurrences of `from typing import X` into `import typing` and then use `typing.X`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Namespaces are a honking good idea, we should have been using them instead of polluting our module namespaces.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "c8899f5df928db667d068089d0b381b4356ff0a1",
+        "287052a16a59bcaba5772387de36fa9a49eb8378"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 39580,
+      "verify_rejections": 1,
+      "checks": [
+        {
+          "verdict": "change_only",
+          "explanation": "The quoted passages from fe39ebfb only describe the change (replacing `import typing.X; X` with `import typing; typing.X` and changing occurrences of `from typing import X`) without stating a problem or goal, and the issue #2789 rationale and \"from __future__ import annotations\" reasoning the draft cites are not among the quoted passages."
+        },
+        {
+          "verdict": "motive",
+          "explanation": "The developer passage that polluting module namespaces is undesirable explains the `@overload` to `@typing.overload` change, and the diff shows that exact line changing, so a stated reason covers at least the decorator line."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 6, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\", \"lines_owned\": 1, \"subject\": \"First working stub context\"}, {\"sha\": \"287052a16a59bcaba5772387de36f"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\"}",
+          "result": "{\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\", \"developer\": \"First working stub context\\nRelated #472\", \"linked_issues\": [{\"number\": 472, \"tier\": \"reviewers\", \"link\": \"mentioned\", \"text\": \"[issue #472, mentioned]\\nUse ssl.create_default_context if available\\n\\nPython 3.4 added `ssl.create_defau"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\"}",
+          "result": "{\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"developer\": \"Add type hints to connection modules\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/latest/contributing.html\\r"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"quote\": \"this PR replaces `import typing.X; X` with `import typing; typing.X`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"quote\": \"Let's change all occurrences of `from typing import X` into `import typing` and then use `typing.X`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `@typing.overload` decorator on this function is written with the `typing.` prefix because of a project-wide change to stop importing names directly from `typing`. The developer's PR sai",
+          "result": "\"error: an independent check found your quotes only describe the change, not why it was made: The quoted passages from fe39ebfb only describe the change (replacing `import typing.X; X` with `import typing; typing.X` and changing occurrences of `from typing import X`) without stating a problem or goa"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"quote\": \"Namespaces are a honking good idea, we should have been using them instead of polluting our module namespaces.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The `str | None` / `None | str | bytes` annotation syntax on the parameters: the developer evidence names the typing-namespace goal and the `from __future__ import annotations` change",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The lines are the typing.overload signature for ssl_wrap_socket. Blame attributes them to three commits: fe39ebf (switch to the typing namespace and `from __future__ import annotations`), 287052a (add type hints to connection modules), and c8899f5 (the \"First working stub context\" commit). The only developer-tier text for these lines is fe39ebf's description, which says the PR \"replaces `import typing.X; X` with `import typing; typing.X`\" and is based on an unmerged PR. That describes the change itself and does not say why the overload form or the `str | None` annotations were needed. The 287052a and c8899f5 developer messages do not mention these lines, and the reviewer comments on them are about other code. No recorded reason explains these lines.",
+      "citations": [],
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "c8899f5df928db667d068089d0b381b4356ff0a1",
+        "287052a16a59bcaba5772387de36fa9a49eb8378"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 5372,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 6, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\", \"lines_owned\": 1, \"subject\": \"First working stub context\"}, {\"sha\": \"287052a16a59bcaba5772387de36f"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\"}",
+          "result": "{\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\", \"developer\": \"First working stub context\\nRelated #472 \\n\", \"reviewers\": \"Nasty looking bit of code. Maybe we should pull it out into its own helper? At least that way we'd be able to short circuit the various branches and reduce the supernestednes"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\"}",
+          "result": "{\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"developer\": \"Add type hints to connection modules\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/latest/contributing.html\\r"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ssl_wrap_socket overload typing\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"fd3844654c73567fa20565483c9a4641e5040195\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"TIL about typing.overload, thanks!\\r\\n\\r\\n(It would have been cleaner to never call `_encode_invalid_chars` with a `None` component, but maybe that would have resulte"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are the typing.overload signature for ssl_wrap_socket. Blame attributes them to three commits: fe39ebf (switch to the typing namespace and `from __future__ import annotations`), ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Use the typing namespace and from __future__ import annotations",
+      "citations": [
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Use the typing namespace and from __future__ import annotations",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

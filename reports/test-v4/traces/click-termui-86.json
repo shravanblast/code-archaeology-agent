@@ -1,0 +1,191 @@
+{
+  "window": {
+    "id": "click-termui-86",
+    "repo": "pallets/click",
+    "path": "src/click/termui.py",
+    "start": 86,
+    "end": 93,
+    "owners": [
+      "93ba0075f4881b858b61f89a753c7c10e330027e",
+      "13f075c4bd2d1343eaac528994165750671da351"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The prompt-stripping logic in `_readline_prompt` was added to fix a regression. Commit 93ba007 says it closes #3572, and that issue reports that ANSI codes were no longer stripped from `click.confirm()` after upgrading to Click 8.4. The commit also states that this is a regression introduced by #2969 in Click 8.4.0. The code strips ANSI codes itself when the target stream does not support them, because the prompt goes to `input()` rather than through `echo()`, which would otherwise remove those codes. Without this, the prompt would keep codes that the rest of the output has stripped.\n\nNo recorded reason: The reason for handing the full prompt to readline instead of writing it through echo() comes from #2969 (fixing readline backspace and line wrapping on Linux). The only evidence for that is a reviewer-tier mention, so I did not treat it as the recorded reason.",
+      "citations": [
+        {
+          "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+          "quote": "ANSI codes not stripped from click.confirm after upgrading to click 8.4",
+          "tier": "developer"
+        },
+        {
+          "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+          "quote": "This is a regression introduced by #2969 in Click 8.4.0.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "93ba0075f4881b858b61f89a753c7c10e330027e",
+        "13f075c4bd2d1343eaac528994165750671da351"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18827,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The developer-written commit text reports a problem (ANSI codes not stripped from click.confirm after upgrading to 8.4, a regression from #2969), and the added stripping logic in the diff is the fix for that problem."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"lines_owned\": 6, \"subject\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\"}, {\"sha\": \"13f075c4bd2d1343eaac528994165750671da351\", \"lines_owned\": 2, \"subject\": \"Update documentation following Colorama removal\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\"}",
+          "result": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"developer\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\\nCloses #3572\\nRefs #2969\\nThis is a regression introduced by #2969 in Click 8.4.0.\\r\\n\\r\\nThis PR closes #3572.\", \"linked_issues\": [{\"number\": 3572, \"tier\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"13f075c4bd2d1343eaac528994165750671da351\"}",
+          "result": "{\"sha\": \"13f075c4bd2d1343eaac528994165750671da351\", \"developer\": \"Update documentation following Colorama removal\\nRefs #3505\\nAfter Colorama removal in #3505 and @davidism's hint about `echo()` at https://github.com/pallets/click/pull/3581#issuecomment-4904825324, here is a cleanup of some document"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"quote\": \"ANSI codes not stripped from click.confirm after upgrading to click 8.4\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"quote\": \"This is a regression introduced by #2969 in Click 8.4.0.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The prompt-stripping logic in `_readline_prompt` was added to fix a regression. Commit 93ba007 says it closes #3572, and that issue reports that ANSI codes were no longer stripped from `clic",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The prompt text is stripped of ANSI color and style codes before it is passed to the input function when the destination stream does not support them. This was a fix for a regression introduced by #2969 in Click 8.4.0, which the developer tracked as #3572. The developer's commit message is \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\", and it states that the change \"is a regression introduced by #2969 in Click 8.4.0.\"\n\nNo recorded reason: The developer evidence does not explain the design choice of passing the full prompt to func so that readline handles line editing and cursor positioning. That rationale appears only in the docstring itself, not in the commit or PR text.",
+      "citations": [
+        {
+          "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+          "quote": "This is a regression introduced by #2969 in Click 8.4.0.",
+          "tier": "developer"
+        },
+        {
+          "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+          "quote": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "93ba0075f4881b858b61f89a753c7c10e330027e",
+        "13f075c4bd2d1343eaac528994165750671da351"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14832,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"lines_owned\": 6, \"subject\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\"}, {\"sha\": \"13f075c4bd2d1343eaac528994165750671da351\", \"lines_owned\": 2, \"subject\": \"Update documentation following Colorama removal\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\"}",
+          "result": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"developer\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\\nCloses #3572\\nRefs #2969\\nThis is a regression introduced by #2969 in Click 8.4.0.\\r\\n\\r\\nThis PR closes #3572.\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"13f075c4bd2d1343eaac528994165750671da351\"}",
+          "result": "{\"sha\": \"13f075c4bd2d1343eaac528994165750671da351\", \"developer\": \"Update documentation following Colorama removal\\nRefs #3505\\nAfter Colorama removal in #3505 and @davidism's hint about `echo()` at https://github.com/pallets/click/pull/3581#issuecomment-4904825324, here is a cleanup of some document"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"strip ANSI prompt readline echo regression 3572\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them Closes #3572\\nRefs #2969\"}, {\"repo\": \"pallets/click\", \"sha\": \"71f2bafa541e7f798834e74076786ff4"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\"}",
+          "result": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"developer\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\\nCloses #3572\\nRefs #2969\\nThis is a regression introduced by #2969 in Click 8.4.0.\\r\\n\\r\\nThis PR closes #3572.\"}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"quote\": \"This is a regression introduced by #2969 in Click 8.4.0.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"93ba0075f4881b858b61f89a753c7c10e330027e\", \"quote\": \"Strip ANSI from `confirm()` and `prompt()` when the stream don't support them\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The prompt text is stripped of ANSI color and style codes before it is passed to the input function when the destination stream does not support them. This was a fix for a regression introdu",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+      "citations": [
+        {
+          "sha": "93ba0075f4881b858b61f89a753c7c10e330027e",
+          "quote": "Strip ANSI from `confirm()` and `prompt()` when the stream don't support them",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "93ba0075f4881b858b61f89a753c7c10e330027e"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

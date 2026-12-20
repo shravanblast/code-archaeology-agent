@@ -1,0 +1,220 @@
+{
+  "window": {
+    "id": "requests-utils-227",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 227,
+    "end": 234,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "13a6e02ccd0b932b9cf8b8eb88cdb47ee118bbd1",
+      "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+      "40a060cf579a7f0996c92eed578148e526d9416f",
+      "0b41cec7a42682da52a24c87ff6b2c341f101005",
+      "79bb9ee1417afe2231972c1331308500104e5dc7"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The line `return max(0, total_length - current_position)` (the tail of super_len) exists so that the length reported for a partially read file counts only the bytes still left to send. The commit that introduced it, \"Fix super_len for partially read files\", closed issue #2872, where a POST with a StringIO body that was already at its end hung because the request was not fully formed and the server never responded. The fix subtracts the current position from the total length, and the max(0, ...) keeps the result non-negative.\n\nThe get_netrc_auth signature (the `-> tuple[str, str] | None` return and typed parameters) comes from the inline type annotation commit, which records no reason for these lines.\n\nNo recorded reason: Lines for the get_netrc_auth signature (`def get_netrc_auth(url: _t.UriType, raise_errors: bool = False) -> tuple[str, str] | None:`) are from the \"Add inline types to Requests (#7272)\" commit, whose recorded reasons concern the typing project as a whole, not these lines.",
+      "citations": [
+        {
+          "sha": "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+          "quote": "Fix super_len for partially read files",
+          "tier": "developer"
+        },
+        {
+          "sha": "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+          "quote": "Post request hangs in certain cases when body is a StringIO",
+          "tier": "developer"
+        },
+        {
+          "sha": "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+          "quote": "After a cursory look, it looks like the request isn't fully formed so the server doesn't attempt to send a response which leaves the client hanging.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+        "0b41cec7a42682da52a24c87ff6b2c341f101005",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 22453,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit 5397ef71 passages state a bug (POST hangs with a partially read StringIO body) and the diff shows the `return max(0, total_length - current_position)` line is the part that computes the remaining length as the fix, so the draft's motive for that line is supported, though the get_netrc_auth signature part of the draft is not backed by any quoted passage."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 3, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"13a6e02ccd0b932b9cf8b8eb88cdb47ee118bbd1\", \"lines_owned\": 1, \"subject\": \"Increasing super_len compatibilty to include BytesIO and cStringIO objects.\"}, {\"sha\": \"5397ef7"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\"}",
+          "result": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"developer\": \"Fix super_len for partially read files\\nCloses #2872\\nSee #2872\", \"linked_issues\": [{\"number\": 2872, \"tier\": \"developer\", \"link\": \"linked with a closing word\", \"text\": \"[issue #2872, linked with a closing word]\\nPost request hangs in "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0b41cec7a42682da52a24c87ff6b2c341f101005\"}",
+          "result": "{\"sha\": \"0b41cec7a42682da52a24c87ff6b2c341f101005\", \"developer\": \"get_netrc_auth: handle os.path.expanduser failure\\nos.path.expanduser can raise a KeyError when $HOME is not set and the\\nPOSIX getpwuid() call fails, which can happen when running under a UID\\nwhich is not in /etc/passwd or when the "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"quote\": \"Fix super_len for partially read files\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"quote\": \"Post request hangs in certain cases when body is a StringIO\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"quote\": \"After a cursory look, it looks like the request isn't fully formed so the server doesn't attempt to send a response which leaves the clien",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The line `return max(0, total_length - current_position)` (the tail of super_len) exists so that the length reported for a partially read file counts only the bytes still left to send. The c",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The `return max(0, total_length - current_position)` line exists because of the commit \"Fix super_len for partially read files\", which closes issue #2872. That change makes the length calculation account for bytes already read from a file, so the reported length is the remaining portion, and the floor at 0 keeps it from going negative.\n\nNo recorded reason: The `get_netrc_auth` signature, its type annotations, and its docstring (lines 229-234). These come from the file-wide \"Add inline types to Requests (#7272)\" change, which records only a general typing goal and no reason specific to these lines.",
+      "citations": [
+        {
+          "sha": "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+          "quote": "Fix super_len for partially read files",
+          "tier": "developer"
+        },
+        {
+          "sha": "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+          "quote": "Closes #2872",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8",
+        "0b41cec7a42682da52a24c87ff6b2c341f101005",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 26228,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 3, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"13a6e02ccd0b932b9cf8b8eb88cdb47ee118bbd1\", \"lines_owned\": 1, \"subject\": \"Increasing super_len compatibilty to include BytesIO and cStringIO objects.\"}, {\"sha\": \"5397ef7"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\"}",
+          "result": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"developer\": \"Fix super_len for partially read files\\nCloses #2872\\nSee #2872\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0b41cec7a42682da52a24c87ff6b2c341f101005\"}",
+          "result": "{\"sha\": \"0b41cec7a42682da52a24c87ff6b2c341f101005\", \"developer\": \"get_netrc_auth: handle os.path.expanduser failure\\nos.path.expanduser can raise a KeyError when $HOME is not set and the\\nPOSIX getpwuid() call fails, which can happen when running under a UID\\nwhich is not in /etc/passwd or when the "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"super_len partially read files 2872\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fix super_len for partially read files Closes #2872\"}, {\"repo\": \"psf/requests\", \"sha\": \"2d2447e210cf0b9e8c7484bfc6f158de9b24c171\", \"source\": \"commit\", \"tier\": \"developer\", \""
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"quote\": \"Fix super_len for partially read files\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"5397ef71b37ebe1fdf8af95a9a3b561baffe9dd8\", \"quote\": \"Closes #2872\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The subtraction in `return max(0, total_length - current_position)` comes from the commit \\\"Fix super_len for partially read files\\\", which closes issue #2872. That change makes the length c",
+          "result": "\"error: your answer text hedges ('does not explain'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The `return max(0, total_length - current_position)` line exists because of the commit \\\"Fix super_len for partially read files\\\", which closes issue #2872. That change makes the length calc",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

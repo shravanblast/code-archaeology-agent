@@ -1,0 +1,183 @@
+{
+  "window": {
+    "id": "urllib3-pyopenssl-392",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/pyopenssl.py",
+    "start": 392,
+    "end": 399,
+    "owners": [
+      "26013d00201d772d6572c8830ed314f2834feb3a",
+      "901dafbae77a00ae4dd64f3c4813cd83fe7e0e32",
+      "7d14f00568b3c717b824e768f3b8f2272a2517e7"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The try/except that calls self.connection.close() and swallows OpenSSL.SSL.Error sits in a helper, _real_close(), that a 2023-era change split out of close(). That change fixed a bug where calling close() decremented _io_refs even while a makefile() reference was still open, so the socket closed early or never closed. The developer's stated fix: close() now only sets _closed and calls the real close when _io_refs is at or below zero, so the underlying connection close is isolated in _real_close(). The try/except body itself was carried over unchanged from the original close() and the history records no separate reason for swallowing OpenSSL.SSL.Error. The @typing.overload stubs for getpeercert (lines 396-399 region) were added by a separate mypy-checks commit whose message gives no reason for the overloads.\n\nNo recorded reason: The try/except that swallows OpenSSL.SSL.Error (its own rationale is not recorded; it was moved unchanged), and the getpeercert @typing.overload stubs (commit 901dafba gives no reason for them).",
+      "citations": [
+        {
+          "sha": "26013d00201d772d6572c8830ed314f2834feb3a",
+          "quote": "Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()",
+          "tier": "developer"
+        },
+        {
+          "sha": "26013d00201d772d6572c8830ed314f2834feb3a",
+          "quote": "pyopenssl.WrappedSocket and secureransport.WrappedSocket close implementation broken",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "26013d00201d772d6572c8830ed314f2834feb3a",
+        "7d14f00568b3c717b824e768f3b8f2272a2517e7",
+        "901dafbae77a00ae4dd64f3c4813cd83fe7e0e32"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 21672,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit 26013d00 passages state a bug (close() mishandling _io_refs, \"close implementation broken\") and the fix, and the diff shows the quoted try/except is the body of the new _real_close() that the fix introduced, though the passages do not explain why OpenSSL.SSL.Error is swallowed and the getpeercert overloads come from a commit not quoted here."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"lines_owned\": 4, \"subject\": \"Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()\"}, {\"sha\": \"901dafbae77a00ae4dd64f3c4813cd83fe7e0e32\", \"lines_owned\": 3, \"subject\": \"Add pyOpenSSL and PySocks to mypy checks (#37"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\"}",
+          "result": "{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"developer\": \"Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()\\nfixes https://github.com/urllib3/urllib3/issues/2970\\r\\n\\r\\nthis is just the changes extracted from #2842 that need a backport to v1\", \"linked_iss"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7d14f00568b3c717b824e768f3b8f2272a2517e7\"}",
+          "result": "{\"sha\": \"7d14f00568b3c717b824e768f3b8f2272a2517e7\", \"developer\": \"contrib: pyopenssl: correctly close connections\\nfixes https://github.com/shazow/urllib3/issues/195\\nfixes https://github.com/shazow/urllib3/issues/195\", \"linked_issues\": [{\"number\": 195, \"tier\": \"developer\", \"link\": \"linked with a cl"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"901dafbae77a00ae4dd64f3c4813cd83fe7e0e32\"}",
+          "result": "{\"sha\": \"901dafbae77a00ae4dd64f3c4813cd83fe7e0e32\", \"developer\": \"Add pyOpenSSL and PySocks to mypy checks (#3718)\\nThis no longer actually upgrades mypy: the version in uv.lock stays the same.\", \"change_to_these_lines\": \"         except OpenSSL.SSL.Error:\\n             return\\n \\n+    @typing.overl"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"quote\": \"Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"quote\": \"pyopenssl.WrappedSocket and secureransport.WrappedSocket close implementation broken\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The try/except that calls self.connection.close() and swallows OpenSSL.SSL.Error sits in a helper, _real_close(), that a 2023-era change split out of close(). That change fixed a bug where c",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 7,
+      "kind": "abstain",
+      "text": "The lines owned by commits 26013d00 (io_refs fix), 7d14f005 (\"contrib: pyopenssl: correctly close connections\", fixes issue 195) and 901dafba (mypy checks, which added the type-ignore and overloads) contain no developer-written reason for the try/except around self.connection.close() that swallows OpenSSL.SSL.Error. The io_refs commit's developer text only says the close() bug was fixed and that close shouldn't decrement _io_refs; the statement that the error-handling pattern is \"needed for close on error behavior\" appears only in reviewer comments, so it cannot be used as the reason. The @typing.overload lines are explained only by a reviewer's suggestion, not by a developer's stated reason.",
+      "citations": [],
+      "read_shas": [
+        "26013d00201d772d6572c8830ed314f2834feb3a",
+        "7d14f00568b3c717b824e768f3b8f2272a2517e7",
+        "901dafbae77a00ae4dd64f3c4813cd83fe7e0e32"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18586,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"lines_owned\": 4, \"subject\": \"Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()\"}, {\"sha\": \"901dafbae77a00ae4dd64f3c4813cd83fe7e0e32\", \"lines_owned\": 3, \"subject\": \"Add pyOpenSSL and PySocks to mypy checks (#37"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\"}",
+          "result": "{\"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"developer\": \"Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()\\nfixes https://github.com/urllib3/urllib3/issues/2970\\r\\n\\r\\nthis is just the changes extracted from #2842 that need a backport to v1\", \"reviewers\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7d14f00568b3c717b824e768f3b8f2272a2517e7\"}",
+          "result": "{\"sha\": \"7d14f00568b3c717b824e768f3b8f2272a2517e7\", \"developer\": \"contrib: pyopenssl: correctly close connections\\nfixes https://github.com/shazow/urllib3/issues/195\\nfixes https://github.com/shazow/urllib3/issues/195\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"901dafbae77a00ae4dd64f3c4813cd83fe7e0e32\"}",
+          "result": "{\"sha\": \"901dafbae77a00ae4dd64f3c4813cd83fe7e0e32\", \"developer\": \"Add pyOpenSSL and PySocks to mypy checks (#3718)\\nThis no longer actually upgrades mypy: the version in uv.lock stays the same.\", \"reviewers\": \"What do you think about `@typing.overload` for `binary_form: Literal[True]` and `binary_fo"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"pyopenssl WrappedSocket close OpenSSL.SSL.Error\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"26013d00201d772d6572c8830ed314f2834feb3a\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\", \""
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"issue 195 pyopenssl close connection\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"7d14f00568b3c717b824e768f3b8f2272a2517e7\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"contrib: pyopenssl: correctly close connections fixes https://github.com/shazow/urllib3/issues/195\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"60ba176f5d37b3d4790417d58a3985a3"
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines owned by commits 26013d00 (io_refs fix), 7d14f005 (\\\"contrib: pyopenssl: correctly close connections\\\", fixes issue 195) and 901dafba (mypy checks, which added the type-ignore an",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()",
+      "citations": [
+        {
+          "sha": "26013d00201d772d6572c8830ed314f2834feb3a",
+          "quote": "Fix io_refs bug with pyopenssl.WrappedSocket and securetransport.WrappedSocket.close()",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "26013d00201d772d6572c8830ed314f2834feb3a"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

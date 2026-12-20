@@ -1,0 +1,172 @@
+{
+  "window": {
+    "id": "urllib3-proxy-13",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/proxy.py",
+    "start": 13,
+    "end": 20,
+    "owners": [
+      "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "51f4c679e5e6f4e3121c21b768517e92a9deb87d"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The history records no reason for these specific lines. They are the signature of connection_requires_http_tunnel, and three commits own them. The type-annotation changes (`ProxyConfig | None`, `str | None`, `Url | None`) come from fe39ebfb, \"Use the typing namespace and from __future__ import annotations\". Its stated goal is consistent use of the typing namespace (issue #2789), which concerns the `typing.TYPE_CHECKING` import, not why these annotations take the `| None` form. The earlier typed signature from 51f4c679 is part of a general type-hinting effort. The parameters themselves were introduced in 691679, \"Integrate TLS-in-TLS support\", whose description covers proxy_ssl_context and use_forwarding_for_https but never mentions this function or why it takes proxy_config and destination_scheme. Linked issue #1662 describes CONNECT tunnelling to HTTPS proxies in general, which is only a loose link to this function's parameters. Reviewer comments on these commits don't give the reason either.",
+      "citations": [],
+      "read_shas": [
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "51f4c679e5e6f4e3121c21b768517e92a9deb87d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13614,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"lines_owned\": 5, \"subject\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 2, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"51f4c6"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\"}",
+          "result": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"developer\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\\nIntegration PR after https://github.com/urllib3/urllib3/pull/1806 is closed.\\r\\n\\r\\nThe PR finally integrates the ``SSLTransport`` class to support TLS-in-TLS tunnels through proxies."
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\"}",
+          "result": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\", \"developer\": \"Add type hints for proxy, ssl_, ssltransport and wait modules\\nContinuation of #2162 \\r\\n\\r\\nAdded type hints for modules that `connection.py` uses, i.e. `util/proxy.py`, `util/ssl_.py`, `util/ssltransport.py` and `util/wait.py`.\\r\\n\\"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history records no reason for these specific lines. They are the signature of connection_requires_http_tunnel, and three commits own them. The type-annotation changes (`ProxyConfig | N",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "These lines belong to the TLS-in-TLS integration (#1923). That change added HTTPS-proxy support with a flag for forwarding HTTPS requests through an HTTPS proxy, and it added a proxy SSL context option. The developer's stated reason for the forwarding mode was that it has been useful in corporate environments with trusted proxies, and it is disabled by default. The proxy_config and destination_scheme parameters on this function are part of that integration: they let the function account for whether the destination is HTTPS when deciding how to reach it through the proxy. The developer's text does not name these two parameters directly, so the link to them is inferred from the feature they serve.\n\nNo recorded reason: The developer's description does not explicitly explain the destination_scheme or proxy_config parameters themselves. A reviewer comment discusses destination_scheme as a workaround to avoid changing a private method's signature, but reviewer comments are not used as the reason.",
+      "citations": [
+        {
+          "sha": "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+          "quote": "The previous supported mode, forwarding the absolute URI method, is kept under a flag for HTTPS destinations through HTTPS proxies.",
+          "tier": "developer"
+        },
+        {
+          "sha": "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+          "quote": "I added two new parameters for ProxyManagers ``proxy_ssl_context`` which can be used to pass an ``SSLContext`` to be used with the proxy and ``use_forwarding_for_https`` which enables the forwarding absolute URI mode.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "51f4c679e5e6f4e3121c21b768517e92a9deb87d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 21730,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"lines_owned\": 5, \"subject\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 2, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"51f4c6"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\"}",
+          "result": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"developer\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\\nIntegration PR after https://github.com/urllib3/urllib3/pull/1806 is closed.\\r\\n\\r\\nThe PR finally integrates the ``SSLTransport`` class to support TLS-in-TLS tunnels through proxies."
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\"}",
+          "result": "{\"sha\": \"51f4c679e5e6f4e3121c21b768517e92a9deb87d\", \"developer\": \"Add type hints for proxy, ssl_, ssltransport and wait modules\\nContinuation of #2162 \\r\\n\\r\\nAdded type hints for modules that `connection.py` uses, i.e. `util/proxy.py`, `util/ssl_.py`, `util/ssltransport.py` and `util/wait.py`.\\r\\n\\"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"destination_scheme proxy_config\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"07408cec79d1856d81bb42c74a904a24fdb9e465\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixed ``HTTPSConnection`` overriding the ``proxy_config``'s cert policy with the target request's SSL context.\\r\\n\\r\\nIncluding a ``proxy_config`` will now properly inhe"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"quote\": \"The previous supported mode, forwarding the absolute URI method, is kept under a flag for HTTPS destinations through HTTPS proxies.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"quote\": \"I added two new parameters for ProxyManagers ``proxy_ssl_context`` which can be used to pass an ``SSLContext`` to be used with the proxy a",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"These lines belong to the TLS-in-TLS integration (#1923). That change added HTTPS-proxy support with a flag for forwarding HTTPS requests through an HTTPS proxy, and it added a proxy SSL con",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+      "citations": [
+        {
+          "sha": "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+          "quote": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

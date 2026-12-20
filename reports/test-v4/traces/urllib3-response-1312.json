@@ -1,0 +1,181 @@
+{
+  "window": {
+    "id": "urllib3-response-1312",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/response.py",
+    "start": 1312,
+    "end": 1319,
+    "owners": [
+      "6da1f82193a6665544381002914aa82563386191",
+      "c19571de34c47de3a766541b041637ba5f716ed7",
+      "f21c2a2b73e4256ba2787f8470dbee6872987d2d",
+      "d5ef3cfbbc988afd412853195572c3bc59451f51"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The loop condition gained `or self._has_decoded_content`, and the body now breaks on an empty read instead of skipping it, so that `stream()` keeps reading after the underlying response has closed until the decoder has been flushed. The developer's commit (#5316) says `stream()` used to stop once the underlying response was closed, which `http.client.HTTPResponse` does as soon as `Content-Length` bytes are read. That meant the read that flushes the decoder never ran, and data was lost (for example, a raw deflate body read with `stream(64)` came back 48 bytes short). The fix keeps reading while the decoder has decoded content and stops at the first empty read. The early-return change in `read(amt)` is the companion fix for the same data loss.\n\nNo recorded reason: The exact choice of `_has_decoded_content` as the flag is not explained beyond the behaviour described above.",
+      "citations": [
+        {
+          "sha": "6da1f82193a6665544381002914aa82563386191",
+          "quote": "`stream()` stopped once the underlying response was closed, which `http.client.HTTPResponse` does as soon as `Content-Length` bytes are read, so the read that flushes never ran; it now keeps reading while the decoder has decoded content and stops at the first empty read.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6da1f82193a6665544381002914aa82563386191",
+          "quote": "The early return is now skipped when `decode_content` is true and the decoder has already decoded something, with or without `amt`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "6da1f82193a6665544381002914aa82563386191",
+        "c19571de34c47de3a766541b041637ba5f716ed7"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19184,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit text explains that stream() stopped after the underlying response closed, so the decoder-flushing read never ran, and says the loop now keeps reading while the decoder has decoded content and stops at the first empty read, which matches the added `_has_decoded_content` condition and the `if not data: break` change shown in the diff."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"lines_owned\": 4, \"subject\": \"Flush the decoder at EOF in HTTPResponse.read(amt) (#5316)\"}, {\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\", \"lines_owned\": 2, \"subject\": \"Merge commit from fork\"}, {\"sha\": \"f21c2a2b73e4256ba2787f8470dbee6872987d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\"}",
+          "result": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"developer\": \"Flush the decoder at EOF in HTTPResponse.read(amt) (#5316)\\n`HTTPResponse.read(amt)` returns early at EOF when the raw read is empty, nothing is buffered and `has_unconsumed_tail` is false. That return skips the final `_flush_decoder("
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\"}",
+          "result": "{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\", \"developer\": \"Merge commit from fork\\n* Prevent decompression bomb for zstd in Python 3.14\\n\\n* Add experimental `decompress_iter` for Brotli\\n\\n* Update changes for Brotli\\n\\n* Add `GzipDecoder.decompress_iter`\\n\\n* Test https://github.com/python-"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"quote\": \"`stream()` stopped once the underlying response was closed, which `http.client.HTTPResponse` does as soon as `Content-Length` bytes are re",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"quote\": \"The early return is now skipped when `decode_content` is true and the decoder has already decoded something, with or without `amt`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The loop condition gained `or self._has_decoded_content`, and the body now breaks on an empty read instead of skipping it, so that `stream()` keeps reading after the underlying response has ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The extra `or` clauses in the `stream()` loop condition were added so that the loop keeps going after the underlying response has closed, which would otherwise cut off the decoder flush. Before this change, `stream()` stopped once `http.client.HTTPResponse` closed itself after reading `Content-Length` bytes. That happens before the final decoder flush, so data still held in a raw deflate decoder was lost (for example, 5952 bytes returned instead of 6000). Commit 6da1f82 made the loop also continue while the decoder has decoded content, so the flush in `read()` runs.\n\nNo recorded reason: The loop body (`data = self.read(...)`, `if not data: break`, `yield data`) has no developer-stated reason of its own in the recorded history. The stop-at-first-empty-read detail comes only from reviewer comments.",
+      "citations": [
+        {
+          "sha": "6da1f82193a6665544381002914aa82563386191",
+          "quote": "`stream()` stopped once the underlying response was closed, which `http.client.HTTPResponse` does as soon as `Content-Length` bytes are rea",
+          "tier": "developer"
+        },
+        {
+          "sha": "6da1f82193a6665544381002914aa82563386191",
+          "quote": "The early return is now skipped when `decode_content` is true and the decoder has already decoded something, with or without `amt`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "6da1f82193a6665544381002914aa82563386191",
+        "c19571de34c47de3a766541b041637ba5f716ed7"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12964,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"lines_owned\": 4, \"subject\": \"Flush the decoder at EOF in HTTPResponse.read(amt) (#5316)\"}, {\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\", \"lines_owned\": 2, \"subject\": \"Merge commit from fork\"}, {\"sha\": \"f21c2a2b73e4256ba2787f8470dbee6872987d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\"}",
+          "result": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"developer\": \"Flush the decoder at EOF in HTTPResponse.read(amt) (#5316)\\n`HTTPResponse.read(amt)` returns early at EOF when the raw read is empty, nothing is buffered and `has_unconsumed_tail` is false. That return skips the final `_flush_decoder("
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\"}",
+          "result": "{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\", \"developer\": \"Merge commit from fork\\n* Prevent decompression bomb for zstd in Python 3.14\\n\\n* Add experimental `decompress_iter` for Brotli\\n\\n* Update changes for Brotli\\n\\n* Add `GzipDecoder.decompress_iter`\\n\\n* Test https://github.com/python-"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"quote\": \"`stream()` stopped once the underlying response was closed, which `http.client.HTTPResponse` does as soon as `Content-Length` bytes are re",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6da1f82193a6665544381002914aa82563386191\", \"quote\": \"The early return is now skipped when `decode_content` is true and the decoder has already decoded something, with or without `amt`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The extra `or` clauses in the `stream()` loop condition were added so that the loop keeps going after the underlying response has closed, which would otherwise cut off the decoder flush. Bef",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Flush the decoder at EOF in HTTPResponse.read(amt) (#5316)",
+      "citations": [
+        {
+          "sha": "6da1f82193a6665544381002914aa82563386191",
+          "quote": "Flush the decoder at EOF in HTTPResponse.read(amt) (#5316)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "6da1f82193a6665544381002914aa82563386191"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

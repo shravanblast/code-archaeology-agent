@@ -1,0 +1,185 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-129",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 129,
+    "end": 136,
+    "owners": [
+      "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+      "7c14966fc134146223650a8393e17e91a358ba6d"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The lines at 129-136 lowercase only the address part of a scoped IPv6 host and leave the zone identifier's case alone. Commit ed0ed075 (fixing IPv6 zone ID regressions from PR #5095) states the reason: it \"Preserved the case of IPv6 zone identifiers so distinct interface names use distinct connection pools and are compared as different hosts.\" It also fixed a regression where unbracketed scoped IPv6 addresses passed to HTTPConnectionPool or HTTPSConnectionPool \"were rejected or incorrectly normalized.\" The partition on \"%\" splits off the zone. When the address contains a colon (IPv6), only the address is lowercased. Otherwise the whole host is lowercased as before.\n\nNo recorded reason: The for-loop over (\"headers\", \"_proxy_headers\", \"_socks_options\") that follows the host lines, from commit 7c14966f (the pool_kwargs change). That commit's recorded text does not say why those three keys are converted to frozensets.",
+      "citations": [
+        {
+          "sha": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+          "quote": "Preserved the case of IPv6 zone identifiers so distinct interface names use distinct connection pools and are compared as different hosts.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+          "quote": "Fixed a regression where unbracketed scoped IPv6 addresses passed to `HTTPConnectionPool` or `HTTPSConnectionPool` were rejected or incorrectly normalized.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 28067,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The ed0ed075 passages state the reason for the host change: preserving zone-identifier case so distinct interfaces get distinct pools, and fixing a regression with unbracketed scoped IPv6 hosts, and the diff shows these exact host lines implementing that change."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"lines_owned\": 5, \"subject\": \"Fix several issues with IPv6 and IPv6 zone IDs (#5260)\"}, {\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"lines_owned\": 3, \"subject\": \"The ``connection_from_*`` methods now accept pool_kwargs\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\"}",
+          "result": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"developer\": \"Fix several issues with IPv6 and IPv6 zone IDs (#5260)\\n* Fixed a regression where unbracketed scoped IPv6 addresses passed to `HTTPConnectionPool` or `HTTPSConnectionPool` were rejected or incorrectly normalized. Preserved the case o"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\"}",
+          "result": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"developer\": \"The ``connection_from_*`` methods now accept pool_kwargs\\nThis introduces two changes. The first is that connection pools are\\nkeyed off the entire request context rather than a sub-set of the\\nrequest context. The second is that it i"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"quote\": \"Preserved the case of IPv6 zone identifiers so distinct interface names use distinct connection pools and are compared as different hosts.",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"quote\": \"Fixed a regression where unbracketed scoped IPv6 addresses passed to `HTTPConnectionPool` or `HTTPSConnectionPool` were rejected or incorr",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines at 129-136 that lowercase the host only lowercase the address part of a scoped IPv6 host, leaving the zone identifier's case alone. The commit ed0ed075 (fixing IPv6 zone ID regress",
+          "result": "\"error: your answer text hedges ('no recorded reason'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines at 129-136 lowercase only the address part of a scoped IPv6 host and leave the zone identifier's case alone. Commit ed0ed075 (fixing IPv6 zone ID regressions from PR #5095) states ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The host normalization (lines 129-133) keeps the case of IPv6 zone identifiers. The commit that wrote it (ed0ed07, \"Fix several issues with IPv6 and IPv6 zone IDs\") says it fixed a regression where unbracketed scoped IPv6 addresses passed to HTTPConnectionPool or HTTPSConnectionPool were rejected or incorrectly normalized, and that it preserved the case of zone identifiers so that distinct interface names use distinct connection pools and are compared as different hosts. The partition on \"%\" splits off the zone so only the address part is lowercased, while the zone is kept as written. The same commit also fixed repeated normalization of zone IDs in ProxyManager and during retries, which the developer tied to the same regressions.\n\nNo recorded reason: The loop at line 136 that converts \"headers\", \"_proxy_headers\" and \"_socks_options\" into frozensets is owned by commit 7c14966 (pool_kwargs change). Its recorded discussion mentions choosing frozensets over namedtuples for the pool key, but the commit's developer text does not state a reason for this specific loop, so I did not explain it. The plain lowercasing in the else branch for hosts without a zone is also not separately explained by the developer text.",
+      "citations": [
+        {
+          "sha": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+          "quote": "Preserved the case of IPv6 zone identifiers so distinct interface names use distinct connection pools and are compared as different hosts.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+          "quote": "Fixed a regression where unbracketed scoped IPv6 addresses passed to `HTTPConnectionPool` or `HTTPSConnectionPool` were rejected or incorrectly normalized.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14030,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"lines_owned\": 5, \"subject\": \"Fix several issues with IPv6 and IPv6 zone IDs (#5260)\"}, {\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"lines_owned\": 3, \"subject\": \"The ``connection_from_*`` methods now accept pool_kwargs\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\"}",
+          "result": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"developer\": \"Fix several issues with IPv6 and IPv6 zone IDs (#5260)\\n* Fixed a regression where unbracketed scoped IPv6 addresses passed to `HTTPConnectionPool` or `HTTPSConnectionPool` were rejected or incorrectly normalized. Preserved the case o"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\"}",
+          "result": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"developer\": \"The ``connection_from_*`` methods now accept pool_kwargs\\nThis introduces two changes. The first is that connection pools are\\nkeyed off the entire request context rather than a sub-set of the\\nrequest context. The second is that it i"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"quote\": \"Preserved the case of IPv6 zone identifiers so distinct interface names use distinct connection pools and are compared as different hosts.",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5\", \"quote\": \"Fixed a regression where unbracketed scoped IPv6 addresses passed to `HTTPConnectionPool` or `HTTPSConnectionPool` were rejected or incorr",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The host normalization (lines 129-133) keeps the case of IPv6 zone identifiers. The commit that wrote it (ed0ed07, \\\"Fix several issues with IPv6 and IPv6 zone IDs\\\") says it fixed a regress",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix several issues with IPv6 and IPv6 zone IDs (#5260)",
+      "citations": [
+        {
+          "sha": "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5",
+          "quote": "Fix several issues with IPv6 and IPv6 zone IDs (#5260)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "ed0ed075c6b93f7c515ebd3abe9a7248507ef8c5"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

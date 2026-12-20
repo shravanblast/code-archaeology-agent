@@ -1,0 +1,207 @@
+{
+  "window": {
+    "id": "urllib3-connectionpool-191",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 191,
+    "end": 198,
+    "owners": [
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+      "c08c7c1dabb3d492546c438f8394bfe3afd583f6",
+      "f4089584ae04e6de6e96b4335e73bacfc0247033",
+      "85886d53c053f9b4e55b2f1a308224d89fd98343"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "Two parts of these lines have recorded reasons.\n\n1. `RequestMethods.__init__(self, headers)` exists so that default headers survive. Commit dfe0ea1 fixed a bug where `request_encode_body` emptied the headers given to the pool at init, and it made RequestMethods headers-aware with an initializer that every inheriting class calls to set those default headers.\n\n2. The `if not isinstance(timeout, Timeout): timeout = Timeout(request=timeout)` check lets the pool accept the old float/int timeout values as well as the new Timeout objects. Commit 85886d5 says the Timeout class was added so that callers can pass a Timeout object \"in addition to the usual float/int ways of specifying it.\"\n\nThe `ConnectionPool.__init__(self, host, port)` line is not explained by any developer text in the history I read, so it is listed under not_covered.\n\nNo recorded reason: The `ConnectionPool.__init__(self, host, port)` call on the first line of the block. The commit that introduced it (dfe0ea1) gives no specific reason for it.",
+      "citations": [
+        {
+          "sha": "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+          "quote": "RequestMethods is now headers-aware and has an initializer. All inheriting classes call it to set the default headers.",
+          "tier": "developer"
+        },
+        {
+          "sha": "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+          "quote": "request_encode_body will empty the potential headers defined when HTTPConnectionPool init",
+          "tier": "developer"
+        },
+        {
+          "sha": "85886d53c053f9b4e55b2f1a308224d89fd98343",
+          "quote": "This is just to get the tests passing, it doesn't change behavior",
+          "tier": "developer"
+        },
+        {
+          "sha": "85886d53c053f9b4e55b2f1a308224d89fd98343",
+          "quote": "in addition to the usual float/int ways of specifying it.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+        "85886d53c053f9b4e55b2f1a308224d89fd98343",
+        "c08c7c1dabb3d492546c438f8394bfe3afd583f6"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 3514,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The dfe0ea1 passages state the header-emptying problem and that RequestMethods now has an initializer, which the diff shows as the added RequestMethods.__init__(self, headers) line, and the 85886d53 passage says Timeout objects are accepted in addition to float/int, which supports the isinstance conversion; the draft leaves the ConnectionPool.__init__ line unexplained."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"lines_owned\": 2, \"subject\": \"Fixed default headers not getting fixed in some cases. (Fixed #99)\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\"}",
+          "result": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"developer\": \"Fixed default headers not getting fixed in some cases. (Fixed #99)\\nRequestMethods is now headers-aware and has an initializer. All\\ninheriting classes call it to set the default headers.\", \"linked_issues\": [{\"number\": 99, \"tier\": \"de"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\"}",
+          "result": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\", \"developer\": \"Add rudimentary Timeout class\\nThis is just to get the tests passing, it doesn't change behavior\\n\\nYou can now specify Timeout values with urlopen(timeout=util.Timeout(request=20))\\nin addition to the usual float/int ways of specifyi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\"}",
+          "result": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\", \"developer\": \"Huge refactoring, discovered some critical flaws.\\nFork of @kevinburke's #326 pull request.\\n\\nTrying to simplify the code, maybe cut out some less critical features.\", \"linked_issues\": [{\"number\": 326, \"tier\": \"reviewers\", \"link\": \"m"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"quote\": \"RequestMethods is now headers-aware and has an initializer. All inheriting classes call it to set the default headers.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"quote\": \"request_encode_body will empty the potential headers defined when HTTPConnectionPool init\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\", \"quote\": \"This is just to get the tests passing, it doesn't change behavior\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\", \"quote\": \"in addition to the usual float/int ways of specifying it.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"Two parts of these lines have recorded reasons.\\n\\n1. `RequestMethods.__init__(self, headers)` exists so that default headers survive. Commit dfe0ea1 fixed a bug where `request_encode_body` ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The explicit RequestMethods.__init__(self, headers) call exists because RequestMethods was made headers-aware and given an initializer, and every inheriting class calls it to set the default headers. This was part of the fix for default headers not being set in some cases (issue #99).\n\nNo recorded reason: The ConnectionPool.__init__(self, host, port) call, the _proxy_headers/_proxy_config/**conn_kw signature parameters, and the isinstance(timeout, Timeout) check have no reason I could confirm from the recorded history. The Timeout class commit (85886d5) describes allowing Timeout values in addition to float/int, which may relate to the isinstance check, but the blame does not clearly tie that line to it, so I did not rely on it.",
+      "citations": [
+        {
+          "sha": "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+          "quote": "RequestMethods is now headers-aware and has an initializer. All inheriting classes call it to set the default headers.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+        "85886d53c053f9b4e55b2f1a308224d89fd98343",
+        "c08c7c1dabb3d492546c438f8394bfe3afd583f6"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"lines_owned\": 2, \"subject\": \"Fixed default headers not getting fixed in some cases. (Fixed #99)\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\"}",
+          "result": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"developer\": \"Fixed default headers not getting fixed in some cases. (Fixed #99)\\nRequestMethods is now headers-aware and has an initializer. All\\ninheriting classes call it to set the default headers.\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\"}",
+          "result": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\", \"developer\": \"Add rudimentary Timeout class\\nThis is just to get the tests passing, it doesn't change behavior\\n\\nYou can now specify Timeout values with urlopen(timeout=util.Timeout(request=20))\\nin addition to the usual float/int ways of specifyi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\"}",
+          "result": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\", \"developer\": \"Huge refactoring, discovered some critical flaws.\\nFork of @kevinburke's #326 pull request.\\n\\nTrying to simplify the code, maybe cut out some less critical features.\\n\", \"reviewers\": \":+1: I like this much better.\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"quote\": \"RequestMethods is now headers-aware and has an initializer. All inheriting classes call it to set the default headers.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "answer",
+          "args": "{\"text\": \"The explicit RequestMethods.__init__(self, headers) call exists because RequestMethods was made headers-aware and given an initializer, and every inheriting class calls it to set the default",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Use the typing namespace and from __future__ import annotations",
+      "citations": [
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Use the typing namespace and from __future__ import annotations",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "window": {
+    "id": "click-testing-325",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 325,
+    "end": 332,
+    "owners": [
+      "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+      "fdceb39d344603fc73a4d9761766b5701f69236d",
+      "0103c9570650daa59560baf42ad0a27e57b3157f"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `stderr` property no longer raises an error when stderr was not captured separately; it always returns the `<stderr>` text. This was part of PR #2523, which fixed issue #2522 by keeping `<stderr>` and `<stdout>` stable under the `mix_stderr` setting. The PR's stated goal for `result.stderr` is that it \"always contain the pure output to `<stderr>`. Never raise an error.\" The earlier version raised `ValueError(\"stderr not separately captured\")` when stderr_bytes was None, and that check was removed. The versionchanged 8.2 docstring note records this behaviour change.\n\nNo recorded reason: The decode/replace of \"\\r\\n\" lines is unchanged from the original 2014-era implementation and has no separate recorded reason in the history I read.",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Fixes #2522",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "`CliRunner`: restrict `mix_stderr` influence to `<output>`; keep `<stderr>` and `<stdout>` stable",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+        "fdceb39d344603fc73a4d9761766b5701f69236d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 22719,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit text \"Let result.stderr always contain the pure output to <stderr>. Never raise an error.\" and \"Fixes #2522\" state a goal for this property, and the diff shows that exact raise being removed and the versionchanged note added here, so the motive concerns these lines; the draft's \"PR #2523\" number does not appear in any quoted passage, but the core claim is supported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"lines_owned\": 5, \"subject\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\"}, {\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\", \"lines_owned\": 2, \"subject\": \"CliRunner: add stdout / stderr, allow separating standard"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"developer\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nThis PR:\\r\\n- Fixes #2522\\r\\n- Let `result.stdout` always contain the pure output to `<stdout>`. Never mang"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\"}",
+          "result": "{\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\", \"developer\": \"CliRunner: add stdout / stderr, allow separating standard streams (#868)\\n* add separated stderr to test runner\\nattempt resolution of #371 (adding stdout / stderr)\\r\\n\\r\\nThis changes the internal API such that a singular out is neve"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"Fixes #2522\", \"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"`CliRunner`: restrict `mix_stderr` influence to `<output>`; keep `<stderr>` and `<stdout>` stable\", \"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The `stderr` property no longer raises an error when stderr was not captured separately; it always returns the `<stderr>` text. This was part of PR #2523, which fixed issue #2522 by keeping ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `stderr` property returns the pure `<stderr>` output and is designed never to raise. The developer's change (#2523) set this goal: `result.stderr` should always contain only the pure output to `<stderr>`, and it should never raise an error. Before that change, accessing stderr could fail when stderr was mixed into stdout, so the property was rewritten to always return a string. The docstring's \"versionchanged 8.2: No longer raise an exception\" note records the same change.\n\nNo recorded reason: The history does not give a separate reason for the exact decoding details (the \"replace\" error handler and the `.replace(...)` call that follows it). The rationale above covers the overall behavior: returning a string instead of raising.",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Remove the `mix_stderr` parameter from `CliRunner`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+        "fdceb39d344603fc73a4d9761766b5701f69236d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"lines_owned\": 5, \"subject\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\"}, {\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\", \"lines_owned\": 2, \"subject\": \"CliRunner: add stdout / stderr, allow separating standard"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"developer\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nThis PR:\\r\\n- Fixes #2522\\r\\n- Let `result.stdout` always contain the pure output to `<stdout>`. Never mang"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\"}",
+          "result": "{\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\", \"developer\": \"CliRunner: add stdout / stderr, allow separating standard streams (#868)\\n* add separated stderr to test runner\\nattempt resolution of #371 (adding stdout / stderr)\\r\\n\\r\\nThis changes the internal API such that a singular out is neve"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Remove the `mix_stderr` parameter from `CliRunner`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `stderr` property returns the pure `<stderr>` output and is designed never to raise. The developer's change (#2523) set this goal: `result.stderr` should always contain only the pure out",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

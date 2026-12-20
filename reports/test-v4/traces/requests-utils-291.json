@@ -1,0 +1,174 @@
+{
+  "window": {
+    "id": "requests-utils-291",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 291,
+    "end": 298,
+    "owners": [
+      "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+      "22120d423e5bd5981f8e4c715d3a26071ff8d278"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "These lines are the start of extract_zipped_paths(), added to fix issue #4369. The developer's stated problem was that requests loads the CA certificate bundle (cacert.pem from certifi) and fails when certifi is packaged inside a zip archive, such as a zipapp. The fix checks whether the certificate bundle path is inside a zip archive and, if so, extracts it to a temp folder so the standard OpenSSL libraries can read it. The early return for paths that already exist follows from that purpose: only a nonexistent path that points into a zip member needs extraction, so a real path is returned unchanged.\n\nNo recorded reason: The specific early-return check (os.path.exists(path) returning path) has no separate rationale in the recorded history beyond the stated purpose of the function. The \"Fix typos\" commit only changed the docstring wording.",
+      "citations": [
+        {
+          "sha": "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+          "quote": "Resolves #4369 by checking whether the default CA certificate bundle is being imported from a zip archive. If it is, extract the certificate bundle to a temp folder so it can be handled by the standard OpenSSL libraries.",
+          "tier": "developer"
+        },
+        {
+          "sha": "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+          "quote": "Making https calls using a requests installation from a zip file raises an `IOError`",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+        "22120d423e5bd5981f8e4c715d3a26071ff8d278"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 16386,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit message states the problem (https calls from a zipped requests install raise IOError, resolved by extracting the CA bundle from a zip archive), and the early os.path.exists return is the first step of the function added to address that problem, so the passage supports the draft's motive."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"lines_owned\": 7, \"subject\": \"support extraction of certificate bundle from a zip archive\"}, {\"sha\": \"22120d423e5bd5981f8e4c715d3a26071ff8d278\", \"lines_owned\": 1, \"subject\": \"Fix typos\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\"}",
+          "result": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"developer\": \"support extraction of certificate bundle from a zip archive\\nResolves #4369 by checking whether the default CA certificate bundle is being imported from a zip archive. If it is, extract the certificate bundle to a temp folder so it ca"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"22120d423e5bd5981f8e4c715d3a26071ff8d278\"}",
+          "result": "{\"sha\": \"22120d423e5bd5981f8e4c715d3a26071ff8d278\", \"developer\": \"Fix typos\\nnonexistant -> nonexistent\\nneccessary -> necessary\\nFixed typos:\\r\\nnonexistant -> nonexistent\\r\\nneccessary -> necessary\", \"change_to_these_lines\": \" \\n \\n def extract_zipped_paths(path):\\n-    \\\"\\\"\\\"Replace nonexistant p"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"quote\": \"Resolves #4369 by checking whether the default CA certificate bundle is being imported from a zip archive. If it is, extract the certifica",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"quote\": \"Making https calls using a requests installation from a zip file raises an `IOError`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"These lines are the start of extract_zipped_paths(), added to fix issue #4369. The developer's stated problem was that requests loads the CA certificate bundle (cacert.pem from certifi) and ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The function this code belongs to exists to handle the case where the default CA certificate bundle is inside a zip archive. Per the developer, it checks whether the bundle is being imported from a zip archive and, if so, extracts it to a temp folder so the standard OpenSSL libraries can use it (resolving issue #4369). The early return at lines 291-298 is the first step of that check: when the path already exists on disk, it is returned unchanged and no extraction is attempted. The recorded reason covers the function's purpose; the commit does not separately explain the existence check itself.\n\nNo recorded reason: The specific existence check and early return (os.path.exists(path) returning path unchanged) are not separately explained beyond the function's overall purpose.",
+      "citations": [
+        {
+          "sha": "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+          "quote": "Resolves #4369 by checking whether the default CA certificate bundle is being imported from a zip archive. If it is, extract the certificate bundle to a temp folder so it can be handled by the standard OpenSSL libraries.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+        "22120d423e5bd5981f8e4c715d3a26071ff8d278"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10318,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"lines_owned\": 7, \"subject\": \"support extraction of certificate bundle from a zip archive\"}, {\"sha\": \"22120d423e5bd5981f8e4c715d3a26071ff8d278\", \"lines_owned\": 1, \"subject\": \"Fix typos\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\"}",
+          "result": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"developer\": \"support extraction of certificate bundle from a zip archive\\nResolves #4369 by checking whether the default CA certificate bundle is being imported from a zip archive. If it is, extract the certificate bundle to a temp folder so it ca"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"22120d423e5bd5981f8e4c715d3a26071ff8d278\"}",
+          "result": "{\"sha\": \"22120d423e5bd5981f8e4c715d3a26071ff8d278\", \"developer\": \"Fix typos\\nnonexistant -> nonexistent\\nneccessary -> necessary\\nFixed typos:\\r\\nnonexistant -> nonexistent\\r\\nneccessary -> necessary\", \"reviewers\": \"This one is deliberately `addopts`.\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"extract certificate bundle zip archive os.path.exists\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"support extraction of certificate bundle from a zip archive\"}, {\"repo\": \"psf/requests\", \"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"source\": \"pr_body\", \"tier\": \"deve"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"c86b09b3c67a437f8851d3be9232b0a1c8585e20\", \"quote\": \"Resolves #4369 by checking whether the default CA certificate bundle is being imported from a zip archive. If it is, extract the certifica",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The function this code belongs to exists to handle the case where the default CA certificate bundle is inside a zip archive. Per the developer, it checks whether the bundle is being imported",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "support extraction of certificate bundle from a zip archive",
+      "citations": [
+        {
+          "sha": "c86b09b3c67a437f8851d3be9232b0a1c8585e20",
+          "quote": "support extraction of certificate bundle from a zip archive",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c86b09b3c67a437f8851d3be9232b0a1c8585e20"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

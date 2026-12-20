@@ -1,0 +1,12 @@
+{
+  "questions": 100,
+  "agent_tokens": 780136,
+  "agent_version": "v4",
+  "agent_v3_tokens_uncached": 0,
+  "verify_rejections": 52,
+  "agent_answers": 55,
+  "page": "reports/dev-v4b/grade.html",
+  "skipped": {},
+  "model": "claude-haiku-5-5",
+  "seed": 2026
+}

@@ -1,0 +1,169 @@
+{
+  "window": {
+    "id": "requests-adapters-180",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 180,
+    "end": 187,
+    "owners": [
+      "c73f65335268da9b7ee9a793d8923ab8ce710457",
+      "a0e77064400ceb75569669d4ff5cdc9c19f98514",
+      "e706d18cf893198a26ca3f41dd5014dabd87ae89",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "36dcce1a06fe0a82d8522c7d4287fb3623722c6c",
+      "2a6f290bc09324406708a4d404a88a45d848ddf9"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "Lines 180-187 are the `__attrs__` list and the usage docstring example. The `__attrs__` list was added in commit e706d18, whose developer text is only \"Pickling of Session and HTTPAdapter + a test\" and \"This is for issue #1088\". That is a bare issue reference plus a description of the change. The issue text that explains the problem (session pickling broke after `__attrs__` was removed) is reviewer-tier, so it can only support a reason, not state one. The docstring usage example comes from commit c73f653, \"Add HTTPAdapter to API docs.\", which describes adding documentation and gives no reason for the example's wording. The `max_retries` commit 36dcce1 does not cover these lines either. The history therefore does not record a developer-stated reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "e706d18cf893198a26ca3f41dd5014dabd87ae89",
+        "c73f65335268da9b7ee9a793d8923ab8ce710457",
+        "36dcce1a06fe0a82d8522c7d4287fb3623722c6c"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10446,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"lines_owned\": 3, \"subject\": \"Add HTTPAdapter to API docs.\"}, {\"sha\": \"a0e77064400ceb75569669d4ff5cdc9c19f98514\", \"lines_owned\": 1, \"subject\": \"Fix warnings when building the docs\"}, {\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\", \"lines_owned"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\"}",
+          "result": "{\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\", \"developer\": \"Pickling of Session and HTTPAdapter + a test\\nThis is for issue #1088\\nThis is for issue #1088\", \"linked_issues\": [{\"number\": 1088, \"tier\": \"reviewers\", \"link\": \"mentioned\", \"text\": \"[issue #1088, mentioned]\\nSession pickling support "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\"}",
+          "result": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"developer\": \"Add HTTPAdapter to API docs.\\nA documentation Pull Request, from @Lukasa? How unexpected! :grin: \\n\\nThere comes a point where I should stop writing blog articles about Requests-y things and start actually adding some documentation to"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"36dcce1a06fe0a82d8522c7d4287fb3623722c6c\"}",
+          "result": "{\"sha\": \"36dcce1a06fe0a82d8522c7d4287fb3623722c6c\", \"developer\": \"Changed HTTPAdapter to allow max retries to be specified when initializing.\\nCurrently, to bump the number of `max_retries`, you need to reach into the `HTTPAdapter` instance & manipulate `HTTPAdapter.max_retries`. The other pool opti"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Lines 180-187 are the `__attrs__` list and the usage docstring example. The `__attrs__` list was added in commit e706d18, whose developer text is only \\\"Pickling of Session and HTTPAdapter",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The __attrs__ list on HTTPAdapter exists to support pickling. The commit that added it, \"Pickling of Session and HTTPAdapter + a test\", was written for issue #1088 and covers pickling both Session and HTTPAdapter. The list names the adapter's state attributes (such as max_retries and config) that are carried through pickling.\n\nNo recorded reason: The doctest example lines above the list (>>> s = requests.Session(), etc.) were added by the API-docs commit c73f65335268da9b7ee9a793d8923ab8ce710457, which records only that HTTPAdapter was added to the API docs, with no reason for the specific example. The max_retries constructor parameter came from 36dcce1a06fe0a82d8522c7d4287fb3623722c6c, whose stated reason (making max retries configurable at construction) is not the reason for the attrs list itself.",
+      "citations": [
+        {
+          "sha": "e706d18cf893198a26ca3f41dd5014dabd87ae89",
+          "quote": "Pickling of Session and HTTPAdapter + a test",
+          "tier": "developer"
+        },
+        {
+          "sha": "e706d18cf893198a26ca3f41dd5014dabd87ae89",
+          "quote": "This is for issue #1088",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "e706d18cf893198a26ca3f41dd5014dabd87ae89",
+        "36dcce1a06fe0a82d8522c7d4287fb3623722c6c",
+        "c73f65335268da9b7ee9a793d8923ab8ce710457"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14919,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"lines_owned\": 3, \"subject\": \"Add HTTPAdapter to API docs.\"}, {\"sha\": \"a0e77064400ceb75569669d4ff5cdc9c19f98514\", \"lines_owned\": 1, \"subject\": \"Fix warnings when building the docs\"}, {\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\", \"lines_owned"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\"}",
+          "result": "{\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\", \"developer\": \"Pickling of Session and HTTPAdapter + a test\\nThis is for issue #1088\\nThis is for issue #1088\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"36dcce1a06fe0a82d8522c7d4287fb3623722c6c\"}",
+          "result": "{\"sha\": \"36dcce1a06fe0a82d8522c7d4287fb3623722c6c\", \"developer\": \"Changed HTTPAdapter to allow max retries to be specified when initializing.\\nCurrently, to bump the number of `max_retries`, you need to reach into the `HTTPAdapter` instance & manipulate `HTTPAdapter.max_retries`. The other pool opti"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\"}",
+          "result": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"developer\": \"Add HTTPAdapter to API docs.\\nA documentation Pull Request, from @Lukasa? How unexpected! :grin: \\n\\nThere comes a point where I should stop writing blog articles about Requests-y things and start actually adding some documentation to"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\", \"quote\": \"Pickling of Session and HTTPAdapter + a test\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"e706d18cf893198a26ca3f41dd5014dabd87ae89\", \"quote\": \"This is for issue #1088\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The __attrs__ list on HTTPAdapter exists to support pickling. The commit that added it, \\\"Pickling of Session and HTTPAdapter + a test\\\", was written for issue #1088 and covers pickling both",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add HTTPAdapter to API docs.",
+      "citations": [
+        {
+          "sha": "c73f65335268da9b7ee9a793d8923ab8ce710457",
+          "quote": "Add HTTPAdapter to API docs.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c73f65335268da9b7ee9a793d8923ab8ce710457"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

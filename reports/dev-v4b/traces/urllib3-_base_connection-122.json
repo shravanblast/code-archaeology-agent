@@ -1,0 +1,190 @@
+{
+  "window": {
+    "id": "urllib3-_base_connection-122",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/_base_connection.py",
+    "start": 122,
+    "end": 129,
+    "owners": [
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+      "da892d67c083d354cf5c96fb543dd920f7ec82bb"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The assert_hostname line uses `typing.Literal[False]` because the commit that made this change, da892d6, was titled \"Use `typing.Literal` available in Python 3.8+ (#3365)\". The developer's recorded reason is that typing.Literal is available in Python 3.8+, so the change was made to reference it through the typing module.\n\nNo recorded reason: The union-style annotations (cert_reqs, assert_fingerprint, ssl_context) and the unchanged default_port and default_socket_options lines. Their only recorded commit, fe39ebf, is a namespace cleanup tracked in issue #2789, which covers replacing `from typing import X` with `typing.X` and does not give a reason for using `X | None` syntax.",
+      "citations": [
+        {
+          "sha": "da892d67c083d354cf5c96fb543dd920f7ec82bb",
+          "quote": "Use `typing.Literal` available in Python 3.8+",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "da892d67c083d354cf5c96fb543dd920f7ec82bb"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 2725,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted da892d67 text gives a requirement-style rationale (typing.Literal is available in Python 3.8+), the diff shows the assert_hostname line is the one changed to typing.Literal, and the draft attributes that motive only to that line."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"lines_owned\": 4, \"subject\": \"Create BaseHTTPConnection APIs\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"da892d67c083d354cf5c96fb5"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\"}",
+          "result": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"developer\": \"Create BaseHTTPConnection APIs\\nCloses https://github.com/urllib3/urllib3/issues/1985\\r\\n\\r\\nStarted by taking apart and documenting the HTTP connection (+pool) lifecycle and what would be necessary at every stage. Decided it might be"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"da892d67c083d354cf5c96fb543dd920f7ec82bb\"}",
+          "result": "{\"sha\": \"da892d67c083d354cf5c96fb543dd920f7ec82bb\", \"developer\": \"Use `typing.Literal` available in Python 3.8+ (#3365)\\nnoticed while working on #3364\", \"linked_issues\": [{\"number\": 3364, \"tier\": \"developer\", \"link\": \"opened by the change's author\", \"text\": \"[issue #3364, opened by the change's aut"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"da892d67c083d354cf5c96fb543dd920f7ec82bb\", \"quote\": \"Use `typing.Literal` available in Python 3.8+\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "answer",
+          "args": "{\"text\": \"The `typing.Literal[False]` qualifier on the assert_hostname annotation is there because the commit that changed it says typing.Literal is available in Python 3.8+, so it is written with the",
+          "result": "\"error: your answer text hedges ('does not explain'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The union-style annotations (cert_reqs, assert_fingerprint, ssl_context) and the unchanged default_port and default_socket_options lines. Their only recorded commit, fe39ebf, is a nam",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The assert_hostname annotation uses typing.Literal[False] because the change was made to use typing.Literal, which is available in Python 3.8+. That is the only recorded rationale: the commit that introduced it states this constraint, and gives no further reason for the Literal[False] form itself.\n\nNo recorded reason: The remaining lines (default_port, default_socket_options, cert_reqs, assert_fingerprint, ssl_context, and the \"Certificate verification methods\" comment, plus the typing.X namespace style) have no recorded reason. The BaseHTTPConnection commit describes the lifecycle documentation work, and the typing-namespace commit only describes a style change.",
+      "citations": [
+        {
+          "sha": "da892d67c083d354cf5c96fb543dd920f7ec82bb",
+          "quote": "Use `typing.Literal` available in Python 3.8+ (#3365)",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "da892d67c083d354cf5c96fb543dd920f7ec82bb"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"lines_owned\": 4, \"subject\": \"Create BaseHTTPConnection APIs\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"da892d67c083d354cf5c96fb5"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\"}",
+          "result": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"developer\": \"Create BaseHTTPConnection APIs\\nCloses https://github.com/urllib3/urllib3/issues/1985\\r\\n\\r\\nStarted by taking apart and documenting the HTTP connection (+pool) lifecycle and what would be necessary at every stage. Decided it might be"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"da892d67c083d354cf5c96fb543dd920f7ec82bb\"}",
+          "result": "{\"sha\": \"da892d67c083d354cf5c96fb543dd920f7ec82bb\", \"developer\": \"Use `typing.Literal` available in Python 3.8+ (#3365)\\nnoticed while working on #3364\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"typing.Literal assert_hostname\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"This is because `self.assert_hostname` could be `True`. In this case should `_match_hostname` be called with `server_hostname`? Or `assert_hostname` could be of type "
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"52d2eb1d19cc23b14043591b7d7904c6e5311fa5\"}",
+          "result": "\"error: 52d2eb1d19cc23b14043591b7d7904c6e5311fa5 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"da892d67c083d354cf5c96fb543dd920f7ec82bb\", \"quote\": \"Use `typing.Literal` available in Python 3.8+ (#3365)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The assert_hostname annotation uses typing.Literal[False] because the change was made to use typing.Literal, which is available in Python 3.8+. That is the only recorded rationale: the commi",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Create BaseHTTPConnection APIs",
+      "citations": [
+        {
+          "sha": "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+          "quote": "Create BaseHTTPConnection APIs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

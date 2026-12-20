@@ -1,0 +1,198 @@
+{
+  "window": {
+    "id": "urllib3-fields-239",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/fields.py",
+    "start": 239,
+    "end": 246,
+    "owners": [
+      "58f2295bc3ad6559606de9862535a8bfbb933cc6",
+      "46331f94275a4c3b4c71a358a495b1caeaececa0",
+      "8e7f3142b54c4ce07e116d53679d6d3b95fb91c0",
+      "21db32727079b2cd3dccebcb988420e396df3903",
+      "13e82da1d6e000dc48af0098e1d4486fc9b66ab3",
+      "7daa44a2419d84906bba70ef6fd859ff29f944dd",
+      "8e8272efda077c5a9f464259bf2a71bb8ec393ad"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `_render_part` method is a public, overridable hook for formatting each multipart header parameter. The commit that wrote its current docstring (\"Align multipart parameter encoding with current WHATWG HTML standard\", 8e8272ef) records two reasons. It deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`. It also made `_render_part` part of the publicly documented API, because it was already meant to be overridden but its private name kept it out of the docs. The docstring text (\"Override this method to change how each multipart header parameter is formatted\") reflects that change.\n\nNo recorded reason: The history does not record why the parameter-formatting logic itself was rewritten as it is; the reason covers only the method's role as an override point and its public status.",
+      "citations": [
+        {
+          "sha": "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+          "quote": "Deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+          "quote": "Made `_render_part` part of the publicly documented API. It was already documented as being something that could be overridden, but had a private name so was not shown in the docs.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "46331f94275a4c3b4c71a358a495b1caeaececa0",
+        "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+        "7daa44a2419d84906bba70ef6fd859ff29f944dd"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 2947,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The second quoted passage states a real motive (the private name kept the already-overridable method out of the docs), and the diff shows the docstring lines being rewritten in that same commit, so the draft's claim that this motive explains the docstring wording is supported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"58f2295bc3ad6559606de9862535a8bfbb933cc6\", \"lines_owned\": 2, \"subject\": \"Unify indentation to 4 spaces.\"}, {\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"lines_owned\": 1, \"subject\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\"}, {\"sha\": \"8e7f3142b54c4ce07e1"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"developer\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\\nThis is a re-open of #856 and basically just a merge of the work that Spryttan did with the current HEAD so that it can be tested and hopefully merged after review"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\"}",
+          "result": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"developer\": \"Align multipart parameter encoding with current WHATWG HTML standard\\nFormatting header parameters for `multipart/form-data` matches the current WHATWG HTML Standard. Closes #1062, which has a lot of background discussion.\\r\\n\\r\\n* Va"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7daa44a2419d84906bba70ef6fd859ff29f944dd\"}",
+          "result": "{\"sha\": \"7daa44a2419d84906bba70ef6fd859ff29f944dd\", \"developer\": \"Handle non-ascii headers in multipart/form-data\\nSecond stab at shazow/urllib3#119, now integrated with the RequestField\\ninfrastructure.\\nSecond stab at shazow/urllib3#119, after I left #121 lying around for far too long. Now this is"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"quote\": \"Deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"quote\": \"Made `_render_part` part of the publicly documented API. It was already documented as being something that could be overridden, but had a ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `_render_part` method is a public, overridable hook for formatting each multipart header parameter. The commit that wrote its current docstring (\\\"Align multipart parameter encoding with",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `_render_part` method is a deliberate override hook. The commit that introduced this form (8e8272e, \"Align multipart parameter encoding with current WHATWG HTML standard\") deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`, and made `_render_part` part of the publicly documented API. It had already been meant to be overridden but had a private name, so it was not shown in the docs. The earlier review of the non-ASCII header work (7daa44a) also asked that the formatting logic be moved into a standalone helper while keeping `_render_part(...)` as an overrideable hook.\n\nNo recorded reason: The `request_param.make_multipart(content_type=...)` and `return request_param` lines just above the method have no recorded reason in the commits I checked.",
+      "citations": [
+        {
+          "sha": "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+          "quote": "Deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+          "quote": "Made `_render_part` part of the publicly documented API. It was already documented as being something that could be overridden, but had a private name so was not shown in the docs.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "46331f94275a4c3b4c71a358a495b1caeaececa0",
+        "7daa44a2419d84906bba70ef6fd859ff29f944dd",
+        "8e8272efda077c5a9f464259bf2a71bb8ec393ad"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"58f2295bc3ad6559606de9862535a8bfbb933cc6\", \"lines_owned\": 2, \"subject\": \"Unify indentation to 4 spaces.\"}, {\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"lines_owned\": 1, \"subject\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\"}, {\"sha\": \"8e7f3142b54c4ce07e1"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"developer\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\\nThis is a re-open of #856 and basically just a merge of the work that Spryttan did with the current HEAD so that it can be tested and hopefully merged after review"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7daa44a2419d84906bba70ef6fd859ff29f944dd\"}",
+          "result": "{\"sha\": \"7daa44a2419d84906bba70ef6fd859ff29f944dd\", \"developer\": \"Handle non-ascii headers in multipart/form-data\\nSecond stab at shazow/urllib3#119, now integrated with the RequestField\\ninfrastructure.\\nSecond stab at shazow/urllib3#119, after I left #121 lying around for far too long. Now this is"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\"}",
+          "result": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"developer\": \"Align multipart parameter encoding with current WHATWG HTML standard\\nFormatting header parameters for `multipart/form-data` matches the current WHATWG HTML Standard. Closes #1062, which has a lot of background discussion.\\r\\n\\r\\n* Va"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"quote\": \"Deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"quote\": \"Made `_render_part` part of the publicly documented API. It was already documented as being something that could be overridden, but had a ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `_render_part` method is a deliberate override hook. The commit that introduced this form (8e8272e, \\\"Align multipart parameter encoding with current WHATWG HTML standard\\\") deprecated t",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Unify indentation to 4 spaces.",
+      "citations": [
+        {
+          "sha": "58f2295bc3ad6559606de9862535a8bfbb933cc6",
+          "quote": "Unify indentation to 4 spaces.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "58f2295bc3ad6559606de9862535a8bfbb933cc6"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

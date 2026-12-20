@@ -1,0 +1,199 @@
+{
+  "window": {
+    "id": "urllib3-fields-176",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/fields.py",
+    "start": 176,
+    "end": 183,
+    "owners": [
+      "21db32727079b2cd3dccebcb988420e396df3903",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "46331f94275a4c3b4c71a358a495b1caeaececa0"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `headers` parameter and the `if headers:` block that copies it into `self.headers` exist so callers can give each multipart field its own headers. The change that introduced `RequestField` was made to address issue #215, which asked for per-part headers because a `Content-Location` header could not be set per part. The copy is a plain `dict(headers)` so the field owns its own mutable header dict. The `header_formatter` parameter and the type annotations on the signature and `self.headers` have no reason recorded in the history that explains them.\n\nNo recorded reason: header_formatter parameter (line 177); the type-annotation changes on the signature and `self.headers: dict[str, str | None]`, which come from a file-wide move to the typing namespace (#2789) and do not explain these specific lines.",
+      "citations": [
+        {
+          "sha": "21db32727079b2cd3dccebcb988420e396df3903",
+          "quote": "I think it would be helpful to allow users to specify per-part headers in `encode_multipart_formdata`",
+          "tier": "developer"
+        },
+        {
+          "sha": "21db32727079b2cd3dccebcb988420e396df3903",
+          "quote": "A `RequestField` is a data container the encapsulates what data is needed to",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "21db32727079b2cd3dccebcb988420e396df3903",
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18350,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit 21db3272 text states the goal of letting users specify per-part headers, and the diff shows the headers parameter and the `if headers:` copy into `self.headers` are how that goal is implemented, though the draft's references to issue #215 and #2789 are not backed by any quoted passage."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"lines_owned\": 4, \"subject\": \"Added concept of a `RequestField`.\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"46331f94275a4c3b4c71a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\"}",
+          "result": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"developer\": \"Added concept of a `RequestField`.\\nA `RequestField` is a data container the encapsulates what data is needed to\\nbuild post bodies of various forms. The `encode_multipart_formdata` function\\nwas adjusted to always expect objects of t"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"quote\": \"I think it would be helpful to allow users to specify per-part headers in `encode_multipart_formdata`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"quote\": \"A `RequestField` is a data container the encapsulates what data is needed to\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `headers` parameter and the `if headers:` block that copies it into `self.headers` exist so callers can give each multipart field its own headers. The change that introduced `RequestFiel",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The lines are part of the `RequestField` constructor. The developer who introduced `RequestField` described it as a data container that holds the data needed to build post bodies of various forms. Storing the field name, filename and data on the object, as these lines do, follows from that purpose.\n\nNo recorded reason: The `headers` dict initialization and the `if headers:` branch, and the `header_formatter` parameter. No developer-written reason in the history explains these. The only related discussion is a reviewer's question about naming the parameter `header_formatter`, which is not a stated reason.",
+      "citations": [
+        {
+          "sha": "21db32727079b2cd3dccebcb988420e396df3903",
+          "quote": "A `RequestField` is a data container the encapsulates what data is needed to",
+          "tier": "developer"
+        },
+        {
+          "sha": "21db32727079b2cd3dccebcb988420e396df3903",
+          "quote": "build post bodies of various forms.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "21db32727079b2cd3dccebcb988420e396df3903",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "46331f94275a4c3b4c71a358a495b1caeaececa0"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 24051,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"lines_owned\": 4, \"subject\": \"Added concept of a `RequestField`.\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"46331f94275a4c3b4c71a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\"}",
+          "result": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"developer\": \"Added concept of a `RequestField`.\\nA `RequestField` is a data container the encapsulates what data is needed to\\nbuild post bodies of various forms. The `encode_multipart_formdata` function\\nwas adjusted to always expect objects of t"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"developer\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\\nThis is a re-open of #856 and basically just a merge of the work that Spryttan did with the current HEAD so that it can be tested and hopefully merged after review"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"header_formatter\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Formatting header parameters for `multipart/form-data` matches the current WHATWG HTML Standard. Closes #1062, which has a lot of background discussion.\\r\\n\\r\\n* Values "
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\"}",
+          "result": "\"error: 8e8272efda077c5a9f464259bf2a71bb8ec393ad does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"quote\": \"A `RequestField` is a data container the encapsulates what data is needed to\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"21db32727079b2cd3dccebcb988420e396df3903\", \"quote\": \"build post bodies of various forms.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are part of the `RequestField` constructor. The developer who introduced `RequestField` described it as a data container that holds the data needed to build post bodies of various ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Added concept of a `RequestField`.",
+      "citations": [
+        {
+          "sha": "21db32727079b2cd3dccebcb988420e396df3903",
+          "quote": "Added concept of a `RequestField`.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "21db32727079b2cd3dccebcb988420e396df3903"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

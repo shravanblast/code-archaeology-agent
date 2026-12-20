@@ -1,0 +1,190 @@
+{
+  "window": {
+    "id": "urllib3-connection-673",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 673,
+    "end": 680,
+    "owners": [
+      "279b9c965396d3347b20918fe3e7e500f5634611",
+      "f5a5dae331c7014f8aed83159dd30710e74eb353"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The header values are passed through _normalize_header_values before being copied into HTTPHeaderDict, so that obsolete folded header lines are unfolded. Python's http.client keeps obs-fold continuation lines inside response header values. The developer's change replaces each obs-fold sequence with a single space before the value is used. The stated goal is to keep urllib3's HTTPHeaderDict and the original HTTPMessage in sync, which stops downstream cookie consumers such as Requests from re-emitting a raw CRLF. This is the change that fixed the Set-Cookie CRLF problem tracked in issue #1362 (a reviewer-tier reference only).\n\nNo recorded reason: The earlier line that built the header dict directly from httplib_response.msg.items() comes from a different commit (279b9c9), which moved response wrapping into HTTPConnection. That commit records no reason for the normalization step itself.",
+      "citations": [
+        {
+          "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+          "quote": "preventing cookie consumers such as Requests from re-emitting raw CRLF;",
+          "tier": "developer"
+        },
+        {
+          "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+          "quote": "Python's `http.client` preserves obsolete folded response header lines in",
+          "tier": "developer"
+        },
+        {
+          "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+          "quote": "keeps urllib3's `HTTPHeaderDict` and the original `HTTPMessage` synchronized,",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f5a5dae331c7014f8aed83159dd30710e74eb353",
+        "279b9c965396d3347b20918fe3e7e500f5634611"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 20220,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The f5a5dae3 passages state the problem (http.client preserves obsolete folded header lines, which cookie consumers could re-emit as raw CRLF) and the goal of keeping HTTPHeaderDict and HTTPMessage synchronized, and the diff shows these exact lines routing headers through _normalize_header_values to address it, though the draft's claim about issue #1362 is not supported by any quoted passage."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"279b9c965396d3347b20918fe3e7e500f5634611\", \"lines_owned\": 6, \"subject\": \"Change HTTPConnection.getresponse() to return urllib3.HTTPResponse\"}, {\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"lines_owned\": 2, \"subject\": \"Unfold obsolete folded response header values (#5020)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\"}",
+          "result": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"developer\": \"Unfold obsolete folded response header values (#5020)\\nAddresses the original obs-fold response-header case discussed in #1362.\\n\\nPython's `http.client` preserves obsolete folded response header lines in\\n`HTTPMessage` values. This c"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"279b9c965396d3347b20918fe3e7e500f5634611\"}",
+          "result": "{\"sha\": \"279b9c965396d3347b20918fe3e7e500f5634611\", \"developer\": \"Change HTTPConnection.getresponse() to return urllib3.HTTPResponse\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\nFixes #2648 \\r\\n\\r\\nMinimum requirements\\r\\n- [x] Move the wrapping of http.client.HTTPResponse fro"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"preventing cookie consumers such as Requests from re-emitting raw CRLF;\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"Python's `http.client` preserves obsolete folded response header lines in\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"keeps urllib3's `HTTPHeaderDict` and the original `HTTPMessage` synchronized,\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The header values are passed through _normalize_header_values before being copied into HTTPHeaderDict, so that obsolete folded header lines are unfolded. Python's http.client keeps obs-fold ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The header normalization (`_normalize_header_values(httplib_response.msg)` feeding `HTTPHeaderDict`) exists to unfold obsolete folded response header lines. Python's `http.client` keeps these folded lines as-is in the header values, and the change replaces each folding sequence with a single space before urllib3 or downstream consumers see the value. The stated goal is to keep urllib3's `HTTPHeaderDict` and the original `HTTPMessage` in sync, which prevents cookie consumers such as Requests from re-emitting raw CRLF (the `Set-Cookie` case).\n\nNo recorded reason: The `response = HTTPResponse(body=httplib_response, ...)` construction in these lines is not explained by the unfolding commit. It comes from 279b9c9 (\"Change HTTPConnection.getresponse() to return urllib3.HTTPResponse\"), whose recorded reason is only that it fixes #2648 and moves response wrapping from HTTPConnectionPool to HTTPConnection, and that commit does not explain the specific arguments on those lines.",
+      "citations": [
+        {
+          "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+          "quote": "Python's `http.client` preserves obsolete folded response header lines in",
+          "tier": "developer"
+        },
+        {
+          "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+          "quote": "preventing cookie consumers such as Requests from re-emitting raw CRLF;",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f5a5dae331c7014f8aed83159dd30710e74eb353",
+        "279b9c965396d3347b20918fe3e7e500f5634611"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13263,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"279b9c965396d3347b20918fe3e7e500f5634611\", \"lines_owned\": 6, \"subject\": \"Change HTTPConnection.getresponse() to return urllib3.HTTPResponse\"}, {\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"lines_owned\": 2, \"subject\": \"Unfold obsolete folded response header values (#5020)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\"}",
+          "result": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"developer\": \"Unfold obsolete folded response header values (#5020)\\nAddresses the original obs-fold response-header case discussed in #1362.\\n\\nPython's `http.client` preserves obsolete folded response header lines in\\n`HTTPMessage` values. This c"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"279b9c965396d3347b20918fe3e7e500f5634611\"}",
+          "result": "{\"sha\": \"279b9c965396d3347b20918fe3e7e500f5634611\", \"developer\": \"Change HTTPConnection.getresponse() to return urllib3.HTTPResponse\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\nFixes #2648 \\r\\n\\r\\nMinimum requirements\\r\\n- [x] Move the wrapping of http.client.HTTPResponse fro"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"Python's `http.client` preserves obsolete folded response header lines in\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"preventing cookie consumers such as Requests from re-emitting raw CRLF;\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The header normalization (`_normalize_header_values(httplib_response.msg)` feeding `HTTPHeaderDict`) exists to unfold obsolete folded response header lines. Python's `http.client` keeps thes",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Change HTTPConnection.getresponse() to return urllib3.HTTPResponse",
+      "citations": [
+        {
+          "sha": "279b9c965396d3347b20918fe3e7e500f5634611",
+          "quote": "Change HTTPConnection.getresponse() to return urllib3.HTTPResponse",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "279b9c965396d3347b20918fe3e7e500f5634611"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

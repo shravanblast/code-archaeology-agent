@@ -1,0 +1,179 @@
+{
+  "window": {
+    "id": "urllib3-response-161",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/response.py",
+    "start": 161,
+    "end": 168,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+      "dcd149acf31f17dd2edd897a1aa909feca9f8d3b"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `_uncached_read_occurred` flag and the `and not self._uncached_read_occurred` check were added in #4967 to stop a partial read from being cached. The developer's PR description says the change \"addresses a related issue where only a portion of content could be cached\", and it is tied to #4960, which fixes `read(amt=None)` after a partial read. The fix in #4960 was that data left in the decoded buffer by a partial read was ignored by the next full read. Once any read has returned content without caching it, the full-read path must not store the remaining body as the cached `_body`, because that would cache only part of the content.\n\nNo recorded reason: The `cache_content = False` assignment and the `data = self._response.body.read(amt)` partial-read branch come from the original Emscripten commit (1812eac), whose history gives no reason for them beyond the \"don't cache partial content\" comment.",
+      "citations": [
+        {
+          "sha": "dcd149acf31f17dd2edd897a1aa909feca9f8d3b",
+          "quote": "#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached.",
+          "tier": "developer"
+        },
+        {
+          "sha": "dcd149acf31f17dd2edd897a1aa909feca9f8d3b",
+          "quote": "A partial read could leave some data inside `_decoded_buffer`, this buffered data was ignored during the next full read with `amt=None`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "dcd149acf31f17dd2edd897a1aa909feca9f8d3b",
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19540,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The developer passage \"This PR addresses a related issue where only a portion of content could be cached\" states the problem that the added `_uncached_read_occurred` flag and the `and not self._uncached_read_occurred` check in the full-read caching branch are part of fixing, so the verdict is motive even though the draft's #4967 attribution and decoded-buffer explanation go beyond what the quoted passages say."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 6, \"subject\": \"Add native Emscripten support\"}, {\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"lines_owned\": 2, \"subject\": \"Prevent content caching after a partial read (#4967)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\"}",
+          "result": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"developer\": \"Prevent content caching after a partial read (#4967)\\n#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached.\", \"linked_issues\": [{\"number\": 4960, \"ti"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"quote\": \"#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"quote\": \"A partial read could leave some data inside `_decoded_buffer`, this buffered data was ignored during the next full read with `amt=None`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `_uncached_read_occurred` flag and the `and not self._uncached_read_occurred` check were added in #4967 to stop a partial read from being cached. The developer's PR description says the ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines stop the response body from being cached after a partial read. The commit that added the flag (#4967) says it was done to prevent content caching after a partial read: #4960 fixed read(amt=None) calls made after a partial read, and this change addresses the related problem that only a portion of the content could end up cached. So when a read(amt) call has occurred (setting _uncached_read_occurred), a later read-all does not store its data in self._body, so a truncated body is never cached as if it were the full content.\n\nNo recorded reason: The `cache_content = False` line and the `data = self._response.body.read(amt)` line are only covered in the sense of the partial-read rationale; the history does not separately explain the `self._uncached_read_occurred = True` line beyond that. The commit 1812eac7 (native Emscripten support) owns the other lines and records no specific reason for them.",
+      "citations": [
+        {
+          "sha": "dcd149acf31f17dd2edd897a1aa909feca9f8d3b",
+          "quote": "Prevent content caching after a partial read (#4967)",
+          "tier": "developer"
+        },
+        {
+          "sha": "dcd149acf31f17dd2edd897a1aa909feca9f8d3b",
+          "quote": "#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "dcd149acf31f17dd2edd897a1aa909feca9f8d3b",
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11917,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 6, \"subject\": \"Add native Emscripten support\"}, {\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"lines_owned\": 2, \"subject\": \"Prevent content caching after a partial read (#4967)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\"}",
+          "result": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"developer\": \"Prevent content caching after a partial read (#4967)\\n#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached.\", \"reviewers\": \"Do we want to call it `u"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"quote\": \"Prevent content caching after a partial read (#4967)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"quote\": \"#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines stop the response body from being cached after a partial read. The commit that added the flag (#4967) says it was done to prevent content caching after a partial read: #4960 fixed ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

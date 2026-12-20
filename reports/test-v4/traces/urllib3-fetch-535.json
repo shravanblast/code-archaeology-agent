@@ -1,0 +1,165 @@
+{
+  "window": {
+    "id": "urllib3-fetch-535",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 535,
+    "end": 542,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The block converts errors raised by the browser's XMLHttpRequest (surfaced in Python as a JsException) into urllib3's own exception types, so callers see urllib3 errors rather than Emscripten-specific ones. The commit that added the code says its goal was to call through to XMLHTTPRequest for non-streaming requests and convert error codes and responses \"as best as possible back to urllib3\". Timeouts get their own branch because, per the same commit, timeouts only work inside a web worker due to XMLHttpRequest specification quirks, so a TimeoutError from the browser is a distinct, expected case.\n\nNo recorded reason: The history does not explain the choice of which specific JS error names (\"TimeoutError\", \"NetworkError\") map to which urllib3 exception. The general fallback branch for other errors is not part of these lines, and the reason for the exact name matching is not recorded.",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Calls through to javascript XMLHTTPRequest for non-streaming requests and converts error codes & responses as best as possible back to urllib3.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Thanks to weirdnesses of the XMLHttpRequest specification, timeouts only work if you are in a web-worker.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 22583,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit text states the goal of converting error codes and responses back to urllib3, which is what this except block does, and the timeout-in-web-worker limitation bears on the TimeoutError branch shown in these lines."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten TimeoutError NetworkError JsException\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"9e8a6265891b3a1b0917676d9e9b0ffcb105d04f\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Continue to return TimeoutErrors.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"5bce9270ab55a33ab05814ac03ac5286602450c6\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Time"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"Calls through to javascript XMLHTTPRequest for non-streaming requests and converts error codes & responses as best as possible back to url",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"Thanks to weirdnesses of the XMLHttpRequest specification, timeouts only work if you are in a web-worker.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The block converts errors raised by the browser's XMLHttpRequest (surfaced in Python as a JsException) into urllib3's own exception types, so callers see urllib3 errors rather than Emscripte",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The block translates errors raised by the browser's JavaScript XMLHTTPRequest (a JsException) into urllib3's own exception types, so callers see urllib3 errors rather than Emscripten/JS ones. The developer's stated aim in the commit that introduced it (1812eac, \"Add native Emscripten support\") is to call through to XMLHTTPRequest for non-streaming requests and convert error codes and responses \"as best as possible back to urllib3.\" The TimeoutError branch maps to urllib3's _TimeoutError and the NetworkError branch maps to _RequestError; the specific choice of these two names is not separately explained in the recorded history.\n\nNo recorded reason: The specific mapping of the \"TimeoutError\" name to _TimeoutError and \"NetworkError\" to _RequestError, and the fact that other JsException names fall through unhandled, have no recorded rationale beyond the general goal of converting errors back to urllib3.",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Calls through to javascript XMLHTTPRequest for non-streaming requests and converts error codes & responses as best as possible back to urllib3.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 8536,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 1,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch JsException TimeoutError NetworkError\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"Calls through to javascript XMLHTTPRequest for non-streaming requests and converts error codes & responses as best as possible back to url",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "answer",
+          "args": "{\"text\": \"The block translates errors raised by the browser's JavaScript XMLHTTPRequest (a JsException) into urllib3's own exception types, so callers see urllib3 errors rather than Emscripten/JS ones",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

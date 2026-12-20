@@ -1,0 +1,190 @@
+{
+  "window": {
+    "id": "urllib3-response-1096",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/response.py",
+    "start": 1096,
+    "end": 1103,
+    "owners": [
+      "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+      "c35033f6cc54106ca66ef2d48a9e3564d4fb0e07",
+      "2ac600e43ddd29efa08220333ab7ebe13234ed37",
+      "29e144ff88a32a263121fb6eda59a767702e63d4",
+      "23a4122298d2ba94e52242ce89b809cfdc2f22f0",
+      "e22a479ad032c9cce6ece535ff7ac73423c22101"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `length_remaining` decrement (`if self.length_remaining is not None: self.length_remaining -= len(data)`) was added so urllib3 can detect a body shorter than its declared Content-Length when data is read incrementally. The developer explained that httplib raises IncompleteRead for short bodies everywhere except incremental reads, which is the path Requests uses with preload_content=False and iter_content(). The change adds a flag so that default stream(amt) and read(amt) behavior is not broken. The developer's reason covers the length_remaining tracking; the check is only performed when the length is known, which is why the decrement is guarded by the None test.\n\nNo recorded reason: The `self._fp_bytes_read += len(data)` line and the `if data:` guard were not explained by a developer-stated reason in the commits that own them. The `_fp_bytes_read` line came from a rename commit (_wire_bytes_read => _fp_bytes_read) that gives no reason for the counter itself.",
+      "citations": [
+        {
+          "sha": "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+          "quote": "`httplib` raises `IncompleteRead`s appropriately everywhere except on incrementally read data. This is the primary way Requests uses `urlopen` with `preload_content=False` and then reading with `iter_content()`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+          "quote": "I've added a flag to enable this functionality, so as not to break `stream(amt)` and `read(amt)` calls presently.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+        "c35033f6cc54106ca66ef2d48a9e3564d4fb0e07"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 21661,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit e5637bb7 passage states the problem that httplib raises IncompleteRead everywhere except incremental reads, and the added length_remaining decrement in the diff is the tracking needed to address that gap, so the draft's motive for these lines is supported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"lines_owned\": 2, \"subject\": \"adding length_remaining functionality to HTTPResponse\"}, {\"sha\": \"c35033f6cc54106ca66ef2d48a9e3564d4fb0e07\", \"lines_owned\": 2, \"subject\": \"Standardize HTTPResponse.read(X) behavior regardless of compression\"}, {\"sha\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\"}",
+          "result": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"developer\": \"adding length_remaining functionality to HTTPResponse\\nSo here's a pass at #723. This is kind of a weird edge case but it particularly prominent in the default configuration of Requests. Most calls performed by `urllib3` will raise a "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c35033f6cc54106ca66ef2d48a9e3564d4fb0e07\"}",
+          "result": "{\"sha\": \"c35033f6cc54106ca66ef2d48a9e3564d4fb0e07\", \"developer\": \"Standardize HTTPResponse.read(X) behavior regardless of compression\\nCo-authored-by: Franek Magiera <framagie@gmail.com>\\nUsing the findings from https://github.com/urllib3/urllib3/issues/2787, I reimplemented #2712 to only do one cop"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"quote\": \"`httplib` raises `IncompleteRead`s appropriately everywhere except on incrementally read data. This is the primary way Requests uses `urlo",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"quote\": \"I've added a flag to enable this functionality, so as not to break `stream(amt)` and `read(amt)` calls presently.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `length_remaining` decrement (`if self.length_remaining is not None: self.length_remaining -= len(data)`) was added so urllib3 can detect a body shorter than its declared Content-Length ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The length_remaining decrement exists because httplib does not raise IncompleteRead when a body is read incrementally, so urllib3 tracks the remaining Content-Length itself. The commit that added length_remaining says httplib \"raises IncompleteRead's appropriately everywhere except on incrementally read data,\" and that this incremental path is how Requests reads with preload_content=False and iter_content(). The _fp_bytes_read increment counts bytes received from the wire, even when the content is being decoded. The commit that introduced that counter describes it as a way of telling \"how many bytes have been transferred over the wire so far, even if they are being transparently decoded.\"\n\nNo recorded reason: The \"if data:\" guard around both updates has no recorded reason in the history.",
+      "citations": [
+        {
+          "sha": "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+          "quote": "`httplib` raises `IncompleteRead`s appropriately everywhere except on incrementally read data.",
+          "tier": "developer"
+        },
+        {
+          "sha": "23a4122298d2ba94e52242ce89b809cfdc2f22f0",
+          "quote": "This new method gives a way of telling how many bytes have",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+        "c35033f6cc54106ca66ef2d48a9e3564d4fb0e07",
+        "23a4122298d2ba94e52242ce89b809cfdc2f22f0"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15106,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"lines_owned\": 2, \"subject\": \"adding length_remaining functionality to HTTPResponse\"}, {\"sha\": \"c35033f6cc54106ca66ef2d48a9e3564d4fb0e07\", \"lines_owned\": 2, \"subject\": \"Standardize HTTPResponse.read(X) behavior regardless of compression\"}, {\"sha\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\"}",
+          "result": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"developer\": \"adding length_remaining functionality to HTTPResponse\\nSo here's a pass at #723. This is kind of a weird edge case but it particularly prominent in the default configuration of Requests. Most calls performed by `urllib3` will raise a "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c35033f6cc54106ca66ef2d48a9e3564d4fb0e07\"}",
+          "result": "{\"sha\": \"c35033f6cc54106ca66ef2d48a9e3564d4fb0e07\", \"developer\": \"Standardize HTTPResponse.read(X) behavior regardless of compression\\nCo-authored-by: Franek Magiera <framagie@gmail.com>\\nUsing the findings from https://github.com/urllib3/urllib3/issues/2787, I reimplemented #2712 to only do one cop"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"23a4122298d2ba94e52242ce89b809cfdc2f22f0\"}",
+          "result": "{\"sha\": \"23a4122298d2ba94e52242ce89b809cfdc2f22f0\", \"developer\": \"_wire_bytes_read => _fp_bytes_read\\nSee #276.\\n\\nThis new method gives a way of telling how many bytes have\\nbeen transferred over the wire so far, even if they are being\\ntransparently decoded.\\n\", \"reviewers\": \"Mind if we call this "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"e5637bb705bf20287b3db9efdc8e3dcc4bd477c7\", \"quote\": \"`httplib` raises `IncompleteRead`s appropriately everywhere except on incrementally read data.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"23a4122298d2ba94e52242ce89b809cfdc2f22f0\", \"quote\": \"This new method gives a way of telling how many bytes have\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The length_remaining decrement exists because httplib does not raise IncompleteRead when a body is read incrementally, so urllib3 tracks the remaining Content-Length itself. The commit that ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "adding length_remaining functionality to HTTPResponse",
+      "citations": [
+        {
+          "sha": "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7",
+          "quote": "adding length_remaining functionality to HTTPResponse",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "e5637bb705bf20287b3db9efdc8e3dcc4bd477c7"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

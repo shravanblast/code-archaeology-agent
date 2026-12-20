@@ -1,0 +1,152 @@
+{
+  "window": {
+    "id": "requests-utils-378",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 378,
+    "end": 385,
+    "owners": [
+      "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "1722f289711e3d03b0e00fb548f3e8ea92544775"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "Lines 378-385 are the docstring of to_key_val_list. Git blame attributes them to commit 8081d7b (\"Fixes #817.\"), whose developer text says only \"Use dicts and lists where necessary but accept both dicts and lists of 2-tuples everywhere.\" Linked issue #817 concerns adding an add_params method to Session, not this docstring. Nothing in the developer evidence explains the specific wording or the switch to the \"::\" examples block on these lines. The earlier commit 1722f28 that introduced the function is only tied to issue #179 through a reviewer mention and does not explain these lines either. The history records no reason for this docstring text.",
+      "citations": [],
+      "read_shas": [
+        "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+        "1722f289711e3d03b0e00fb548f3e8ea92544775"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9494,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"lines_owned\": 6, \"subject\": \"Fixes #817.\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 1, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"lines_owned\": 1, \"subject\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\"}",
+          "result": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"developer\": \"Fixes #817.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\", \"linked_issues\": [{\"number\": 817"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\"}",
+          "result": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"developer\": \"Add to_key_val_lists to avoid repetition.\\nIt uses the same logic whenever we're trying to use a list of key values and\\navoid what I had started doing -- using the same pattern everywhere.\\n\\nproxies, and headers should both be cover"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Lines 378-385 are the docstring of to_key_val_list. Git blame attributes them to commit 8081d7b (\\\"Fixes #817.\\\"), whose developer text says only \\\"Use dicts and lists where necessary but ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The function is a helper that normalizes input so that callers can pass either a dict or a list of 2-tuples. The developer's stated goal was to \"use dicts and lists where necessary but accept both dicts and lists of 2-tuples everywhere\" (fixing issue #817). A later commit, \"Add to_key_val_lists to avoid repetition,\" says it was added so that the same logic is not repeated each time a list of key/value pairs is needed, and that the aim was to \"accept lists of (key, val) tuples everywhere.\" That explains why the function returns a list of key/value tuples (or None when the input cannot be treated as a mapping) rather than requiring a dict.\n\nNo recorded reason: The exact None return path and the specific signature annotations on lines 378-385 are not explained by any recorded developer reason; the history only gives the general purpose of accepting both dicts and lists.",
+      "citations": [
+        {
+          "sha": "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+          "quote": "Use dicts and lists where necessary but accept both dicts and lists of\n2-tuples everywhere.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1722f289711e3d03b0e00fb548f3e8ea92544775",
+          "quote": "Accept lists of `(key, val)` tuples everywhere.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+        "1722f289711e3d03b0e00fb548f3e8ea92544775"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10671,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"lines_owned\": 6, \"subject\": \"Fixes #817.\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 1, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"lines_owned\": 1, \"subject\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\"}",
+          "result": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"developer\": \"Fixes #817.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\"}",
+          "result": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"developer\": \"Add to_key_val_lists to avoid repetition.\\nIt uses the same logic whenever we're trying to use a list of key values and\\navoid what I had started doing -- using the same pattern everywhere.\\n\\nproxies, and headers should both be cover"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"quote\": \"Use dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"quote\": \"Accept lists of `(key, val)` tuples everywhere.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The function is a helper that normalizes input so that callers can pass either a dict or a list of 2-tuples. The developer's stated goal was to \\\"use dicts and lists where necessary but acce",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fixes #817.",
+      "citations": [
+        {
+          "sha": "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+          "quote": "Fixes #817.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8081d7b15cf893435c19ea1c0d5e4392a60fe18f"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

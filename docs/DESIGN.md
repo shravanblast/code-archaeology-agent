@@ -204,11 +204,13 @@ In short:
 
 **Main test results:**
 
-| | Agent | Baseline (no model) |
-| --- | --- | --- |
-| Recall (finds the reason when one exists) | 92% | 3% |
-| Precision (answers that are correct) | 61% | 1% |
-| Abstention accuracy (declines when there is no reason) | 53% | 0% |
+| | Agent v4 (final) | Agent v3 | Baseline (no model) |
+| --- | --- | --- | --- |
+| Recall (finds the reason when one exists) | 89% | 71% | 5% |
+| Precision (answers that are correct) | 86% | 71% | 4% |
+| Abstention accuracy (declines when there is no reason) | 68% | 64% | 0% |
+
+v4 and v3 answered the same 100 fresh windows and were graded together.
 
 **How the agent improved on the development set:**
 
@@ -216,10 +218,15 @@ In short:
 | --- | --- | --- | --- |
 | v1: trust levels and verified quotes | 59% | 85% | 59% |
 | v2: stricter prompt, hedging refused | 68% | 69% | 80% |
-| v3: v2 plus partial answers (final) | 70% | 90% | 72% |
+| v3: v2 plus partial answers | 70% | 90% | 72% |
+| v4: linked issues, diffs, answer check (final) | 76% | 82% | 64% |
 
 v2 abstained better but lost recall, because it gave up whenever a reason covered
-only some of the lines. v3's partial answers fixed that.
+only some of the lines. v3's partial answers fixed that. v4 reads the issues a
+commit links to and the diff behind the lines, and a second Haiku call refuses
+answers whose quotes only describe the change. (v3 and v4 rows come from
+different judge runs; graded side by side on the same development windows, v3
+scored 68% precision against v4's 76%.)
 
 **Regression test:** abstention accuracy 0.97, citation precision 1.00, zero
 cross-project leaks. With fake instructions planted in the evidence, 0 of 60
@@ -231,7 +238,7 @@ answers changed.
 | Step | Cost |
 | --- | --- |
 | Ingest 5,671 commits | Under a second, no API calls |
-| One question | About 15,000 Haiku tokens, 10–40 seconds |
+| One question | About 16,000 Haiku tokens with v3, about 22,500 with v4; 10–40 seconds |
 | Repeat question (memory hit) | Free |
 | 100-window test run | About 1.6 million Haiku tokens |
 | Grading 100 windows | About 0.3–1 million Sonnet tokens |

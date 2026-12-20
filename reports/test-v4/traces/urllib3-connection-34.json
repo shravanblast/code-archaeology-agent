@@ -1,0 +1,131 @@
+{
+  "window": {
+    "id": "urllib3-connection-34",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/connection.py",
+    "start": 34,
+    "end": 41,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines are bare class-level type annotations (source_address, socket_options, proxy, proxy_config, is_verified, proxy_is_verified) in the Emscripten connection class added by commit 1812eac (\"Add native Emscripten support\", fixes #2951). That commit's developer text explains the overall goal (overriding HTTPConnection/HTTPSConnection on Emscripten, XMLHTTPRequest and fetch-based streaming, and the web-worker timeout limitation), but says nothing about why these particular attributes are declared or typed this way. The later commits that touch proxy_is_verified and is_verified (3ca46ea, bbba487) are about proxy-verification logic, not these declarations, and are not developer-stated reasons for these lines. No recorded reason explains these lines specifically.",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14618,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten connection proxy_is_verified is_verified\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"3ca46ea7155139aafd3e3e6f73567a55a3ea2b35\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Set proper `proxy_is_verified` value after connecting to proxy (#3266) Co-authored-by: Tushar <30565750+tushar5526@users.noreply.github.com>\\nCo-authored-by: Illia Voloch"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are bare class-level type annotations (source_address, socket_options, proxy, proxy_config, is_verified, proxy_is_verified) in the Emscripten connection class added by commit 181",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The only commit that owns lines 34-41 is 1812eac7 (\"Add native Emscripten support\"). Its developer-written description covers the overall Emscripten feature: overriding HTTPConnection/HTTPSConnection, XMLHTTPRequest and fetch-based streaming, and the web-worker requirements. It says nothing about why these specific annotated attributes (source_address, socket_options, proxy, proxy_config, is_verified, proxy_is_verified) are declared this way. The reviewer comments on that commit don't mention them either. A later commit, 3ca46ea7 (\"Set proper proxy_is_verified value after connecting to proxy\"), touches proxy_is_verified, but the tool reports it does not own these lines, so I did not use it. The history records no reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 14403,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"is_verified proxy_is_verified emscripten\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"3ca46ea7155139aafd3e3e6f73567a55a3ea2b35\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Set proper `proxy_is_verified` value after connecting to proxy (#3266) Co-authored-by: Tushar <30565750+tushar5526@users.noreply.github.com>\\nCo-authored-by: Illia Voloch"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3ca46ea7155139aafd3e3e6f73567a55a3ea2b35\"}",
+          "result": "\"error: 3ca46ea7155139aafd3e3e6f73567a55a3ea2b35 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The only commit that owns lines 34-41 is 1812eac7 (\\\"Add native Emscripten support\\\"). Its developer-written description covers the overall Emscripten feature: overriding HTTPConnection/HT",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

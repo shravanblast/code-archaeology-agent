@@ -1,0 +1,208 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-507",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 507,
+    "end": 514,
+    "owners": [
+      "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+      "48dba048081dfcb999afcda715d17147aa15b6ea",
+      "01cd60b539f808a65e9c5aa93db1c48292432176"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The code copies the caller's headers before removing anything, and it also strips \"host\" on a cross-origin redirect.\n\nCopying: the headers dict is copied before the redirect-stripping loop so the caller's dict is not changed. The developer wrote that \"it's expected in Python that when passing a dict to an argument like `headers` that it won't be modified in-place and could be reused safely for further requests,\" and that \"Previously the remove_headers_on_redirect feature didn't uphold this. Do a copy to make sure that it does.\" (commit a04cb71b)\n\nHost removal: the `| {\"host\"}` set was added so the Host header is dropped when the origin changes, letting the proxy code recompute it for the new location. The developer wrote that \"Host is dropped when the origin changes so _set_proxy_headers() recomputes it for the new location.\" (commit 01cd60b5)\n\nNo recorded reason: The `if` condition above these lines (comparing the request URL with the redirect target, instead of asking the pool) is explained by commit 01cd60b5, but I did not cite it, so the answer covers the copy and the Host removal only.",
+      "citations": [
+        {
+          "sha": "01cd60b539f808a65e9c5aa93db1c48292432176",
+          "quote": "Host is dropped when the origin changes so _set_proxy_headers() recomputes it for the new location.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+          "quote": "Previously the remove_headers_on_redirect feature didn't uphold this.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+          "quote": "In general I'd say it's expected in Python that when passing a dict to",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+        "01cd60b539f808a65e9c5aa93db1c48292432176"
+      ],
+      "rejected_quotes": 1,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 28556,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit 01cd60b5 passage states why \"host\" is dropped on origin change, and its diff adds the `| {\"host\"}` set on these lines; the commit a04cb71b passage (\"Previously the remove_headers_on_redirect feature didn't uphold this. Do a copy to make sure that it does.\") explains the added `.copy()` on these lines, though the draft's longer Python-dict quote is not verbatim in the passages supplied."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"lines_owned\": 4, \"subject\": \"Fix remove_headers_on_redirect feature modifying passed-in headers in-place (#2272)\"}, {\"sha\": \"48dba048081dfcb999afcda715d17147aa15b6ea\", \"lines_owned\": 2, \"subject\": \"Add Authentication strip logic to PoolManager\"},"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\"}",
+          "result": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"developer\": \"Fix remove_headers_on_redirect feature modifying passed-in headers in-place (#2272)\\nIn general I'd say it's expected in Python that when passing a dict to\\nto an argument like `headers` that it won't be modified in-place and\\ncould b"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"01cd60b539f808a65e9c5aa93db1c48292432176\"}",
+          "result": "{\"sha\": \"01cd60b539f808a65e9c5aa93db1c48292432176\", \"developer\": \"Fix redirect origin checks and Host header handling (#5126)\\nPoolManager.urlopen() decides what to strip before following a redirect with conn.is_same_host(redirect_location), but for a plain-HTTP request forwarded through an HTTP pro"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"01cd60b539f808a65e9c5aa93db1c48292432176\", \"quote\": \"Host is dropped when the origin changes so _set_proxy_headers() recomputes it for the new location.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"quote\": \"Previously the remove_headers_on_redirect feature didn't uphold this. Do\\\\na copy to make sure that it does.\"}",
+          "result": "\"error: that quote does not appear in the evidence; quote it exactly or abstain\""
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"Previously the remove_headers_on_redirect feature didn't uphold this.\", \"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"quote\": \"In general I'd say it's expected in Python that when passing a dict to\", \"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The code copies the caller's headers before removing anything, and it also strips \\\"host\\\" on a cross-origin redirect.\\n\\nCopying: the headers dict is copied before the redirect-stripping lo",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The block copies the headers dict before removing anything, so the caller's dict is not modified in place. The commit that added the copy (#2272) says the remove_headers_on_redirect feature previously did not uphold the expectation that a headers dict passed to a request can be reused safely. The same commit avoids the copy entirely when the redirect-stripping path is not reached.\n\nThe \"host\" entry in headers_to_remove comes from a later fix (#5126). That commit says Host is dropped when the redirect changes origin, so that _set_proxy_headers() recomputes it for the new location instead of keeping the value derived from the previous URL.\n\nNo recorded reason: The history does not give a separate reason for the exact loop form (iterating the original dict while popping from the copy). The copy-on-write intent is stated, but not the choice of this loop structure.",
+      "citations": [
+        {
+          "sha": "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+          "quote": "Previously the remove_headers_on_redirect feature didn't uphold this.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+          "quote": "This commit additionally *avoids* an unneeded copy when the",
+          "tier": "developer"
+        },
+        {
+          "sha": "01cd60b539f808a65e9c5aa93db1c48292432176",
+          "quote": "Host is dropped when the origin changes so _set_proxy_headers() recomputes it for the new location.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+        "01cd60b539f808a65e9c5aa93db1c48292432176"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12494,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"lines_owned\": 4, \"subject\": \"Fix remove_headers_on_redirect feature modifying passed-in headers in-place (#2272)\"}, {\"sha\": \"48dba048081dfcb999afcda715d17147aa15b6ea\", \"lines_owned\": 2, \"subject\": \"Add Authentication strip logic to PoolManager\"},"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\"}",
+          "result": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"developer\": \"Fix remove_headers_on_redirect feature modifying passed-in headers in-place (#2272)\\nIn general I'd say it's expected in Python that when passing a dict to\\nto an argument like `headers` that it won't be modified in-place and\\ncould b"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"01cd60b539f808a65e9c5aa93db1c48292432176\"}",
+          "result": "{\"sha\": \"01cd60b539f808a65e9c5aa93db1c48292432176\", \"developer\": \"Fix redirect origin checks and Host header handling (#5126)\\nPoolManager.urlopen() decides what to strip before following a redirect with conn.is_same_host(redirect_location), but for a plain-HTTP request forwarded through an HTTP pro"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"quote\": \"Previously the remove_headers_on_redirect feature didn't uphold this.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a04cb71b79c0b7d41f89ec89eab559abc6ca9282\", \"quote\": \"This commit additionally *avoids* an unneeded copy when the\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"01cd60b539f808a65e9c5aa93db1c48292432176\", \"quote\": \"Host is dropped when the origin changes so _set_proxy_headers() recomputes it for the new location.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The block copies the headers dict before removing anything, so the caller's dict is not modified in place. The commit that added the copy (#2272) says the remove_headers_on_redirect feature ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix remove_headers_on_redirect feature modifying passed-in headers in-place (#2272)",
+      "citations": [
+        {
+          "sha": "a04cb71b79c0b7d41f89ec89eab559abc6ca9282",
+          "quote": "Fix remove_headers_on_redirect feature modifying passed-in headers in-place (#2272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "a04cb71b79c0b7d41f89ec89eab559abc6ca9282"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

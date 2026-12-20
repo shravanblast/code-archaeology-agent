@@ -1,0 +1,185 @@
+{
+  "window": {
+    "id": "requests-utils-344",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 344,
+    "end": 351,
+    "owners": [
+      "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+      "1722f289711e3d03b0e00fb548f3e8ea92544775"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "`from_key_val_list` was added in commit 8081d7b, whose stated goal was to \"use dicts and lists where necessary but accept both dicts and lists of 2-tuples everywhere.\" The function takes either form and normalizes it to an OrderedDict, so callers that need a dict-like object, such as session params, headers, or proxies, can also accept a list of (key, value) pairs. The same commit's message says it fixes #817, a request for a public way to add session params without reaching into Session internals, after params changed from a dict to a list of tuples.\n\nNo recorded reason: The body logic itself: the `if value is None` branch, how non-dict input is handled, and the ValueError path. Its only recorded purpose is the general goal below.",
+      "citations": [
+        {
+          "sha": "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+          "quote": "Use dicts and lists where necessary but accept both dicts and lists of",
+          "tier": "developer"
+        },
+        {
+          "sha": "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+          "quote": "accept both dicts and lists of\n2-tuples everywhere.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+        "1722f289711e3d03b0e00fb548f3e8ea92544775"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 25499,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit 8081d7b text states the goal of accepting both dicts and lists of 2-tuples everywhere, and the added from_key_val_list function directly normalizes both forms, so that goal motivates these lines, though the draft's claim that the commit fixes #817 and the session-params background are not in any quoted passage and should be dropped."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"lines_owned\": 7, \"subject\": \"Fixes #817.\"}, {\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"lines_owned\": 1, \"subject\": \"Add to_key_val_lists to avoid repetition.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\"}",
+          "result": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"developer\": \"Fixes #817.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\", \"linked_issues\": [{\"number\": 817"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\"}",
+          "result": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"developer\": \"Add to_key_val_lists to avoid repetition.\\nIt uses the same logic whenever we're trying to use a list of key values and\\navoid what I had started doing -- using the same pattern everywhere.\\n\\nproxies, and headers should both be cover"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"quote\": \"Use dicts and lists where necessary but accept both dicts and lists of\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"quote\": \"accept both dicts and lists of\\n2-tuples everywhere.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The function `from_key_val_list` was added in commit 8081d7b, whose stated goal was to \\\"use dicts and lists where necessary but accept both dicts and lists of 2-tuples everywhere.\\\" Its job",
+          "result": "\"error: your answer text hedges ('does not explain'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The body logic itself: the `if value is None` branch, how non-dict input is handled, and the ValueError path. Its only recorded purpose is the general goal below.\", \"text\": \"`from_key",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The function converts input into an OrderedDict so that a caller can pass either a dict or a list of 2-tuples. The commit that introduced this behaviour says the goal was to \"use dicts and lists where necessary but accept both dicts and lists of 2-tuples everywhere.\" A later commit that added to_key_val_lists states the same goal: \"Accept lists of (key, val) tuples everywhere.\"\n\nNo recorded reason: The specific type checks in the body (rejecting str, bytes, bool and int inputs and the None case) have no recorded reason in the commit messages or PR descriptions I read.",
+      "citations": [
+        {
+          "sha": "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+          "quote": "Use dicts and lists where necessary but accept both dicts and lists of",
+          "tier": "developer"
+        },
+        {
+          "sha": "1722f289711e3d03b0e00fb548f3e8ea92544775",
+          "quote": "Accept lists of `(key, val)` tuples everywhere.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+        "1722f289711e3d03b0e00fb548f3e8ea92544775"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10311,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"lines_owned\": 7, \"subject\": \"Fixes #817.\"}, {\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"lines_owned\": 1, \"subject\": \"Add to_key_val_lists to avoid repetition.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\"}",
+          "result": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"developer\": \"Fixes #817.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\\nUse dicts and lists where necessary but accept both dicts and lists of\\n2-tuples everywhere.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\"}",
+          "result": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"developer\": \"Add to_key_val_lists to avoid repetition.\\nIt uses the same logic whenever we're trying to use a list of key values and\\navoid what I had started doing -- using the same pattern everywhere.\\n\\nproxies, and headers should both be cover"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8081d7b15cf893435c19ea1c0d5e4392a60fe18f\", \"quote\": \"Use dicts and lists where necessary but accept both dicts and lists of\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1722f289711e3d03b0e00fb548f3e8ea92544775\", \"quote\": \"Accept lists of `(key, val)` tuples everywhere.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The function converts input into an OrderedDict so that a caller can pass either a dict or a list of 2-tuples. The commit that introduced this behaviour says the goal was to \\\"use dicts and ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fixes #817.",
+      "citations": [
+        {
+          "sha": "8081d7b15cf893435c19ea1c0d5e4392a60fe18f",
+          "quote": "Fixes #817.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8081d7b15cf893435c19ea1c0d5e4392a60fe18f"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

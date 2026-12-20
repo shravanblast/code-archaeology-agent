@@ -1,0 +1,224 @@
+{
+  "window": {
+    "id": "requests-adapters-213",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 213,
+    "end": 220,
+    "owners": [
+      "88d41430186b98166e20f7b6d8f100c72fcd07b3",
+      "c41932e18468caf8990611aa62b25e867e8ad4bb",
+      "c951f0543c86ad7a3f90ead98f581c0af1865abd",
+      "2eb682671db4cdcc1fceac0240cb57683f9497ba"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The three `_pool_*` assignments are recorded as follows. `self._pool_connections` and `self._pool_maxsize` were added in a commit whose message says it \"Fixed some pickeling issues with HTTPAdapter and Session\" and that it initializes \"self._pool_connections and self._pool_maxsize in HTTPAdapter\". `self._pool_block` was added so the adapter could pass a block argument to the connection pool. The stated purpose is to block when using threads, so the pool does not create more connections than the max size allows.\n\nNo recorded reason: self.proxy_manager = {} (its commit subject \"Cache manager for proxy connection.\" names the change but gives no reason) and super().__init__() (the commit \"base adapter\" gives no reason).",
+      "citations": [
+        {
+          "sha": "c41932e18468caf8990611aa62b25e867e8ad4bb",
+          "quote": "Fixed some pickeling issues with HTTPAdapter and Session",
+          "tier": "developer"
+        },
+        {
+          "sha": "c41932e18468caf8990611aa62b25e867e8ad4bb",
+          "quote": "self._pool_connections and self._pool_maxsize in HTTPAdapter",
+          "tier": "developer"
+        },
+        {
+          "sha": "2eb682671db4cdcc1fceac0240cb57683f9497ba",
+          "quote": "This allows for blocking when using threading to prevent the pool from creating more connections that the max-size allows.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "c41932e18468caf8990611aa62b25e867e8ad4bb",
+        "2eb682671db4cdcc1fceac0240cb57683f9497ba",
+        "88d41430186b98166e20f7b6d8f100c72fcd07b3",
+        "c951f0543c86ad7a3f90ead98f581c0af1865abd"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19201,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The c41932e1 message \"Fixed some pickeling issues with HTTPAdapter and Session\" states a problem that the diff's added _pool_connections and _pool_maxsize assignments address, and the 2eb68267 passage explaining that blocking prevents the pool from creating more connections than max-size allows is the stated reason for the _pool_block line the diff adds."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\", \"lines_owned\": 3, \"subject\": \"base adapter\"}, {\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"lines_owned\": 3, \"subject\": \"Fixed some pickeling issues with HTTPAdapter and Session\"}, {\"sha\": \"c951f0543c86ad7a3f90ead98f581c0af1865abd\", \"lines_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\"}",
+          "result": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"developer\": \"Fixed some pickeling issues with HTTPAdapter and Session\\nAdded trust_env and stream to Session.__attrs__. Initialize\\nself._pool_connections and self._pool_maxsize in HTTPAdapter.\\nAdded trust_env and stream to Session.**attrs**. Ini"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2eb682671db4cdcc1fceac0240cb57683f9497ba\"}",
+          "result": "{\"sha\": \"2eb682671db4cdcc1fceac0240cb57683f9497ba\", \"developer\": \"Adding an argument to the adapter for passing a block argument to the connection pool.\\nThis allows for blocking when using threading to prevent the pool from creating more connections that the max-size allows.\\n\\nSpecifically was see"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\"}",
+          "result": "{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\", \"developer\": \"base adapter\", \"change_to_these_lines\": \"+    \\\"\\\"\\\"Built-In HTTP Adapter for Urllib3.\\\"\\\"\\\"\\n+    def __init__(self,\\n+        pool_connections=DEFAULT_POOLSIZE,\\n+        pool_maxsize=DEFAULT_POOLSIZE):\\n+        self.max_retries = "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c951f0543c86ad7a3f90ead98f581c0af1865abd\"}",
+          "result": "{\"sha\": \"c951f0543c86ad7a3f90ead98f581c0af1865abd\", \"developer\": \"Cache manager for proxy connection.\", \"change_to_these_lines\": \"                  pool_block=DEFAULT_POOLBLOCK):\\n         self.max_retries = max_retries\\n         self.config = {}\\n+        self.proxy_manager = {}\\n \\n         super("
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"quote\": \"Fixed some pickeling issues with HTTPAdapter and Session\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"quote\": \"self._pool_connections and self._pool_maxsize in HTTPAdapter\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2eb682671db4cdcc1fceac0240cb57683f9497ba\", \"quote\": \"This allows for blocking when using threading to prevent the pool from creating more connections that the max-size allows.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The three `_pool_*` assignments are recorded as follows. `self._pool_connections` and `self._pool_maxsize` were added in a commit whose message says it \\\"Fixed some pickeling issues with HTT",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The lines that set self._pool_connections and self._pool_maxsize were added in a commit whose stated purpose was fixing pickling issues with HTTPAdapter and Session. That commit's message says it \"Initialize[s] self._pool_connections and self._pool_maxsize in HTTPAdapter\" as part of that fix. The self._pool_block line exists so the caller can choose blocking behaviour for the connection pool. The developer added it for threaded downloads, where the pool otherwise creates more connections than its max size allows and logs \"HttpConnectionPool is full, discarding connection\".\n\nNo recorded reason: self.proxy_manager = {} (commit c951f05, \"Cache manager for proxy connection.\", gives no reason beyond its subject) and super().__init__() (commit 88d4143, \"base adapter\", gives no reason).",
+      "citations": [
+        {
+          "sha": "c41932e18468caf8990611aa62b25e867e8ad4bb",
+          "quote": "Fixed some pickeling issues with HTTPAdapter and Session",
+          "tier": "developer"
+        },
+        {
+          "sha": "c41932e18468caf8990611aa62b25e867e8ad4bb",
+          "quote": "Initialize\nself._pool_connections and self._pool_maxsize in HTTPAdapter.",
+          "tier": "developer"
+        },
+        {
+          "sha": "2eb682671db4cdcc1fceac0240cb57683f9497ba",
+          "quote": "This allows for blocking when using threading to prevent the pool from creating more connections that the max-size allows.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "c41932e18468caf8990611aa62b25e867e8ad4bb",
+        "2eb682671db4cdcc1fceac0240cb57683f9497ba",
+        "88d41430186b98166e20f7b6d8f100c72fcd07b3"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11267,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\", \"lines_owned\": 3, \"subject\": \"base adapter\"}, {\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"lines_owned\": 3, \"subject\": \"Fixed some pickeling issues with HTTPAdapter and Session\"}, {\"sha\": \"c951f0543c86ad7a3f90ead98f581c0af1865abd\", \"lines_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\"}",
+          "result": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"developer\": \"Fixed some pickeling issues with HTTPAdapter and Session\\nAdded trust_env and stream to Session.__attrs__. Initialize\\nself._pool_connections and self._pool_maxsize in HTTPAdapter.\\nAdded trust_env and stream to Session.**attrs**. Ini"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2eb682671db4cdcc1fceac0240cb57683f9497ba\"}",
+          "result": "{\"sha\": \"2eb682671db4cdcc1fceac0240cb57683f9497ba\", \"developer\": \"Adding an argument to the adapter for passing a block argument to the connection pool.\\nThis allows for blocking when using threading to prevent the pool from creating more connections that the max-size allows.\\n\\nSpecifically was see"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\"}",
+          "result": "{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\", \"developer\": \"base adapter\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"quote\": \"Fixed some pickeling issues with HTTPAdapter and Session\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c41932e18468caf8990611aa62b25e867e8ad4bb\", \"quote\": \"Initialize\\nself._pool_connections and self._pool_maxsize in HTTPAdapter.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2eb682671db4cdcc1fceac0240cb57683f9497ba\", \"quote\": \"This allows for blocking when using threading to prevent the pool from creating more connections that the max-size allows.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines that set self._pool_connections and self._pool_maxsize were added in a commit whose stated purpose was fixing pickling issues with HTTPAdapter and Session. That commit's message sa",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "base adapter",
+      "citations": [
+        {
+          "sha": "88d41430186b98166e20f7b6d8f100c72fcd07b3",
+          "quote": "base adapter",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "88d41430186b98166e20f7b6d8f100c72fcd07b3"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "window": {
+    "id": "urllib3-connection-256",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 256,
+    "end": 263,
+    "owners": [
+      "25ed51f319a3c6920bb5bd959924ca80925ee120",
+      "287052a16a59bcaba5772387de36fa9a49eb8378",
+      "68f3475b421f81d0e78eb0c2271d27d8b75bea05",
+      "1831327b881880ed871f96f56a6977d360042e1b",
+      "fd6a09c235988ef689bdf45806a2dd2b54ee08f7",
+      "8edfabb2f6e6623094dbd442de3e2bae8f78976e",
+      "fbe9620784b130dcdccf43cd3105940152c4d762"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 10,
+      "kind": "answer",
+      "text": "The `from e` on the NameResolutionError raise and the `as e` binding exist so the exception is chained explicitly. Commit 25ed51f (\"Explicitly chain or don't chain exceptions (#2340)\") was made to explicitly chain exceptions \"instead of creating implicit 'During handling of the above exception, another exception occurred' which look like a bug,\" and it fixes #2313. The gaierror branch itself dates from commit 1831327 (\"Raise NameResolutionError instead of socket.gaierror (#2305)\"), which fixes issue #1003, where a user could not detect DNS lookup failures. That commit notes the new exception \"still derives from `socket.gaierror`, so this isn't a breaking change.\"\n\nNo recorded reason: The ConnectTimeoutError branch's wrapping of SocketTimeout has no recorded reason beyond the explicit-chaining change.",
+      "citations": [
+        {
+          "sha": "25ed51f319a3c6920bb5bd959924ca80925ee120",
+          "quote": "Explicitly chain exceptions (or disable the chaining) instead of creating implicit \"During handling of the above exception, another exception occurred\" which look like a bug.",
+          "tier": "developer"
+        },
+        {
+          "sha": "25ed51f319a3c6920bb5bd959924ca80925ee120",
+          "quote": "Fixes #2313.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1831327b881880ed871f96f56a6977d360042e1b",
+          "quote": "The new exception still derives from `socket.gaierror`, so this isn't a breaking change.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1831327b881880ed871f96f56a6977d360042e1b",
+          "quote": "fixes #1003",
+          "tier": "developer"
+        },
+        {
+          "sha": "1831327b881880ed871f96f56a6977d360042e1b",
+          "quote": "I can't find a good way to check for DNS lookup error like `ERR_NAME_NOT_RESOLVED` in Chrome.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "1831327b881880ed871f96f56a6977d360042e1b",
+        "25ed51f319a3c6920bb5bd959924ca80925ee120"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 35737,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "Commit 25ed51f3's passage says implicit chaining \"look[s] like a bug,\" and its diff adds the \"from e\" clauses on both the NameResolutionError and ConnectTimeoutError raises shown here, while commit 1831327b's passages give the problem (no way to detect DNS lookup errors) that the gaierror branch addresses."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"lines_owned\": 2, \"subject\": \"Explicitly chain or don't chain exceptions (#2340)\"}, {\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"lines_owned\": 1, \"subject\": \"Add type hints to connection modules\"}, {\"sha\": \"68f3475b421f81d0e78eb0c2271d27d8"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\"}",
+          "result": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\", \"developer\": \"Raise NameResolutionError instead of socket.gaierror (#2305)\\nThe new exception still derives from `socket.gaierror`, so this isn't a breaking change.\\ncontinuation of #1008 and #1827\\r\\nfixes #1003 \\r\\n\\r\\nWIP, looking mostly for som"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\"}",
+          "result": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"developer\": \"Explicitly chain or don't chain exceptions (#2340)\\nExplicitly chain exceptions (or disable the chaining) instead of\\ncreating implicit \\\"During handling of the above exception, another\\nexception occurred\\\" which look like a bug.\\n\\n"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"quote\": \"Explicitly chain exceptions (or disable the chaining) instead of creating implicit \\\"During handling of the above exception, another excep",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"quote\": \"Fixes #2313.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\", \"quote\": \"The new exception still derives from `socket.gaierror`, so this isn't a breaking change.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\", \"quote\": \"fixes #1003\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\", \"quote\": \"I can't find a good way to check for DNS lookup error like `ERR_NAME_NOT_RESOLVED` in Chrome.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 5}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The `from e` clauses and the `except ... as e` bindings exist so that exceptions are chained explicitly instead of producing Python's implicit \\\"During handling of the above exception, anoth",
+          "result": "\"error: your answer text hedges ('does not record'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The ConnectTimeoutError branch's wrapping of SocketTimeout has no recorded reason beyond the explicit-chaining change.\", \"text\": \"The `from e` on the NameResolutionError raise and the",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The gaierror branch re-raises as NameResolutionError so that DNS failures get urllib3's own exception type. The new class still derives from socket.gaierror, so existing handlers keep working and this is not a breaking change. The \"from e\" on that raise is there because the developer chose explicit exception chaining over Python's implicit \"During handling of the above exception...\" message, which they judged looked like a bug. Where the developer was unsure, they preferred to chain.\n\nNo recorded reason: The ConnectTimeoutError branch (the SocketTimeout handler and its timeout message) has no recorded reason in the commits I checked.",
+      "citations": [
+        {
+          "sha": "25ed51f319a3c6920bb5bd959924ca80925ee120",
+          "quote": "Explicitly chain exceptions (or disable the chaining) instead of creating implicit",
+          "tier": "developer"
+        },
+        {
+          "sha": "1831327b881880ed871f96f56a6977d360042e1b",
+          "quote": "The new exception still derives from `socket.gaierror`, so this isn't a breaking change.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "25ed51f319a3c6920bb5bd959924ca80925ee120",
+        "1831327b881880ed871f96f56a6977d360042e1b"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12600,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"lines_owned\": 2, \"subject\": \"Explicitly chain or don't chain exceptions (#2340)\"}, {\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"lines_owned\": 1, \"subject\": \"Add type hints to connection modules\"}, {\"sha\": \"68f3475b421f81d0e78eb0c2271d27d8"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\"}",
+          "result": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"developer\": \"Explicitly chain or don't chain exceptions (#2340)\\nExplicitly chain exceptions (or disable the chaining) instead of\\ncreating implicit \\\"During handling of the above exception, another\\nexception occurred\\\" which look like a bug.\\n\\n"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\"}",
+          "result": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\", \"developer\": \"Raise NameResolutionError instead of socket.gaierror (#2305)\\nThe new exception still derives from `socket.gaierror`, so this isn't a breaking change.\\ncontinuation of #1008 and #1827\\r\\nfixes #1003 \\r\\n\\r\\nWIP, looking mostly for som"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"25ed51f319a3c6920bb5bd959924ca80925ee120\", \"quote\": \"Explicitly chain exceptions (or disable the chaining) instead of creating implicit\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1831327b881880ed871f96f56a6977d360042e1b\", \"quote\": \"The new exception still derives from `socket.gaierror`, so this isn't a breaking change.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The gaierror branch re-raises as NameResolutionError so that DNS failures get urllib3's own exception type. The new class still derives from socket.gaierror, so existing handlers keep workin",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Explicitly chain or don't chain exceptions (#2340)",
+      "citations": [
+        {
+          "sha": "25ed51f319a3c6920bb5bd959924ca80925ee120",
+          "quote": "Explicitly chain or don't chain exceptions (#2340)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "25ed51f319a3c6920bb5bd959924ca80925ee120"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

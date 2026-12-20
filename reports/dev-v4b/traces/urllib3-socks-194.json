@@ -1,0 +1,219 @@
+{
+  "window": {
+    "id": "urllib3-socks-194",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/socks.py",
+    "start": 194,
+    "end": 201,
+    "owners": [
+      "2671352ee87811f4e0d7a2e343e8fb4453040981",
+      "5cf0247049a4baa02e830666de53431e5b575694",
+      "a019c5e9e8ac461111552fdf9aa97899977cccbf"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "Two separate reasons are recorded for these lines.\n\n1. The `username, password = parsed.auth_decoded` lines come from commit 5cf0247, which resolves issue #4945. The developer's commit message says \"Resolves #4945\", and the issue states the problem: \"parse_url doesn't %-decode user/password\". So the reason for reading credentials from auth_decoded is to percent-decode the proxy URL's user and password.\n\n2. The `elif parsed.scheme == \"socks5h\"` branch, which sets `socks_version` to SOCKS5 and `rdns` to True, comes from commit a019c5e, which fixes issue #1035. The issue asks urllib3 to differentiate socks5h from socks5 \"when handling proxy string\" and says \"Let's make urllib3 honor it.\" The reason is that socks5h:// must be honored as hostname resolution by the SOCKS server, which plain socks5:// does not do.\n\nNo recorded reason: The plain `socks5` branch (`socks_version = socks.PROXY_TYPE_SOCKS5` and `rdns = False`) is covered only indirectly, as the counterpart that makes socks5h distinct. The history gives no separate reason for the exact form of that branch.",
+      "citations": [
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "In the proxy string, socks5h:// and socks4a:// mean that the hostname is",
+          "tier": "developer"
+        },
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "to be resolved by the socks server.",
+          "tier": "developer"
+        },
+        {
+          "sha": "5cf0247049a4baa02e830666de53431e5b575694",
+          "quote": "parse_url doesn't %-decode user/password",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+        "5cf0247049a4baa02e830666de53431e5b575694",
+        "2671352ee87811f4e0d7a2e343e8fb4453040981"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 15905,
+      "verify_rejections": 1,
+      "checks": [
+        {
+          "verdict": "overreach",
+          "explanation": "The auth_decoded lines have a real stated motive (\"parse_url doesn't %-decode user/password\") that the diff supports, but the draft embellishes it with a specific example URL and issue details not in the passages, and the socks5h/rdns motive rests on a passage that only describes what the schemes mean, not a problem the change solves."
+        },
+        {
+          "verdict": "motive",
+          "explanation": "The developer passage \"parse_url doesn't %-decode user/password\" states the problem that the auth_decoded change addresses on the username/password lines, and the passage \"socks5h:// and socks4a:// mean that the hostname is to be resolved by the socks server\" gives the reason for the socks5h branch setting rdns to True, though the draft's quoted issue #1035 and #4945 text is not among the provided passages and should not be relied on."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\", \"lines_owned\": 4, \"subject\": \"Add SOCKS support via contrib module.\"}, {\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"lines_owned\": 2, \"subject\": \"Add auth decoding properties to the URL class (#5055)\"}, {\"sha\": \"a019c5e9e8ac461111552fdf9aa9"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\"}",
+          "result": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"developer\": \"Differentiate socks5h from socks5 and socks4a from socks4\\nIn the proxy string, socks5h:// and socks4a:// mean that the hostname is\\nto be resolved by the socks server.  socks5:// and socks4:// mean the\\nhostname is to be resolved loc"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\"}",
+          "result": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"developer\": \"Add auth decoding properties to the URL class (#5055)\\nResolves #4945\", \"linked_issues\": [{\"number\": 4945, \"tier\": \"developer\", \"link\": \"linked with a closing word\", \"text\": \"[issue #4945, linked with a closing word]\\nparse_url doesn'"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\"}",
+          "result": "{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\", \"developer\": \"Add SOCKS support via contrib module.\\n@Anorov did fantastic work in #692 but did not have time to go back through and respond to code review, so I've adopted the work done there and refactored it. Credit should be joint between me an"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"In the proxy string, socks5h:// and socks4a:// mean that the hostname is\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"to be resolved by the socks server.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"quote\": \"parse_url doesn't %-decode user/password\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines do two things, and the history records a reason for both.\\n\\n1. The `socks5h` branch and the `rdns` flags come from commit a019c5e, which differentiates socks5h from socks5. In a p",
+          "result": "\"error: an independent check found your answer stretches a real reason beyond what it covers: The auth_decoded lines have a real stated motive (\\\"parse_url doesn't %-decode user/password\\\") that the diff supports, but the draft embellishes it with a specific example URL and issue details not in the "
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The plain `socks5` branch (`socks_version = socks.PROXY_TYPE_SOCKS5` and `rdns = False`) is covered only indirectly, as the counterpart that makes socks5h distinct. The history gives ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The scheme branch (socks5 vs socks5h) exists so that the proxy string controls where hostnames are resolved. The developer explained that in the proxy string, socks5h:// means the hostname is resolved by the SOCKS server, while socks5:// means it is resolved locally. This change was made to fix issue #1035. The code sets rdns = False for socks5 and marks socks5h as the remote-resolution variant, which is what that distinction requires.\n\nNo recorded reason: The username/password unpacking from parsed.auth_decoded (first two lines of the block). It comes from commit 5cf0247, whose developer message only says \"Add auth decoding properties to the URL class (#5055)\" and \"Resolves #4945\". That does not explain why these lines are written this way. Also, the rdns line for socks5h is not shown in the excerpt, so its specific value is not covered beyond the scheme distinction.",
+      "citations": [
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "socks5h:// and socks4a:// mean that the hostname is",
+          "tier": "developer"
+        },
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "to be resolved by the socks server.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "Fix #1035",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+        "5cf0247049a4baa02e830666de53431e5b575694"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\", \"lines_owned\": 4, \"subject\": \"Add SOCKS support via contrib module.\"}, {\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"lines_owned\": 2, \"subject\": \"Add auth decoding properties to the URL class (#5055)\"}, {\"sha\": \"a019c5e9e8ac461111552fdf9aa9"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\"}",
+          "result": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"developer\": \"Differentiate socks5h from socks5 and socks4a from socks4\\nIn the proxy string, socks5h:// and socks4a:// mean that the hostname is\\nto be resolved by the socks server.  socks5:// and socks4:// mean the\\nhostname is to be resolved loc"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\"}",
+          "result": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"developer\": \"Add auth decoding properties to the URL class (#5055)\\nResolves #4945\\r\\n\", \"reviewers\": \"Should we keep the colon when the password is empty? While the latest RFC isn't clear about this, https://stackoverflow.com/questions/14247637/c"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"socks5h:// and socks4a:// mean that the hostname is\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"to be resolved by the socks server.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"Fix #1035\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The scheme branch (socks5 vs socks5h) exists so that the proxy string controls where hostnames are resolved. The developer explained that in the proxy string, socks5h:// means the hostname i",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add SOCKS support via contrib module.",
+      "citations": [
+        {
+          "sha": "2671352ee87811f4e0d7a2e343e8fb4453040981",
+          "quote": "Add SOCKS support via contrib module.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "2671352ee87811f4e0d7a2e343e8fb4453040981"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

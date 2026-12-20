@@ -1,0 +1,202 @@
+{
+  "window": {
+    "id": "urllib3-connection-18",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/connection.py",
+    "start": 18,
+    "end": 25,
+    "owners": [
+      "4e7be193564ffb21078453adb4e34dda780aa8a1",
+      "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+      "8c8e26dab401121e9fccc8e8e8958609ccb045f5"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 9,
+      "kind": "abstain",
+      "text": "The history does not record a reason for these lines. The regex RE_IS_LEGAL_HEADER_NAME came in commit 528b0b6, whose developer text says only that it \"Borrowed and re-implemented header validation patterns from built-in `http` library.\" That describes the change but gives no problem or constraint it solves, so it cannot serve as the reason. The alias orig_HTTPSConnection (4e7be19) and the TypeVar T (8c8e26d) are also unexplained. The linked issue #3000 covers the HTTP/2 connection class in general, not these lines. Reviewer comments on the commits do not address them either.",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Borrowed and re-implemented header validation patterns from built-in `http` library.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4e7be193564ffb21078453adb4e34dda780aa8a1",
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+        "8c8e26dab401121e9fccc8e8e8958609ccb045f5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 10262,
+      "verify_rejections": 1,
+      "checks": [
+        {
+          "verdict": "change_only",
+          "explanation": "The only quoted passage, \"Borrowed and re-implemented header validation patterns from built-in `http` library,\" describes what was done without stating a problem or reason, so the draft's claim that the check exists to follow the stdlib's rules is not supported by it."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"lines_owned\": 3, \"subject\": \"Add rudimentary HTTP/2 connection and response\"}, {\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 3, \"subject\": \"Add support for sending a request body with HTTP/2\"}, {\"sha\": \"8c8e26dab401121e9fccc8"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\"}",
+          "result": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"developer\": \"Add rudimentary HTTP/2 connection and response\\nPart of #3000. This connection and response class are basically as simple as they can get:\\r\\n\\r\\n* No multiplexing or connection reuse\\r\\n* No request data\\r\\n* No response streaming\\r\\"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8c8e26dab401121e9fccc8e8e8958609ccb045f5\"}",
+          "result": "{\"sha\": \"8c8e26dab401121e9fccc8e8e8958609ccb045f5\", \"developer\": \"Hide H2Connection inside _LockedObject (#3318)\\nThis trick was used in the hyper HTTP/2 client, and has two advantages:\\r\\n\\r\\n 1. it is impossible to use the connection without acquiring the lock\\r\\n 2. passing the connection to anot"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"orig_HTTPSConnection\"}",
+          "result": "[]"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"RE_IS_LEGAL_HEADER_NAME header validation\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Addresses the original obs-fold response-header case discussed in #1362.\\n\\nPython's `http.client` preserves obsolete folded response header lines in\\n`HTTPMessage` valu"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Borrowed and re-implemented header validation patterns from built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The RE_IS_LEGAL_HEADER_NAME regex is there to validate HTTP header names. The developer borrowed and re-implemented header validation patterns from Python's built-in http library, so the che",
+          "result": "\"error: an independent check found your quotes only describe the change, not why it was made: The only quoted passage, \\\"Borrowed and re-implemented header validation patterns from built-in `http` library,\\\" describes what was done without stating a problem or reason, so the draft's claim that the c"
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for these lines. The regex RE_IS_LEGAL_HEADER_NAME came in commit 528b0b6, whose developer text says only that it \\\"Borrowed and re-implemented header ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The header-name regex on line 25 (RE_IS_LEGAL_HEADER_NAME) was borrowed from the standard library's HTTP header validation. The commit that added it states it \"Borrowed and re-implemented header validation patterns from built-in `http` library,\" so the pattern checks header names the way the built-in `http` client does.\n\nNo recorded reason: orig_HTTPSConnection = HTTPSConnection (line 18), T = typing.TypeVar(\"T\") (line 20), and log = logging.getLogger(__name__) (line 22) have no recorded reason in the commit history.",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Borrowed and re-implemented header validation patterns from built-in `http` library.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4e7be193564ffb21078453adb4e34dda780aa8a1",
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+        "8c8e26dab401121e9fccc8e8e8958609ccb045f5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"lines_owned\": 3, \"subject\": \"Add rudimentary HTTP/2 connection and response\"}, {\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 3, \"subject\": \"Add support for sending a request body with HTTP/2\"}, {\"sha\": \"8c8e26dab401121e9fccc8"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\"}",
+          "result": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"developer\": \"Add rudimentary HTTP/2 connection and response\\nPart of #3000. This connection and response class are basically as simple as they can get:\\r\\n\\r\\n* No multiplexing or connection reuse\\r\\n* No request data\\r\\n* No response streaming\\r\\"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8c8e26dab401121e9fccc8e8e8958609ccb045f5\"}",
+          "result": "{\"sha\": \"8c8e26dab401121e9fccc8e8e8958609ccb045f5\", \"developer\": \"Hide H2Connection inside _LockedObject (#3318)\\nThis trick was used in the hyper HTTP/2 client, and has two advantages:\\r\\n\\r\\n 1. it is impossible to use the connection without acquiring the lock\\r\\n 2. passing the connection to anot"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"RE_IS_LEGAL_HEADER_NAME header name validation http2\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Addresses the original obs-fold response-header case discussed in #1362.\\n\\nPython's `http.client` preserves obsolete folded response header lines in\\n`HTTPMessage` valu"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Borrowed and re-implemented header validation patterns from built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The regex on line 25 (RE_IS_LEGAL_HEADER_NAME) was borrowed from the standard library's HTTP header validation. The commit that added it says it \\\"Borrowed and re-implemented header validati",
+          "result": "\"error: your answer text hedges ('does not record'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"orig_HTTPSConnection = HTTPSConnection (line 18), T = typing.TypeVar(\\\"T\\\") (line 20), and log = logging.getLogger(__name__) (line 22) have no recorded reason in the commit history.\",",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add rudimentary HTTP/2 connection and response",
+      "citations": [
+        {
+          "sha": "4e7be193564ffb21078453adb4e34dda780aa8a1",
+          "quote": "Add rudimentary HTTP/2 connection and response",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4e7be193564ffb21078453adb4e34dda780aa8a1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

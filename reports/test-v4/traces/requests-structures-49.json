@@ -1,0 +1,201 @@
+{
+  "window": {
+    "id": "requests-structures-49",
+    "repo": "psf/requests",
+    "path": "src/requests/structures.py",
+    "start": 49,
+    "end": 56,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03",
+      "c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `self._store = OrderedDict()` line uses OrderedDict so that request headers keep their order. The commit that introduced it says it \"will preserve order of request headers when passed to request method as `OrderedDict`,\" and it closes issue #3038, where headers sent to the server came out in a random order instead of the order the caller listed them.\n\nNo recorded reason: The type-annotated signature (lines 49-53) comes from the inline-typing change, whose recorded goals are general typing support, not these specific annotations. The `if data is None: data = {}` handling (lines 55-56) comes from the CaseInsensitiveDict rewrite, and no recorded developer reason explains that default.",
+      "citations": [
+        {
+          "sha": "c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346",
+          "quote": "This will preserve order of request headers when passed to request method as `OrderedDict`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346",
+          "quote": "Closes #3038.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03",
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 25522,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit's passage that says it \"will preserve order of request headers when passed to request method as OrderedDict\" states a goal, and the diff changes the `self._store = OrderedDict()` line in that same commit, so the motive concerns these lines."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 5, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\", \"lines_owned\": 2, \"subject\": \"Rewrite CaseInsensitiveDict to work correctly/sanely\"}, {\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d5"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\"}",
+          "result": "{\"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\", \"developer\": \"Rewrite CaseInsensitiveDict to work correctly/sanely\\nFixes #649 and #1329 by making Session.headers a CaseInsensitiveDict,\\nand fixing the implementation of CID. Credit for the brilliant idea\\nto map `lowercased_key -> (cased_key, ma"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\"}",
+          "result": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\", \"developer\": \"Use OrderedDict from .compat module\\nThis will preserve order of request headers when passed to request method as `OrderedDict`.\\n\\nCloses #3038.\", \"linked_issues\": [{\"number\": 3038, \"tier\": \"developer\", \"link\": \"linked with a closing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\", \"quote\": \"This will preserve order of request headers when passed to request method as `OrderedDict`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\", \"quote\": \"Closes #3038.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `self._store = OrderedDict()` line uses OrderedDict so that request headers keep their order. The commit that introduced it says it \\\"will preserve order of request headers when passed t",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The `self._store = OrderedDict()` line uses an OrderedDict so that header order is preserved. The commit that switched to OrderedDict (c8a0fc6) states its purpose: it preserves the order of request headers when passed to the request method as an OrderedDict.\n\nNo recorded reason: The `if data is None:` / `data = {}` lines (55-56) have no developer-recorded reason. The only related commit found (751e7a0, \"Do not post None values in data\") concerns request post data, not this constructor.",
+      "citations": [
+        {
+          "sha": "c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346",
+          "quote": "This will preserve order of request headers when passed to request method as `OrderedDict`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03",
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 30230,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 5, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\", \"lines_owned\": 2, \"subject\": \"Rewrite CaseInsensitiveDict to work correctly/sanely\"}, {\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d5"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\"}",
+          "result": "{\"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\", \"developer\": \"Rewrite CaseInsensitiveDict to work correctly/sanely\\nFixes #649 and #1329 by making Session.headers a CaseInsensitiveDict,\\nand fixing the implementation of CID. Credit for the brilliant idea\\nto map `lowercased_key -> (cased_key, ma"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\"}",
+          "result": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\", \"developer\": \"Use OrderedDict from .compat module\\nThis will preserve order of request headers when passed to request method as `OrderedDict`.\\n\\nCloses #3038.\\n\", \"reviewers\": \"Why not use a `CaseInsensitiveDict` here too?\\n\\nYou either need to se"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"CaseInsensitiveDict OrderedDict store\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"4c04469cfb22c31871b33c0344c73f636109fda9\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Change _store of CaseInsensitiveDict to OrderedDict\"}, {\"repo\": \"psf/requests\", \"sha\": \"ce5e31259335d7fec25d35fd849020f575f96a8b\", \"source\": \"commit\", \"tier\": \"developer\", \""
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"data is None CaseInsensitiveDict constructor\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #649 and #1329 by making Session.headers a CaseInsensitiveDict,\\nand fixing the implementation of CID. Credit for the brilliant idea\\nto map `lowercased_key -> (cased"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"c8a0fc6aa2131c9bfa7ac3903c01d522fca3d346\", \"quote\": \"This will preserve order of request headers when passed to request method as `OrderedDict`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The `self._store = OrderedDict()` line uses an OrderedDict so that header order is preserved. The commit that switched to OrderedDict (c8a0fc6) says its purpose is to preserve the order of r",
+          "result": "\"error: your answer text hedges ('no recorded reason'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The `self._store = OrderedDict()` line uses an OrderedDict so that header order is preserved. The commit that switched to OrderedDict (c8a0fc6) states its purpose: it preserves the order of ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

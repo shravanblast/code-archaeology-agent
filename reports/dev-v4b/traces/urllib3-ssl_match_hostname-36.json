@@ -1,0 +1,152 @@
+{
+  "window": {
+    "id": "urllib3-ssl_match_hostname-36",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssl_match_hostname.py",
+    "start": 36,
+    "end": 43,
+    "owners": [
+      "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86",
+      "0b83c988048cb35f7cca5b9a8a36c3878fa50e86"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The history does not record a developer-stated reason for these lines. They were introduced in commit 0b83c98, whose only developer-tier text is \"Applied patch mentioned in #227. Didn't apply cleanly so had to do it manually.\" That names the change rather than explaining why the split or wildcard-count logic exists. The linked issue #227 (reviewer tier, mention only) describes the underlying problem as match_hostname() not implementing RFC 6125 wildcard rules, and the \"Issue #17980: avoid denials of service by refusing more than one wildcard per fragment\" comment appears only inside the code diff, not in the developer's message or PR description. Commit 4bfcc1c, which vendored the same code, likewise has no developer-stated rationale for these lines beyond \"Ported from python3-syntax\" in the diff. Per the evidence rules, this is reviewer-level or code-comment context at most, so I am abstaining.",
+      "citations": [],
+      "read_shas": [
+        "0b83c988048cb35f7cca5b9a8a36c3878fa50e86",
+        "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"lines_owned\": 6, \"subject\": \"Implement checking of which match_hostname function to use inside of the packages module.\"}, {\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"lines_owned\": 2, \"subject\": \"Applied patch mentioned in #227.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\"}",
+          "result": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"developer\": \"Applied patch mentioned in #227.\\nDidn't apply cleanly so had to do it manually. Hopefully it didn't break\\nmuch.\\n\\nRelated: http://bugs.python.org/issue17997\", \"linked_issues\": [{\"number\": 227, \"tier\": \"reviewers\", \"link\": \"mentione"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\"}",
+          "result": "{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"developer\": \"Implement checking of which match_hostname function to use inside of the packages module.\\nThis pull request vendors the most recent version of backports.ssl_match_hostname and uses it as a fallback in case neither the stdlib nor the "
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a developer-stated reason for these lines. They were introduced in commit 0b83c98, whose only developer-tier text is \\\"Applied patch mentioned in #227. Didn't a",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 8,
+      "kind": "abstain",
+      "text": "The history does not record a reason for these specific lines. They are owned by two commits. 4bfcc1c (\"Implement checking of which match_hostname function to use...\") vendors backports.ssl_match_hostname and does not discuss wildcard handling or the dn split. 0b83c98 is the only commit that touches the wildcard logic, and its developer message says only \"Applied patch mentioned in #227. Didn't apply cleanly so had to do it manually,\" with a related link to bugs.python.org issue 17997. That is a generic patch application, not a reason for the wildcard count or max_wildcards check. The in-code comment cites Issue #17980 (denial of service via wildcards), but no developer-tier record explains it, and searches for 17980, max_wildcards, and wildcard DoS found nothing relevant.",
+      "citations": [],
+      "read_shas": [
+        "0b83c988048cb35f7cca5b9a8a36c3878fa50e86",
+        "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"lines_owned\": 6, \"subject\": \"Implement checking of which match_hostname function to use inside of the packages module.\"}, {\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"lines_owned\": 2, \"subject\": \"Applied patch mentioned in #227.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\"}",
+          "result": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"developer\": \"Applied patch mentioned in #227.\\nDidn't apply cleanly so had to do it manually. Hopefully it didn't break\\nmuch.\\n\\nRelated: http://bugs.python.org/issue17997\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\"}",
+          "result": "{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"developer\": \"Implement checking of which match_hostname function to use inside of the packages module.\\nThis pull request vendors the most recent version of backports.ssl_match_hostname and uses it as a fallback in case neither the stdlib nor the "
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"17980 wildcard denial of service max_wildcards\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"6af53ac41757399607382bf10a92b288fdf4951d\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Remove support for Google App Engine Standard The 'URLFetch' service is only available on Python 2.7\\nand since 2.7 is no longer supported we can drop\\nurllib3's third-pa"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ssl_match_hostname wildcard\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"a6dfbdae58e9fadc8f4b670bb82bfa34fdfd5ca9\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"include ssl_match_hostname in package\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"c321319a7804d7c8567b0beb43fddf6ade5a5200\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \""
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"issue 17997 patch 227 match_hostname\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"25bd17933f213ea5466cea7885d4a21bcfbdc828\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fixed issue #13: Propagate assert_same_host attribute in case of retries and redirects (Thanks for the patch!)\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"0b83c988048cb35f7cca"
+        },
+        {
+          "step": 4,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"denial of service wildcards certificate hostname matching\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"7c9ca88b7dd5fe6b0e9fac52f72202edd74bd8b2\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Strip brackets from IPv6 hosts before certificate hostname matching Co-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\"}, {\"repo\": \"urllib3/urllib3\", \"sha\""
+        },
+        {
+          "step": 5,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for these specific lines. They are owned by two commits. 4bfcc1c (\\\"Implement checking of which match_hostname function to use...\\\") vendors backports.",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Implement checking of which match_hostname function to use inside of the packages module.",
+      "citations": [
+        {
+          "sha": "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86",
+          "quote": "Implement checking of which match_hostname function to use inside of the packages module.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

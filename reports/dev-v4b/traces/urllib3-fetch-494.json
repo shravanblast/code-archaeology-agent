@@ -1,0 +1,206 @@
+{
+  "window": {
+    "id": "urllib3-fetch-494",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 494,
+    "end": 501,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+      "8b2474d32b57f096a815ab52f9b54a843d68c140"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `if has_jspi(): return send_jspi_request(request, False)` dispatch in send_request exists so that runtimes supporting JavaScript Promise Integration use the browser fetch API directly. The developer wrote that JSPI is \"a new feature in webassembly which allows webassembly code (i.e. python) to call asynchronous javascript apis like fetch\", and that where it is supported urllib3 \"works in a much simpler way, directly with the browser fetch api\".\n\nNo recorded reason: The `elif is_in_node(): raise _RequestError(...)` branch and the console.warn(message) block at lines 494-501. The recorded developer text for the JSPI commit does not explain the Node.js error branch, and the console.warn block comes from the earlier \"Add native Emscripten support\" commit (1812eac), whose recorded text does not explain why the warning is printed.",
+      "citations": [
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "This means that on browsers where it is supported, urllib3 works in a much simpler way, directly with the browser fetch api.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "This PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly which allows webassembly code (i.e. python) to call asynchronous javascript apis like fetch.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140",
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 11615,
+      "verify_rejections": 1,
+      "checks": [
+        {
+          "verdict": "overreach",
+          "explanation": "The quoted JSPI passages give a real motive for the has_jspi() dispatch, but the draft adds a Node.js story that no quoted passage supports and the diff contradicts, since the is_in_node() branch raises an error rather than enabling Node.js use."
+        },
+        {
+          "verdict": "motive",
+          "explanation": "The commit 8b2474d3 passages state the goal of adding JSPI support so that supporting browsers use fetch directly, and the diff shows the has_jspi dispatch lines were added in that commit, so the draft's motive claim for that dispatch is supported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 6, \"subject\": \"Add native Emscripten support\"}, {\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"lines_owned\": 2, \"subject\": \"Add support for JavaScript Promise Integration (#3427)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\"}",
+          "result": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"developer\": \"Add support for JavaScript Promise Integration (#3427)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nThis PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"quote\": \"This means that on browsers where it is supported, urllib3 works in a much simpler way, directly with the browser fetch api.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"quote\": \"This PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly which allows webas",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `if has_jspi(): return send_jspi_request(request, False)` dispatch in send_request exists so that browsers and runtimes that support JavaScript Promise Integration use the browser fetch ",
+          "result": "\"error: an independent check found your answer stretches a real reason beyond what it covers: The quoted JSPI passages give a real motive for the has_jspi() dispatch, but the draft adds a Node.js story that no quoted passage supports and the diff contradicts, since the is_in_node() branch raises an "
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The `elif is_in_node(): raise _RequestError(...)` branch and the console.warn(message) block at lines 494-501. The recorded developer text for the JSPI commit does not explain the Nod",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The `send_request` branch that goes to `send_jspi_request` when `has_jspi()` is true exists because of JavaScript Promise Integration (JSPI). That feature lets WebAssembly code (Python) call asynchronous JavaScript APIs such as fetch. Where the browser supports it, urllib3 can work directly with the browser fetch API, which the developer describes as a much simpler way of working than the earlier fallback path.\n\nNo recorded reason: The `console.warn(message)` lines (the `from js import console` block above `send_request`) have no recorded reason. The history only mentions a fallback to non-streaming XMLHTTPRequest, and no commit explains why this warning is emitted or why it is worded this way.",
+      "citations": [
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "on browsers where it is supported, urllib3 works in a much simpler way, directly with the browser fetch api.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "This PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly which allows webassembly code (i.e. python) to call asynchronous javascript apis like fetch.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "In the case that the gods are not smiling upon you, it falls back to the non-streaming mode and uses synchronous XMLHTTPRequest.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140",
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 6, \"subject\": \"Add native Emscripten support\"}, {\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"lines_owned\": 2, \"subject\": \"Add support for JavaScript Promise Integration (#3427)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\"}",
+          "result": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"developer\": \"Add support for JavaScript Promise Integration (#3427)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nThis PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten console.warn warning message fetch streaming fallback\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"quote\": \"on browsers where it is supported, urllib3 works in a much simpler way, directly with the browser fetch api.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"quote\": \"This PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly which allows webassembly code (i.e. python) to call asynchronous java",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"quote\": \"In the case that the gods are not smiling upon you, it falls back to the non-streaming mode and uses synchronous XMLHTTPRequest.\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The `send_request` branch that goes to `send_jspi_request` when `has_jspi()` is true exists because of JavaScript Promise Integration (JSPI). That feature lets WebAssembly code (Python) call",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

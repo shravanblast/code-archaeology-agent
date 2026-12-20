@@ -1,0 +1,192 @@
+{
+  "window": {
+    "id": "urllib3-fetch-432",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 432,
+    "end": 439,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The condition gates the streaming fetcher. Streaming requests run on a separate web-worker thread using JavaScript fetch, and the developer says this only works under two conditions: the code must be running in a web worker, and the page must be cross-origin isolated. When those hold, `_fetcher` is created; otherwise it is None and requests fall back to synchronous XMLHTTPRequest, which the developer describes as the fallback when the streaming conditions are not met. The `not is_in_browser_main_thread()` check corresponds to the web-worker requirement. The `not is_in_node()` clause is not explained in the developer text I read.\n\nNo recorded reason: The `not is_in_node()` clause has no recorded reason in the commit text I read.",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "In the case that the gods are not smiling upon you, it falls back to the non-streaming mode and uses synchronous XMLHTTPRequest.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "The browser page you are running on must be cross-origin isolated",
+          "tier": "developer"
+        },
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "To be in a web-worker",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 1,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 21641,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted developer text states the requirements that the gating condition enforces (the page must be cross-origin isolated and the code must run in a web worker), and the diff shows these lines implement that gate, so the draft's motive claim is supported, and its admission that the is_in_node() clause has no recorded reason is accurate."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"For streaming to work, you need:\\\\r\\\\na) To be in a web-worker\\\\r\\\\nb) The browser page you are running on must be cross-origin isolated\"}",
+          "result": "\"error: that quote does not appear in the evidence; quote it exactly or abstain\""
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"In the case that the gods are not smiling upon you, it falls back to the non-streaming mode and uses synchronous XMLHTTPRequest.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"The browser page you are running on must be cross-origin isolated\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"To be in a web-worker\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The condition gates the streaming fetcher. Streaming requests run on a separate web-worker thread using JavaScript fetch, and the developer says this only works under two conditions: the cod",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The streaming fetcher is only enabled when the code is running in a web worker on a cross-origin isolated page. The commit that added Emscripten support says streaming needs (a) being in a web worker and (b) the page being cross-origin isolated, and that streaming runs on a separate web-worker thread using JavaScript fetch. When those conditions aren't met, the code falls back to non-streaming mode, which uses synchronous XMLHTTPRequest. The `_fetcher = _StreamingFetcher()` branch is that streaming path; the `else` sets `_fetcher = None` so the synchronous fallback is used.\n\nNo recorded reason: The `not is_in_node()` clause has no recorded reason in the developer evidence. The commit does not explain why Node.js is excluded from the streaming path.",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "For streaming to work, you need:\na) To be in a web-worker\nb) The browser page you are running on must be cross-origin isolated",
+          "tier": "developer"
+        },
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "In the case that the gods are not smiling upon you, it falls back to the non-streaming mode and uses synchronous XMLHTTPRequest.",
+          "tier": "developer"
+        },
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "The background worker thread to have launched.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10641,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"For streaming to work, you need:\\na) To be in a web-worker\\nb) The browser page you are running on must be cross-origin isolated\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"In the case that the gods are not smiling upon you, it falls back to the non-streaming mode and uses synchronous XMLHTTPRequest.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"quote\": \"The background worker thread to have launched.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The streaming fetcher is only enabled when the code is running in a web worker on a cross-origin isolated page. The commit that added Emscripten support says streaming needs (a) being in a w",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

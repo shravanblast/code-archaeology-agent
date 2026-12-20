@@ -1,0 +1,221 @@
+{
+  "window": {
+    "id": "requests-models-1139",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 1139,
+    "end": 1146,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb",
+      "9ed5db8ed28e816b597dafd328b342ec95466afa",
+      "dac050bf403749524e025b1cae697a61dc592217"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 11,
+      "kind": "answer",
+      "text": "The docstring line, `\"\"\"Raises :class:`HTTPError`, if one occurred.\"\"\"`, was reworded to drop the word \"stored\". The commit that made this change says the exception isn't stored: it is created anew on each call, so the old docstring was wrong. The docstring now describes that behavior.\n\nNo recorded reason: The `if key is not None:` guard and the `-> None` return annotation on the def line (lines 1139-1146 otherwise) were added by the inline type annotations commit (561e4b6, PR #7272). Its recorded description covers the type-checking goal in general, not these specific lines, so no reason is recorded for them.",
+      "citations": [
+        {
+          "sha": "9ed5db8ed28e816b597dafd328b342ec95466afa",
+          "quote": "the exception isn't stored it's created new each call",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb",
+        "dac050bf403749524e025b1cae697a61dc592217",
+        "9ed5db8ed28e816b597dafd328b342ec95466afa",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 1,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 53723,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit 9ed5db8e passage explains that the exception isn't stored but created anew on each call, which is why the \"stored\" wording was wrong, and the diff shows the docstring line itself was reworded to fix that."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 3, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb\", \"lines_owned\": 3, \"subject\": \"Fixes #711!\"}, {\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"lines_owned\": 1, \"subject\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb\"}",
+          "result": "{\"sha\": \"d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb\", \"developer\": \"Fixes #711!\", \"linked_issues\": [{\"number\": 711, \"tier\": \"developer\", \"link\": \"linked with a closing word\", \"text\": \"[issue #711, linked with a closing word]\\nParse Link headers (rfc5988)\\n\\n[Web Linking RFC](http://www.rfc-editor.org/"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dac050bf403749524e025b1cae697a61dc592217\"}",
+          "result": "{\"sha\": \"dac050bf403749524e025b1cae697a61dc592217\", \"developer\": \"New status_code-based errors\", \"change_to_these_lines\": \" \\n     def raise_for_status(self):\\n         \\\"\\\"\\\"Raises stored :class:`HTTPError` or :class:`URLError`, if one occurred.\\\"\\\"\\\"\\n+\\n         if self.error:\\n             raise"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\"}",
+          "result": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"developer\": \"fix raise_for_status docstring (#5293)\\nthe exception isn't stored it's created new each call\\nthe exception isn't stored it's created new each call\", \"change_to_these_lines\": \"         return l\\n \\n     def raise_for_status(self):\\n-"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"parse_header_links key is not None link rel url\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Basic Basic handling of links. So far has very basic error handling, and might not cater for some cases. Handles the syntax of link headers that are demonstrated below.\\n\\n"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"inline type annotations requests links key None narrowing\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share"
+        },
+        {
+          "step": 4,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"pyright strict key is not None links rel url typing Response.links\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"quote\": \"the exception isn't stored it's created new each call\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"quote\": \"Raises :class:`HTTPError`, if one occurred.\"}",
+          "result": "\"error: that quote does not appear in the evidence; quote it exactly or abstain\""
+        },
+        {
+          "step": 6,
+          "tool": "answer",
+          "args": "{\"text\": \"The docstring line, `\\\"\\\"\\\"Raises :class:`HTTPError`, if one occurred.\\\"\\\"\\\"`, was reworded to drop the word \\\"stored\\\". The commit that made this change says the exception isn't stored: it ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The raise_for_status docstring (\"Raises :class:`HTTPError`, if one occurred.\") was corrected in commit 9ed5db8 (PR #5293). The developer's stated reason is that the exception is not stored; it is created anew on each call, so the docstring describes raising a new HTTPError rather than re-raising a stored one.\n\nNo recorded reason: The resolved_links lines (the `if key is not None:` check and `resolved_links[key] = link` assignment, and the `return resolved_links`) are owned by commit d8dcd35 (\"Fixes #711!\"), whose developer message gives no reason beyond the issue number, and no discussion found explains them. The `def raise_for_status(self) -> None:` signature line is owned by commit 561e4b6 (inline type annotations), whose stated goal is general typing and does not specifically explain this line.",
+      "citations": [
+        {
+          "sha": "9ed5db8ed28e816b597dafd328b342ec95466afa",
+          "quote": "the exception isn't stored it's created new each call",
+          "tier": "developer"
+        },
+        {
+          "sha": "9ed5db8ed28e816b597dafd328b342ec95466afa",
+          "quote": "fix raise_for_status docstring (#5293)",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb",
+        "9ed5db8ed28e816b597dafd328b342ec95466afa",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 17776,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 3, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb\", \"lines_owned\": 3, \"subject\": \"Fixes #711!\"}, {\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"lines_owned\": 1, \"subject\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb\"}",
+          "result": "{\"sha\": \"d8dcd35316621df0691ab5fc3fe1d5f3d76f71bb\", \"developer\": \"Fixes #711!\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\"}",
+          "result": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"developer\": \"fix raise_for_status docstring (#5293)\\nthe exception isn't stored it's created new each call\\nthe exception isn't stored it's created new each call\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"Fixes #711 resolved_links key is not None\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"f7596c75dce4e87ab83bdf74e8f120a4b1a5ff03\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #649 and #1329 by making Session.headers a CaseInsensitiveDict,\\nand fixing the implementation of CID. Credit for the brilliant idea\\nto map `lowercased_key -> (cased"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"quote\": \"the exception isn't stored it's created new each call\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"9ed5db8ed28e816b597dafd328b342ec95466afa\", \"quote\": \"fix raise_for_status docstring (#5293)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The raise_for_status docstring (\\\"Raises :class:`HTTPError`, if one occurred.\\\") was corrected in commit 9ed5db8 (PR #5293). The developer's stated reason is that the exception is not stored",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "graded": 100,
+  "unsure": 0,
+  "questions": 100,
+  "reason_prevalence": {
+    "value": 0.56,
+    "low": 0.462,
+    "high": 0.653,
+    "n": 100,
+    "hits": 56
+  },
+  "systems": {
+    "agent": {
+      "answers": 65,
+      "marks": {
+        "correct": 56,
+        "what_only": 5,
+        "wrong_lines": 2,
+        "wrong": 2
+      },
+      "unmarked_answers": 0,
+      "answer_precision": {
+        "value": 0.862,
+        "low": 0.757,
+        "high": 0.925,
+        "n": 65,
+        "hits": 56
+      },
+      "reason_recall": {
+        "value": 0.893,
+        "low": 0.785,
+        "high": 0.95,
+        "n": 56,
+        "hits": 50
+      },
+      "missed_reason_rate": {
+        "value": 0.089,
+        "low": 0.039,
+        "high": 0.193,
+        "n": 56,
+        "hits": 5
+      },
+      "abstention_accuracy": {
+        "value": 0.682,
+        "low": 0.534,
+        "high": 0.8,
+        "n": 44,
+        "hits": 30
+      }
+    },
+    "agent_v3": {
+      "answers": 62,
+      "marks": {
+        "correct": 44,
+        "what_only": 15,
+        "wrong_lines": 3,
+        "wrong": 0
+      },
+      "unmarked_answers": 0,
+      "answer_precision": {
+        "value": 0.71,
+        "low": 0.587,
+        "high": 0.808,
+        "n": 62,
+        "hits": 44
+      },
+      "reason_recall": {
+        "value": 0.714,
+        "low": 0.585,
+        "high": 0.816,
+        "n": 56,
+        "hits": 40
+      },
+      "missed_reason_rate": {
+        "value": 0.179,
+        "low": 0.1,
+        "high": 0.298,
+        "n": 56,
+        "hits": 10
+      },
+      "abstention_accuracy": {
+        "value": 0.636,
+        "low": 0.489,
+        "high": 0.762,
+        "n": 44,
+        "hits": 28
+      }
+    },
+    "baseline": {
+      "answers": 100,
+      "marks": {
+        "correct": 4,
+        "what_only": 95,
+        "wrong_lines": 0,
+        "wrong": 1
+      },
+      "unmarked_answers": 0,
+      "answer_precision": {
+        "value": 0.04,
+        "low": 0.016,
+        "high": 0.098,
+        "n": 100,
+        "hits": 4
+      },
+      "reason_recall": {
+        "value": 0.054,
+        "low": 0.018,
+        "high": 0.146,
+        "n": 56,
+        "hits": 3
+      },
+      "missed_reason_rate": {
+        "value": 0.0,
+        "low": 0,
+        "high": 0.064,
+        "n": 56,
+        "hits": 0
+      },
+      "abstention_accuracy": {
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.08,
+        "n": 44,
+        "hits": 0
+      }
+    },
+    "always_abstain": {
+      "answers": 0,
+      "marks": {
+        "correct": 0,
+        "what_only": 0,
+        "wrong_lines": 0,
+        "wrong": 0
+      },
+      "unmarked_answers": 0,
+      "answer_precision": null,
+      "reason_recall": {
+        "value": 0.0,
+        "low": 0,
+        "high": 0.064,
+        "n": 56,
+        "hits": 0
+      },
+      "missed_reason_rate": {
+        "value": 1.0,
+        "low": 0.936,
+        "high": 1,
+        "n": 56,
+        "hits": 56
+      },
+      "abstention_accuracy": {
+        "value": 1.0,
+        "low": 0.92,
+        "high": 1.0,
+        "n": 44,
+        "hits": 44
+      }
+    }
+  },
+  "seen_commits": {
+    "graded": 56,
+    "agent": {
+      "answer_precision": {
+        "value": 0.921,
+        "low": 0.792,
+        "high": 0.973,
+        "n": 38,
+        "hits": 35
+      },
+      "missed_reason_rate": {
+        "value": 0.121,
+        "low": 0.048,
+        "high": 0.273,
+        "n": 33,
+        "hits": 4
+      },
+      "abstention_accuracy": {
+        "value": 0.609,
+        "low": 0.408,
+        "high": 0.778,
+        "n": 23,
+        "hits": 14
+      }
+    }
+  },
+  "unseen_commits": {
+    "graded": 44,
+    "agent": {
+      "answer_precision": {
+        "value": 0.778,
+        "low": 0.592,
+        "high": 0.894,
+        "n": 27,
+        "hits": 21
+      },
+      "missed_reason_rate": {
+        "value": 0.043,
+        "low": 0.008,
+        "high": 0.21,
+        "n": 23,
+        "hits": 1
+      },
+      "abstention_accuracy": {
+        "value": 0.762,
+        "low": 0.549,
+        "high": 0.894,
+        "n": 21,
+        "hits": 16
+      }
+    }
+  },
+  "complete": true,
+  "grader": {
+    "model": "claude-sonnet-5-5",
+    "tokens": 1266532,
+    "step1_quotes_not_found": 0
+  }
+}

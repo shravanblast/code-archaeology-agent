@@ -1,0 +1,137 @@
+{
+  "window": {
+    "id": "urllib3-fetch-270",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 270,
+    "end": 277,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The only commit owning these lines is 1812eac7 (\"Add native Emscripten support\", fixes #2951). Its developer-tier text (commit message and PR description) describes the overall feature: HTTP connection overrides, XMLHttpRequest fallback, and web-worker streaming. It says nothing about the JSON response-header parsing or the byte-buffer slice in lines 270-277. The only explanation for the slice (\"this does a copy ... because decode can't work on shared array\") is an inline code comment in the diff, which is not developer-tier evidence. Reviewer comments on the change do not address these lines either. The recorded history therefore gives no reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 24307,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"TextDecoder decode shared array slice emscripten\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"## TL;DR\\n\\n- **Problem:** `GzipDecoder.decompress()` always copies decompressor output through a `bytearray` accumulator before returning `bytes`, even when decompressi"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"SharedArrayBuffer TextDecoder can't decode shared array\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"## TL;DR\\n\\n- **Problem:** `GzipDecoder.decompress()` always copies decompressor output through a `bytearray` accumulator before returning `bytes`, even when decompressi"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch json header length intBuffer worker\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The only commit owning these lines is 1812eac7 (\\\"Add native Emscripten support\\\", fixes #2951). Its developer-tier text (commit message and PR description) describes the overall feature: ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The only commit that owns these lines is 1812eac7 (\"Add native Emscripten support\"). Its developer text says the feature \"converts error codes & responses as best as possible back to urllib3,\" but it never mentions the specific mechanism here: decoding a length-prefixed byte buffer from JavaScript as JSON, then reading \"status\" and \"headers\" from the parsed object. No recorded reason explains why the response is passed as JSON through a byte buffer. The search turned up nothing more specific, and the reviewer comments do not address these lines.",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 4687,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch response JSON string_len js_byte_buffer\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The only commit that owns these lines is 1812eac7 (\\\"Add native Emscripten support\\\"). Its developer text says the feature \\\"converts error codes & responses as best as possible back to ur",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

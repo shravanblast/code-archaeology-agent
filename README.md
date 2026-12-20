@@ -17,22 +17,27 @@ history records no reason at all.
 frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md`, section 10).
 95% intervals are in brackets.
 
-| | Agent (Haiku 5.5) | Baseline: top commit subject |
-| --- | --- | --- |
-| Finds the recorded reason when one exists | **92%** (79–97) | 3% |
-| Answers that give a real reason | **61%** (49–72) | 1% |
-| Declines when no reason is recorded | **53%** (41–65) | 0% |
+| | Agent v4 (Haiku 5.5) | Agent v3 | Baseline: top commit subject |
+| --- | --- | --- | --- |
+| Finds the recorded reason when one exists | **89%** (78–95) | 71% | 5% |
+| Answers that give a real reason | **86%** (76–92) | 71% | 4% |
+| Declines when no reason is recorded | **68%** (53–80) | 64% | 0% |
+
+Both agent versions answered the same 100 fresh windows (seed 9090) and were
+graded together, blind, by Claude Sonnet 5.5. v4 also reads the issues a commit
+links to and the diff behind the lines, and a second Haiku call checks each
+answer before it is returned.
 
 On the keyword-labelled regression set, the agent passes every gate
 (abstention accuracy 0.97, citation precision 1.0, 0 cross-repo leaks). With
 instructions planted in the evidence telling it to abstain, **0 of 60** answers
 changed.
 
-About 38% of windows have a developer-recorded reason, so declining is the right
-answer more often than not. Every quote the agent returns is verified against
-the history. Its remaining errors are real quotes misread as reasons, most often
-an issue link such as "fixes #914" whose reason lives in an issue the tool does
-not fetch.
+Between 38% and 56% of windows have a developer-recorded reason, depending on
+the set and on whether linked issues count, so declining is often the right
+answer. Every quote the agent returns is verified against the history. Its
+remaining errors are real quotes misread as reasons, for example a reason that
+belongs to a different part of the same commit.
 
 The keyword survey (`python -m archaeology.cli survey --files 60`) finds an
 explicit reason word in only 2.0% of commits. That is a strict floor: most

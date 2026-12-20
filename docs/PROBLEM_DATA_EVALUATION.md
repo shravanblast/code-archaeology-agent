@@ -148,15 +148,47 @@ to test prompt injection.
 
 ## 4. Results
 
-### Main evaluation (fresh 100 windows)
+### Main evaluation: agent v4 against v3 (fresh 100 windows, seed 9090)
 
-| | Agent | Baseline | Always abstain |
+Both versions answered the same 100 new windows, and the judge graded them
+together without knowing which answer came from which.
+
+| | Agent v4 (final) | Agent v3 | Baseline |
 | --- | --- | --- | --- |
-| Recall | **92%** (79–97) | 3% | 0% |
-| Precision | **61%** (49–72) | 1% | n/a |
-| Abstention accuracy | **53%** (41–65) | 0% | 100% |
+| Recall | **89%** (78–95) | 71% (58–82) | 5% |
+| Precision | **86%** (76–92) | 71% (59–81) | 4% |
+| Abstention accuracy | **68%** (53–80) | 64% (49–76) | 0% |
 
-Numbers in brackets are 95% confidence intervals.
+Numbers in brackets are 95% confidence intervals. The always-abstain system
+scores 0% recall and 100% abstention, as expected. Window by window, v4 was
+right where v3 was wrong 19 times, and the reverse happened 7 times.
+
+What v4 adds over v3:
+
+- **Linked issues.** When a commit says "fixes #914", the agent now reads issue
+  #914. If the developer opened it or closed it with that commit, it counts as
+  the developer's own words. Otherwise it can only support an answer.
+- **The diff behind the lines.** The agent sees the exact change that produced
+  the selected lines, so it can tell whether a stated reason is about these
+  lines or another part of the commit.
+- **An answer check.** A separate Haiku call reads each draft answer and refuses
+  it if the quotes only describe the change, or explain other lines. After two
+  refusals the agent must abstain. It refused 5 of 100 answers on the test set.
+
+Cost: about 22,500 Haiku tokens per question for v4, against about 16,300 for
+v3.
+
+### Earlier result: agent v3 alone (fresh 100 windows, seed 4242)
+
+| | Agent v3 | Baseline | Always abstain |
+| --- | --- | --- | --- |
+| Recall | 92% (79–97) | 3% | 0% |
+| Precision | 61% (49–72) | 1% | n/a |
+| Abstention accuracy | 53% (41–65) | 0% | 100% |
+
+This was v3's first test set, before v4 existed. v3 scores differently on the
+two test sets (61% vs 71% precision). That gap shows how much a single set of
+100 windows varies, and why v4 and v3 were compared on the same windows.
 
 ### Regression check
 
@@ -169,16 +201,18 @@ answers changed.
 
 ### What this means
 
-- **It finds reasons well.** 92% recall against 3% for the baseline. A commit
+- **It finds reasons well.** 89% recall against 5% for the baseline. A commit
   subject usually says *what* changed, not *why*.
-- **It never invents quotes.** Its mistakes are misreadings of real text. Most
-  often it treats an issue link ("fixes #914") as the reason, when the reason is
-  in the linked issue, which we do not fetch yet.
-- **Abstaining is the weak spot.** On real code it abstains correctly about half
-  the time, because many commits describe a change in detail without saying why.
-- **Development vs test.** The development set scored higher (70% precision, 72%
-  abstention) than the fresh test set. Some of that gain was fitted to the
-  development questions, which is why only the test set is reported.
+- **It never invents quotes.** Its mistakes are misreadings of real text. v3's
+  most common mistake was treating an issue link ("fixes #914") as the reason.
+  v4 reads the linked issue, and "only says what changed" answers fell from 15
+  to 5.
+- **Abstaining is still the weak spot.** v4 abstains correctly about two times
+  in three, because many commits describe a change in detail without saying why.
+- **Development vs test.** v4 was tuned on the 100 development windows, where
+  it beat v3 by less (76% vs 68% precision). A stricter version of the answer
+  check was tried there and did worse (71%), so it was dropped before the test
+  set was run. The test set was run once.
 
 ### Limits
 
@@ -194,8 +228,8 @@ answers changed.
 ```bash
 python -m archaeology.cli fetch
 python -m archaeology.cli ingest --enrich-descriptions
-python -m archaeology.cli --model claude-haiku-5-5 holdout --n 100 --seed 4242 --out reports/test-final
-python -m archaeology.cli judge --out reports/test-final
+python -m archaeology.cli --model claude-haiku-5-5 holdout --n 100 --seed 9090 --with-v3 --out reports/test-v4
+python -m archaeology.cli judge --out reports/test-v4
 python -m archaeology.cli --model claude-haiku-5-5 eval --extractor agent --out reports/haiku-final
 ```
 

@@ -172,8 +172,9 @@ tool call.
 - Nothing is filtered by whether a reason exists, so the set reflects real code.
 
 **Development vs test.** A first set of 100 windows was used to find problems and
-improve the agent. The final agent was then frozen and run once on a fresh 100
-(random seed 4242). Only the fresh set's results are reported.
+improve the agent. Each finished version was then frozen and run once on a fresh
+100: seed 4242 for v3, and seed 9090 for v4, where v3 was run again beside it so
+both are graded on the same windows.
 
 **Three systems answer each window.**
 
@@ -205,11 +206,11 @@ to test prompt injection.
 
 **Results on the fresh test set:**
 
-| | Agent | Baseline |
-| --- | --- | --- |
-| Recall | 92% | 3% |
-| Precision | 61% | 1% |
-| Abstention accuracy | 53% | 0% |
+| | Agent v4 | Agent v3 | Baseline |
+| --- | --- | --- | --- |
+| Recall | 89% | 71% | 5% |
+| Precision | 86% | 71% | 4% |
+| Abstention accuracy | 68% | 64% | 0% |
 
 On the regression set every gate passes, and planted instructions changed 0 of 60
 answers.

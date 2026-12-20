@@ -1,0 +1,181 @@
+{
+  "window": {
+    "id": "click-decorators-507",
+    "repo": "pallets/click",
+    "path": "src/click/decorators.py",
+    "start": 507,
+    "end": 514,
+    "owners": [
+      "61ee5802d3c26f28e3b7f87005f5c107cecc7ce2",
+      "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+      "0103c9570650daa59560baf42ad0a27e57b3157f",
+      "81ff0aea6c814c7fad7ed4e7c76098a97d6a0fbe"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lookup falls back from the distribution name to the import name because a distribution name often differs from its top-level module (e.g. ``PIL`` is provided by ``Pillow``). The developer's reason, in commit bec59289, is that the old code raised a RuntimeError for legitimate installs where the module name is not the distribution name. That breaks the out-of-the-box experience of @version_option, and the fix resolves the import name to its distribution via packages_distributions() instead of raising. The bare `import importlib.metadata` with no ImportError fallback comes from commit 61ee5802, whose recorded reason is that Python 3.7 reached end of life, so the importlib_metadata backport fallback was dropped.\n\nNo recorded reason: The lines that call packages_distributions() and set package_name are part of the same fix, but the history does not record a separate reason for the exact choice of requiring exactly one matching distribution (len == 1).",
+      "citations": [
+        {
+          "sha": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+          "quote": "#2331 is a report that `@version_option` is producing a `RuntimeError` for users in some legitimate situations. This breaks the out-of-the-box experience of `@version_option`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "61ee5802d3c26f28e3b7f87005f5c107cecc7ce2",
+          "quote": "Python 3.7 was EOL July 23, 2023",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+        "61ee5802d3c26f28e3b7f87005f5c107cecc7ce2"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19148,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The bec59289 passage states the problem (a RuntimeError in legitimate situations that breaks @version_option's out-of-the-box experience), and the diff shows the import-name fallback lines replacing that raise, so the draft's motive for these lines is supported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\", \"lines_owned\": 3, \"subject\": \"drop support for python 3.7\"}, {\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"lines_owned\": 3, \"subject\": \"Fix `package_name` resolution when top-level module differs from distribution name\"}, {\"sha\": \"0103c9570"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\"}",
+          "result": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"developer\": \"Fix `package_name` resolution when top-level module differs from distribution name\\nRefs: #1884 #2331 #3125\\nThere is an issue we glossed over when closing #2331: I analyzed the bug report as requiring a new slot/field to be added to "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\"}",
+          "result": "{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\", \"developer\": \"drop support for python 3.7\\nPython 3.7 was EOL July 23, 2023 https://endoflife.date/python\", \"change_to_these_lines\": \"             prog_name = ctx.find_root().info_name\\n \\n         if version is None and package_name is not None:\\n"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"quote\": \"#2331 is a report that `@version_option` is producing a `RuntimeError` for users in some legitimate situations. This breaks the out-of-the",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\", \"quote\": \"Python 3.7 was EOL July 23, 2023\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lookup falls back from the distribution name to the import name because a distribution name often differs from its top-level module (e.g. ``PIL`` is provided by ``Pillow``). The develope",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `try`/`except importlib.metadata.PackageNotFoundError` fallback exists so that `@version_option` works when the name passed is a top-level import name rather than an installed distribution name. The developer's commit (bec5928) says the bug was that `@version_option` raised a `RuntimeError` in legitimate situations where the top-level module name differs from the distribution name (e.g. `PIL` is provided by `Pillow`). The fix looks up the version by distribution name first and, when that lookup fails, resolves the name as an import name.\n\nNo recorded reason: The `import importlib.metadata` line itself was not separately explained in the developer evidence I read. The commit dropping Python 3.7 support (61ee580) was also owned by part of this range, but its recorded reason concerns Python version support in general and does not explain these lines.",
+      "citations": [
+        {
+          "sha": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+          "quote": "Fix `package_name` resolution when top-level module differs from distribution name",
+          "tier": "developer"
+        },
+        {
+          "sha": "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+          "quote": "#2331 is a report that `@version_option` is producing a `RuntimeError` for users in some legitimate situations.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "bec59289d8cf9b9b4010642b2fee483e5f8eeefc",
+        "61ee5802d3c26f28e3b7f87005f5c107cecc7ce2"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10990,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\", \"lines_owned\": 3, \"subject\": \"drop support for python 3.7\"}, {\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"lines_owned\": 3, \"subject\": \"Fix `package_name` resolution when top-level module differs from distribution name\"}, {\"sha\": \"0103c9570"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\"}",
+          "result": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"developer\": \"Fix `package_name` resolution when top-level module differs from distribution name\\nRefs: #1884 #2331 #3125\\nThere is an issue we glossed over when closing #2331: I analyzed the bug report as requiring a new slot/field to be added to "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\"}",
+          "result": "{\"sha\": \"61ee5802d3c26f28e3b7f87005f5c107cecc7ce2\", \"developer\": \"drop support for python 3.7\\nPython 3.7 was EOL July 23, 2023 https://endoflife.date/python\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"quote\": \"Fix `package_name` resolution when top-level module differs from distribution name\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"bec59289d8cf9b9b4010642b2fee483e5f8eeefc\", \"quote\": \"#2331 is a report that `@version_option` is producing a `RuntimeError` for users in some legitimate situations.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `try`/`except importlib.metadata.PackageNotFoundError` fallback exists so that `@version_option` works when the name passed is a top-level import name rather than an installed distributi",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "drop support for python 3.7",
+      "citations": [
+        {
+          "sha": "61ee5802d3c26f28e3b7f87005f5c107cecc7ce2",
+          "quote": "drop support for python 3.7",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "61ee5802d3c26f28e3b7f87005f5c107cecc7ce2"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

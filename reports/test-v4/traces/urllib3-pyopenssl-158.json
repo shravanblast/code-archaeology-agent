@@ -1,0 +1,211 @@
+{
+  "window": {
+    "id": "urllib3-pyopenssl-158",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/pyopenssl.py",
+    "start": 158,
+    "end": 165,
+    "owners": [
+      "a9937342a3148e66ca8d4f029421664947163d2d",
+      "35485d89845440b91e1827d685bb77a9547ee1cf",
+      "e8c23c663a73fcff1ae17d8af5d27755b0f8bda5",
+      "563f28a2c183f663c61eabcc0eef0423fb75f3c4"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `_validate_dependencies_met` function exists to stop urllib3 from crashing when an old version of the `cryptography` package is installed. The linked issue #1044 reports that requests without the [security] extra crashed when cryptography==1.0.2 was present, even though pip treats that as a valid install. The check therefore verifies that cryptography provides `Extensions.get_extension_for_class`, which was added in cryptography 1.1, and raises ImportError with an upgrade hint if it is missing. The commit that added it says \"This fixes Issue #1044 for me.\"\n\nNo recorded reason: The lines in the excerpt are the function's docstring and signature, which the commit introduced as part of this check. No separate reason is recorded for the docstring wording itself.",
+      "citations": [
+        {
+          "sha": "a9937342a3148e66ca8d4f029421664947163d2d",
+          "quote": "This fixes Issue #1044 for me.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a9937342a3148e66ca8d4f029421664947163d2d",
+          "quote": "Old \"cryptography\" package causes crash",
+          "tier": "developer"
+        },
+        {
+          "sha": "a9937342a3148e66ca8d4f029421664947163d2d",
+          "quote": "As of `requests==2.12.1` \\[EDIT: and whatever version of urllib3 it embeds\\], `requests[security]` depends on `cryptography>=1.3.4`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a9937342a3148e66ca8d4f029421664947163d2d",
+        "e8c23c663a73fcff1ae17d8af5d27755b0f8bda5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19557,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The developer passages state the problem the change solves (an old cryptography package causing a crash, tied to Issue #1044), and the added function header and docstring are part of the check introduced to address it in the same diff."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"lines_owned\": 4, \"subject\": \"Require an up-to-date 'cryptography' module for urllib3 injection\"}, {\"sha\": \"35485d89845440b91e1827d685bb77a9547ee1cf\", \"lines_owned\": 2, \"subject\": \"Move PyOpenSSL-backed SSL into contrib.\"}, {\"sha\": \"e8c23c663a73fc"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\"}",
+          "result": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"developer\": \"Require an up-to-date 'cryptography' module for urllib3 injection\\nThis fixes Issue #1044 for me.\", \"linked_issues\": [{\"number\": 1044, \"tier\": \"developer\", \"link\": \"opened by the change's author\", \"text\": \"[issue #1044, opened by the "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e8c23c663a73fcff1ae17d8af5d27755b0f8bda5\"}",
+          "result": "{\"sha\": \"e8c23c663a73fcff1ae17d8af5d27755b0f8bda5\", \"developer\": \"Correctly propagate monkeypatch into ssl_\\nThis builds upon the work done by @sigmavirus24 in #507.\\n\\nThe differences between this PR and the original are:\\n- The tests pass! The original PR had failing tests, and was written at a ti"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"quote\": \"This fixes Issue #1044 for me.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"quote\": \"Old \\\"cryptography\\\" package causes crash\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"As of `requests==2.12.1` \\\\[EDIT: and whatever version of urllib3 it embeds\\\\], `requests[security]` depends on `cryptography>=1.3.4`.\", \"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `_validate_dependencies_met` function exists to stop urllib3 from crashing when an old version of the `cryptography` package is installed. The linked issue #1044 reports that requests wi",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The `_validate_dependencies_met` check exists so that urllib3's PyOpenSSL injection requires an up-to-date 'cryptography' module. The commit that added it, \"Require an up-to-date 'cryptography' module for urllib3 injection\", says it \"fixes Issue #1044 for me.\" Reviewer comments on that commit show the check raises ImportError when cryptography lacks a required function (get_extension_for_class), with the error message wrapped to satisfy the flake8 line-length limit.\n\nNo recorded reason: The `util.ssl_.IS_PYOPENSSL = False` line (owned by other commits, 35485d8 and e8c23c6, with no recorded reason for that statement) and the function's docstring are not explained by the recorded history.",
+      "citations": [
+        {
+          "sha": "a9937342a3148e66ca8d4f029421664947163d2d",
+          "quote": "Require an up-to-date 'cryptography' module for urllib3 injection",
+          "tier": "developer"
+        },
+        {
+          "sha": "a9937342a3148e66ca8d4f029421664947163d2d",
+          "quote": "This fixes Issue #1044 for me.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a9937342a3148e66ca8d4f029421664947163d2d",
+        "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+        "e8c23c663a73fcff1ae17d8af5d27755b0f8bda5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 29992,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"lines_owned\": 4, \"subject\": \"Require an up-to-date 'cryptography' module for urllib3 injection\"}, {\"sha\": \"35485d89845440b91e1827d685bb77a9547ee1cf\", \"lines_owned\": 2, \"subject\": \"Move PyOpenSSL-backed SSL into contrib.\"}, {\"sha\": \"e8c23c663a73fc"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\"}",
+          "result": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"developer\": \"Require an up-to-date 'cryptography' module for urllib3 injection\\nThis fixes Issue #1044 for me.\", \"reviewers\": \"This test passes for me locally. At least, I'm pretty sure it does. I actually get a lot of failures when I try to run t"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\"}",
+          "result": "{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\", \"developer\": \"Add type hints to urllib3.contrib.pyopenssl\\nHere are the errors. I think we have to ignore most of them.\\r\\n```\\r\\nsrc/urllib3/contrib/pyopenssl.py:126: error: Incompatible types in assignment (expression has type \\\"Type[PyOpenSSLCon"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"Issue #1044 cryptography pyopenssl injection\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"fa9a99cffdd6c6a60b4c067909998ad42f910a81\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"`cryptography` is being checked, but pyOpenSSL is not, which results in issues like https://github.com/kennethreitz/requests/issues/3701\\r\\n\\r\\nThis approach does requir"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fa9a99cffdd6c6a60b4c067909998ad42f910a81\"}",
+          "result": "\"error: fa9a99cffdd6c6a60b4c067909998ad42f910a81 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e8c23c663a73fcff1ae17d8af5d27755b0f8bda5\"}",
+          "result": "{\"sha\": \"e8c23c663a73fcff1ae17d8af5d27755b0f8bda5\", \"developer\": \"Correctly propagate monkeypatch into ssl_\\nThis builds upon the work done by @sigmavirus24 in #507.\\n\\nThe differences between this PR and the original are:\\n- The tests pass! The original PR had failing tests, and was written at a ti"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"quote\": \"Require an up-to-date 'cryptography' module for urllib3 injection\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"a9937342a3148e66ca8d4f029421664947163d2d\", \"quote\": \"This fixes Issue #1044 for me.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 6,
+          "tool": "answer",
+          "args": "{\"text\": \"The `_validate_dependencies_met` check exists so that urllib3's PyOpenSSL injection requires an up-to-date 'cryptography' module. The commit that added it, \\\"Require an up-to-date 'cryptogra",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Require an up-to-date 'cryptography' module for urllib3 injection",
+      "citations": [
+        {
+          "sha": "a9937342a3148e66ca8d4f029421664947163d2d",
+          "quote": "Require an up-to-date 'cryptography' module for urllib3 injection",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "a9937342a3148e66ca8d4f029421664947163d2d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "window": {
+    "id": "requests-status_codes-108",
+    "repo": "psf/requests",
+    "path": "src/requests/status_codes.py",
+    "start": 108,
+    "end": 115,
+    "owners": [
+      "19919b44c4af95f125704c902acecdf83d70a3e4",
+      "9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The loop was wrapped in a function, `_init()`, so its working variables stop leaking into the module namespace. The developer found that `pydoc requests.status_codes` listed internal variables used for initialisation (`code`, `titles`, `title`) as module DATA, and the change was made to prevent that.\n\nNo recorded reason: The `if not title.startswith((\"\\\\\", \"/\"))` check, which skips titles beginning with a backslash or slash before adding the uppercase alias. The recorded history gives no reason for that condition.",
+      "citations": [
+        {
+          "sha": "19919b44c4af95f125704c902acecdf83d70a3e4",
+          "quote": "This change prevents the internal variables from leaking",
+          "tier": "developer"
+        },
+        {
+          "sha": "19919b44c4af95f125704c902acecdf83d70a3e4",
+          "quote": "internal variables used for",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "19919b44c4af95f125704c902acecdf83d70a3e4",
+        "9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15324,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The developer's passage \"This change prevents the internal variables from leaking\" states a problem the change solves, and the diff shows the loop lines (including the startswith check) were moved into _init() to address it."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"lines_owned\": 7, \"subject\": \"Add documentation for available status codes\"}, {\"sha\": \"9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb\", \"lines_owned\": 1, \"subject\": \"status_codes lookup dict\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\"}",
+          "result": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"developer\": \"Add documentation for available status codes\\nThere was no way to determine what actual names were available outside\\nof looking at the source code. They were not listed in the documentation\\nor accessible through the interactive help"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb\"}",
+          "result": "{\"sha\": \"9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb\", \"developer\": \"status_codes lookup dict\", \"change_to_these_lines\": \"+    507: ('insufficient_storage',),\\n+    509: ('bandwidth_limit_exceeded', 'bandwidth'),\\n+    510: ('not_extended',),\\n+}\\n+\\n+codes = LookupDict(name='status_codes')\\n+\\n+for (c"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"quote\": \"This change prevents the internal variables from leaking\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"quote\": \"internal variables used for\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The loop was wrapped in a function, `_init()`, so its working variables stop leaking into the module namespace. The developer found that `pydoc requests.status_codes` listed internal variabl",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The loop is wrapped in a private `_init()` function so its loop variables do not leak into the module namespace. The commit that introduced this wrapping says that internal variables used for initialisation had been leaking into the module scope, showing up in pydoc output as `code`, `codes`, `title` and `titles`. The same commit adds a module docstring and appends the list of allowed status-code names to it at init time.\n\nNo recorded reason: The reason for the `startswith((\"\\\\\", \"/\"))` filter and the extra `title.upper()` attribute are not explained in the recorded history. The commit only covers wrapping the loop in `_init()`.",
+      "citations": [
+        {
+          "sha": "19919b44c4af95f125704c902acecdf83d70a3e4",
+          "quote": "This change prevents the internal variables from leaking",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "19919b44c4af95f125704c902acecdf83d70a3e4",
+        "9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb"
+      ],
+      "rejected_quotes": 1,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 15409,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"lines_owned\": 7, \"subject\": \"Add documentation for available status codes\"}, {\"sha\": \"9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb\", \"lines_owned\": 1, \"subject\": \"status_codes lookup dict\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\"}",
+          "result": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"developer\": \"Add documentation for available status codes\\nThere was no way to determine what actual names were available outside\\nof looking at the source code. They were not listed in the documentation\\nor accessible through the interactive help"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb\"}",
+          "result": "{\"sha\": \"9469b4bb6939e84b4539e6cd854e12c3d6b5d1fb\", \"developer\": \"status_codes lookup dict\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"status_codes startswith upper title backslash\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Add documentation for available status codes There was no way to determine what actual names were available outside\\nof looking at the source code. They were not listed in t"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"quote\": \"This change prevents the internal variables from leaking\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"19919b44c4af95f125704c902acecdf83d70a3e4\", \"quote\": \"internal variables used for\\\\ninitialisation leaked into the module scope\"}",
+          "result": "\"error: that quote does not appear in the evidence; quote it exactly or abstain\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The loop is wrapped in a private `_init()` function so its loop variables do not leak into the module namespace. The commit that introduced this wrapping says that internal variables used fo",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add documentation for available status codes",
+      "citations": [
+        {
+          "sha": "19919b44c4af95f125704c902acecdf83d70a3e4",
+          "quote": "Add documentation for available status codes",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "19919b44c4af95f125704c902acecdf83d70a3e4"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

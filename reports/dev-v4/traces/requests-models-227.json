@@ -1,0 +1,216 @@
+{
+  "window": {
+    "id": "requests-models-227",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 227,
+    "end": 234,
+    "owners": [
+      "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+      "f3ad56f103e364671504bb0d960a0ed69c2eafbc",
+      "20b10aed1bbe277745a74953b6dc73290bfa82fa"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The tuple-length branches exist so that a file entry in `files` can carry optional extra fields beyond (filename, file). A 3-tuple adds an explicit content type, which urllib3 supports for file data; the developer added this so it could be exposed in requests. A 4-tuple adds a dictionary of per-file headers, so that custom headers can be sent with each multipart part (the request was for per-part headers in multipart uploads). The `ft = None` / `fh = None` defaults keep the variables defined when the entry is a plain 2-tuple or a bare file.\n\nNo recorded reason: The final `else:` branch (guess_filename(v) or k, fp = v) for a bare file object that is not a tuple has no recorded reason in these commits; it was not explained beyond the existing behaviour.",
+      "citations": [
+        {
+          "sha": "20b10aed1bbe277745a74953b6dc73290bfa82fa",
+          "quote": "urllib3 allows for explicit content types to be specified for file data",
+          "tier": "developer"
+        },
+        {
+          "sha": "20b10aed1bbe277745a74953b6dc73290bfa82fa",
+          "quote": "This patch allows that functionality to be exposed.",
+          "tier": "developer"
+        },
+        {
+          "sha": "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+          "quote": "Each file in the `files` argument can now be a 4-tuple, instead of",
+          "tier": "developer"
+        },
+        {
+          "sha": "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+          "quote": "If it is, the last value in the",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+        "f3ad56f103e364671504bb0d960a0ed69c2eafbc",
+        "20b10aed1bbe277745a74953b6dc73290bfa82fa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 24484,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The 20b10aed passages state the reason for the 3-tuple content-type branch (\"urllib3 allows for explicit content types\" and \"This patch allows that functionality to be exposed\"), and that diff adds those lines, but the quoted af4fb8ce text only describes the 4-tuple change and gives no reason for per-part headers, so the draft's header motive is unsupported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"lines_owned\": 3, \"subject\": \"Accept per-file headers in multipart file POST messages.\"}, {\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\", \"lines_owned\": 3, \"subject\": \"Encode Multipart Post data at Request creation\"}, {\"sha\": \"20b10aed1bbe2777"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\"}",
+          "result": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"developer\": \"Accept per-file headers in multipart file POST messages.\\n- Each file in the `files` argument can now be a 4-tuple, instead of\\n  just a file, 2-tuple, or 3-tuple. If it is, the last value in the\\n  tuple is a dictionary of extra head"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\"}",
+          "result": "{\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\", \"developer\": \"Encode Multipart Post data at Request creation\\nThis fixes #298 (File upload not working with\\nHTTP digest authentication)\\nThe most straightforward way to fix #541 seems to be to deregister the hook on the first 401. This is what I h"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\"}",
+          "result": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"developer\": \"Allow for third argument in file dict value to support explicit file content type.\\nurllib3 allows for explicit content types to be specified for file data: https://github.com/kennethreitz/requests/blob/master/requests/packages/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"quote\": \"urllib3 allows for explicit content types to be specified for file data\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"quote\": \"This patch allows that functionality to be exposed.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"Each file in the `files` argument can now be a 4-tuple, instead of\", \"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"If it is, the last value in the\", \"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The tuple-length branches exist so that a file entry in `files` can carry optional extra fields beyond (filename, file). A 3-tuple adds an explicit content type, which urllib3 supports for f",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The branch on tuple length exists so that each entry in the `files` argument can carry optional parts. A 3-tuple adds an explicit content type, which urllib3 already supports for file data and which this change exposes. A 4-tuple adds a dictionary of per-file extra headers, which is the case the 4-tuple else-branch unpacks.\n\nNo recorded reason: The history does not explain the bare-file branch (`fn = guess_filename(v) or k`, `fp = v`) or the choice of `k` as the fallback filename. It also does not explain the 2-tuple unpacking separately.",
+      "citations": [
+        {
+          "sha": "20b10aed1bbe277745a74953b6dc73290bfa82fa",
+          "quote": "urllib3 allows for explicit content types to be specified for file data",
+          "tier": "developer"
+        },
+        {
+          "sha": "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+          "quote": "Each file in the `files` argument can now be a 4-tuple, instead of just a file, 2-tuple, or 3-tuple. If it is, the last value in the tuple is a dictionary of extra headers.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+        "f3ad56f103e364671504bb0d960a0ed69c2eafbc",
+        "20b10aed1bbe277745a74953b6dc73290bfa82fa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"lines_owned\": 3, \"subject\": \"Accept per-file headers in multipart file POST messages.\"}, {\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\", \"lines_owned\": 3, \"subject\": \"Encode Multipart Post data at Request creation\"}, {\"sha\": \"20b10aed1bbe2777"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\"}",
+          "result": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"developer\": \"Accept per-file headers in multipart file POST messages.\\n- Each file in the `files` argument can now be a 4-tuple, instead of\\n  just a file, 2-tuple, or 3-tuple. If it is, the last value in the\\n  tuple is a dictionary of extra head"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\"}",
+          "result": "{\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\", \"developer\": \"Encode Multipart Post data at Request creation\\nThis fixes #298 (File upload not working with\\nHTTP digest authentication)\\nThe most straightforward way to fix #541 seems to be to deregister the hook on the first 401. This is what I h"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\"}",
+          "result": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"developer\": \"Allow for third argument in file dict value to support explicit file content type.\\nurllib3 allows for explicit content types to be specified for file data: https://github.com/kennethreitz/requests/blob/master/requests/packages/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"quote\": \"urllib3 allows for explicit content types to be specified for file data\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"quote\": \"Each file in the `files` argument can now be a 4-tuple, instead of just a file, 2-tuple, or 3-tuple. If it is, the last value in the tuple",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The branch on tuple length exists so that each entry in the `files` argument can carry optional parts. A 3-tuple adds an explicit content type, which urllib3 already supports for file data a",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Accept per-file headers in multipart file POST messages.",
+      "citations": [
+        {
+          "sha": "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+          "quote": "Accept per-file headers in multipart file POST messages.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "af4fb8cedca7c331b8c914a40c477a2cb02055e1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

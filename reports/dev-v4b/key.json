@@ -1,0 +1,1738 @@
+{
+  "click-_compat-154": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-_winconsole-161": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-_winconsole-8": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-1217": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-1500": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-1595": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-2204": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-2927": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-3423": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-366": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-4084": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-core-806": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-decorators-202": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-exceptions-307": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-exceptions-43": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-formatting-102": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-shell_completion-35": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-shell_completion-478": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-shell_completion-589": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-shell_completion-612": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-termui-422": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-termui-980": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-testing-325": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-testing-572": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-testing-601": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-types-1034": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-types-1329": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-types-277": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-types-533": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-types-738": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-types-887": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-utils-491": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "click-utils-536": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-adapters-515": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-auth-206": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-compat-13": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-cookies-473": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-exceptions-90": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-help-52": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-help-74": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-hooks-1": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-1006": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-1028": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-157": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-211": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-227": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-239": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-265": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-52": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-599": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-936": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-models-988": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-216": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-316": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-601": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-615": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-732": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-825": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-sessions-92": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-structures-96": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-1118": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-1140": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-250": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-530": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-633": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-731": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "requests-utils-982": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-_base_connection-122": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-_collections-178": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-_collections-279": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connection-1086": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connection-18": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connection-381": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connection-41": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connectionpool-1059": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connectionpool-191": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connectionpool-356": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-connectionpool-689": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-exceptions-213": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-fetch-270": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-fetch-311": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-fetch-494": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-fields-239": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-poolmanager-175": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-pyopenssl-540": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-143": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-218": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-36": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-38": {
+    "letters": {
+      "A": [
+        "agent_v3"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-42": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-55": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-96": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-response-991": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-retry-220": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-socks-194": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ],
+      "C": [
+        "agent_v3"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "answer",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-socks-32": {
+    "letters": {
+      "A": [
+        "agent"
+      ],
+      "B": [
+        "baseline"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-socks-60": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-ssl_-331": {
+    "letters": {
+      "A": [
+        "baseline"
+      ],
+      "B": [
+        "agent"
+      ]
+    },
+    "seen_commit": true,
+    "kinds": {
+      "agent": "answer",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-ssl_match_hostname-36": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  },
+  "urllib3-timeout-25": {
+    "letters": {
+      "A": [
+        "baseline"
+      ]
+    },
+    "seen_commit": false,
+    "kinds": {
+      "agent": "abstain",
+      "agent_v3": "abstain",
+      "baseline": "answer",
+      "always_abstain": "abstain"
+    }
+  }
+}

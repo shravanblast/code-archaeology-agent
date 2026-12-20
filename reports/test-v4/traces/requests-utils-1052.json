@@ -1,0 +1,226 @@
+{
+  "window": {
+    "id": "requests-utils-1052",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 1052,
+    "end": 1059,
+    "owners": [
+      "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+      "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+      "780ce3902eccc7f7087e195211daf4c592cb28fb",
+      "641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 10,
+      "kind": "answer",
+      "text": "The `if auth:` block adds the auth portion back onto the netloc because switching from `urlparse` to `parse_url` caused Requests to drop the auth part of proxy URLs. The developer's commit (38f3f8ec, \"Fix auth parsing for proxies\") says that moving to `parse_url` \"has led to Requests dropping the `auth` portion of proxy URLs. This patch will manually add it if present, returning us to our previous behavior.\" The commit closes issue #6027, a bug where proxy requests failed with a 407 status. The code comment in the file says the same thing: `parse_url` does not provide the netloc with auth, so the code adds it.\n\nNo recorded reason: The `netloc = parsed.netloc` assignment and the `if not netloc: netloc, path = path, netloc` swap above the `if auth:` block.",
+      "citations": [
+        {
+          "sha": "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+          "quote": "Moving from `urlparse` to `parse_url` has led to Requests dropping the `auth` portion of proxy URLs. This patch will manually add it if present, returning us to our previous behavior.",
+          "tier": "developer"
+        },
+        {
+          "sha": "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+          "quote": "This closes #6027.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+          "quote": "This addresses the base problem raised in #5855 with the `urlparse` changes in Python 3.9 and potential issues in future 3.7/3.8 releases.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+        "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+        "780ce3902eccc7f7087e195211daf4c592cb28fb",
+        "641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 31277,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The commit 38f3f8ec passage states the problem (moving to parse_url made Requests drop the auth portion of proxy URLs) and that the patch manually re-adds it, and the diff adds exactly the `if auth:` block that does this, so the motive is supported, though the draft's \"407 status\" detail does not appear in any quoted passage."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"lines_owned\": 3, \"subject\": \"Fix auth parsing for proxies\"}, {\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\", \"lines_owned\": 2, \"subject\": \"Move from urlparse to parse_url for prepending schemes\"}, {\"sha\": \"780ce3902eccc7f7087e195211daf4c592cb"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\"}",
+          "result": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"developer\": \"Fix auth parsing for proxies\\nCo-authored-by: adamp01 <@adamp01>\\nThanks to @adamp01 and @racam for quickly helping us find this. Moving from `urlparse` to `parse_url` has led to Requests dropping the `auth` portion of proxy URLs. Thi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\"}",
+          "result": "{\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\", \"developer\": \"Move from urlparse to parse_url for prepending schemes\\nThis addresses the base problem raised in #5855 with the `urlparse` changes in Python 3.9 and potential issues in future 3.7/3.8 releases. We've avoided changing other uses of `u"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"780ce3902eccc7f7087e195211daf4c592cb28fb\"}",
+          "result": "{\"sha\": \"780ce3902eccc7f7087e195211daf4c592cb28fb\", \"developer\": \"Revert \\\"Proxy urls should have explicit schemes.\\\"\\nThis reverts commit 840540b6b1f07ef87faab73392c03fbef0dcc9fe.\\n\\nConflicts:\\n\\trequests/adapters.py\\n\\trequests/utils.py\\nSee #1622.\", \"linked_issues\": [{\"number\": 1622, \"tier\": \"re"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242\"}",
+          "result": "{\"sha\": \"641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242\", \"developer\": \"Make sure proxies have their scheme attached.\\nThis resolves #997, sort of.\\n\\nThere are no tests here, because it felt weird adding tests for this to the tiny, tiny test suite. If you want tests, they're easy to write and I'm happy t"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"quote\": \"Moving from `urlparse` to `parse_url` has led to Requests dropping the `auth` portion of proxy URLs. This patch will manually add it if pr",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"quote\": \"This closes #6027.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\", \"quote\": \"This addresses the base problem raised in #5855 with the `urlparse` changes in Python 3.9 and potential issues in future 3.7/3.8 releases.",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `if auth:` block exists because the switch from `urlparse` to `parse_url` made Requests drop the auth portion of proxy URLs. The developer's commit (38f3f8ec, \\\"Fix auth parsing for prox",
+          "result": "\"error: your answer text hedges ('does not explain'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The `netloc = parsed.netloc` assignment and the `if not netloc: netloc, path = path, netloc` swap above the `if auth:` block.\", \"text\": \"The `if auth:` block adds the auth portion bac",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The `if auth:` block exists because switching proxy URL parsing from `urlparse` to `parse_url` made Requests drop the auth portion of proxy URLs. `parse_url` does not return the netloc with auth, so the code adds it back manually. This restores the earlier behavior.\n\nNo recorded reason: The `netloc = parsed.netloc` / `if not netloc: netloc, path = path, netloc` swap (lines 1052-1055) has no recorded reason in the developer evidence. The commits that own those lines (641f4611, 780ce390) give no specific rationale for the swap.",
+      "citations": [
+        {
+          "sha": "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+          "quote": "Moving from `urlparse` to `parse_url` has led to Requests dropping the `auth` portion of proxy URLs. This patch will manually add it if present, returning us to our previous behavior.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+          "quote": "This addresses the base problem raised in #5855 with the `urlparse` changes in Python 3.9 and potential issues in future 3.7/3.8 releases.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+        "ef59aa0227bf463f0ed3d752b26db9b3acc64afb",
+        "780ce3902eccc7f7087e195211daf4c592cb28fb",
+        "641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12473,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"lines_owned\": 3, \"subject\": \"Fix auth parsing for proxies\"}, {\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\", \"lines_owned\": 2, \"subject\": \"Move from urlparse to parse_url for prepending schemes\"}, {\"sha\": \"780ce3902eccc7f7087e195211daf4c592cb"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\"}",
+          "result": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"developer\": \"Fix auth parsing for proxies\\nCo-authored-by: adamp01 <@adamp01>\\nThanks to @adamp01 and @racam for quickly helping us find this. Moving from `urlparse` to `parse_url` has led to Requests dropping the `auth` portion of proxy URLs. Thi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\"}",
+          "result": "{\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\", \"developer\": \"Move from urlparse to parse_url for prepending schemes\\nThis addresses the base problem raised in #5855 with the `urlparse` changes in Python 3.9 and potential issues in future 3.7/3.8 releases. We've avoided changing other uses of `u"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"780ce3902eccc7f7087e195211daf4c592cb28fb\"}",
+          "result": "{\"sha\": \"780ce3902eccc7f7087e195211daf4c592cb28fb\", \"developer\": \"Revert \\\"Proxy urls should have explicit schemes.\\\"\\nThis reverts commit 840540b6b1f07ef87faab73392c03fbef0dcc9fe.\\n\\nConflicts:\\n\\trequests/adapters.py\\n\\trequests/utils.py\\nSee #1622.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242\"}",
+          "result": "{\"sha\": \"641f4611b285d8c3b9bee7d6ce62ea1c4d4fc242\", \"developer\": \"Make sure proxies have their scheme attached.\\nThis resolves #997, sort of.\\n\\nThere are no tests here, because it felt weird adding tests for this to the tiny, tiny test suite. If you want tests, they're easy to write and I'm happy t"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"38f3f8ecb93cadfac03a6b7b3173018ac829d0cf\", \"quote\": \"Moving from `urlparse` to `parse_url` has led to Requests dropping the `auth` portion of proxy URLs. This patch will manually add it if pr",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ef59aa0227bf463f0ed3d752b26db9b3acc64afb\", \"quote\": \"This addresses the base problem raised in #5855 with the `urlparse` changes in Python 3.9 and potential issues in future 3.7/3.8 releases.",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `if auth:` block exists because switching proxy URL parsing from `urlparse` to `parse_url` made Requests drop the auth portion of proxy URLs. `parse_url` does not return the netloc with ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix auth parsing for proxies",
+      "citations": [
+        {
+          "sha": "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf",
+          "quote": "Fix auth parsing for proxies",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "38f3f8ecb93cadfac03a6b7b3173018ac829d0cf"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

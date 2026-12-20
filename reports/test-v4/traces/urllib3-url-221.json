@@ -1,0 +1,119 @@
+{
+  "window": {
+    "id": "urllib3-url-221",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/url.py",
+    "start": 221,
+    "end": 228,
+    "owners": [
+      "c55e0840b1e9596941b4279a633264aae976b3e4"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 3,
+      "kind": "abstain",
+      "text": "The lines (the \"Example:\" heading and the python code-block with the import and parse_url call) were written in commit c55e0840 \"Add documentation guidelines to contributing docs, apply to guides\". The developer's text gives no reason for this specific format. It says only that the PR is \"related to the Issue: #2223\", which is a bare reference. The style rules that match this example (python code-block instead of pycon, no >>> prompts, imports in every block, HTTPS URLs) appear only in issue #2223's text, which is tier \"reviewers\" (mentioned), so it can support but not supply the reason. The history therefore records no developer-stated reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "c55e0840b1e9596941b4279a633264aae976b3e4"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9157,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\", \"lines_owned\": 8, \"subject\": \"Add documentation guidelines to contributing docs, apply to guides\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\"}",
+          "result": "{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\", \"developer\": \"Add documentation guidelines to contributing docs, apply to guides\\nThis PR is now close to complete.\\r\\n\\r\\nIt's up for review. Minor changes might be required.\\r\\n\\r\\nThis PR is related to the Issue: #2223\\r\\n\\r\\n<!---\\r\\nThanks for"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the \\\"Example:\\\" heading and the python code-block with the import and parse_url call) were written in commit c55e0840 \\\"Add documentation guidelines to contributing docs, apply",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The eight lines (the docstring example block in parse_url) are owned by commit c55e0840, \"Add documentation guidelines to contributing docs, apply to guides.\" Its developer-written text is only a PR template with no statement of why this example takes this form. The reviewer comments discuss formatting preferences for examples, such as blank lines, quoting and the braces layout, but those are reviewer opinions, not a developer-recorded reason. My search for parse_url docstring examples turned up nothing about this block. The history does not record a reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "c55e0840b1e9596941b4279a633264aae976b3e4"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10200,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\", \"lines_owned\": 8, \"subject\": \"Add documentation guidelines to contributing docs, apply to guides\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\"}",
+          "result": "{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\", \"developer\": \"Add documentation guidelines to contributing docs, apply to guides\\nThis PR is now close to complete.\\r\\n\\r\\nIt's up for review. Minor changes might be required.\\r\\n\\r\\nThis PR is related to the Issue: #2223\\r\\n\\r\\n<!---\\r\\nThanks for"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"parse_url docstring example\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"3f587c61a1a6c72c71c76193e5b863fb0c1180a1\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Already-valid ASCII URL components currently go through percent normalization and a byte-by-byte encoding loop. Return them directly when every character is allowed and "
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The eight lines (the docstring example block in parse_url) are owned by commit c55e0840, \\\"Add documentation guidelines to contributing docs, apply to guides.\\\" Its developer-written text ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add documentation guidelines to contributing docs, apply to guides",
+      "citations": [
+        {
+          "sha": "c55e0840b1e9596941b4279a633264aae976b3e4",
+          "quote": "Add documentation guidelines to contributing docs, apply to guides",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c55e0840b1e9596941b4279a633264aae976b3e4"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

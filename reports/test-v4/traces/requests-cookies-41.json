@@ -1,0 +1,211 @@
+{
+  "window": {
+    "id": "requests-cookies-41",
+    "repo": "psf/requests",
+    "path": "src/requests/cookies.py",
+    "start": 41,
+    "end": 48,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "4d6871d9176c13affe625b1885278d396a39f21d"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 9,
+      "kind": "abstain",
+      "text": "Lines 41-48 (the `type: str` declaration, the `assert _is_prepared(request)` in __init__, and the `dict[str, str]` annotation on `_new_headers`) were all written by commit 561e4b6889f53584c39a67f8794c53a414f68481, \"Add inline types to Requests (#7272)\". Its developer-tier text states the general goal: \"This PR adds type annotations throughout Requests to codify the type contract alongside the code.\" That is a file-wide goal, and the annotations are plain instances of it, so it does not explain why these lines look the way they do in particular. The PR also says it prefers \"cast() over assert/isinstance for type narrowing to avoid breaking downstream code at runtime,\" which does not clearly explain the runtime assert on line 44. The `is_prepared()` TypeIs-guard rationale is cut off in the PR text, and I found no developer-tier statement of why the assert was added. Reviewer comments in the thread concern other features and do not explain this code. No developer-recorded reason covers these lines, so I am abstaining.",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "This PR adds type annotations throughout Requests to codify the type contract alongside the code.",
+          "tier": "developer"
+        },
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "`SupportsRead`/`SupportsItems` as `@runtime_checkable` Protocols replacing `hasattr` checks",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4d6871d9176c13affe625b1885278d396a39f21d",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 39702,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 5, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\", \"lines_owned\": 3, \"subject\": \"Further changes to move cookies to CookieJar\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\"}",
+          "result": "{\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\", \"developer\": \"Further changes to move cookies to CookieJar\\nThis is my update of dhagrow's branch. It makes the backing store for cookies be a `CookieJar`, and adds compatibility with passed-in `CookieJar` subclasses like `LWPCookieJar`.\\n\\nThe def"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"is_prepared assert PreparedRequest TypeIs\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"is_prepared TypeIs guard assert runtime\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b0657cf163b2ed3781896eb1712a8ae1b14125ab\"}",
+          "result": "\"error: b0657cf163b2ed3781896eb1712a8ae1b14125ab does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"quote\": \"This PR adds type annotations throughout Requests to codify the type contract alongside the code.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"quote\": \"`SupportsRead`/`SupportsItems` as `@runtime_checkable` Protocols replacing `hasattr` checks\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 6,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Lines 41-48 (the `type: str` declaration, the `assert _is_prepared(request)` in __init__, and the `dict[str, str]` annotation on `_new_headers`) were all written by commit 561e4b6889f53584",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 11,
+      "kind": "abstain",
+      "text": "The lines are owned by two commits: 561e4b6 (\"Add inline types to Requests (#7272)\") and 4d6871d (\"Further changes to move cookies to CookieJar\"). Neither developer-tier record explains these lines. The #7272 description is a general typing initiative, and the 4d6871d message concerns the cookie backing store, not the MockRequest constructor, the `_is_prepared` assertion, or the `_new_headers` dict. Searches for `_is_prepared` and `_new_headers` returned nothing relevant. A related commit (b76326bf, \"MockRequest needs a type property for Py3.3\") is a search hit that explains the `type: str` attribute, but blame does not attribute these lines to it, so I did not use it. The history records no reason for this specific code.",
+      "citations": [],
+      "read_shas": [
+        "4d6871d9176c13affe625b1885278d396a39f21d",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 38280,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 5, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\", \"lines_owned\": 3, \"subject\": \"Further changes to move cookies to CookieJar\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\"}",
+          "result": "{\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\", \"developer\": \"Further changes to move cookies to CookieJar\\nThis is my update of dhagrow's branch. It makes the backing store for cookies be a `CookieJar`, and adds compatibility with passed-in `CookieJar` subclasses like `LWPCookieJar`.\\n\\nThe def"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_is_prepared\"}",
+          "result": "[]"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"MockRequest _new_headers\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"7eb9a9298e4eecfacd18f355ccd4ea70781c9e31\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Merge pull request #1506 from Lukasa/mockrequest Provide 'host' parameter to MockRequest.\"}, {\"repo\": \"psf/requests\", \"sha\": \"6ef3710970b23351c9ff3450070ed0abd9e9add0\", \"sou"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b76326bf94382c9b44062435fd985d68b2e60edb\"}",
+          "result": "\"error: b76326bf94382c9b44062435fd985d68b2e60edb does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6ef3710970b23351c9ff3450070ed0abd9e9add0\"}",
+          "result": "\"error: 6ef3710970b23351c9ff3450070ed0abd9e9add0 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 5,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"MockRequest cookie jar assert prepared request\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"36093e69c70b9b24dd1e007befa35ad891313f51\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Copy a PreparedRequest's CookieJar reliably When a PreparedRequests's cookie jar is not a RequestsCookieJar instance, it\\nwill not have a \\\"copy\\\" method. By adding _copy_co"
+        },
+        {
+          "step": 6,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_new_headers\"}",
+          "result": "[]"
+        },
+        {
+          "step": 7,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"is_prepared assert PreparedRequest\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share"
+        },
+        {
+          "step": 8,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are owned by two commits: 561e4b6 (\\\"Add inline types to Requests (#7272)\\\") and 4d6871d (\\\"Further changes to move cookies to CookieJar\\\"). Neither developer-tier record explain",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

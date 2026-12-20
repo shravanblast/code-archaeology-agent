@@ -1,0 +1,180 @@
+{
+  "window": {
+    "id": "requests-compat-46",
+    "repo": "psf/requests",
+    "path": "src/requests/compat.py",
+    "start": 46,
+    "end": 53,
+    "owners": [
+      "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+      "555b870eb19d497ddb67042645420083ec8efb02",
+      "672e66ba5fa94f6d55638067f9476cc1da396650"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `if TYPE_CHECKING:` split exists so static type checkers can resolve the chardet import. Commit e50e594 added chardet to the typecheck dependencies and wrapped the assignment this way so Pyright could resolve the import, which removed the need for a number of `# type: ignore` comments. At runtime the else branch still calls `_resolve_char_detection()`, which is the mechanism from commit 555b870. That change made the character-detection dependency optional, so repackagers can remove chardet/charset_normalizer without breaking installation. The reviewer comment on e50e594 notes that type checking now targets chardet specifically rather than the runtime-selected library, but the developer's stated reason is the one above.\n\nNo recorded reason: The exact shape of the else branch's runtime lookup is explained only by the optional-dependency goal of 555b870, not by a commit-specific rationale for each line.",
+      "citations": [
+        {
+          "sha": "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+          "quote": "This way, Pyright is able to resolve these imports, removing the need for a bunch of `# type: ignore` comments.",
+          "tier": "developer"
+        },
+        {
+          "sha": "555b870eb19d497ddb67042645420083ec8efb02",
+          "quote": "there are use cases where Requests is repackaged in applications or other tools that do not need our character detection behavior. These changes will enable them to remove those dependencies from their installation.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "555b870eb19d497ddb67042645420083ec8efb02",
+        "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15429,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The e50e594 developer text states the problem it solves (Pyright could not resolve the imports, requiring many `# type: ignore` comments), and the diff shows that commit added the `if TYPE_CHECKING:` split around these exact lines, so the motive applies directly."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\", \"lines_owned\": 4, \"subject\": \"Improve static typing of 3rd party imports  (#7496)\"}, {\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\", \"lines_owned\": 3, \"subject\": \"Allow character detection dependencies to be optional in post-packaging steps\"},"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\"}",
+          "result": "{\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\", \"developer\": \"Allow character detection dependencies to be optional in post-packaging steps\\nThis PR is a proposal to relax our requirement to have a character detection library present with all installations of Requests. While we cannot remove our"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\"}",
+          "result": "{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\", \"developer\": \"Improve static typing of 3rd party imports  (#7496)\\n* Add missing `typecheck` dependencies\\n\\n* Fix static typing of `compat.chardet`\\n\\n* Remove unused `# type: ignore` comments\\nThis adds `chardet`, `cryptography`, and `PyOpenSSL` "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\", \"quote\": \"This way, Pyright is able to resolve these imports, removing the need for a bunch of `# type: ignore` comments.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\", \"quote\": \"there are use cases where Requests is repackaged in applications or other tools that do not need our character detection behavior. These c",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `if TYPE_CHECKING:` split exists so static type checkers can resolve the chardet import. Commit e50e594 added chardet to the typecheck dependencies and wrapped the assignment this way so",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The code is split in two. The runtime `chardet = _resolve_char_detection()` branch exists so that character detection is optional: the developer wanted to let repackagers (for example, pip) install Requests without a character detection library, to slim the package and avoid importing an unneeded dependency. The `if TYPE_CHECKING: import chardet` branch exists so static type checkers can resolve the `chardet` import: the developer added chardet to the typecheck dependency group so Pyright can resolve it, which removed the need for many `# type: ignore` comments.\n\nNo recorded reason: The `# -------` separator line after the block is owned by commit 672e66ba (\"compat\"), which has no recorded reason.",
+      "citations": [
+        {
+          "sha": "555b870eb19d497ddb67042645420083ec8efb02",
+          "quote": "there are use cases where Requests is repackaged in applications or other tools that do not need our character detection behavior. These changes will enable them to remove those dependencies from their installation.",
+          "tier": "developer"
+        },
+        {
+          "sha": "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+          "quote": "This adds `chardet`, `cryptography`, and `PyOpenSSL` to the `typecheck` dependency group. This way, Pyright is able to resolve these imports, removing the need for a bunch of `# type: ignore` comments.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "555b870eb19d497ddb67042645420083ec8efb02",
+        "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11360,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\", \"lines_owned\": 4, \"subject\": \"Improve static typing of 3rd party imports  (#7496)\"}, {\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\", \"lines_owned\": 3, \"subject\": \"Allow character detection dependencies to be optional in post-packaging steps\"},"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\"}",
+          "result": "{\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\", \"developer\": \"Allow character detection dependencies to be optional in post-packaging steps\\nThis PR is a proposal to relax our requirement to have a character detection library present with all installations of Requests. While we cannot remove our"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\"}",
+          "result": "{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\", \"developer\": \"Improve static typing of 3rd party imports  (#7496)\\n* Add missing `typecheck` dependencies\\n\\n* Fix static typing of `compat.chardet`\\n\\n* Remove unused `# type: ignore` comments\\nThis adds `chardet`, `cryptography`, and `PyOpenSSL` "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"555b870eb19d497ddb67042645420083ec8efb02\", \"quote\": \"there are use cases where Requests is repackaged in applications or other tools that do not need our character detection behavior. These c",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"e50e5945294f79ee9ab4ec69de24d14f9b26a7ae\", \"quote\": \"This adds `chardet`, `cryptography`, and `PyOpenSSL` to the `typecheck` dependency group. This way, Pyright is able to resolve these impor",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The code is split in two. The runtime `chardet = _resolve_char_detection()` branch exists so that character detection is optional: the developer wanted to let repackagers (for example, pip) ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Improve static typing of 3rd party imports  (#7496)",
+      "citations": [
+        {
+          "sha": "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+          "quote": "Improve static typing of 3rd party imports  (#7496)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

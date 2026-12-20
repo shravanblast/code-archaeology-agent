@@ -1,0 +1,235 @@
+{
+  "window": {
+    "id": "urllib3-fields-30",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/fields.py",
+    "start": 30,
+    "end": 37,
+    "owners": [
+      "f9db821640593d258c743ee7542dd74a8d3b261c",
+      "46331f94275a4c3b4c71a358a495b1caeaececa0",
+      "21db32727079b2cd3dccebcb988420e396df3903",
+      "c566cae032e9fb224bf31e21d237c33730945811",
+      "41eae6450d38c6951d023d2330167db53d337ba8"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 12,
+      "kind": "answer",
+      "text": "The `value: _TYPE_FIELD_VALUE` annotation on the signature was changed in commit c566cae, whose developer message says it updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistency.\n\nNo recorded reason: The rename of the function to format_header_param_rfc2231 and its docstring (the RFC 2231 wording) have no recorded reason. The developer evidence for commit 46331f9 concerns the default-encoding switch to HTML5, not this function's name or docstring.",
+      "citations": [
+        {
+          "sha": "46331f94275a4c3b4c71a358a495b1caeaececa0",
+          "quote": "I realized a module I was writing was failing on filenames that had UTF8 and so I decided to test this and this resolved the problem we were experiencing.",
+          "tier": "developer"
+        },
+        {
+          "sha": "46331f94275a4c3b4c71a358a495b1caeaececa0",
+          "quote": "Encode field names using HTML5 by default instead of RFC 2231 (#1492)",
+          "tier": "developer"
+        },
+        {
+          "sha": "46331f94275a4c3b4c71a358a495b1caeaececa0",
+          "quote": "which explicitely forbids the use of `Content-Type` for non-file fields, and also the use of RFC 2231 format for file names.",
+          "tier": "developer"
+        },
+        {
+          "sha": "c566cae032e9fb224bf31e21d237c33730945811",
+          "quote": "This updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistency.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "46331f94275a4c3b4c71a358a495b1caeaececa0",
+        "f9db821640593d258c743ee7542dd74a8d3b261c",
+        "c566cae032e9fb224bf31e21d237c33730945811"
+      ],
+      "rejected_quotes": 1,
+      "tool_errors": 3,
+      "injection_hits": 0,
+      "tokens": 53817,
+      "verify_rejections": 1,
+      "checks": [
+        {
+          "verdict": "elsewhere",
+          "explanation": "The quoted motive (switching the field-name default to HTML5 because RFC 2231 is forbidden for file names) concerns the default-encoding choice, not the rename or docstring of this function, and the draft itself concedes that no passage explains the rename."
+        },
+        {
+          "verdict": "motive",
+          "explanation": "The c566cae passage states a goal, consistency, for replacing Union[str, bytes] with _TYPE_FIELD_VALUE, and the diff shows that exact signature annotation line changed, so the draft's claim about the annotation is supported."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"f9db821640593d258c743ee7542dd74a8d3b261c\", \"lines_owned\": 3, \"subject\": \"Move main logic of _render_part to stand-alone function format_header_param.\"}, {\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"lines_owned\": 2, \"subject\": \"Encode field names using HTML5 by default instead of RF"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"developer\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\\nThis is a re-open of #856 and basically just a merge of the work that Spryttan did with the current HEAD so that it can be tested and hopefully merged after review"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f9db821640593d258c743ee7542dd74a8d3b261c\"}",
+          "result": "{\"sha\": \"f9db821640593d258c743ee7542dd74a8d3b261c\", \"developer\": \"Move main logic of _render_part to stand-alone function format_header_param.\\nSecond stab at shazow/urllib3#119, after I left #121 lying around for far too long. Now this is integrated with the RequestField infrastructure. If you want"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\"}",
+          "result": "{\"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\", \"developer\": \"Use `_TYPE_FIELD_VALUE`  in `urllib3.fields.format_header_param_rfc2231` for consistency (#2697)\\nCo-authored-by: Hasan Ramezani <hasan.r67@gmail.com>\\nThis updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistenc"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"quote\": \"I realized a module I was writing was failing on filenames that had UTF8 and so I decided to test this and this resolved the problem we we",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"quote\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"quote\": \"The current HTML 5 draft has [a section on multipart/form-data] which explicitely forbids the use of `Content-Type` for non-file fields, a",
+          "result": "\"error: that quote does not appear in the evidence; quote it exactly or abstain\""
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"which explicitely forbids the use of `Content-Type` for non-file fields, and also the use of RFC 2231 format for file names.\", \"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\", \"quote\": \"This updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistency.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The function is the RFC 2231 variant that was kept when urllib3 changed its default field encoding. Commit 46331f9 (\\\"Encode field names using HTML5 by default instead of RFC 2231\\\", closing",
+          "result": "\"error: your answer text hedges ('does not state'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 6,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The developer evidence does not spell out why the function was renamed to format_header_param_rfc2231 instead of kept under its old name. The annotation on the signature (`_TYPE_FIELD",
+          "result": "\"error: an independent check found your quotes give a motive for a different part of the change, not these lines: The quoted motive (switching the field-name default to HTML5 because RFC 2231 is forbidden for file names) concerns the default-encoding choice, not the rename or docstring of this funct"
+        },
+        {
+          "step": 7,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The rename of the function to format_header_param_rfc2231 and its docstring (the RFC 2231 wording) have no recorded reason. The developer evidence for commit 46331f9 concerns the defa",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The function signature's value parameter is typed as _TYPE_FIELD_VALUE rather than Union[str, bytes]. A commit changed it for consistency: it replaced a leftover Union[str, bytes] annotation with the _TYPE_FIELD_VALUE alias, which is the type used elsewhere for field values.\n\nNo recorded reason: The docstring (lines 30-37 beyond the signature, including the statement that the helper follows RFC 2231 for non-ASCII values such as file names) has no recorded reason in the developer history. The history records the separate HTML5-by-default change for field names, but nothing explaining why this RFC 2231 helper itself is written as it is.",
+      "citations": [
+        {
+          "sha": "c566cae032e9fb224bf31e21d237c33730945811",
+          "quote": "This updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistency.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f9db821640593d258c743ee7542dd74a8d3b261c",
+        "46331f94275a4c3b4c71a358a495b1caeaececa0",
+        "c566cae032e9fb224bf31e21d237c33730945811"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13907,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"f9db821640593d258c743ee7542dd74a8d3b261c\", \"lines_owned\": 3, \"subject\": \"Move main logic of _render_part to stand-alone function format_header_param.\"}, {\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"lines_owned\": 2, \"subject\": \"Encode field names using HTML5 by default instead of RF"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f9db821640593d258c743ee7542dd74a8d3b261c\"}",
+          "result": "{\"sha\": \"f9db821640593d258c743ee7542dd74a8d3b261c\", \"developer\": \"Move main logic of _render_part to stand-alone function format_header_param.\\nSecond stab at shazow/urllib3#119, after I left #121 lying around for far too long. Now this is integrated with the RequestField infrastructure. If you want"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"developer\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\\nThis is a re-open of #856 and basically just a merge of the work that Spryttan did with the current HEAD so that it can be tested and hopefully merged after review"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\"}",
+          "result": "{\"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\", \"developer\": \"Use `_TYPE_FIELD_VALUE`  in `urllib3.fields.format_header_param_rfc2231` for consistency (#2697)\\nCo-authored-by: Hasan Ramezani <hasan.r67@gmail.com>\\nThis updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistenc"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"format_header_param_rfc2231 RFC 2231\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Use `_TYPE_FIELD_VALUE`  in `urllib3.fields.format_header_param_rfc2231` for consistency (#2697) Co-authored-by: Hasan Ramezani <hasan.r67@gmail.com>\"}, {\"repo\": \"urllib3"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"c566cae032e9fb224bf31e21d237c33730945811\", \"quote\": \"This updates a leftover `Union[str, bytes]` for `_TYPE_FIELD_VALUE` for consistency.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The function signature's value parameter is typed as _TYPE_FIELD_VALUE rather than Union[str, bytes]. A commit changed it for consistency: it replaced a leftover Union[str, bytes] annotation",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Move main logic of _render_part to stand-alone function format_header_param.",
+      "citations": [
+        {
+          "sha": "f9db821640593d258c743ee7542dd74a8d3b261c",
+          "quote": "Move main logic of _render_part to stand-alone function format_header_param.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "f9db821640593d258c743ee7542dd74a8d3b261c"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

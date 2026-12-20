@@ -1,0 +1,219 @@
+{
+  "window": {
+    "id": "requests-models-211",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 211,
+    "end": 218,
+    "owners": [
+      "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+      "e7247ce3f6d8115a6bc191e5ef816e04da82aa25",
+      "f44b86e03962b08ebf3b77d980ebeb8f11f6f704"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The field-name part of the expression, field.decode(\"utf-8\") if isinstance(field, bytes), converts bytes field names to unicode instead of encoding them. The developer's commit \"Only pass unicode fieldnames to urllib3\" says that urllib3's filepost.encode_multipart_formdata expects all fieldnames to be unicode, and that requests was encoding them to bytes, which violated that expectation. The change makes the field names unicode before they are passed to urllib3.\n\nNo recorded reason: The value expression, v.encode(\"utf-8\") if isinstance(v, str) else v, has no recorded reason in the commit that owns it.",
+      "citations": [
+        {
+          "sha": "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+          "quote": "`filepost.encode_multipart_formdata` says all fieldnames should be unicode and currently that is not the case",
+          "tier": "developer"
+        },
+        {
+          "sha": "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+          "quote": "This should fix https://github.com/kennethreitz/requests/issues/1371.",
+          "tier": "developer"
+        },
+        {
+          "sha": "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+          "quote": "since requests encodes to bytes here",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+        "e7247ce3f6d8115a6bc191e5ef816e04da82aa25"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 9957,
+      "verify_rejections": 1,
+      "checks": [
+        {
+          "verdict": "overreach",
+          "explanation": "The quoted commit 003c795a does state a motive for the field-name decode line (fieldnames should be unicode, and requests was encoding them to bytes), but the draft adds details the passages never give, such as the \"b'stuff'\" symptom attributed to issue #1371, and it brings in an earlier commit's UnicodeEncodeError rationale that is not among the quoted passages."
+        },
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit text states the problem (urllib3 expects unicode fieldnames, and requests was encoding them to bytes), and the diff changes the field-name expression to decode bytes instead of encoding str, so the draft's motive claim covers only the field-name part that the diff changes, while it correctly says the unchanged value expression has no recorded reason."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"lines_owned\": 4, \"subject\": \"Only pass unicode fieldnames to urllib3.\"}, {\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\", \"lines_owned\": 3, \"subject\": \"model the encode_files data handling after encode_params\"}, {\"sha\": \"f44b86e03962b08ebf3b77"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\"}",
+          "result": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"developer\": \"Only pass unicode fieldnames to urllib3.\\n`filepost.encode_multipart_formdata` says all fieldnames should be unicode and currently that is not the case - https://github.com/shazow/urllib3/blob/master/urllib3/filepost.py#L55 - since re"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\"}",
+          "result": "{\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\", \"developer\": \"model the encode_files data handling after encode_params\\nWhen attempting to post a file along with some other data including a unicode string (demonstrated in the added test case) I was running into the following error:\\n\\nUnicodeEnc"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"quote\": \"`filepost.encode_multipart_formdata` says all fieldnames should be unicode and currently that is not the case\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"quote\": \"This should fix https://github.com/kennethreitz/requests/issues/1371.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"quote\": \"since requests encodes to bytes here\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The field-name part of the expression decodes bytes field names to unicode (field.decode(\\\"utf-8\\\") if isinstance(field, bytes)) instead of encoding them. The developer's commit \\\"Only pass ",
+          "result": "\"error: an independent check found your answer stretches a real reason beyond what it covers: The quoted commit 003c795a does state a motive for the field-name decode line (fieldnames should be unicode, and requests was encoding them to bytes), but the draft adds details the passages never give, suc"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The value expression, v.encode(\\\"utf-8\\\") if isinstance(v, str) else v, has no recorded reason in the commit that owns it.\", \"text\": \"The field-name part of the expression, field.deco",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The field-name conversion (decoding bytes field names to str) exists because urllib3's multipart encoder expects field names to be unicode, and requests was passing them as bytes. The commit \"Only pass unicode fieldnames to urllib3\" records that filepost.encode_multipart_formdata requires unicode fieldnames, while requests encoded them to bytes, which broke multipart uploads (issue #1371). The commit fixed this by decoding bytes fieldnames to str before passing them on.\n\nNo recorded reason: The value-side expression, `v.encode(\"utf-8\") if isinstance(v, str) else v`, has no reason recorded in the commits that own these lines. The nearby commits (e7247ce, which switched to compat.str for unicode data in _encode_files, and f44b86e, which allowed non-string data with files) do not explain encoding string values to UTF-8 bytes.",
+      "citations": [
+        {
+          "sha": "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+          "quote": "`filepost.encode_multipart_formdata` says all fieldnames should be unicode and currently that is not the case",
+          "tier": "developer"
+        },
+        {
+          "sha": "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+          "quote": "since requests encodes to bytes here",
+          "tier": "developer"
+        },
+        {
+          "sha": "e7247ce3f6d8115a6bc191e5ef816e04da82aa25",
+          "quote": "I traced the issue back to `_encode_files` where `compat.builtin_str`, in my case `str`, was being applied to the unicode string causing the above error.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+        "e7247ce3f6d8115a6bc191e5ef816e04da82aa25",
+        "f44b86e03962b08ebf3b77d980ebeb8f11f6f704"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"lines_owned\": 4, \"subject\": \"Only pass unicode fieldnames to urllib3.\"}, {\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\", \"lines_owned\": 3, \"subject\": \"model the encode_files data handling after encode_params\"}, {\"sha\": \"f44b86e03962b08ebf3b77"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\"}",
+          "result": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"developer\": \"Only pass unicode fieldnames to urllib3.\\n`filepost.encode_multipart_formdata` says all fieldnames should be unicode and currently that is not the case - https://github.com/shazow/urllib3/blob/master/urllib3/filepost.py#L55 - since re"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\"}",
+          "result": "{\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\", \"developer\": \"model the encode_files data handling after encode_params\\nWhen attempting to post a file along with some other data including a unicode string (demonstrated in the added test case) I was running into the following error:\\n\\nUnicodeEnc"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f44b86e03962b08ebf3b77d980ebeb8f11f6f704\"}",
+          "result": "{\"sha\": \"f44b86e03962b08ebf3b77d980ebeb8f11f6f704\", \"developer\": \"Allow non-string objects to be data with files\\nThis should resolve #1462.\\n\"}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"quote\": \"`filepost.encode_multipart_formdata` says all fieldnames should be unicode and currently that is not the case\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"003c795afed5f3b12c3ea8af12affbeb1218d7da\", \"quote\": \"since requests encodes to bytes here\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"e7247ce3f6d8115a6bc191e5ef816e04da82aa25\", \"quote\": \"I traced the issue back to `_encode_files` where `compat.builtin_str`, in my case `str`, was being applied to the unicode string causing t",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The field-name conversion (decoding bytes field names to str) exists because urllib3's multipart encoder expects field names to be unicode, and requests was passing them as bytes. The commit",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Only pass unicode fieldnames to urllib3.",
+      "citations": [
+        {
+          "sha": "003c795afed5f3b12c3ea8af12affbeb1218d7da",
+          "quote": "Only pass unicode fieldnames to urllib3.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "003c795afed5f3b12c3ea8af12affbeb1218d7da"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "window": {
+    "id": "requests-models-988",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 988,
+    "end": 995,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The lines are part of the `@overload` set for `iter_lines` added in the inline-typing change (#7272). The overloads exist so the return type depends on the `decode_unicode` argument: the `Literal[True]` overload returns `Iterator[str | bytes]`, and the default-`False` overload returns `Iterator[bytes]`. The developer's stated reason is that return typing that varies with input, such as the `iter_content` case, could not be expressed well before, and inline annotations were the way to express it. The cited text names `iter_content`, not `iter_lines`, so this is the same pattern applied to a sibling method, not a statement about `iter_lines` specifically.\n\nNo recorded reason: The `def iter_lines(` implementation signature that follows the overload, and the `...` placeholder bodies, have no separate recorded reason beyond the general typing goal.",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Cases like `iter_content` having different return typing based on input, or PreparedRequests needing to be state checked can't be easily expressed.",
+          "tier": "developer"
+        },
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "The goals are to establish what APIs are intended to support, make more reasoned decisions about code changes, and make using Requests in a modern development environment easier.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 17431,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The developer passage states the problem that return typing varying with input, as in \"Cases like iter_content\", could not be expressed, and the iter_lines overloads in the same commit exist to express return types that depend on decode_unicode, so the passage's stated reason covers these lines even though it names iter_content."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 8, \"subject\": \"Add inline types to Requests (#7272)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"quote\": \"Cases like `iter_content` having different return typing based on input, or PreparedRequests needing to be state checked can't be easily e",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"quote\": \"The goals are to establish what APIs are intended to support, make more reasoned decisions about code changes, and make using Requests in ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are part of the `@overload` set for `iter_lines` added in the inline-typing change (#7272). The overloads exist so the return type depends on the `decode_unicode` argument: the `Li",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines are overload signatures for Response.iter_lines (the decode_unicode: Literal[True] overload) and were introduced by commit 561e4b6 \"Add inline types to Requests (#7272)\". That PR's description gives only a file-wide goal, adding inline type annotations to codify the type contract, and says nothing specific about why iter_lines needs these overloads or why decode_unicode is typed as Literal[True]. Searches for iter_lines and decode_unicode overloads turned up no developer-stated reason for these lines. The history therefore does not record a reason for this specific code.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 4003,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 8, \"subject\": \"Add inline types to Requests (#7272)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"iter_lines overload decode_unicode Literal\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"a7aa86a933523a31e426d2e2aab01247c65ea87e\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Set iter_lines() decode_unicode default to False The docs just read a bit strange with `decode_unicode=None` as opposed to `False`.\"}, {\"repo\": \"psf/requests\", \"sha\": \"d289e"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are overload signatures for Response.iter_lines (the decode_unicode: Literal[True] overload) and were introduced by commit 561e4b6 \\\"Add inline types to Requests (#7272)\\\". That ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

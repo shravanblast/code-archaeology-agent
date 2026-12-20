@@ -1,0 +1,173 @@
+{
+  "window": {
+    "id": "requests-utils-731",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 731,
+    "end": 738,
+    "owners": [
+      "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+      "542fbbc67fd07819551012295ff5468eb2714f62",
+      "947248129ba3b0917c86c013f24d7499c15cb8ae"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "These lines implement the test that decides whether an IP address falls inside a CIDR range such as 192.168.0.0/24. The developer added this function so that no_proxy could exclude a whole range of addresses. Before this change, no_proxy only matched domain names or single IP addresses, and OpenStack needed to exclude a range like 172.28.1.0/24. The developer also chose to rewrite the range handling using only standard-library functions (socket.inet_aton and struct), so no third-party dependency was needed.\n\nNo recorded reason: The specific mechanics on these lines (packing addresses with struct \"=L\", the bitwise AND against the netmask, and comparing the masked values) have no recorded explanation beyond the general goal of range matching. The developer did not say why this approach was picked over alternatives such as the ipaddress module.",
+      "citations": [
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "We needed to exclude whole range of IP addresses (172.28.1.0/24), not only domain names or particular IP addresses.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "Redesigned no_proxy ip range imlementation to use only stdlib functions",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+        "947248129ba3b0917c86c013f24d7499c15cb8ae"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 17952,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted commit text \"We needed to exclude whole range of IP addresses (172.28.1.0/24)\" states the problem that address_in_network, the function containing these exact lines, was added to solve, and the second passage gives the stdlib-only goal for the same range-matching code."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"lines_owned\": 5, \"subject\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\"}, {\"sha\": \"542fbbc67fd07819551012295ff5468eb2714f62\", \"lines_owned\": 2, \"subject\": \"Document bunch of return types\"}, {\"sha\": \"947248129ba3b0917"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\"}",
+          "result": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"developer\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\\nHello,\\n\\nDuring OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable. We needed to exclude whole rang"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"947248129ba3b0917c86c013f24d7499c15cb8ae\"}",
+          "result": "{\"sha\": \"947248129ba3b0917c86c013f24d7499c15cb8ae\", \"developer\": \"Better comments\\nHello,\\n\\nDuring OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable. We needed to exclude whole range of IP addresses (172.28.1.0/24), not only domain names"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"quote\": \"We needed to exclude whole range of IP addresses (172.28.1.0/24), not only domain names or particular IP addresses.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"quote\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"These lines implement the test that decides whether an IP address falls inside a CIDR range such as 192.168.0.0/24. The developer added this function so that no_proxy could exclude a whole r",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "These lines implement a CIDR range check so that no_proxy can list whole IP networks, not just single hosts or domain names. The commit that wrote them says that during an OpenStack deployment the team found it was not possible to exclude a range such as 172.28.1.0/24 from the proxy, and that after the change no_proxy can take entries like 192.168.0.0/24. The code converts the IP address, the network address and the netmask to integers, applies the mask, and compares the masked values. The commit also says the implementation was redesigned to use only stdlib functions.\n\nNo recorded reason: The history does not explain the choice of the \"=L\" struct format (native byte order, 32-bit unsigned), nor why the network address is masked a second time in the final comparison.",
+      "citations": [
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "During OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable. We needed to exclude whole range of IP addresses (172.28.1.0/24), not only domain names or particular IP addresses.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "no_proxy=127.0.0.1,192.168.0.0/24",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"lines_owned\": 5, \"subject\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\"}, {\"sha\": \"542fbbc67fd07819551012295ff5468eb2714f62\", \"lines_owned\": 2, \"subject\": \"Document bunch of return types\"}, {\"sha\": \"947248129ba3b0917"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\"}",
+          "result": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"developer\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\\nHello,\\n\\nDuring OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable. We needed to exclude whole rang"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"quote\": \"During OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable. We needed to exclu",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"quote\": \"no_proxy=127.0.0.1,192.168.0.0/24\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"These lines implement a CIDR range check so that no_proxy can list whole IP networks, not just single hosts or domain names. The commit that wrote them says that during an OpenStack deployme",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Redesigned no_proxy ip range imlementation to use only stdlib functions",
+      "citations": [
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "Redesigned no_proxy ip range imlementation to use only stdlib functions",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

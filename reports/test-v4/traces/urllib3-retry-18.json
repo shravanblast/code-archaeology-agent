@@ -1,0 +1,255 @@
+{
+  "window": {
+    "id": "urllib3-retry-18",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/retry.py",
+    "start": 18,
+    "end": 25,
+    "owners": [
+      "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+      "36378bc3e63eeca05f5d2f40cac6d3197620520f",
+      "c08c7c1dabb3d492546c438f8394bfe3afd583f6",
+      "84073f9a469669dc98aa03ca084c12aded9d6ba8",
+      "5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 10,
+      "kind": "answer",
+      "text": "The ProxyError import was added in #1830, \"Unwrap ProxyError when evaluating retries\", which closes issue #1744. That issue reports that PoolManager and ProxyManager handle retries differently: with Retry(total=None, connect=False), a proxy failure was not failed on first error as the documentation promises. Importing ProxyError lets retry.py recognize and unwrap ProxyError when it evaluates retries.\n\nThe `from .util import reraise` line replaced `from ..packages import six` in 5a1562c, \"Remove six\". The developer's stated motive is to remove the dependency on six: the commit proposes moving the one required helper out of six into the package's own code and then removing six.py.\n\nNo recorded reason: The ResponseError entry in the import list (around line 22) and the MaxRetryError, ProtocolError, ReadTimeoutError and ConnectTimeoutError entries have no recorded reason for these specific lines. The commit 8790f41 that introduced ResponseError explains what the class is for, not why this import line is written as it is.",
+      "citations": [
+        {
+          "sha": "84073f9a469669dc98aa03ca084c12aded9d6ba8",
+          "quote": "Unwrap ProxyError when evaluating retries (#1830)",
+          "tier": "developer"
+        },
+        {
+          "sha": "84073f9a469669dc98aa03ca084c12aded9d6ba8",
+          "quote": "Closes #1744",
+          "tier": "developer"
+        },
+        {
+          "sha": "5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc",
+          "quote": "There is another possibility to remove the dependency to six.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+          "quote": "This class is for erroneous states that occur after a response has been",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "84073f9a469669dc98aa03ca084c12aded9d6ba8",
+        "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+        "5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 29691,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The quoted 5a1562cc line \"There is another possibility to remove the dependency to six.\" states the goal behind replacing the six import with `.util reraise`, which the diff shows, so that part is supported; the ProxyError part only has a title and \"Closes #1744\" (change_only), and the draft's description of issue #1744 is not in any quoted passage."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"lines_owned\": 3, \"subject\": \"Add ResponseError exception class\"}, {\"sha\": \"36378bc3e63eeca05f5d2f40cac6d3197620520f\", \"lines_owned\": 2, \"subject\": \"Implement retry logic\"}, {\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\", \"lines_owned\": 1, \"su"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\"}",
+          "result": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\", \"developer\": \"Unwrap ProxyError when evaluating retries (#1830)\\nCloses #1744\", \"linked_issues\": [{\"number\": 1744, \"tier\": \"developer\", \"link\": \"linked with a closing word\", \"text\": \"[issue #1744, linked with a closing word]\\nPoolManager and ProxyM"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\"}",
+          "result": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"developer\": \"Add ResponseError exception class\\nThis class is for erroneous states that occur after a response has been\\ndownloaded from the server. Examples include a server that is raising many 500\\nserver errors (with a Retry object coded to fo"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc\"}",
+          "result": "{\"sha\": \"5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc\", \"developer\": \"Remove six (#2078)\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/latest/contributing.html\\r\\n\\r\\nAdhering to "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\", \"quote\": \"Unwrap ProxyError when evaluating retries (#1830)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\", \"quote\": \"Closes #1744\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc\", \"quote\": \"There is another possibility to remove the dependency to six.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"quote\": \"This class is for erroneous states that occur after a response has been\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The ProxyError entry in the import list was added in #1830, \\\"Unwrap ProxyError when evaluating retries\\\", which closes issue #1744. That issue reports that PoolManager and ProxyManager hand",
+          "result": "\"error: your answer text hedges ('does not give a reason'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The ProxyError import was added in #1830, \\\"Unwrap ProxyError when evaluating retries\\\", which closes issue #1744. That issue reports that PoolManager and ProxyManager handle retries differe",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 11,
+      "kind": "answer",
+      "text": "The ProxyError import in retry.py was added so that retry evaluation can unwrap ProxyError. The recorded change (PR #1830, closing issue #1744) is \"Unwrap ProxyError when evaluating retries\", so retry logic now looks inside ProxyError rather than treating it as a plain error.\n\nNo recorded reason: The other imports in the block (MaxRetryError, ProtocolError, ReadTimeoutError, and the ResponseError import) and the `from .util import reraise` line have no recorded reason in the commit history. The ResponseError commit (8790f41) explains why the ResponseError class exists, but not why this import line is here. The commit history does not explain the lines' ordering or grouping.",
+      "citations": [
+        {
+          "sha": "84073f9a469669dc98aa03ca084c12aded9d6ba8",
+          "quote": "Unwrap ProxyError when evaluating retries (#1830)",
+          "tier": "developer"
+        },
+        {
+          "sha": "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+          "quote": "This class is for erroneous states that occur after a response has been",
+          "tier": "developer"
+        },
+        {
+          "sha": "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+          "quote": "Examples include a server that is raising many 500",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "84073f9a469669dc98aa03ca084c12aded9d6ba8",
+        "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+        "c08c7c1dabb3d492546c438f8394bfe3afd583f6",
+        "5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc",
+        "36378bc3e63eeca05f5d2f40cac6d3197620520f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 32454,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"lines_owned\": 3, \"subject\": \"Add ResponseError exception class\"}, {\"sha\": \"36378bc3e63eeca05f5d2f40cac6d3197620520f\", \"lines_owned\": 2, \"subject\": \"Implement retry logic\"}, {\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\", \"lines_owned\": 1, \"su"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\"}",
+          "result": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\", \"developer\": \"Unwrap ProxyError when evaluating retries (#1830)\\nCloses #1744 \", \"reviewers\": \"As a part of this work can we amend the signature of `ProxyError` to be `__init__(self, message, error, *args)`? That way we're guaranteed to unpack this"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\"}",
+          "result": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"developer\": \"Add ResponseError exception class\\nThis class is for erroneous states that occur after a response has been\\ndownloaded from the server. Examples include a server that is raising many 500\\nserver errors (with a Retry object coded to fo"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\"}",
+          "result": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\", \"developer\": \"Huge refactoring, discovered some critical flaws.\\nFork of @kevinburke's #326 pull request.\\n\\nTrying to simplify the code, maybe cut out some less critical features.\\n\", \"reviewers\": \":+1: I like this much better.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc\"}",
+          "result": "{\"sha\": \"5a1562cc5e7048ba9d7efd3be9b89f42bb6986bc\", \"developer\": \"Remove six (#2078)\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/latest/contributing.html\\r\\n\\r\\nAdhering to "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"36378bc3e63eeca05f5d2f40cac6d3197620520f\"}",
+          "result": "{\"sha\": \"36378bc3e63eeca05f5d2f40cac6d3197620520f\", \"developer\": \"Implement retry logic\\n- The total number of retries for any type of error will be the maximum of the\\nspecified value for the retry type, and the specified total number of retries.\\nSo, if you specify total=5 and connect=3, and there"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ProxyError unwrap retries 1744\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Unwrap ProxyError when evaluating retries (#1830)\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"680cb6ee5172d05e2059d30057a55d5a558cfb9f\", \"source\": \"commit\", \"tier\": \"developer"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"84073f9a469669dc98aa03ca084c12aded9d6ba8\", \"quote\": \"Unwrap ProxyError when evaluating retries (#1830)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"quote\": \"This class is for erroneous states that occur after a response has been\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"quote\": \"Examples include a server that is raising many 500\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The ProxyError import in retry.py was added so that retry evaluation can unwrap ProxyError. The recorded change (PR #1830, closing issue #1744) is \\\"Unwrap ProxyError when evaluating retries",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add ResponseError exception class",
+      "citations": [
+        {
+          "sha": "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+          "quote": "Add ResponseError exception class",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8790f4186c6b44fc80c1342068b8ec6d130d8c93"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

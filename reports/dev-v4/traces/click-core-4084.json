@@ -1,0 +1,207 @@
+{
+  "window": {
+    "id": "click-core-4084",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 4084,
+    "end": 4091,
+    "owners": [
+      "a6e0d2936891030f5092c9869c7391104f6721d9",
+      "02ea9ee7e864581258b4902d6e6c1264b0226b9f",
+      "144f3701b23186ac8b2277d8f224fd7090366db5",
+      "8645e70266479a4c3abd9b821eca608971a8c051",
+      "b64ea07128a6368b5f6f93035c75d5693c7ba572"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The `prompt_kwargs` block exists so that an Option's `show_default` setting is passed to the prompt. Before commit a6e0d29, a prompt could still show the default value even when `show_default` was False. That commit removed this so that sensitive values can be hidden from prompts. The reason is recorded in the developer's commit message, which says the value \"could still appear in the prompt\" and that the change was made \"so that sensitive values can be hidden from prompts.\"\n\nNo recorded reason: The comment and the `default=None if default is UNSET else default` argument (lines about reiterating until a valid value is given when there is no default) come from commit b64ea07. Its developer text covers making `None` a usable default value, but it does not explain this specific comment or the reiterate-on-no-default behaviour, so I have no recorded reason for those lines.",
+      "citations": [
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values can be hidden from prompts.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a6e0d2936891030f5092c9869c7391104f6721d9",
+        "b64ea07128a6368b5f6f93035c75d5693c7ba572"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 21382,
+      "verify_rejections": 0,
+      "checks": [
+        {
+          "verdict": "motive",
+          "explanation": "The a6e0d293 passage states the problem (a value could still appear in the prompt when show_default was False, so sensitive values need hiding), and the diff's prompt_kwargs[\"show_default\"] lines are the part of that commit that passes the setting through to prompt(), though the draft misstates the commit as removing this behaviour when the diff adds it."
+        }
+      ],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"lines_owned\": 3, \"subject\": \"Hide default value when show_default is False (#2509)\"}, {\"sha\": \"02ea9ee7e864581258b4902d6e6c1264b0226b9f\", \"lines_owned\": 2, \"subject\": \"Added list of choices to termui prompt for user data if the data requested is "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\"}",
+          "result": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"developer\": \"Hide default value when show_default is False (#2509)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nPreviously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensit"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b64ea07128a6368b5f6f93035c75d5693c7ba572\"}",
+          "result": "{\"sha\": \"b64ea07128a6368b5f6f93035c75d5693c7ba572\", \"developer\": \"Differentiate absence of value and value of absence for `default` and `flag_value`\\nCloses: #1992 #2012 #2514 #2610 #3024\\nTl;Dr: this PR makes user-provided values (like `None`) first-class citizens.\\r\\n\\r\\n### Description\\r\\n\\r\\n- I"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `prompt_kwargs` block exists so that an Option's `show_default` setting is passed to the prompt. Before commit a6e0d29, a prompt could still show the default value even when `show_defaul",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "agent_v3": {
+      "stop": "answer",
+      "steps": 10,
+      "kind": "answer",
+      "text": "The show_default handling exists so that an Option with show_default=False does not display its default value in the prompt. The developer explains that previously the value could still appear in the prompt when show_default was False, and that the change removes this so sensitive values can be hidden from prompts. The show_default setting is therefore forwarded to prompt() only when it is set (not None), which lets prompt() hide the default when the option asks for that. Reviewers added that passing self.show_default through unchanged caused a type error, since it can be a bool, str, or None while prompt() accepts only bool.\n\nNo recorded reason: The comment about passing None to prompt() so it re-asks until a valid value is given when there is no default has no recorded reason in the history I read.",
+      "citations": [
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values can be hidden from prompts.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Do not display default values in prompts when `show_default=False` on options",
+          "tier": "reviewers"
+        },
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Passing through show_default directly gives a type error",
+          "tier": "reviewers"
+        },
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values can be hidden from prompts.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a6e0d2936891030f5092c9869c7391104f6721d9",
+        "144f3701b23186ac8b2277d8f224fd7090366db5",
+        "02ea9ee7e864581258b4902d6e6c1264b0226b9f",
+        "b64ea07128a6368b5f6f93035c75d5693c7ba572"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "verify_rejections": 0,
+      "checks": [],
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"lines_owned\": 3, \"subject\": \"Hide default value when show_default is False (#2509)\"}, {\"sha\": \"02ea9ee7e864581258b4902d6e6c1264b0226b9f\", \"lines_owned\": 2, \"subject\": \"Added list of choices to termui prompt for user data if the data requested is "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\"}",
+          "result": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"developer\": \"Hide default value when show_default is False (#2509)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nPreviously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensit"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"144f3701b23186ac8b2277d8f224fd7090366db5\"}",
+          "result": "{\"sha\": \"144f3701b23186ac8b2277d8f224fd7090366db5\", \"developer\": \"Option.show_default now overrides Context.show_default\\nPreviously, it was the opposite.\\nFixes #1963. \\r\\n\\r\\nAfter this, a non-null `show_default` passed to an option overrides the corresponding context setting. \\r\\n\\r\\n### Implemen"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"02ea9ee7e864581258b4902d6e6c1264b0226b9f\"}",
+          "result": "{\"sha\": \"02ea9ee7e864581258b4902d6e6c1264b0226b9f\", \"developer\": \"Added list of choices to termui prompt for user data if the data requested is a Choice.\\nIt was odd that the user had to give incorrect input in order to be presented with the list of available options, for example:\\n\\n```\\nGroup by: "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"Do not display default values in prompts when `show_default=False` on options\"}",
+          "result": "{\"accepted\": true, \"tier\": \"reviewers\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b64ea07128a6368b5f6f93035c75d5693c7ba572\"}",
+          "result": "{\"sha\": \"b64ea07128a6368b5f6f93035c75d5693c7ba572\", \"developer\": \"Differentiate absence of value and value of absence for `default` and `flag_value`\\nCloses: #1992 #2012 #2514 #2610 #3024\\nTl;Dr: this PR makes user-provided values (like `None`) first-class citizens.\\r\\n\\r\\n### Description\\r\\n\\r\\n- I"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"Passing through show_default directly gives a type error\"}",
+          "result": "{\"accepted\": true, \"tier\": \"reviewers\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The show_default handling exists so that an Option with show_default=False does not display its default value in the prompt. The developer explains that previously the value could still appe",
+          "result": "{\"done\": true}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Hide default value when show_default is False (#2509)",
+      "citations": [
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Hide default value when show_default is False (#2509)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "a6e0d2936891030f5092c9869c7391104f6721d9"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}
