@@ -87,3 +87,37 @@ def enrich_commits(store, repo, github, shas, comments=True):
         enriched += 1
     store.commit_writes()
     return {"repo": repo, "enriched": enriched, "no_pull_request": without_pull}
+
+
+def enrich_issues(store, repo, github, shas, allowed):
+    """Fetch the issues each commit's developer text points at ("fixes #12").
+
+    Stored as discussions with source "issue", keyed to the commit that names
+    them, so retrieval can decide each issue's trust tier from how it was linked.
+    A referenced pull request is stored the same way: its description is text
+    the project's developers wrote about the problem.
+    """
+    from .retrieve import issue_refs
+    fetched = missing = 0
+    for sha in shas:
+        commit = store.commit(repo, sha, allowed)
+        if not commit:
+            continue
+        talk = store.discussions(repo, sha, allowed)
+        pr = next((d for d in talk if d["source"] == "pr_body"), None)
+        own_pull = int(pr["ref"]) if pr and pr["ref"].isdigit() else None
+        have = {d["ref"] for d in talk if d["source"] == "issue"}
+        written = "\n".join([commit["subject"], commit["body"], pr["body"] if pr else ""])
+        for number, _ in issue_refs(written, own_pull):
+            if str(number) in have:
+                continue
+            issue = github.get(f"/repos/{repo}/issues/{number}")
+            if not issue:
+                missing += 1
+                continue
+            text = f"{issue.get('title') or ''}\n\n{issue.get('body') or ''}".strip()
+            store.put_discussion(repo, sha, "issue", str(number),
+                                 (issue.get("user") or {}).get("login", ""), text)
+            fetched += 1
+    store.commit_writes()
+    return {"repo": repo, "issues_fetched": fetched, "issues_missing": missing}

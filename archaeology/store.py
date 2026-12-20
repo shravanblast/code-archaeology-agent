@@ -167,7 +167,7 @@ class Store:
             (repo, sha)).fetchall()
         return [dict(r) for r in rows]
 
-    def search(self, terms, allowed, limit):
+    def search(self, terms, allowed, limit, include_issues=False):
         """Search all entitled evidence, ranked by term coverage.
 
         Candidates come from the full-text index (prefix match per term), so a
@@ -179,13 +179,16 @@ class Store:
         if not allowed or not terms:
             return []
         marks = ",".join("?" * len(allowed))
+        # Linked issues are v4 evidence; a v3 run must see exactly what it saw before.
+        skip = "" if include_issues else " AND source != 'issue'"
         if self.fts:
             query = " OR ".join('"' + t.replace('"', "") + '"*' for t in terms if t.strip('"'))
             if not query:
                 return []
             rows = self.db.execute(
                 f"SELECT repo, sha, source, ref, subject, body FROM evidence_fts "
-                f"WHERE evidence_fts MATCH ? AND repo IN ({marks}) ORDER BY rank LIMIT 400",
+                f"WHERE evidence_fts MATCH ? AND repo IN ({marks})"
+                f"{skip} ORDER BY rank LIMIT 400",
                 (query, *sorted(allowed))).fetchall()
         else:
             rows = self.db.execute(
@@ -193,7 +196,8 @@ class Store:
                 f"WHERE repo IN ({marks}) "
                 f"UNION ALL "
                 f"SELECT repo, sha, source, ref, '' AS subject, body FROM discussions "
-                f"WHERE repo IN ({marks})",
+                f"WHERE repo IN ({marks})"
+                f"{skip}",
                 (*sorted(allowed), *sorted(allowed))).fetchall()
         scored = []
         for r in rows:

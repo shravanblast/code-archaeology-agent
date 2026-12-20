@@ -16,8 +16,8 @@ from .evaluate import (build_questions, candidate_shas, calibration_sample, chec
 from .github import GitHub
 from . import holdout as ho
 from . import llm_grader
-from .ingest import enrich_commits, ingest_repo
-from .retrieve import code_lines, gather
+from .ingest import enrich_commits, enrich_issues, ingest_repo
+from .retrieve import V4_FEATURES, code_lines, gather
 from .store import Store
 
 
@@ -201,7 +201,7 @@ def cmd_holdout(args, cfg):
 
     windows, skipped = [], {}
     if args.reuse:
-        windows = ho.reuse_windows(args.reuse)
+        windows = ho.reuse_windows(args.reuse)[:args.n]
     else:
         for repo, count in zip(repos, shares):
             drawn, skips = ho.sample_windows(repo, _repo_path(args.repos_root, repo),
@@ -214,15 +214,19 @@ def cmd_holdout(args, cfg):
                       "skipped": skipped}))
 
     # The grader needs the full record: descriptions and review comments for every owner.
+    features = V4_FEATURES if args.agent_version == "v4" else frozenset()
     if not args.no_enrich:
         github = GitHub(token=os.environ.get("GITHUB_TOKEN"))
         for repo in repos:
             shas = sorted({s for w in windows if w["repo"] == repo for s in w["owners"]})
             print(json.dumps(enrich_commits(store, repo, github, shas)))
+            # Linked issues serve the v4 agent and the judge, which sees them either way.
+            allowed = {repo}
+            print(json.dumps(enrich_issues(store, repo, github, shas, allowed)))
         print(json.dumps({"github": github.stats}))
 
     call_model = _model(args)
-    items, key, tokens = [], {}, 0
+    items, key, tokens, tokens_v3_total = [], {}, 0, 0
     for i, w in enumerate(windows, 1):
         repo = w["repo"]
         workspace = next(ws for ws, members in cfg["workspaces"].items() if repo in members)
@@ -230,15 +234,27 @@ def cmd_holdout(args, cfg):
         path = _repo_path(args.repos_root, repo)
         ignored = _ignored(cfg, repo)
         question = ho.QUESTION_TEXT.format(**w)
+        code = code_lines(path, w["path"], w["start"], w["end"])
         evidence = gather(store, repo, path, w["path"], w["start"], w["end"], allowed,
-                          ignore_revs=ignored)
-        agent = run_agent(evidence, question, code_lines(path, w["path"], w["start"], w["end"]),
-                          call_model)
-        results = {"agent": agent,
+                          ignore_revs=ignored, features=features)
+        agent = run_agent(evidence, question, code, call_model)
+        results = {"agent": agent}
+        if args.with_v3:
+            # The previous agent on the same window, graded blind alongside, for a
+            # like-for-like comparison. Its requests are unchanged, so cached replies
+            # are reused and cost nothing.
+            results["agent_v3"] = run_agent(
+                gather(store, repo, path, w["path"], w["start"], w["end"], allowed,
+                       ignore_revs=ignored), question, code, call_model)
+            tokens_v3 = results["agent_v3"]["tokens"]
+        else:
+            tokens_v3 = 0
+        results.update({
                    "baseline": run_baseline(gather(store, repo, path, w["path"], w["start"],
                                                    w["end"], allowed, ignore_revs=ignored)),
-                   "always_abstain": {"kind": "abstain", "text": "", "citations": []}}
+                   "always_abstain": {"kind": "abstain", "text": "", "citations": []}})
         tokens += agent["tokens"]
+        tokens_v3_total += tokens_v3
         shown, letters = ho.blind_outputs(w["id"], results)
         key[w["id"]] = {"letters": letters, "seen_commit": w["seen_commit"],
                         "kinds": {s: r["kind"] for s, r in results.items()}}
@@ -250,13 +266,20 @@ def cmd_holdout(args, cfg):
         (out / "traces" / f"{w['id']}.json").write_text(json.dumps(
             {"window": w, "results": {s: {k: v for k, v in r.items()}
                                       for s, r in results.items()}}, indent=2, default=str))
-        print(f"[{i}/{len(windows)}] {w['id']}: agent {agent['kind']}", file=sys.stderr)
+        print(f"[{i}/{len(windows)}] {w['id']}: agent {agent['kind']}"
+              + (f", v3 {results['agent_v3']['kind']}" if args.with_v3 else "")
+              + (f", checks refused {agent.get('verify_rejections', 0)}" if features else ""),
+              file=sys.stderr)
 
     rng.shuffle(items)  # repos interleaved, so fatigue does not fall on one of them
     (out / "items.json").write_text(json.dumps(items))
     (out / "key.json").write_text(json.dumps(key, indent=2))
     ho.write_page(out / "grade.html", items, Path(__file__).parent / "grade_template.html")
     summary = {"questions": len(items), "agent_tokens": tokens,
+               "agent_version": args.agent_version,
+               "agent_v3_tokens_uncached": tokens_v3_total if args.with_v3 else None,
+               "verify_rejections": sum(json.loads((out / "traces" / f"{it['id']}.json").read_text())
+                                        ["results"]["agent"].get("verify_rejections", 0) for it in items),
                "agent_answers": sum(1 for k in key.values() if k["kinds"]["agent"] == "answer"),
                "page": str(out / "grade.html")}
     (out / "run.json").write_text(json.dumps({**summary, "skipped": skipped,
@@ -403,6 +426,10 @@ def main(argv=None):
     hold = subs.add_parser("holdout", help="draw held-out questions and write a grading page")
     hold.add_argument("--n", type=int, default=100)
     hold.add_argument("--seed", type=int, default=2026)
+    hold.add_argument("--agent-version", choices=["v3", "v4"], default="v4",
+                      help="v4 adds linked issues, diffs and the answer check")
+    hold.add_argument("--with-v3", action="store_true",
+                      help="also run the v3 agent on every window, graded blind alongside")
     hold.add_argument("--out", default="reports/holdout")
     hold.add_argument("--reports-root", default="reports")
     hold.add_argument("--no-enrich", action="store_true")

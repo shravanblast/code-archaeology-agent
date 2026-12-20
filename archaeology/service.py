@@ -50,8 +50,8 @@ from . import config as cfgmod
 from . import models
 from .agent import run_agent
 from .github import GitHub
-from .ingest import enrich_commits, git, ingest_repo
-from .retrieve import code_lines, gather
+from .ingest import enrich_commits, enrich_issues, git, ingest_repo
+from .retrieve import V4_FEATURES, code_lines, gather
 from .store import Store
 
 WEB = Path(__file__).parent / "web" / "index.html"
@@ -189,6 +189,11 @@ class App:
         self.store = Store(str(self.data / "store" / "evidence.db"))
         self.keys = parse_keys(env.get("API_KEYS", ""))
         self.model = env.get("MODEL", "claude-haiku-5-5")
+        # v4 adds linked issues, diffs and the answer check. Memory is keyed by
+        # version too, so switching never serves an answer the other version gave.
+        self.agent_version = env.get("AGENT_VERSION", "v3")
+        self.features = V4_FEATURES if self.agent_version == "v4" else frozenset()
+        self.memory_key = f"{self.model}:{self.agent_version}"
         self.github_token = env.get("GITHUB_TOKEN")
         self.cost_per_mtok = float(env.get("TOKEN_COST_PER_MILLION", "0") or 0)
         self.limiter = RateLimiter(int(env.get("RATE_LIMIT_PER_HOUR", "20")))
@@ -307,9 +312,9 @@ class App:
             allowed = self.allowed(workspace)
             repo_dir = self.repo_path(repo)
             evidence = gather(self.store, repo, repo_dir, path, start, end, allowed,
-                              ignore_revs=self.ignored(repo))
+                              ignore_revs=self.ignored(repo), features=self.features)
             owners = ",".join(sorted(evidence.shas))
-            remembered = self.store.recall(repo, path, start, end, owners, self.model, allowed)
+            remembered = self.store.recall(repo, path, start, end, owners, self.memory_key, allowed)
             if remembered:
                 self.store.update_job(job_id, status="done", result=remembered, cached=1)
                 self.metrics.inc("jobs_total", outcome=remembered["kind"], source="memory")
@@ -338,7 +343,7 @@ class App:
             if failed:
                 self.metrics.inc("model_errors_total")
             elif result["kind"] in ("answer", "abstain"):
-                self.store.remember(repo, path, start, end, owners, self.model, public)
+                self.store.remember(repo, path, start, end, owners, self.memory_key, public)
             log("job_done", "error" if failed else "info", job_id=job_id, outcome=result["kind"],
                 stop=result["stop"], tokens=result["tokens"], steps=result["steps"],
                 seconds=round(time.time() - started, 2))
@@ -364,17 +369,22 @@ class App:
         return call
 
     def _enrich(self, repo, shas):
-        """Fetch pull-request text for owning commits GitHub was never asked about."""
+        """Fetch pull-request text for owning commits GitHub was never asked about,
+        and (v4) the issues their text links to. Responses are cached on disk."""
         if not self.github_token:
             return
         unknown = [s for s in shas if self.store.pr_check(repo, s, {repo}) is None]
-        if unknown:
-            github = GitHub(token=self.github_token, cache_dir=str(self.data / "cache" / "github"))
-            try:
+        if not unknown and not self.features:
+            return
+        github = GitHub(token=self.github_token, cache_dir=str(self.data / "cache" / "github"))
+        try:
+            if unknown:
                 enrich_commits(self.store, repo, github, unknown)
-                self.metrics.inc("github_requests_total", github.stats["requests"])
-            except Exception as err:                     # enrichment is best effort
-                log("enrich_failed", "warning", repo=repo, error=str(err)[:200])
+            if self.features:
+                enrich_issues(self.store, repo, github, list(shas), {repo})
+            self.metrics.inc("github_requests_total", github.stats["requests"])
+        except Exception as err:                     # enrichment is best effort
+            log("enrich_failed", "warning", repo=repo, error=str(err)[:200])
 
     # -- metrics -----------------------------------------------------------------------
 

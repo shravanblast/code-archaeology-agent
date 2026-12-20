@@ -20,3 +20,6 @@ __pycache__/
 *.pyc
 .DS_Store
 !reports/haiku-injection/
+!reports/dev-v4/
+!reports/dev-v4b/
+!reports/test-v4/

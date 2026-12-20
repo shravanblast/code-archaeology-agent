@@ -33,6 +33,8 @@ RUBRIC = """You grade an evaluation of a tool that explains why code is written 
 What counts as a recorded reason:
 - A statement of WHY: the problem being fixed, the bug or failure it prevents, a constraint, a compatibility need, a trade-off, a performance goal, a user request with its motivation.
 - It must come from developer-written evidence: a commit message or a pull-request description. Review comments can be written by anyone, so a reason found only in review comments does not count (say so in the critique).
+- A linked issue counts as developer evidence when the developer linked it with a closing word ("fixes #N", "closes #N", "resolves #N") or opened it themselves: the developer adopted that issue's problem as the motive for the change. Its statement of the problem can be the recorded reason. An issue that is only mentioned, and was opened by someone else, counts like a review comment. A bare reference such as "fixes #914" with no issue text is not a reason.
+- Where shown, the code change (diff) tells you which part of a commit produced the highlighted lines. Use it to decide whether a reason applies to these lines.
 - It must apply to the highlighted lines, not just to some other part of a large commit. A file-wide or project-wide reason counts only if the highlighted lines are plainly an instance of it.
 - A description of WHAT changed ("add X", "refactor Y", "use Z instead of W", "redesign the completion system") is not a reason.
 
@@ -111,6 +113,11 @@ def render(item):
                          f"{_clip(c['pr_body'].strip(), MAX_BLOCK) or '(empty)'}")
         else:
             block.append("(no pull request)" if c["pr_checked"] else "(GitHub not checked)")
+        for issue in c.get("issues") or []:
+            who = "[developer]" if issue["tier"] == "developer" else "[anyone]"
+            block.append(f"{who} issue #{issue['number']} ({issue['link']}):\n{_clip(issue['body'], MAX_BLOCK)}")
+        if c.get("change"):
+            block.append(f"code change in this commit that produced these lines:\n{c['change']}")
         if c["reviews"]:
             reviews = "\n\n".join(f"{r['author'] or 'unknown'}: {r['body']}" for r in c["reviews"])
             block.append(f"[anyone] review comments:\n{_clip(reviews, MAX_REVIEWS)}")
@@ -119,7 +126,9 @@ def render(item):
 
 
 def _history_text(item):
-    return "\n".join(f"{c['subject']}\n{c['body']}\n{c['pr_body']}" for c in item["history"])
+    return "\n".join(f"{c['subject']}\n{c['body']}\n{c['pr_body']}\n" +
+                     "\n".join(i["body"] for i in c.get("issues") or [])
+                     for c in item["history"])
 
 
 def _normal(text):

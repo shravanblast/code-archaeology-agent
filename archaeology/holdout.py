@@ -21,13 +21,13 @@ import random
 from pathlib import Path
 
 from .ingest import git
-from .retrieve import blame_lines
+from .retrieve import Evidence, blame_detail, blame_lines, change_for
 
 WINDOW = 8              # lines per question: about one block of code
 MIN_CODE_LINES = 4      # a window needs some code in it, not just blanks and comments
 CONTEXT = 4             # lines shown around the window, to make it readable
 MARKS = ("correct", "what_only", "wrong_lines", "wrong")
-SYSTEMS = ("agent", "baseline", "always_abstain")
+SYSTEMS = ("agent", "agent_v3", "baseline", "always_abstain")   # scored when present
 QUESTION_TEXT = "Why is the code at {path} lines {start}-{end} written this way?"
 
 
@@ -111,11 +111,18 @@ def sample_windows(repo, repo_path, paths, count, rng, tuned, ignore_revs=()):
     return picked, skipped
 
 
-def history(store, repo, allowed, repo_path, question, ignore_revs=()):
-    """The full recorded history for a window, nothing truncated, for the grader."""
+def history(store, repo, allowed, repo_path, question, ignore_revs=(), full=True):
+    """The full recorded history for a window, for the grader.
+
+    With `full`, each commit also carries its linked issues (with the tier the
+    agent would give them) and the diff hunk that produced these lines.
+    """
     rows = []
-    for sha, owned in blame_lines(repo_path, question["path"], question["start"],
-                                  question["end"], ignore_revs):
+    owners, origins = blame_detail(repo_path, question["path"], question["start"],
+                                   question["end"], ignore_revs)
+    linker = Evidence(store, repo, allowed, owners, origins=origins, repo_path=repo_path,
+                      features={"issues"})
+    for sha, owned in owners:
         commit = store.commit(repo, sha, allowed) or {}
         pr = store.pr_check(repo, sha, allowed)
         talk = store.discussions(repo, sha, allowed)
@@ -127,8 +134,13 @@ def history(store, repo, allowed, repo_path, question, ignore_revs=()):
             "pull": pr["pull"] if pr else None, "pr_checked": pr is not None,
             "pr_body": "\n\n".join(d["body"] or "" for d in talk if d["source"] == "pr_body"),
             "reviews": [{"author": d["author"], "body": d["body"] or ""}
-                        for d in talk if d["source"] not in ("pr_body",)],
+                        for d in talk if d["source"] not in ("pr_body", "issue")],
         })
+        if full and commit:
+            rows[-1]["issues"] = [{"number": i["number"], "tier": i["tier"], "link": i["link"],
+                                   "body": i["text"].split("\n", 1)[-1]}
+                                  for i in linker.linked_issues(sha)]
+            rows[-1]["change"] = change_for(repo_path, sha, origins[sha]) if sha in origins else ""
     return rows
 
 
@@ -214,7 +226,8 @@ def _score(key, grades):
               "reason_prevalence": wilson(sum(1 for g in graded.values()
                                               if g["reason"] == "yes"), len(graded)),
               "systems": {}}
-    for system in SYSTEMS:
+    present = {s for k in key.values() for s in k.get("kinds", {})} or set(SYSTEMS)
+    for system in [s for s in SYSTEMS if s in present]:
         answers, correct, marks = 0, 0, {m: 0 for m in MARKS}
         with_reason = without_reason = recall_hits = missed = abstained_right = 0
         unmarked = 0
