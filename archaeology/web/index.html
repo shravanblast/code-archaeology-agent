@@ -185,18 +185,27 @@ function paint(s, e) {
   info.innerHTML = `Selected lines <b>${s}–${e}</b> (${count} line${count === 1 ? "" : "s"})`;
 }
 
-// While typing, only highlight valid values; tidy the boxes once the user leaves them.
-function fromBoxes(tidy) {
+// While typing, only the box being typed in changes. When the user leaves a box,
+// the number they typed stays; only the other box moves if the range is backwards.
+function fromBoxes(tidy, edited) {
   pending = null;
-  const s = +$("start").value, e = +$("end").value;
+  let s = +$("start").value, e = +$("end").value;
   if (!tidy) {
-    if (s >= 1 && e >= s) paint(s, e); else paint(0, 0);
+    if (s >= 1 && e >= s && e - s < MAX_LINES) paint(s, e); else paint(0, 0);
     canAsk();
     return;
   }
-  if (s >= 1 && !(e >= 1)) setRange(s, s);
-  else if (e >= 1 && !(s >= 1)) setRange(e, e);
-  else if (s >= 1 && e >= 1) setRange(s, e);
+  if (lines.length) {
+    if (s >= 1) s = Math.min(s, lines.length);
+    if (e >= 1) e = Math.min(e, lines.length);
+  }
+  if (edited === "start" && s >= 1 && !(e >= s)) e = s;
+  if (edited === "end" && e >= 1 && !(s >= 1 && s <= e)) s = e;
+  if (s >= 1 && e >= s) {
+    $("start").value = s; $("end").value = e;
+    paint(s, e);
+  }
+  canAsk();
 }
 
 function canAsk() {
@@ -253,8 +262,8 @@ $("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect();
 $("repo").addEventListener("change", () => { $("path").value = ""; lines = []; loadFiles(); canAsk(); });
 $("path").addEventListener("change", () => loadCode($("path").value));
 ["start", "end"].forEach(id => {
-  $(id).addEventListener("input", () => fromBoxes(false));
-  $(id).addEventListener("change", () => fromBoxes(true));
+  $(id).addEventListener("input", () => fromBoxes(false, id));
+  $(id).addEventListener("change", () => fromBoxes(true, id));
 });
 
 // Click first line, click last line. Or press and drag. Shift-click extends.
