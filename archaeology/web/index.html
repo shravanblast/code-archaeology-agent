@@ -115,6 +115,11 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
 .own-row{display:flex;gap:8px;margin-top:8px}
 .own-row .input{flex:1}
 .own-note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.rules{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.rules caption{text-align:left;font-size:12px;font-weight:600;color:var(--soft);padding-bottom:4px}
+.rules th,.rules td{text-align:left;padding:4px 0;border-top:1px solid var(--line);vertical-align:top}
+.rules th{font-weight:600;color:var(--ink);width:44%;padding-right:12px}
+.rules td{color:var(--mute)}
 .checks{list-style:none;margin:10px 0 0;padding:0;font-size:13px;color:var(--soft)}
 .checks li{display:flex;gap:8px;padding:2px 0}
 .checks li::before{width:14px;flex:none;font-weight:700}
@@ -179,7 +184,14 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
             <button class="btn quiet" id="owncheck">Check</button>
           </div>
           <div id="ownstat" aria-live="polite"></div>
-          <p class="own-note">Only projects whose pull requests explain their changes can run. Visible only in this browser.</p>
+          <table class="rules">
+            <caption>A project can run only if it passes all four checks</caption>
+            <tr><th>Public repository</th><td>Exists, is public, isn't a fork</td></tr>
+            <tr><th>Small enough to index</th><td>Under 250 MB</td></tr>
+            <tr><th>Uses pull requests</th><td>At least 20 merged among the 50 most recent closed</td></tr>
+            <tr><th>Pull requests explain themselves</th><td>At least half have a real description</td></tr>
+          </table>
+          <p class="own-note">Added projects are visible only in this browser.</p>
         </div>
         <div class="row">
           <div><label class="field" for="repo">Repository</label><select class="input" id="repo"></select></div>
