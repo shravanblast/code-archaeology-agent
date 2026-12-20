@@ -652,6 +652,7 @@ async function useExample(e) {
   if ($("repo").value !== repo || $("path").options.length < 2) { $("repo").value = repo; markProject(); await loadFiles(); }
   $("path").value = path; anchor = s; pending = null;
   await loadCode(path, s, en);
+  $("code").scrollIntoView({behavior: "smooth", block: "nearest"});   // the code box may be below the fold
 }
 $("examples").addEventListener("click", useExample);
 $("ask").addEventListener("click", ask);
