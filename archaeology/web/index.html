@@ -348,11 +348,13 @@ function showExamples() {
     `<button class="btn quiet" data-i="${i}" title="${esc(e[2])} lines ${e[3]}–${e[4]}">${esc(e[0])}</button>`).join("");
   markExample();
 }
+let chosenExample = null;   // the chip clicked last; blue at once, before its file has loaded
 function markExample() {
   const repo = $("repo").value, path = $("path").value, s = +$("start").value, en = +$("end").value;
   document.querySelectorAll("#examples [data-i]").forEach(b => {
     const e = exampleList[+b.dataset.i];
-    const on = !!e && e[1] === repo && e[2] === path && e[3] === s && e[4] === en;
+    const on = +b.dataset.i === chosenExample
+      || (!!e && e[1] === repo && e[2] === path && +e[3] === s && +e[4] === en);
     b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
   });
 }
@@ -582,14 +584,15 @@ $("projects").addEventListener("click", e => {
   $("repo").value = b.dataset.repo; $("repo").dispatchEvent(new Event("change"));
 });
 $("repo").addEventListener("change", markProject);
-$("repo").addEventListener("change", () => { clearSelection(); loadFiles(); });
+$("repo").addEventListener("change", () => { chosenExample = null; clearSelection(); loadFiles(); });
 $("path").addEventListener("change", () => {
+  chosenExample = null;
   $("start").value = $("end").value = ""; $("selinfo").textContent = ""; pending = null; anchor = null;
   markExample();
   if ($("path").value) loadCode($("path").value); else clearSelection();
 });
 ["start", "end"].forEach(id => {
-  $(id).addEventListener("input", () => fromBoxes(false, id));
+  $(id).addEventListener("input", () => { chosenExample = null; fromBoxes(false, id); });
   $(id).addEventListener("change", () => fromBoxes(true, id));
 });
 
@@ -599,6 +602,7 @@ $("code").addEventListener("mousedown", e => {
   const d = e.target.closest("[data-n]"); if (!d || e.button !== 0) return;
   const n = +d.dataset.n;
   e.preventDefault();
+  chosenExample = null;
   if (e.shiftKey && anchor) { pending = null; setRange(anchor, n); return; }
   dragFrom = n; dragged = false;
   $("code").classList.add("dragging");
@@ -648,11 +652,13 @@ document.addEventListener("mouseup", () => {
 });
 async function useExample(e) {
   const b = e.target.closest("[data-i]"); if (!b) return;
+  chosenExample = +b.dataset.i; markExample();
+  $("code").scrollIntoView({behavior: "smooth", block: "center"});
   const [, repo, path, s, en] = exampleList[+b.dataset.i];
   if ($("repo").value !== repo || $("path").options.length < 2) { $("repo").value = repo; markProject(); await loadFiles(); }
   $("path").value = path; anchor = s; pending = null;
   await loadCode(path, s, en);
-  $("code").scrollIntoView({behavior: "smooth", block: "nearest"});   // the code box may be below the fold
+  $("code").scrollIntoView({behavior: "smooth", block: "center"});   // the code box may be below the fold
 }
 $("examples").addEventListener("click", useExample);
 $("ask").addEventListener("click", ask);
