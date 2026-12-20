@@ -54,7 +54,7 @@ button,input,select{font:inherit;color:inherit}
 .top-in{max-width:1320px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px}
 .top .mark{width:30px;height:30px;border-radius:8px}.top .mark svg{width:17px;height:17px}
 .brand{font-weight:600}
-.chip{font-size:12px;color:var(--soft);background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.chip{font-size:12px;color:var(--soft);background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:help}
 .spacer{flex:1}
 .top .btn{min-height:34px;padding:5px 12px;font-size:14px}
 .wrap{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
@@ -246,9 +246,9 @@ async function connect(silent) {
   if (!key) { if (!silent) showGate("Enter an access key."); return; }
   $("connect").disabled = true; $("keyerr").textContent = "";
   try {
-    const {repos, workspace} = await api("/v1/repos");
+    const {repos, workspace, added} = await api("/v1/repos");
     try { localStorage.setItem("arch-key", key); } catch (e) {}
-    showRepos(repos, workspace);
+    showRepos(repos, workspace, null, added);
     $("examples").innerHTML = EXAMPLES.filter(e => repos.includes(e[1])).map(e =>
       `<button class="btn quiet" data-i="${EXAMPLES.indexOf(e)}">${esc(e[0])}</button>`).join("");
     $("gate").classList.add("hidden");
@@ -262,10 +262,18 @@ async function connect(silent) {
   } finally { $("connect").disabled = false; }
 }
 
-function showRepos(repos, workspace, select) {
+function showRepos(repos, workspace, select, added) {
   const current = select || $("repo").value;
-  if (workspace) $("wschip").dataset.ws = workspace;
-  $("wschip").textContent = `${$("wschip").dataset.ws} · ${repos.length} repositor${repos.length > 1 ? "ies" : "y"}`;
+  const chip = $("wschip");
+  if (workspace) chip.dataset.ws = workspace;
+  const ws = chip.dataset.ws || "";
+  const name = ws === "ws-demo" ? "Demo workspace" : "Workspace " + ws.replace(/^ws-/, "");
+  const mine = new Set((added || []).filter(a => a.status === "ready").map(a => a.repo));
+  const theirs = repos.filter(r => !mine.has(r));
+  const plural = n => `${n} project${n === 1 ? "" : "s"}`;
+  chip.textContent = `${name} · ${plural(theirs.length)}` + (mine.size ? ` + ${mine.size} of yours` : "");
+  chip.title = `Your access key belongs to this workspace, and the workspace decides which projects you can read: ${theirs.join(", ")}.`
+    + (mine.size ? ` Projects you added (${[...mine].join(", ")}) are visible only in this browser.` : " Projects you add are visible only in this browser.");
   $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
   if (repos.includes(current)) $("repo").value = current;
 }
@@ -324,7 +332,7 @@ async function ownAdd(url, checked) {
       clearInterval(ownPoll); ownPoll = null;
       if (me.status === "failed") { show(1, `<p class="own-msg no">Could not add it: ${esc(me.detail)}</p>`, true); return; }
       show(3, `<p class="own-msg ok">Ready: ${esc(me.detail)}. It is selected in the Repository list; pick a file below.</p>`);
-      showRepos(repos, null, r.repo);
+      showRepos(repos, null, r.repo, added);
       $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`;
       await loadFiles(); canAsk();
     }
