@@ -9,7 +9,6 @@ history records no reason at all.
 | | |
 | --- | --- |
 | **Live service** | **https://code-archaeology-gzmz.onrender.com**. API key: **`capstone-demo-2026`**. Click *Use demo key*, pick an example, then *Ask the agent*. On the free plan, the first load after idle takes about a minute. |
-| **Results explorer** | [Browse the 100 test questions and the agent's answers](https://claude.ai/artifact/D9EWGNTVakms765sUHgoav) |
 | **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
 | **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
 | **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |
@@ -215,7 +214,6 @@ The image installs `git`, because blame is the retrieval layer.
 | `docs/SYSTEM_OVERVIEW.md` | High-level design and the pipeline diagram (`docs/architecture.svg`) |
 | `docs/DESIGN.md` | Architecture, evaluation, failure modes, limits |
 | `docs/PROBLEM_DATA_EVALUATION.md` | Problem definition, data processing, evaluation criteria and results |
-| `demo/` | The demo page and `build_data.py`, which builds its data from `reports/test-final` |
 
 Data the corpus is drawn from: `psf/requests` (Apache-2.0), `pallets/click`
 (BSD-3-Clause), `urllib3/urllib3` (MIT). Clones are not vendored.
