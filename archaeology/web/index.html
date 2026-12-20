@@ -27,12 +27,24 @@ button,input,select{font:inherit;color:inherit}
 .hidden{display:none !important}
 
 /* ---------- sign-in ---------- */
-.gate{min-height:100%;display:grid;place-items:center;padding:24px}
-.gate-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 32px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(17,24,39,.06)}
+.gate{min-height:100%;display:grid;place-items:center;padding:40px 24px}
+.gate-in{width:100%;max-width:1040px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+@media(max-width:880px){.gate-in{grid-template-columns:minmax(0,1fr);gap:32px}}
+.intro .brandrow{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--soft)}
+.intro .brandrow .mark{width:32px;height:32px;border-radius:8px}.intro .brandrow .mark svg{width:18px;height:18px}
+.gate .intro h1{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.025em;margin:22px 0 14px;line-height:1.1}
+.intro .lead{font-size:17px;line-height:1.65;color:var(--soft);margin:0;max-width:52ch}
+.how{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:16px}
+.how li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start}
+.how .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--panel);border:1px solid var(--line2);color:var(--ink)}
+.how b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.how span{display:block;font-size:14px;color:var(--mute);margin-top:1px}
+.gate-card{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px 30px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(17,24,39,.06)}
+.gate-card h2{font-size:20px;font-weight:700;margin:0 0 6px}
 .mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--ink)}
 .mark svg{width:22px;height:22px}
 .gate h1{font-size:24px;font-weight:700;margin:20px 0 8px}
-.gate p.sub{color:var(--mute);margin:0 0 24px}
+.gate p.sub{color:var(--mute);margin:0 0 22px;font-size:14px}
 .field{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:0 0 6px}
 .input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;min-height:42px;transition:border-color .15s,box-shadow .15s}
 .input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-sel)}
@@ -153,16 +165,27 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
 
 <!-- Sign-in: nothing else is reachable without a key. -->
 <section class="gate" id="gate">
+ <div class="gate-in">
+  <div class="intro">
+    <div class="brandrow"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>Code Archaeology</div>
+    <h1>Why is this code written this way?</h1>
+    <p class="lead">Pick any lines of code. A Claude agent reads the history behind them and answers with the developer's own words, checked word for word, or tells you honestly that no reason was recorded.</p>
+    <ol class="how">
+      <li><span class="n">1</span><div><b>Pick lines</b><span>In one of three open-source projects, or a public GitHub project of your own.</span></div></li>
+      <li><span class="n">2</span><div><b>The agent reads the history</b><span>The commits, pull requests and linked issues that produced those lines.</span></div></li>
+      <li><span class="n">3</span><div><b>Get the reason</b><span>Quoted from the developer and verified, or &ldquo;no recorded reason&rdquo;.</span></div></li>
+    </ol>
+  </div>
   <div class="gate-card" id="gatecard">
-    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
-    <h1>Code Archaeology</h1>
-    <p class="sub">Why is this code written this way? A Claude agent reads the history behind any lines you pick and answers only with the developer's own, verified words.</p>
+    <h2>Sign in</h2>
+    <p class="sub">Enter an access key to start asking.</p>
     <label class="field" for="apikey">Access key</label>
     <input class="input" id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="Enter your access key">
     <button class="btn primary" id="connect">Continue</button>
     <p class="gate-err" id="keyerr" role="alert"></p>
     <div class="gate-foot">Access is by key so usage can be limited and each key only sees its own projects. The demo key is in the project's <a href="https://github.com/shravanblast/code-archaeology-agent#readme" target="_blank" rel="noopener">README on GitHub</a>.</div>
   </div>
+ </div>
 </section>
 
 <!-- The app, shown once a key is accepted. -->
