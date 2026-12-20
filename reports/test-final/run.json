@@ -1,0 +1,25 @@
+{
+  "questions": 100,
+  "agent_tokens": 1561142,
+  "agent_answers": 64,
+  "page": "reports/test-final/grade.html",
+  "skipped": {
+    "psf/requests": {
+      "too_little_code": 5,
+      "overlap": 5,
+      "tuned_question": 11
+    },
+    "pallets/click": {
+      "too_little_code": 3,
+      "overlap": 0,
+      "tuned_question": 1
+    },
+    "urllib3/urllib3": {
+      "too_little_code": 0,
+      "overlap": 2,
+      "tuned_question": 8
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "seed": 4242
+}

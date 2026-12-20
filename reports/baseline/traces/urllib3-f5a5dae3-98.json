@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-f5a5dae3-98",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 98,
+    "end": 119,
+    "lines_owned": 22,
+    "label": "abstain",
+    "gold_sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+    "gold_rationale": "Unfold obsolete folded response header values (#5020)",
+    "question": "Why is the code at src/urllib3/connection.py lines 98-119 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Unfold obsolete folded response header values (#5020)",
+    "citations": [
+      {
+        "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+        "quote": "Unfold obsolete folded response header values (#5020)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "f5a5dae331c7014f8aed83159dd30710e74eb353"
+    ],
+    "trace": []
+  }
+}

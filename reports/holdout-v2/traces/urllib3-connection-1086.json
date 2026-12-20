@@ -1,0 +1,103 @@
+{
+  "window": {
+    "id": "urllib3-connection-1086",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1086,
+    "end": 1093,
+    "owners": [
+      "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+      "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+      "312a47b596859fe8ae1cea228e4525f2d0345a75"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 7,
+      "kind": "abstain",
+      "text": "The lines are owned by three commits: #1923 (TLS-in-TLS integration), ea96fde (proxy TLS flow change), and 312a47b (dropping SecureTransport). Their developer-written messages describe the proxy TLS feature and the removal of SecureTransport, but none explains this specific condition: why the default CA certs are loaded only when no ca_certs, ca_cert_dir, or ca_cert_data is given, when default_ssl_context is set, or why hasattr(context, \"load_default_certs\") is checked. Searches for load_default_certs and the hasattr/default_ssl_context pattern returned only unrelated hasattr-cleanup commits. The only explanatory text is reviewer comments on ea96fde, which discuss other parts of the change, so the history does not record a reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+        "312a47b596859fe8ae1cea228e4525f2d0345a75"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11947,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"lines_owned\": 4, \"subject\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\"}, {\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\", \"lines_owned\": 3, \"subject\": \"Change proxy TLS flow to match destination TLS flow\"}, {\"sha\": \"312a47b596859fe8ae"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\"}",
+          "result": "{\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\", \"developer\": \"Change proxy TLS flow to match destination TLS flow\\nCloses https://github.com/urllib3/urllib3/issues/2190 Part of https://github.com/urllib3/urllib3/issues/2530\", \"reviewers\": \"Should maybe only import this on type checking time.\\n``"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\"}",
+          "result": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"developer\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\\nIntegration PR after https://github.com/urllib3/urllib3/pull/1806 is closed.\\r\\n\\r\\nThe PR finally integrates the ``SSLTransport`` class to support TLS-in-TLS tunnels through proxies."
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"312a47b596859fe8ae1cea228e4525f2d0345a75\"}",
+          "result": "{\"sha\": \"312a47b596859fe8ae1cea228e4525f2d0345a75\", \"developer\": \"Drop support for SecureTransport (#3146)\\nCloses #2681 \"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"load_default_certs\"}",
+          "result": "[]"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"default_ssl_context hasattr load_default_certs\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"4ce21434c5774a4c8741262680282c87a5871ece\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Use getattr instead of hasattr\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"807bc5aea3df448d6225a133d8806aba8811f5c5\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Switch "
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are owned by three commits: #1923 (TLS-in-TLS integration), ea96fde (proxy TLS flow change), and 312a47b (dropping SecureTransport). Their developer-written messages describe the",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+      "citations": [
+        {
+          "sha": "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+          "quote": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "window": {
+    "id": "urllib3-timeout-25",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/timeout.py",
+    "start": 25,
+    "end": 32,
+    "owners": [
+      "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+      "41eae6450d38c6951d023d2330167db53d337ba8",
+      "fbe9620784b130dcdccf43cd3105940152c4d762",
+      "e24e033042a1470f012ee76f42299d21e843119c",
+      "5266d0086bb8cfc31875de781fd88eae3b76a6c2",
+      "c55e0840b1e9596941b4279a633264aae976b3e4"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 9,
+      "kind": "abstain",
+      "text": "The history does not record why lines 25-32 of src/urllib3/util/timeout.py are written as they are. Those lines are part of the Timeout class docstring (a usage example using a code-block). Blame attributes them to six commits: a util.py submodule refactor (\"No code changes, just refactoring.\"), a docs link fix (#1966), the Python 2/3.5 removal, and three docs commits (\"Docs.\", \"More docs, moved _observed_errors param.\", \"Add documentation guidelines...\"). None of their developer-tier messages explain the docstring wording or the example's form. The only discussion of the example is reviewer comments on #1966 about the code-block not rendering, which is formatting feedback and not a stated reason. A targeted search for the Timeout docstring example found nothing relevant.",
+      "citations": [],
+      "read_shas": [
+        "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+        "41eae6450d38c6951d023d2330167db53d337ba8",
+        "fbe9620784b130dcdccf43cd3105940152c4d762",
+        "e24e033042a1470f012ee76f42299d21e843119c",
+        "5266d0086bb8cfc31875de781fd88eae3b76a6c2",
+        "c55e0840b1e9596941b4279a633264aae976b3e4"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18008,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"lines_owned\": 2, \"subject\": \"Refactor urllib3/util.py into submodules\"}, {\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\", \"lines_owned\": 2, \"subject\": \"Fix autodoc and intersphinx links in documentation (#1966)\"}, {\"sha\": \"fbe9620784b130dcdccf"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\"}",
+          "result": "{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"developer\": \"Refactor urllib3/util.py into submodules\\nNo code changes, just refactoring.\\n\\n(shazow edit: For rebasing #326)\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\"}",
+          "result": "{\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\", \"developer\": \"Fix autodoc and intersphinx links in documentation (#1966)\\nMostly fixes for CPython intersphinx since we're using Python 3.x versus 2.x and making sure our autodoc links are consistent.\\r\\n\\r\\nAlso removes mentions of `VerifiedHTTPSC"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fbe9620784b130dcdccf43cd3105940152c4d762\"}",
+          "result": "{\"sha\": \"fbe9620784b130dcdccf43cd3105940152c4d762\", \"developer\": \"Remove support for Python 2 and 3.5\\n- Upgrades syntax to Python 3.6+ with f-strings\\n- Removes most usage of six\\n- Removes documentation relevant to Python 2\\n- Removes universal wheel config\\n- Removes mock dependency for testing\\n"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e24e033042a1470f012ee76f42299d21e843119c\"}",
+          "result": "{\"sha\": \"e24e033042a1470f012ee76f42299d21e843119c\", \"developer\": \"Docs.\\nOkay:\\n- Adds support for retries, per the spec we laid out (mostly).\\n- Adds docs etc.\\n- Splits out util.py into submodules - I need to know what you want to do here because as written it would change from `urllib3.util.Timeo"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5266d0086bb8cfc31875de781fd88eae3b76a6c2\"}",
+          "result": "{\"sha\": \"5266d0086bb8cfc31875de781fd88eae3b76a6c2\", \"developer\": \"More docs, moved _observed_errors param.\\nOkay:\\n- Adds support for retries, per the spec we laid out (mostly).\\n- Adds docs etc.\\n- Splits out util.py into submodules - I need to know what you want to do here because as written it wo"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\"}",
+          "result": "{\"sha\": \"c55e0840b1e9596941b4279a633264aae976b3e4\", \"developer\": \"Add documentation guidelines to contributing docs, apply to guides\\nThis PR is now close to complete.\\r\\n\\r\\nIt's up for review. Minor changes might be required.\\r\\n\\r\\nThis PR is related to the Issue: #2223\\r\\n\\r\\n<!---\\r\\nThanks for"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"Timeout docstring code-block example urllib3 PoolManager timeout\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"68ff852cbcd32004f70d6bf036f4cdd4eabf3abb\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"IPv6 bracket missing when IPv6 proxy is used Currently, I am trying to connect to an https IPv6 host via IPv6 proxy. Here is my example:\\n\\n```\\nimport requests\\nurl = 'h"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record why lines 25-32 of src/urllib3/util/timeout.py are written as they are. Those lines are part of the Timeout class docstring (a usage example using a code-block)",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Refactor urllib3/util.py into submodules",
+      "citations": [
+        {
+          "sha": "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+          "quote": "Refactor urllib3/util.py into submodules",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

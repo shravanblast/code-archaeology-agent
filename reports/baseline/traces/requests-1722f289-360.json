@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-1722f289-360",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 360,
+    "end": 363,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "1722f289711e3d03b0e00fb548f3e8ea92544775",
+    "gold_rationale": "Add to_key_val_lists to avoid repetition.\nIt uses the same logic whenever we're trying to use a list of key values and\navoid what I had started doing -- using the same pattern everywhere.\n\nproxies, and headers should both be covered by this commit.",
+    "question": "Why is the code at src/requests/utils.py lines 360-363 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Add to_key_val_lists to avoid repetition.",
+    "citations": [
+      {
+        "sha": "1722f289711e3d03b0e00fb548f3e8ea92544775",
+        "quote": "Add to_key_val_lists to avoid repetition."
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "1722f289711e3d03b0e00fb548f3e8ea92544775"
+    ],
+    "trace": []
+  }
+}

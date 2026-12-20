@@ -1,0 +1,123 @@
+{
+  "window": {
+    "id": "urllib3-response-36",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/response.py",
+    "start": 36,
+    "end": 43,
+    "owners": [
+      "65d25155799b7a98438b34abdd50fc2f3aa7f81d",
+      "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+      "9e8cd5579edd9018ebee91c531602c236778f993",
+      "6d799ce26a6a565c1921a930e1dbd41de1f45f62",
+      "390b74cb433f4a587d8b707af5fd9b7089b2ade6",
+      "ffd95391951d1a2230eb43f57091181e11dc20d6"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The function exists to detect headers that a broken server sends and that the header parser cannot read. The developer's commit message says the check is \"Useful for broken servers like in kennethreitz/requests#2622\". The function's purpose is to report whether all headers were parsed successfully, which is the check that motivated it.\n\nNo recorded reason: The developer's evidence does not explain the specific details of the lines: the \"-> None\" annotation, or why the function is written to raise on parse errors rather than only warn. Reviewer comments debated raising versus warning, but they are not developer-recorded reasons, so I did not use them.",
+      "citations": [
+        {
+          "sha": "65d25155799b7a98438b34abdd50fc2f3aa7f81d",
+          "quote": "Useful for broken servers like in kennethreitz/requests#2622",
+          "tier": "developer"
+        },
+        {
+          "sha": "390b74cb433f4a587d8b707af5fd9b7089b2ade6",
+          "quote": "use exceptions for error signalling",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "65d25155799b7a98438b34abdd50fc2f3aa7f81d",
+        "ffd95391951d1a2230eb43f57091181e11dc20d6",
+        "390b74cb433f4a587d8b707af5fd9b7089b2ade6"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 20186,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"65d25155799b7a98438b34abdd50fc2f3aa7f81d\", \"lines_owned\": 3, \"subject\": \"Warn if header parsing failed\"}, {\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"lines_owned\": 1, \"subject\": \"Refactor urllib3/util.py into submodules\"}, {\"sha\": \"9e8cd5579edd9018ebee91c531602c236778f993\", \"lines"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"65d25155799b7a98438b34abdd50fc2f3aa7f81d\"}",
+          "result": "{\"sha\": \"65d25155799b7a98438b34abdd50fc2f3aa7f81d\", \"developer\": \"Warn if header parsing failed\\nUseful for broken servers like in kennethreitz/requests#2622\\nUseful for broken servers like in kennethreitz/requests#2622\\n\\nI'd like to get feedback for:\\n- The idea\\n- `logging` vs. `warnings`\\n- Logl"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ffd95391951d1a2230eb43f57091181e11dc20d6\"}",
+          "result": "{\"sha\": \"ffd95391951d1a2230eb43f57091181e11dc20d6\", \"developer\": \"rework header parsing error detection\\nUseful for broken servers like in kennethreitz/requests#2622\\n\\nI'd like to get feedback for:\\n- The idea\\n- `logging` vs. `warnings`\\n- Loglevel\\n- Whatever you can come up with\\n\\n@shazow @sigm"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"390b74cb433f4a587d8b707af5fd9b7089b2ade6\"}",
+          "result": "{\"sha\": \"390b74cb433f4a587d8b707af5fd9b7089b2ade6\", \"developer\": \"use exceptions for error signalling\\nUseful for broken servers like in kennethreitz/requests#2622\\n\\nI'd like to get feedback for:\\n- The idea\\n- `logging` vs. `warnings`\\n- Loglevel\\n- Whatever you can come up with\\n\\n@shazow @sigmav"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"assert_header_parsing broken servers\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"65d25155799b7a98438b34abdd50fc2f3aa7f81d\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Warn if header parsing failed Useful for broken servers like in kennethreitz/requests#2622\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"390b74cb433f4a587d8b707af5fd9b7089b2ade6"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"65d25155799b7a98438b34abdd50fc2f3aa7f81d\", \"quote\": \"Useful for broken servers like in kennethreitz/requests#2622\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"390b74cb433f4a587d8b707af5fd9b7089b2ade6\", \"quote\": \"use exceptions for error signalling\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The function exists to detect headers that a broken server sends and that the header parser cannot read. The developer's commit message says the check is \\\"Useful for broken servers like in ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Warn if header parsing failed",
+      "citations": [
+        {
+          "sha": "65d25155799b7a98438b34abdd50fc2f3aa7f81d",
+          "quote": "Warn if header parsing failed",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "65d25155799b7a98438b34abdd50fc2f3aa7f81d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

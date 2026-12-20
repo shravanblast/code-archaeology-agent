@@ -1,0 +1,121 @@
+{
+  "window": {
+    "id": "urllib3-connection-1086",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1086,
+    "end": 1093,
+    "owners": [
+      "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+      "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+      "312a47b596859fe8ae1cea228e4525f2d0345a75"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 10,
+      "kind": "abstain",
+      "text": "The lines are owned by three commits: 691679f (TLS-in-TLS integration, #1923), ea96fde (change proxy TLS flow to match destination TLS flow), and 312a47b (drop SecureTransport, #3146). Their developer-tier evidence describes proxy SSL contexts, the forwarding flag, and removing SecureTransport, but says nothing about why the default CA-loading condition is structured this way: skipping when ca_certs, ca_cert_dir or ca_cert_data is given, requiring default_ssl_context, and checking hasattr(context, \"load_default_certs\"). Search turned up related history about loading system CA certificates by default (42bacbca), but that commit does not own these lines, so I can't use it as the recorded reason for this code. Reviewer comments on ea96fde do not explain the condition either.",
+      "citations": [],
+      "read_shas": [
+        "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+        "312a47b596859fe8ae1cea228e4525f2d0345a75"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 25037,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"lines_owned\": 4, \"subject\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\"}, {\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\", \"lines_owned\": 3, \"subject\": \"Change proxy TLS flow to match destination TLS flow\"}, {\"sha\": \"312a47b596859fe8ae"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\"}",
+          "result": "{\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\", \"developer\": \"Change proxy TLS flow to match destination TLS flow\\nCloses https://github.com/urllib3/urllib3/issues/2190 Part of https://github.com/urllib3/urllib3/issues/2530\", \"reviewers\": \"Should maybe only import this on type checking time.\\n``"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\"}",
+          "result": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"developer\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\\nIntegration PR after https://github.com/urllib3/urllib3/pull/1806 is closed.\\r\\n\\r\\nThe PR finally integrates the ``SSLTransport`` class to support TLS-in-TLS tunnels through proxies."
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"312a47b596859fe8ae1cea228e4525f2d0345a75\"}",
+          "result": "{\"sha\": \"312a47b596859fe8ae1cea228e4525f2d0345a75\", \"developer\": \"Drop support for SecureTransport (#3146)\\nCloses #2681 \"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"load_default_certs\"}",
+          "result": "[]"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"default_ssl_context ca_cert_data load default certs\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"0d06f4e9a320e9d39fbedc4e9ff0d1cf8622a965\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Use OS default certs when possible\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"2d40b9adad30595562c91062c20f3271d5a99989\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Set"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"SecureTransport 2681\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"11fecfd738827ee1c520e1078c56919e9f94e3f8\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Always pass server_hostname to wrap_socket() Since Python 3.5, wrap_socket always allow a server_hostname to be\\npassed, even if OpenSSL does not have SNI. This is how ou"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"42bacbca876461ae8a5ec993992b7f84e27b693d\"}",
+          "result": "\"error: 42bacbca876461ae8a5ec993992b7f84e27b693d does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0d06f4e9a320e9d39fbedc4e9ff0d1cf8622a965\"}",
+          "result": "\"error: 0d06f4e9a320e9d39fbedc4e9ff0d1cf8622a965 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 5,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are owned by three commits: 691679f (TLS-in-TLS integration, #1923), ea96fde (change proxy TLS flow to match destination TLS flow), and 312a47b (drop SecureTransport, #3146). The",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+      "citations": [
+        {
+          "sha": "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+          "quote": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

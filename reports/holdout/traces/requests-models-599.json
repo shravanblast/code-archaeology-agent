@@ -1,0 +1,108 @@
+{
+  "window": {
+    "id": "requests-models-599",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 599,
+    "end": 606,
+    "owners": [
+      "6404f345e562d962abe6700a1c357ec1e7e18232",
+      "71a05cf28985da6bb56ee27b91d7cd005ce8da9d",
+      "9ff2e43cd6de340c152145adc0e922f94e0aaf1c",
+      "8f17741849edb5e7eba0356f90cb17e43c938a2f"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `is_iterable` check combines `isinstance(data, Iterable)` with a `hasattr(data, \"__iter__\")` fallback so that file-like objects which proxy their interface through `__getattr__` are still detected as streams. The commit that added this (6404f345, #7433, resolving #7432) says it adds `hasattr(data, \"__iter__\")` as a fallback stream detector, and that it \"catches file-like objects that proxy their interface through `__getattr__`, restoring the 2.33.1 behavior without reverting the isinstance(Iterable) modernization for standard iterables.\" The `isinstance(Iterable)` test alone misses such wrappers because the ABC check does not see attributes provided dynamically via `__getattr__`, so the hasattr fallback was needed. The exclusion of str, bytes, list, tuple and Mapping remains so those types are not treated as streams.",
+      "citations": [
+        {
+          "sha": "6404f345e562d962abe6700a1c357ec1e7e18232",
+          "quote": "This catches file-like objects that proxy their interface through `__getattr__`, restoring the 2.33.1 behavior without reverting the isinstance(Iterable) modernization for standard iterables.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6404f345e562d962abe6700a1c357ec1e7e18232",
+          "quote": "Add `hasattr(data, \"__iter__\")` as a fallback stream detector:",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "6404f345e562d962abe6700a1c357ec1e7e18232",
+        "71a05cf28985da6bb56ee27b91d7cd005ce8da9d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9220,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"6404f345e562d962abe6700a1c357ec1e7e18232\", \"lines_owned\": 3, \"subject\": \"Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433)\"}, {\"sha\": \"71a05cf28985da6bb56ee27b91d7cd005ce8da9d\", \"lines_owned\": 3, \"subject\": \"Avoid an unnecessary computation of the length of "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6404f345e562d962abe6700a1c357ec1e7e18232\"}",
+          "result": "{\"sha\": \"6404f345e562d962abe6700a1c357ec1e7e18232\", \"developer\": \"Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433)\\n---------\\n\\nCo-authored-by: Nate Prewitt <nate.prewitt@gmail.com>\\nResolves #7432 .\\r\\n\\r\\nAdd `hasattr(data, \\\"__iter__\\\")` as a fallback stream dete"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"71a05cf28985da6bb56ee27b91d7cd005ce8da9d\"}",
+          "result": "{\"sha\": \"71a05cf28985da6bb56ee27b91d7cd005ce8da9d\", \"developer\": \"Avoid an unnecessary computation of the length of data for non-stream requests (which determines content-length based upon body content).\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6404f345e562d962abe6700a1c357ec1e7e18232\", \"quote\": \"This catches file-like objects that proxy their interface through `__getattr__`, restoring the 2.33.1 behavior without reverting the isins",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6404f345e562d962abe6700a1c357ec1e7e18232\", \"quote\": \"Add `hasattr(data, \\\"__iter__\\\")` as a fallback stream detector:\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `is_iterable` check combines `isinstance(data, Iterable)` with a `hasattr(data, \\\"__iter__\\\")` fallback so that file-like objects which proxy their interface through `__getattr__` are st",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433)",
+      "citations": [
+        {
+          "sha": "6404f345e562d962abe6700a1c357ec1e7e18232",
+          "quote": "Fix `prepare_body` stream detection for `__getattr__`-based file wrappers (#7433)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "6404f345e562d962abe6700a1c357ec1e7e18232"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

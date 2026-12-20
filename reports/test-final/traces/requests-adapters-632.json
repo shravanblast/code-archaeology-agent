@@ -1,0 +1,85 @@
+{
+  "window": {
+    "id": "requests-adapters-632",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 632,
+    "end": 639,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "2e5a6746019140bf2ef3a497c30c17992de36426",
+      "d437c338d0bfe4a88d9c3efa1a1802603ee9cc97",
+      "23d8522285bd7d7b4a1da46325aeac8814d87076"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines (the send() signature with its inline type annotations) are owned by commit 561e4b6 \"Add inline types to Requests (#7272)\". Its recorded reason is the file-wide goal of adding type annotations throughout the package (\"codify the type contract alongside the code\", \"establish what APIs are intended to support\"). That is a general goal rather than a reason specific to these lines, so it does not explain why this signature is written this way. The other owners, 2e5a674 (proxy_headers), d437c33 (Proxy-Auth header) and 23d8522 (a revert of a max_retries change), are unrelated to this signature and give no reason for it. The history does not record a specific reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "23d8522285bd7d7b4a1da46325aeac8814d87076"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 7650,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 5, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"2e5a6746019140bf2ef3a497c30c17992de36426\", \"lines_owned\": 1, \"subject\": \"Add proxy_headers functionality.\"}, {\"sha\": \"d437c338d0bfe4a88d9c3efa1a1802603ee9cc97\", \"lines_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"23d8522285bd7d7b4a1da46325aeac8814d87076\"}",
+          "result": "{\"sha\": \"23d8522285bd7d7b4a1da46325aeac8814d87076\", \"developer\": \"Revert \\\"[kennethreitz/requests#1208] adding a max_retries argument\\\"\\nThis reverts commit 796d3225ddf08a9ebaa429209b9d077c3a8f99b8.\"}"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the send() signature with its inline type annotations) are owned by commit 561e4b6 \\\"Add inline types to Requests (#7272)\\\". Its recorded reason is the file-wide goal of adding ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

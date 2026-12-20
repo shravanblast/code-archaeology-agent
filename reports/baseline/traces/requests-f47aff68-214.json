@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-f47aff68-214",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 214,
+    "end": 221,
+    "lines_owned": 8,
+    "label": "abstain",
+    "gold_sha": "f47aff68f1352c3a5030fe70bbdf7c00171e207b",
+    "gold_rationale": "properly handled failed seek",
+    "question": "Why is the code at src/requests/utils.py lines 214-221 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "properly handled failed seek",
+    "citations": [
+      {
+        "sha": "f47aff68f1352c3a5030fe70bbdf7c00171e207b",
+        "quote": "properly handled failed seek"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "f47aff68f1352c3a5030fe70bbdf7c00171e207b"
+    ],
+    "trace": []
+  }
+}

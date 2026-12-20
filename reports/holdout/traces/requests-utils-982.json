@@ -1,0 +1,113 @@
+{
+  "window": {
+    "id": "requests-utils-982",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 982,
+    "end": 989,
+    "owners": [
+      "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+      "f123f89d32d3258429cdecf33fbd20e68a746042",
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The try/except around `val.split(\";\", 1)` exists to handle link-header entries that have no parameters. The commit that wrote these lines (f3159ed4, \"Added in a link handler as per issue #711\") describes its handling as basic, with limited error handling. Its examples include a bare URL with no semicolon, which the function must return as `{'url': ...}` with no parameters. When there is no \";\" to split on, the unpacking raises ValueError, and the except branch falls back to treating the whole value as the URL with empty params. The developer's examples show that expected output.\n\nThe history does not explain the `url.strip(\"<> '\\\"\")` call or the `params.split(\";\")` loop beyond what is shown in those examples, so I can't say more about why they were written that way.",
+      "citations": [
+        {
+          "sha": "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+          "quote": "Basic handling of links. So far has very basic error handling, and might not cater for some cases.",
+          "tier": "developer"
+        },
+        {
+          "sha": "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+          "quote": "> > > parse_header_links('http:/.../front.jpeg')\n> > > [{'url': 'http:/.../front.jpeg'}]",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f123f89d32d3258429cdecf33fbd20e68a746042",
+        "f3159ed4f619124ab4b47c4e0f06f96daed762ce"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 11132,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"lines_owned\": 6, \"subject\": \"Added in a link handler as per issue #711\"}, {\"sha\": \"f123f89d32d3258429cdecf33fbd20e68a746042\", \"lines_owned\": 1, \"subject\": \"Added unit tests for utils module\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{}",
+          "result": "\"error: bad arguments for read_commit: Session.read_commit() missing 1 required positional argument: 'sha'\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f123f89d32d3258429cdecf33fbd20e68a746042\"}",
+          "result": "{\"sha\": \"f123f89d32d3258429cdecf33fbd20e68a746042\", \"developer\": \"Added unit tests for utils module\\nMore unit tests for `utils` module. Also there is small cleanup for this module - removed unused imports & variable.\\nLines coverage increased from 46% to 75%, but I'd like to ask about some function"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\"}",
+          "result": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"developer\": \"Added in a link handler as per issue #711\\nBasic Basic handling of links. So far has very basic error handling, and might not cater for some cases. Handles the syntax of link headers that are demonstrated below.\\n\\n> > > from requests"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"quote\": \"Basic handling of links. So far has very basic error handling, and might not cater for some cases.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"quote\": \"> > > parse_header_links('http:/.../front.jpeg')\\n> > > [{'url': 'http:/.../front.jpeg'}]\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The try/except around `val.split(\\\";\\\", 1)` exists to handle link-header entries that have no parameters. The commit that wrote these lines (f3159ed4, \\\"Added in a link handler as per issue ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Added in a link handler as per issue #711",
+      "citations": [
+        {
+          "sha": "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+          "quote": "Added in a link handler as per issue #711",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "f3159ed4f619124ab4b47c4e0f06f96daed762ce"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

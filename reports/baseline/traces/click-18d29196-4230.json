@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-18d29196-4230",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 4230,
+    "end": 4241,
+    "lines_owned": 12,
+    "label": "answerable",
+    "gold_sha": "18d29196c508b249ef1111f1f29c9133e0a8b097",
+    "gold_rationale": "Ensure that 'type_cast_value' never gets 'UNSET'\nIn order to ensure that user-defined `type_cast_value` hooks are never\ncalled with a value of `UNSET`, it is necessary to intercept `UNSET`\nvalues and, in the particular cases in which `UNSET` needs special\nhandling, preempt any call to `type_cast_value()`.\n\n`process_value()` is updated to check before calling `type_cast_value`\nand to skip the call entirely if an `UNSET` value is detected. Passing\na value of `None` would not have the same effect for `click.Option`,\nwhich previously had logic which is specific to the `value is UNSET`\ncase, and which cannot be reliably detected if a `None` value is\npassed in.\n\nThis means that `type_cast_value()` is no longer guaranteed to be called\nduring argument processing, but when it is called, it's guaranteed not to\nsee an `UNSET` value. New tests explore this only from the perspective of\nchecking if `UNSET` is ever passed, not in terms of pinning down when/if\nthe hook gets called.\n\nresolves #3069",
+    "question": "Why is the code at src/click/core.py lines 4230-4241 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Ensure that 'type_cast_value' never gets 'UNSET'",
+    "citations": [
+      {
+        "sha": "18d29196c508b249ef1111f1f29c9133e0a8b097",
+        "quote": "Ensure that 'type_cast_value' never gets 'UNSET'"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "18d29196c508b249ef1111f1f29c9133e0a8b097"
+    ],
+    "trace": []
+  }
+}

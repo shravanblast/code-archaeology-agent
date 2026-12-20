@@ -1,0 +1,97 @@
+{
+  "window": {
+    "id": "urllib3-ssl_-331",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssl_.py",
+    "start": 331,
+    "end": 338,
+    "owners": [
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "c8899f5df928db667d068089d0b381b4356ff0a1",
+      "287052a16a59bcaba5772387de36fa9a49eb8378"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The lines are the @typing.overload stub signature for ssl_wrap_socket. The commits that own them record no reason for this code. fe39ebf (\"Use the typing namespace and from __future__ import annotations\") only describes replacing `import typing.X; X` with `import typing; typing.X`, a style change with no stated problem or constraint. 287052a (\"Add type hints to connection modules\") is a general type-hinting goal that does not explain these specific parameters. c8899f5 (\"First working stub context\", \"Related #472\") has a thin developer message, and its reasoning appears only in reviewer comments about the ciphers and SSLContext backport. The history does not record why the overload is written this way.",
+      "citations": [],
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "c8899f5df928db667d068089d0b381b4356ff0a1",
+        "287052a16a59bcaba5772387de36fa9a49eb8378"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13756,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 6, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\", \"lines_owned\": 1, \"subject\": \"First working stub context\"}, {\"sha\": \"287052a16a59bcaba5772387de36f"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\"}",
+          "result": "{\"sha\": \"c8899f5df928db667d068089d0b381b4356ff0a1\", \"developer\": \"First working stub context\\nRelated #472 \\n\", \"reviewers\": \"Nasty looking bit of code. Maybe we should pull it out into its own helper? At least that way we'd be able to short circuit the various branches and reduce the supernestednes"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\"}",
+          "result": "{\"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"developer\": \"Add type hints to connection modules\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/latest/contributing.html\\r"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ssl_wrap_socket overload typing\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"062bcf3a7c6a4964f31554c06d64685e7214e557\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"don't fail in import if ssl isn't enabled at all still fails, if util.ssl_wrap_socket() is called without enabled ssl.\\n(old behaviour)\"}, {\"repo\": \"urllib3/urllib3\", \"sh"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are the @typing.overload stub signature for ssl_wrap_socket. The commits that own them record no reason for this code. fe39ebf (\\\"Use the typing namespace and from __future__ imp",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Use the typing namespace and from __future__ import annotations",
+      "citations": [
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Use the typing namespace and from __future__ import annotations",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

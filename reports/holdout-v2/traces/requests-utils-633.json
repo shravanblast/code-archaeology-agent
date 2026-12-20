@@ -1,0 +1,125 @@
+{
+  "window": {
+    "id": "requests-utils-633",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 633,
+    "end": 640,
+    "owners": [
+      "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "055f7c1eb6172736e830120532934077ee87c102",
+      "873d128c5a75bb862a6a857c9a72aa7c916659af",
+      "596aceb185c3ca013e83db70eeeff3014d8e3a40"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 10,
+      "kind": "abstain",
+      "text": "The lines (the docstring of get_unicode_from_response, including the \"Tried:\" list of encoding fallbacks) are owned by commits whose developer messages say only \"docstrings for utils module\", \"big docs update\", \"Some Doc and doctoring fixes\", \"move encoding methods into utils for external consumption\", and \"Add inline types to Requests (#7272)\". None of these explains why the docstring is laid out this way or why the fallback order is documented. A search for the function name turned up only unrelated commits about a str/unicode return type and a documentation fix, and those do not own these lines. The only reviewer-side context is about type hints, not this docstring. The history does not record a reason for these lines.",
+      "citations": [],
+      "read_shas": [
+        "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "873d128c5a75bb862a6a857c9a72aa7c916659af",
+        "055f7c1eb6172736e830120532934077ee87c102",
+        "596aceb185c3ca013e83db70eeeff3014d8e3a40"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 15984,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\", \"lines_owned\": 4, \"subject\": \"move encoding methods into utils for external consumption\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 1, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"055f7c1eb6172736e83012053"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\"}",
+          "result": "{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\", \"developer\": \"move encoding methods into utils for external consumption\\n@mitsuhiko\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"873d128c5a75bb862a6a857c9a72aa7c916659af\"}",
+          "result": "{\"sha\": \"873d128c5a75bb862a6a857c9a72aa7c916659af\", \"developer\": \"docstrings for utils module\\n@mitsuhiko\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"get_unicode_from_response\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"1661bf654385c51c7a33e4fe9fd01c2873244df5\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"get_unicode_from_response returned str instead of unicode\"}, {\"repo\": \"psf/requests\", \"sha\": \"79f56e2e7e9cf1828da8287735751a998269a5f1\", \"source\": \"commit\", \"tier\": \"develop"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"055f7c1eb6172736e830120532934077ee87c102\"}",
+          "result": "{\"sha\": \"055f7c1eb6172736e830120532934077ee87c102\", \"developer\": \"Some Doc and doctoring fixes by the Speling Poleece.\\nNot sure what the policy is on pull-requests and, more specifically, fork naming.  Let me know if I need to change things.\\n\\nGreat package btw! \\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"596aceb185c3ca013e83db70eeeff3014d8e3a40\"}",
+          "result": "{\"sha\": \"596aceb185c3ca013e83db70eeeff3014d8e3a40\", \"developer\": \"big docs update\\n@mitsuhiko\\n\"}"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1661bf654385c51c7a33e4fe9fd01c2873244df5\"}",
+          "result": "\"error: 1661bf654385c51c7a33e4fe9fd01c2873244df5 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"79f56e2e7e9cf1828da8287735751a998269a5f1\"}",
+          "result": "\"error: 79f56e2e7e9cf1828da8287735751a998269a5f1 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the docstring of get_unicode_from_response, including the \\\"Tried:\\\" list of encoding fallbacks) are owned by commits whose developer messages say only \\\"docstrings for utils mo",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "move encoding methods into utils for external consumption",
+      "citations": [
+        {
+          "sha": "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+          "quote": "move encoding methods into utils for external consumption",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8fbb1e6d97cda90d588d4263a18906a52d147fba"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

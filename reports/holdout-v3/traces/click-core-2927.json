@@ -1,0 +1,117 @@
+{
+  "window": {
+    "id": "click-core-2927",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 2927,
+    "end": 2934,
+    "owners": [
+      "b90faad1788bc030bb3320938f07c9189f42d7d0",
+      "7a81527cb44fad28614e214b9c1089a6b0757659"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The block emits a DeprecationWarning for parameter names that Click 9.0 will reject. The developer added it to prepare users for planned 9.0 behavior: that release is going to refuse parameter names that are not valid Python identifiers, and the warning flags names that will no longer be allowed, including non-identifiers, Python keywords, and option names that are not lower-cased. The warning is a deprecation step ahead of that change, and the same commit adds tests that lock down the current name behavior during the 8.x cycle.\n\nNo recorded reason: The history does not explain the choice of stacklevel=_outside_click_stacklevel() or the exact message wording. The other commit that owns one line in this range (7a81527) is a broad parser-refactor commit with no recorded reason for this block.",
+      "citations": [
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "quote": "This add `DeprecationWarning` that detect when `Parameter`, `Argument` or `Option` gets a `name` that will be not allowed in the future 9.0.0 release:",
+          "tier": "developer"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "quote": "This PR prepares the ground for #3827, which is going to refuse parameter names that are not valid Python identifiers.",
+          "tier": "developer"
+        },
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "quote": "an option name that is nor lower-cased",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "b90faad1788bc030bb3320938f07c9189f42d7d0",
+        "7a81527cb44fad28614e214b9c1089a6b0757659"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12413,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"b90faad1788bc030bb3320938f07c9189f42d7d0\", \"lines_owned\": 7, \"subject\": \"Deprecate a parameter name that Click 9.0 will refuse or lower case\"}, {\"sha\": \"7a81527cb44fad28614e214b9c1089a6b0757659\", \"lines_owned\": 1, \"subject\": \"Apply patches, add tests, fix typos to get branch to mergeable s"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b90faad1788bc030bb3320938f07c9189f42d7d0\"}",
+          "result": "{\"sha\": \"b90faad1788bc030bb3320938f07c9189f42d7d0\", \"developer\": \"Deprecate a parameter name that Click 9.0 will refuse or lower case\\nPrepares the ground for #3827\\nThis PR prepares the ground for #3827, which is going to refuse parameter names that are not valid Python identifiers.\\r\\n\\r\\nThis add"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7a81527cb44fad28614e214b9c1089a6b0757659\"}",
+          "result": "{\"sha\": \"7a81527cb44fad28614e214b9c1089a6b0757659\", \"developer\": \"Apply patches, add tests, fix typos to get branch to mergeable state\\n- Note _base_utils use for unwinding core.py circular imports.\\n- Remove empty _parser.py and note better parse error messages.\\n- Test negative integers as option "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"b90faad1788bc030bb3320938f07c9189f42d7d0\", \"quote\": \"This add `DeprecationWarning` that detect when `Parameter`, `Argument` or `Option` gets a `name` that will be not allowed in the future 9.",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"b90faad1788bc030bb3320938f07c9189f42d7d0\", \"quote\": \"This PR prepares the ground for #3827, which is going to refuse parameter names that are not valid Python identifiers.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"b90faad1788bc030bb3320938f07c9189f42d7d0\", \"quote\": \"an option name that is nor lower-cased\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The block emits a DeprecationWarning for parameter names that Click 9.0 will reject. The developer added it to prepare users for planned 9.0 behavior: that release is going to refuse paramet",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Deprecate a parameter name that Click 9.0 will refuse or lower case",
+      "citations": [
+        {
+          "sha": "b90faad1788bc030bb3320938f07c9189f42d7d0",
+          "quote": "Deprecate a parameter name that Click 9.0 will refuse or lower case",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "b90faad1788bc030bb3320938f07c9189f42d7d0"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

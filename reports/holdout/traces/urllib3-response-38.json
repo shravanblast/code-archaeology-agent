@@ -1,0 +1,81 @@
+{
+  "window": {
+    "id": "urllib3-response-38",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/response.py",
+    "start": 38,
+    "end": 45,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+      "dcd149acf31f17dd2edd897a1aa909feca9f8d3b"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "model_error:TimeoutError",
+      "steps": 4,
+      "kind": "none",
+      "text": "",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+        "dcd149acf31f17dd2edd897a1aa909feca9f8d3b"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 2963,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 7, \"subject\": \"Add native Emscripten support\"}, {\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"lines_owned\": 1, \"subject\": \"Prevent content caching after a partial read (#4967)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\"}",
+          "result": "{\"sha\": \"dcd149acf31f17dd2edd897a1aa909feca9f8d3b\", \"developer\": \"Prevent content caching after a partial read (#4967)\\n#4960 fixes `read(amt=None)` calls after a partial read. This PR addresses a related issue where only a portion of content could be cached.\", \"reviewers\": \"Do we want to call it `u"
+        },
+        {
+          "step": 2,
+          "error": "The read operation timed out"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "window": {
+    "id": "requests-models-913",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 913,
+    "end": 920,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "6963b8490ca4624f4e46e971b6261861bcfd0902"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The history does not record a reason for these lines. Blame attributes them to two commits. 561e4b6 (\"Add inline types to Requests (#7272)\") adds the type annotations on the iter_content signature, and its stated goal is file-wide (codifying the type contract across Requests), which is not a reason specific to these lines. 6963b8 (\"Clarify streaming behavior in iter_lines doc\") has only a subject line and touches the iter_lines docstring, not iter_content. No commit or discussion explains the chunk_size default, the decode_unicode parameter, or the iter_content docstring wording.",
+      "citations": [],
+      "read_shas": [
+        "6963b8490ca4624f4e46e971b6261861bcfd0902",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 7392,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 4, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"6963b8490ca4624f4e46e971b6261861bcfd0902\", \"lines_owned\": 4, \"subject\": \"Clarify streaming behavior in iter_lines doc\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6963b8490ca4624f4e46e971b6261861bcfd0902\"}",
+          "result": "{\"sha\": \"6963b8490ca4624f4e46e971b6261861bcfd0902\", \"developer\": \"Clarify streaming behavior in iter_lines doc\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for these lines. Blame attributes them to two commits. 561e4b6 (\\\"Add inline types to Requests (#7272)\\\") adds the type annotations on the iter_content",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

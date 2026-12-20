@@ -1,0 +1,106 @@
+{
+  "window": {
+    "id": "urllib3-connection-556",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 556,
+    "end": 563,
+    "owners": [
+      "791c385b7e9fcdfa2014bbce04d39c0030c565c1",
+      "cec70daf627bae54b641b7ae8db4194c4d5b3134"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines call body_to_chunks() to convert the request body into an iterable of sendall()-able chunks and to discover whether an explicit Content-Length applies, then unpack the chunks and content_length from the result. This was introduced in the commit that moved content framing and body sending out of http.client and into urllib3 itself. The developer's stated reason is that this is needed so urllib3 can one day add another HTTP implementation without relying on http.client logic for content framing and sending of data. The same commit also closes issues #2515 and #2291.\n\nNo recorded reason: The history does not record a specific reason for the exact variable names or the ordering of the three assignments.",
+      "citations": [
+        {
+          "sha": "791c385b7e9fcdfa2014bbce04d39c0030c565c1",
+          "quote": "Adds a new internal function `body_to_chunks()` which does discovery of Content-Length if applicable for the body/method and converts the body if any into an iterable of `socket.sendall()`-able chunks.",
+          "tier": "developer"
+        },
+        {
+          "sha": "791c385b7e9fcdfa2014bbce04d39c0030c565c1",
+          "quote": "All of these changes are necessary for us to one day add another HTTP implementation as we're not relying on `http.client` logic for figuring out content framing, sending of data.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "791c385b7e9fcdfa2014bbce04d39c0030c565c1",
+        "cec70daf627bae54b641b7ae8db4194c4d5b3134"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10960,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"791c385b7e9fcdfa2014bbce04d39c0030c565c1\", \"lines_owned\": 6, \"subject\": \"Create our own logic for chunked content framing\"}, {\"sha\": \"cec70daf627bae54b641b7ae8db4194c4d5b3134\", \"lines_owned\": 2, \"subject\": \"Prefer user-supplied host headers.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"791c385b7e9fcdfa2014bbce04d39c0030c565c1\"}",
+          "result": "{\"sha\": \"791c385b7e9fcdfa2014bbce04d39c0030c565c1\", \"developer\": \"Create our own logic for chunked content framing\\nCo-authored-by: Quentin Pradet <quentin.pradet@gmail.com>\\n- Changes `HTTPConnection.request_chunked()` into an alias for `HTTPConnection.request(..., chunked=True)`\\r\\n- Adds a `chunk"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"cec70daf627bae54b641b7ae8db4194c4d5b3134\"}",
+          "result": "{\"sha\": \"cec70daf627bae54b641b7ae8db4194c4d5b3134\", \"developer\": \"Prefer user-supplied host headers.\\nResolves #1009.\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"791c385b7e9fcdfa2014bbce04d39c0030c565c1\", \"quote\": \"Adds a new internal function `body_to_chunks()` which does discovery of Content-Length if applicable for the body/method and converts the ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"791c385b7e9fcdfa2014bbce04d39c0030c565c1\", \"quote\": \"All of these changes are necessary for us to one day add another HTTP implementation as we're not relying on `http.client` logic for figur",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines call body_to_chunks() to convert the request body into an iterable of sendall()-able chunks and to discover whether an explicit Content-Length applies, then unpack the chunks and c",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Create our own logic for chunked content framing",
+      "citations": [
+        {
+          "sha": "791c385b7e9fcdfa2014bbce04d39c0030c565c1",
+          "quote": "Create our own logic for chunked content framing",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "791c385b7e9fcdfa2014bbce04d39c0030c565c1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

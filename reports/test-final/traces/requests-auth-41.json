@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "requests-auth-41",
+    "repo": "psf/requests",
+    "path": "src/requests/auth.py",
+    "start": 41,
+    "end": 48,
+    "owners": [
+      "576b447a3708cce7c6d0c26695ca980b11c4bdc9",
+      "fae670147814f7107f6978117948b8395030a522",
+      "661970d171d9c3e12e4c789c4768db647d8c4da0",
+      "f8bec2f7ca9d7c03981a12ff8866a9b3923f1699"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The non-string username handling was added to address issue #3753, which asked for backwards compatibility with non-str usernames such as ints. The commit that added it says it \"addresses #3753\" and that the code would be removed in 3.0.0 when master was merged. The lines are temporary compatibility code, not a permanent design choice.\n\nNo recorded reason: The warning() call and its message (lines 45-48) are only described by the developer as \"Add deprecation warnings for 3.0\", which names the change but not a reason. The reviewer's explanation (dynamic content in the warning so warnings filters handle each offending value) is reviewer-tier, so I did not use it as the reason.",
+      "citations": [
+        {
+          "sha": "576b447a3708cce7c6d0c26695ca980b11c4bdc9",
+          "quote": "This addresses #3753, I'll open a PR for 3.0.0 removing this when we merge master.",
+          "tier": "developer"
+        },
+        {
+          "sha": "fae670147814f7107f6978117948b8395030a522",
+          "quote": "Add deprecation warnings for 3.0",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fae670147814f7107f6978117948b8395030a522",
+        "576b447a3708cce7c6d0c26695ca980b11c4bdc9"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18042,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"576b447a3708cce7c6d0c26695ca980b11c4bdc9\", \"lines_owned\": 3, \"subject\": \"adding string casting for non-bytes values\"}, {\"sha\": \"fae670147814f7107f6978117948b8395030a522\", \"lines_owned\": 3, \"subject\": \"Add deprecation warnings for 3.0\"}, {\"sha\": \"661970d171d9c3e12e4c789c4768db647d8c4da0\", \""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fae670147814f7107f6978117948b8395030a522\"}",
+          "result": "{\"sha\": \"fae670147814f7107f6978117948b8395030a522\", \"developer\": \"Add deprecation warnings for 3.0\\nAdd extra test parameter for basic auth encoding\\nAdd extra test parameter for basic auth encoding\", \"reviewers\": \"Worth noting - People have complained in the past when a warning has variable content"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"576b447a3708cce7c6d0c26695ca980b11c4bdc9\"}",
+          "result": "{\"sha\": \"576b447a3708cce7c6d0c26695ca980b11c4bdc9\", \"developer\": \"adding string casting for non-bytes values\\nThis addresses #3753, I'll open a PR for 3.0.0 removing this when we merge master.\", \"reviewers\": \"We should also have included a deprecation warning in here too to warn people this was happ"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"3753 non-string username basic auth int\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"029bbeda76aa824149f110408d56de7b402a87ed\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Tl;Dr: this PR makes user-provided values (like `None`) first-class citizens.\\r\\n\\r\\n### Description\\r\\n\\r\\n- Introduce the `UNSET` sentinel value to track when `default` "
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"576b447a3708cce7c6d0c26695ca980b11c4bdc9\", \"quote\": \"This addresses #3753, I'll open a PR for 3.0.0 removing this when we merge master.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"fae670147814f7107f6978117948b8395030a522\", \"quote\": \"Add deprecation warnings for 3.0\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The non-string username handling was added to address issue #3753, which asked for backwards compatibility with non-str usernames such as ints. The commit that added it says it \\\"addresses #",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "adding string casting for non-bytes values",
+      "citations": [
+        {
+          "sha": "576b447a3708cce7c6d0c26695ca980b11c4bdc9",
+          "quote": "adding string casting for non-bytes values",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "576b447a3708cce7c6d0c26695ca980b11c4bdc9"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

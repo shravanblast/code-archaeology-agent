@@ -1,0 +1,117 @@
+{
+  "window": {
+    "id": "requests-adapters-289",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 289,
+    "end": 296,
+    "owners": [
+      "11b9b24ac9c6d7e2231493b3d8723de7715b0f2e",
+      "2e5a6746019140bf2ef3a497c30c17992de36426"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The proxy_headers line in the else branch (proxy_headers = self.proxy_headers(proxy), passed on to proxy_from_url) exists to send headers to HTTP(S) proxies, bringing Requests in line with urllib3's support for proxy headers. The surrounding if/else split comes from the SOCKS proxy support change: SOCKS proxies get their own SOCKSProxyManager branch, and the existing HTTP(S) proxy path is kept in the else branch.\n\nNo recorded reason: The exact arguments in the else-branch proxy_from_url call (num_pools, maxsize, block, **proxy_kwargs) have no reason recorded beyond the general SOCKS support change, and the developer text does not explain the else branch specifically.",
+      "citations": [
+        {
+          "sha": "11b9b24ac9c6d7e2231493b3d8723de7715b0f2e",
+          "quote": "This pull request _finally_ adds SOCKS proxy support to the Requests module",
+          "tier": "developer"
+        },
+        {
+          "sha": "2e5a6746019140bf2ef3a497c30c17992de36426",
+          "quote": "This brings us in line with urllib3's fancy new magic for sending headers to HTTP(S) proxies.",
+          "tier": "developer"
+        },
+        {
+          "sha": "11b9b24ac9c6d7e2231493b3d8723de7715b0f2e",
+          "quote": "I'm setting this up for the 2.10.0 milestone as I see no reason to wait for 3.0.0 for SOCKS support.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "11b9b24ac9c6d7e2231493b3d8723de7715b0f2e",
+        "2e5a6746019140bf2ef3a497c30c17992de36426"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13323,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"11b9b24ac9c6d7e2231493b3d8723de7715b0f2e\", \"lines_owned\": 7, \"subject\": \"Some code cleanups.\"}, {\"sha\": \"2e5a6746019140bf2ef3a497c30c17992de36426\", \"lines_owned\": 1, \"subject\": \"Add proxy_headers functionality.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"11b9b24ac9c6d7e2231493b3d8723de7715b0f2e\"}",
+          "result": "{\"sha\": \"11b9b24ac9c6d7e2231493b3d8723de7715b0f2e\", \"developer\": \"Some code cleanups.\\nThis pull request _finally_ adds SOCKS proxy support to the Requests module, pretty much four years _to the day_ since we were first asked (in #324 for those who want to follow it).\\n\\nThis pull request relies on "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2e5a6746019140bf2ef3a497c30c17992de36426\"}",
+          "result": "{\"sha\": \"2e5a6746019140bf2ef3a497c30c17992de36426\", \"developer\": \"Add proxy_headers functionality.\\nThis brings us in line with urllib3's fancy new magic for sending\\nheaders to HTTP(S) proxies.\", \"reviewers\": \"We need the set the Proxy-Authorization header regardless of HTTP or HTTPS. Is there a re"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"11b9b24ac9c6d7e2231493b3d8723de7715b0f2e\", \"quote\": \"This pull request _finally_ adds SOCKS proxy support to the Requests module\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2e5a6746019140bf2ef3a497c30c17992de36426\", \"quote\": \"This brings us in line with urllib3's fancy new magic for sending headers to HTTP(S) proxies.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"11b9b24ac9c6d7e2231493b3d8723de7715b0f2e\", \"quote\": \"I'm setting this up for the 2.10.0 milestone as I see no reason to wait for 3.0.0 for SOCKS support.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The proxy_headers line in the else branch (proxy_headers = self.proxy_headers(proxy), passed on to proxy_from_url) exists to send headers to HTTP(S) proxies, bringing Requests in line with u",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Some code cleanups.",
+      "citations": [
+        {
+          "sha": "11b9b24ac9c6d7e2231493b3d8723de7715b0f2e",
+          "quote": "Some code cleanups.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "11b9b24ac9c6d7e2231493b3d8723de7715b0f2e"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "window": {
+    "id": "urllib3-response-218",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/response.py",
+    "start": 218,
+    "end": 225,
+    "owners": [
+      "db8691302b24d3e2ae5e279d38ba2fdb40b85987",
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The history does not record why the emscripten response's json() body must be UTF-8. The only commit that touches these docstring lines is db8691302b24d3e2ae5e279d38ba2fdb40b85987, \"Update docs for `.json()`\". Its message says the docs were changed to note that `json.loads` accepts other encodings but expects UTF-8, UTF-16 or UTF-32. It also says the author \"couldn't find any particular reason why this was ensured to be parsed as UTF-8.\" The introducing commit, 1812eac7115b3a4e9a5feece5fae0c9cffe8c585 (\"Add native Emscripten support\"), has no developer-stated reason for the json() behaviour. A keyword search for emscripten response json UTF-8 decode also turned up nothing that explains it.",
+      "citations": [],
+      "read_shas": [
+        "db8691302b24d3e2ae5e279d38ba2fdb40b85987",
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11067,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"db8691302b24d3e2ae5e279d38ba2fdb40b85987\", \"lines_owned\": 7, \"subject\": \"Update docs for `.json()`\"}, {\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 1, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"db8691302b24d3e2ae5e279d38ba2fdb40b85987\"}",
+          "result": "{\"sha\": \"db8691302b24d3e2ae5e279d38ba2fdb40b85987\", \"developer\": \"Update docs for `.json()`\\nThe `json.loads` [method](https://docs.python.org/3/library/json.html#json.loads) allows for other encoding than UTF-8, but notes that the encoding should be UTF-8, UTF-16 or UTF-32. In reviewing history (ht"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten response json UTF-8 decode\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record why the emscripten response's json() body must be UTF-8. The only commit that touches these docstring lines is db8691302b24d3e2ae5e279d38ba2fdb40b85987, \\\"Updat",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Update docs for `.json()`",
+      "citations": [
+        {
+          "sha": "db8691302b24d3e2ae5e279d38ba2fdb40b85987",
+          "quote": "Update docs for `.json()`",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "db8691302b24d3e2ae5e279d38ba2fdb40b85987"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "window": {
+    "id": "requests-help-86",
+    "repo": "psf/requests",
+    "path": "src/requests/help.py",
+    "start": 86,
+    "end": 93,
+    "owners": [
+      "567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f",
+      "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+      "6d082ea9724a6dc75d14c08ebe3d4f4ac7b6610f",
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The chardet block (`if chardet:` / `chardet_info = {\"version\": chardet.__version__}`) reflects the change that made chardet optional. The project switched from the LGPL-licensed chardet to the MIT-licensed charset_normalizer to remove licensing ambiguity for downstream projects that bundle requests. chardet is still used if it is installed, as an escape hatch, so the debug output reports its version when present.\n\nNo recorded reason: The pyOpenSSL block (the `pyopenssl_info` dict with its explicit `dict[str, str | None]` annotation and its None/empty-string defaults) has no recorded reason. Its originating commit (567e12bf, \"Add debugging submodule for bug reporters\") gives only the general purpose of the module, and the type annotation comes from a generic typing change (561e4b68).",
+      "citations": [
+        {
+          "sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+          "quote": "first if it is installed, but we no longer depend upon it directly",
+          "tier": "developer"
+        },
+        {
+          "sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+          "quote": "By changing out this dependency for one under MIT we remove all",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f",
+        "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15779,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f\", \"lines_owned\": 4, \"subject\": \"Add debugging submodule for bug reporters\"}, {\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"lines_owned\": 2, \"subject\": \"Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)\"}, {\"sha\": \"6d082ea9724a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f\"}",
+          "result": "{\"sha\": \"567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f\", \"developer\": \"Add debugging submodule for bug reporters\\nThe suggested usage in a bug report would be\\n\\n    python -c 'from requests import _bug; _bug.print_information()'\\n\\nThis should generate most of the information we tend to ask for\\nrepeate"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\"}",
+          "result": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"developer\": \"Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)\\nAlthough using the (non-vendored) chardet library is fine for requests\\nitself, but using a LGPL dependency the story is a lot less clear\\nfor downstream projects, par"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"quote\": \"first if it is installed, but we no longer depend upon it directly\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"quote\": \"By changing out this dependency for one under MIT we remove all\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The chardet block (`if chardet:` / `chardet_info = {\\\"version\\\": chardet.__version__}`) reflects the change that made chardet optional. The project switched from the LGPL-licensed chardet to",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add debugging submodule for bug reporters",
+      "citations": [
+        {
+          "sha": "567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f",
+          "quote": "Add debugging submodule for bug reporters",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "567e12bfb8d0f4e2a4f6fddf0fab9ffbcbf6d49f"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-e79c2b47-4222",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 4222,
+    "end": 4225,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "e79c2b47aa5b456e6c70f980ecf0f883447eb340",
+    "gold_rationale": "get default before processing value\nThis ensures the default value is processed like other values. Some\ntype converters were adjusted to accept values that are already the\ncorrect type.\n\nUse parameter source instead of value to determine if argument was\nsupplied on the command line during completion.\n\nAdd a parameter source for values from prompt.",
+    "question": "Why is the code at src/click/core.py lines 4222-4225 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "get default before processing value",
+    "citations": [
+      {
+        "sha": "e79c2b47aa5b456e6c70f980ecf0f883447eb340",
+        "quote": "get default before processing value"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "e79c2b47aa5b456e6c70f980ecf0f883447eb340"
+    ],
+    "trace": []
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "window": {
+    "id": "urllib3-connection-18",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/connection.py",
+    "start": 18,
+    "end": 25,
+    "owners": [
+      "4e7be193564ffb21078453adb4e34dda780aa8a1",
+      "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+      "8c8e26dab401121e9fccc8e8e8958609ccb045f5"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "Only part of this block has a recorded reason. The history attributes these lines to three commits, but the blame output does not map each line to a commit, so I can only tie the header-validation regex to its author's stated reason.\n\nRE_IS_LEGAL_HEADER_NAME is the one line the developer explains. Commit 528b0b69 (\"Add support for sending a request body with HTTP/2\") states that the author \"Borrowed and re-implemented header validation patterns from built-in `http` library.\" That fits a regex that checks header names against the legal token characters, though the commit does not name this exact line. A reviewer asked whether the code was copied from CPython's test suite, and the author did not answer that in the recorded discussion, so I treat that as unconfirmed.\n\nI found no recorded reason for orig_HTTPSConnection, T, or the logger in commit 4e7be193 (\"Add rudimentary HTTP/2 connection and response\"). That commit's description covers the scope of the first HTTP/2 class (no multiplexing, no request data, no streaming, no proxies) but says nothing about these module-level names.",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Borrowed and re-implemented header validation patterns from built-in `http` library.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4e7be193564ffb21078453adb4e34dda780aa8a1",
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+        "8c8e26dab401121e9fccc8e8e8958609ccb045f5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15665,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"lines_owned\": 3, \"subject\": \"Add rudimentary HTTP/2 connection and response\"}, {\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 3, \"subject\": \"Add support for sending a request body with HTTP/2\"}, {\"sha\": \"8c8e26dab401121e9fccc8"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\"}",
+          "result": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"developer\": \"Add rudimentary HTTP/2 connection and response\\nPart of #3000. This connection and response class are basically as simple as they can get:\\r\\n\\r\\n* No multiplexing or connection reuse\\r\\n* No request data\\r\\n* No response streaming\\r\\"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8c8e26dab401121e9fccc8e8e8958609ccb045f5\"}",
+          "result": "{\"sha\": \"8c8e26dab401121e9fccc8e8e8958609ccb045f5\", \"developer\": \"Hide H2Connection inside _LockedObject (#3318)\\nThis trick was used in the hyper HTTP/2 client, and has two advantages:\\r\\n\\r\\n 1. it is impossible to use the connection without acquiring the lock\\r\\n 2. passing the connection to anot"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"RE_IS_LEGAL_HEADER_NAME\"}",
+          "result": "[]"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"orig_HTTPSConnection\"}",
+          "result": "[]"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Borrowed and re-implemented header validation patterns from built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"Only part of this block has a recorded reason. The history attributes these lines to three commits, but the blame output does not map each line to a commit, so I can only tie the header-vali",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add rudimentary HTTP/2 connection and response",
+      "citations": [
+        {
+          "sha": "4e7be193564ffb21078453adb4e34dda780aa8a1",
+          "quote": "Add rudimentary HTTP/2 connection and response",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4e7be193564ffb21078453adb4e34dda780aa8a1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

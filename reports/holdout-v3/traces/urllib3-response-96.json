@@ -1,0 +1,89 @@
+{
+  "window": {
+    "id": "urllib3-response-96",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/response.py",
+    "start": 96,
+    "end": 103,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+      "fe39ebfb948db43002547b9258273182705b5434"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The lines (the tail of the streaming iterator that yields non-empty chunks from self.read() and breaks on an empty result) are owned by the \"Add native Emscripten support\" commit and a typing-import cleanup commit. The Emscripten commit's developer description covers the overall design (overriding connections, XMLHTTPRequest fallback, web-worker fetch streaming) but says nothing about this read-until-empty loop or why it breaks on empty data. The typing commit only changed an import-style annotation. My searches turned up no developer-recorded reason for this specific loop, so the history does not explain these lines.",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11912,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 7, \"subject\": \"Add native Emscripten support\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 1, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten response stream iter_content break empty data\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"0a2a2dc49814c8b2c980e02c0def3b5d63cea954\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"So here's a pass at #723. This is kind of a weird edge case but it particularly prominent in the default configuration of Requests. Most calls performed by `urllib3` wil"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the tail of the streaming iterator that yields non-empty chunks from self.read() and breaks on an empty result) are owned by the \\\"Add native Emscripten support\\\" commit and a t",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

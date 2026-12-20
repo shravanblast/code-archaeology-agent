@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-7c14966f-404",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 404,
+    "end": 421,
+    "lines_owned": 18,
+    "label": "answerable",
+    "gold_sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+    "gold_rationale": "The ``connection_from_*`` methods now accept pool_kwargs\nThis introduces two changes. The first is that connection pools are\nkeyed off the entire request context rather than a sub-set of the\nrequest context. The second is that it is possible to override\nconnection pool keyword arguments when calling ``connection_from_*`` by\nproviding a new keyword argument, ``pool_kwargs``. This is nice because\nwithout it, users that want to change these arguments (when, say,\nadjusting SSL configurations) need to make sure they update the keyword\narguments and get a new pool in a thread-safe manner.\n\nSigned-off-by: Jeremy Cline <jeremy@jcline.org>",
+    "question": "Why is the code at src/urllib3/poolmanager.py lines 404-421 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "The ``connection_from_*`` methods now accept pool_kwargs",
+    "citations": [
+      {
+        "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+        "quote": "The ``connection_from_*`` methods now accept pool_kwargs"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "7c14966fc134146223650a8393e17e91a358ba6d"
+    ],
+    "trace": []
+  }
+}

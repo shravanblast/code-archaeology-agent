@@ -1,0 +1,99 @@
+{
+  "window": {
+    "id": "requests-models-988",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 988,
+    "end": 995,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines are the `decode_unicode: Literal[True]` overload stub for `iter_lines` in src/requests/models.py. They were added in commit 561e4b68 (\"Add inline types to Requests (#7272)\"), and the developer's stated purpose for that PR is general: \"This PR adds type annotations throughout Requests to codify the type contract alongside the code.\" So the overload exists as part of the project's move to inline type annotations. The history does not explain why this particular overload is shaped this way (for example, why `decode_unicode=True` maps to `Iterator[str | bytes]`, or why `delimiter` is typed as `str | bytes | None`). Those specific choices are not discussed in the recorded evidence.",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "This PR adds type annotations throughout Requests to codify the type contract alongside the code.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10736,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 8, \"subject\": \"Add inline types to Requests (#7272)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"iter_lines overload decode_unicode type annotation\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"a63679e77f9be2eb99e2f0884d617f9635a485e2\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Type hinting: improve decorator annotations A combination of overloads, TypeVar, ParamSpec and Concatenate make it possible to tell the type checker more about what kinds o"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"overload Literal[True] iter_content\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"0585f456baa6eeb2edbaab7c85fa796a004aef86\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This improves the typing of `click.prompt`. However there is still an opening question / issue...\\r\\n\\r\\n# Brief summary\\r\\n\\r\\nThe current code makes the following change"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"quote\": \"This PR adds type annotations throughout Requests to codify the type contract alongside the code.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are the `decode_unicode: Literal[True]` overload stub for `iter_lines` in src/requests/models.py. They were added in commit 561e4b68 (\\\"Add inline types to Requests (#7272)\\\"), and",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

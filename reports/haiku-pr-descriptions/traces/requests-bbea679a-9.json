@@ -1,0 +1,60 @@
+{
+  "question": {
+    "id": "requests-bbea679a-9",
+    "repo": "psf/requests",
+    "path": "src/requests/certs.py",
+    "start": 9,
+    "end": 12,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "bbea679ab278f9aa7a12df404fd55f354b0701f1",
+    "gold_rationale": "clean up code support for OS certificate bundles",
+    "question": "Why is the code at src/requests/certs.py lines 9-12 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 4,
+    "kind": "answer",
+    "text": "The text at src/requests/certs.py lines 9-12 is a note for packagers instead of built-in OS certificate support. Commit bbea679ab278f9aa7a12df404fd55f354b0701f1 (\"clean up code support for OS certificate bundles\") records that, following the discussion in #1033, the developer \"removed the code support for OS certificate bundles entirely, and indicated where packagers can modify the code to support their environments.\" So the project does not ship OS-bundle logic; the comment marks where a distribution can change where() to point at its own separately packaged CA bundle. The history does not record further detail beyond this.",
+    "citations": [
+      {
+        "sha": "bbea679ab278f9aa7a12df404fd55f354b0701f1",
+        "quote": "Given the discussion on #1033, I removed the code support for OS certificate bundles entirely, and indicated where packagers can modify the code to support their environments.",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "bbea679ab278f9aa7a12df404fd55f354b0701f1"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 4804,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"bbea679ab278f9aa7a12df404fd55f354b0701f1\", \"lines_owned\": 4, \"subject\": \"clean up code support for OS certificate bundles\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"bbea679ab278f9aa7a12df404fd55f354b0701f1\"}",
+        "result": "{\"sha\": \"bbea679ab278f9aa7a12df404fd55f354b0701f1\", \"developer\": \"clean up code support for OS certificate bundles\\nGiven the discussion on #1033, I removed the code support for OS certificate bundles entirely, and indicated where packagers can modify the code to support their environments.\\n\\nTravi"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"bbea679ab278f9aa7a12df404fd55f354b0701f1\", \"quote\": \"Given the discussion on #1033, I removed the code support for OS certificate bundles entirely, and indicated where packagers can modify th",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "answer",
+        "args": "{\"text\": \"The text at src/requests/certs.py lines 9-12 is a note for packagers instead of built-in OS certificate support. Commit bbea679ab278f9aa7a12df404fd55f354b0701f1 (\\\"clean up code support for ",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

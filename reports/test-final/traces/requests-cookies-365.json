@@ -1,0 +1,119 @@
+{
+  "window": {
+    "id": "requests-cookies-365",
+    "repo": "psf/requests",
+    "path": "src/requests/cookies.py",
+    "start": 365,
+    "end": 372,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "f4ec3d2309c681777211c5aba8c9fe3144f21ae2",
+      "96cd8e9ca0b6953794b9b3244b244dd34f975544",
+      "4d6871d9176c13affe625b1885278d396a39f21d",
+      "b7809acb473cf084b467b0ec0a524c50bcbe225f"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 9,
+      "kind": "abstain",
+      "text": "The lines (the __setitem__ signature and the start of its docstring) are owned by five commits, none of which records a specific reason for this code. The closest developer-tier statements are generic: 561e4b6 says the goal of inline type annotations is to codify the type contract, and f4ec3d2 says the docs were extended so users can discover how to make more subtle cookie queries. Neither explains why __setitem__ raises when a cookie of that name already exists. The commit that records the multiple-domain behaviour for __getitem__/__setitem__ (686db5d) is not one of the commits that own these lines, so I did not use it. The history does not explain these lines.",
+      "citations": [],
+      "read_shas": [
+        "f4ec3d2309c681777211c5aba8c9fe3144f21ae2",
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "4d6871d9176c13affe625b1885278d396a39f21d",
+        "96cd8e9ca0b6953794b9b3244b244dd34f975544",
+        "b7809acb473cf084b467b0ec0a524c50bcbe225f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 23433,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 3, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"f4ec3d2309c681777211c5aba8c9fe3144f21ae2\", \"lines_owned\": 2, \"subject\": \"Clean up cookie docs and display them.\"}, {\"sha\": \"96cd8e9ca0b6953794b9b3244b244dd34f975544\", \""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f4ec3d2309c681777211c5aba8c9fe3144f21ae2\"}",
+          "result": "{\"sha\": \"f4ec3d2309c681777211c5aba8c9fe3144f21ae2\", \"developer\": \"Clean up cookie docs and display them.\\nFollowing on from [a Stack Overflow question](https://stackoverflow.com/questions/27586779/requests-inability-to-handle-two-cookies-with-same-name-different-domain), this PR extends our cookie d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\"}",
+          "result": "{\"sha\": \"4d6871d9176c13affe625b1885278d396a39f21d\", \"developer\": \"Further changes to move cookies to CookieJar\\nThis is my update of dhagrow's branch. It makes the backing store for cookies be a `CookieJar`, and adds compatibility with passed-in `CookieJar` subclasses like `LWPCookieJar`.\\n\\nThe def"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"96cd8e9ca0b6953794b9b3244b244dd34f975544\"}",
+          "result": "{\"sha\": \"96cd8e9ca0b6953794b9b3244b244dd34f975544\", \"developer\": \"Wrote tests for new CookieJar functionality and made them pass.\\n- Docstrings for all methods in RequestsCookieJar\\n- Defined keys(), values(), and items() in order to let user convert RequestsCookieJar to a plain Pyton dict\\n- If the"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b7809acb473cf084b467b0ec0a524c50bcbe225f\"}",
+          "result": "{\"sha\": \"b7809acb473cf084b467b0ec0a524c50bcbe225f\", \"developer\": \"making class and function docstrings consistent\\nThis is adding in mostly cosmetic fixes to docstrings, including some sphinx additions. I think these will help catch docstring style choices that are determined by looking at the funct"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"__setitem__ cookie jar same name exception set() method\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"686db5d45253a721b60fb1e445aa4dff0fcf2e87\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Defined keys(), values(), and items() in order to support dict-like client interface. Now, we throw exceptions if __getitem__() or __setitem__() is used when multiple domain"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"686db5d45253a721b60fb1e445aa4dff0fcf2e87\"}",
+          "result": "\"error: 686db5d45253a721b60fb1e445aa4dff0fcf2e87 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the __setitem__ signature and the start of its docstring) are owned by five commits, none of which records a specific reason for this code. The closest developer-tier statements",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

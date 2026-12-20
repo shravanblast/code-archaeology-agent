@@ -1,0 +1,133 @@
+{
+  "window": {
+    "id": "requests-sessions-601",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 601,
+    "end": 608,
+    "owners": [
+      "2c8721540ad70cadb3c71912b1ab8577f2f8fd53",
+      "fecf3dc472ddc78e20e96ea0b18e1589110c1d5e",
+      "1abd13700b32b82c4ce6e08e1e73be89fdbfd3e6",
+      "4207867aaf917ed8d223064cc5c163dfe027dc00"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The proxies docstring describes the proxy dict as mapping \"protocol or protocol and hostname\" to a proxy URL because a commit changed the proxy lookup to accept `{'<scheme>://<hostname>': '<proxy>'}` entries. Its stated purpose: those host-specific entries take precedence over scheme-specific keys like 'http' or 'https', and the docstring was corrected to document this. The hooks line was added to the docstring because the `request` method's docstring omitted the `hooks` parameter, which the author found while reading the source.\n\nNo recorded reason: The stream and verify docstring lines (the stream line was touched by a commit that only says it corrected a copied docstring, and the verify wording was changed in review; neither commit's developer text gives a reason for the wording). The hooks reason is also thin: it only says the parameter was missing from the docstring.",
+      "citations": [
+        {
+          "sha": "2c8721540ad70cadb3c71912b1ab8577f2f8fd53",
+          "quote": "This change allows the proxy dict to be have entries of the form",
+          "tier": "developer"
+        },
+        {
+          "sha": "fecf3dc472ddc78e20e96ea0b18e1589110c1d5e",
+          "quote": "the `request` method misses parameter hooks in docstring",
+          "tier": "developer"
+        },
+        {
+          "sha": "2c8721540ad70cadb3c71912b1ab8577f2f8fd53",
+          "quote": "Host-specific proxies will be used in",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "2c8721540ad70cadb3c71912b1ab8577f2f8fd53",
+        "fecf3dc472ddc78e20e96ea0b18e1589110c1d5e",
+        "1abd13700b32b82c4ce6e08e1e73be89fdbfd3e6",
+        "4207867aaf917ed8d223064cc5c163dfe027dc00"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13980,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"2c8721540ad70cadb3c71912b1ab8577f2f8fd53\", \"lines_owned\": 2, \"subject\": \"Fix documentation for proxies in the Session class\"}, {\"sha\": \"fecf3dc472ddc78e20e96ea0b18e1589110c1d5e\", \"lines_owned\": 2, \"subject\": \"add docstring parameter `hooks` (#6456)\"}, {\"sha\": \"1abd13700b32b82c4ce6e08e1e73b"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2c8721540ad70cadb3c71912b1ab8577f2f8fd53\"}",
+          "result": "{\"sha\": \"2c8721540ad70cadb3c71912b1ab8577f2f8fd53\", \"developer\": \"Fix documentation for proxies in the Session class\\nThis change allows the proxy dict to be have entries of the form\\n`{'<scheme>://<hostname>': '<proxy>'}`.  Host-specific proxies will be used in\\npreference to the scheme-specific pr"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fecf3dc472ddc78e20e96ea0b18e1589110c1d5e\"}",
+          "result": "{\"sha\": \"fecf3dc472ddc78e20e96ea0b18e1589110c1d5e\", \"developer\": \"add docstring parameter `hooks` (#6456)\\nWhen I read the source code, I found that the  `request` method misses parameter hooks in docstring\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1abd13700b32b82c4ce6e08e1e73be89fdbfd3e6\"}",
+          "result": "{\"sha\": \"1abd13700b32b82c4ce6e08e1e73be89fdbfd3e6\", \"developer\": \"Closes #1280\\nCorrect the doc-string for Session#request that I copied without thinking\\nabout.\\nI'll close #1280 after you merge this by hand. I forgot to include it in the commit message.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4207867aaf917ed8d223064cc5c163dfe027dc00\"}",
+          "result": "{\"sha\": \"4207867aaf917ed8d223064cc5c163dfe027dc00\", \"developer\": \"PR review fixes: - used httpbin_secure for tests - updated docstring related to `verify` param\\\" - used TLS acronym instead of SSL\\nUse IOError whenever invalid paths are used for ssl certificates (#3926)\", \"reviewers\": \"Why did this "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2c8721540ad70cadb3c71912b1ab8577f2f8fd53\", \"quote\": \"This change allows the proxy dict to be have entries of the form\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"fecf3dc472ddc78e20e96ea0b18e1589110c1d5e\", \"quote\": \"the `request` method misses parameter hooks in docstring\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"Host-specific proxies will be used in\", \"sha\": \"2c8721540ad70cadb3c71912b1ab8577f2f8fd53\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The proxies docstring describes the proxy dict as mapping \\\"protocol or protocol and hostname\\\" to a proxy URL because a commit changed the proxy lookup to accept `{'<scheme>://<hostname>': ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix documentation for proxies in the Session class",
+      "citations": [
+        {
+          "sha": "2c8721540ad70cadb3c71912b1ab8577f2f8fd53",
+          "quote": "Fix documentation for proxies in the Session class",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "2c8721540ad70cadb3c71912b1ab8577f2f8fd53"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-67c50578-334",
+    "repo": "psf/requests",
+    "path": "src/requests/auth.py",
+    "start": 334,
+    "end": 337,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "67c505781cece96763b86c47967efb785f33b079",
+    "gold_rationale": "Fix HTTPDigestAuth not to treat non-file as a file\nEnsure pos is set to None when the body is not a file\nso that HTTPDigestAuth detects the type of the body correctly.",
+    "question": "Why is the code at src/requests/auth.py lines 334-337 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Fix HTTPDigestAuth not to treat non-file as a file",
+    "citations": [
+      {
+        "sha": "67c505781cece96763b86c47967efb785f33b079",
+        "quote": "Fix HTTPDigestAuth not to treat non-file as a file"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "67c505781cece96763b86c47967efb785f33b079"
+    ],
+    "trace": []
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "window": {
+    "id": "requests-sessions-885",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 885,
+    "end": 892,
+    "owners": [
+      "4c8af1fff47eea5f52c7b333101c221399c8c613",
+      "056da86f6d547c727872f168608ab39a4fdbe16e",
+      "14da5cf180c4776f6a4aeeb8a6979ee885fc8c82",
+      "d11522b29e3d05017c1464f13dd3be70c3ffd1a4",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "d8c2fdf92f6f2124bb4ef73dd898f1c1824b7c9b",
+      "b7809acb473cf084b467b0ec0a524c50bcbe225f"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 11,
+      "kind": "answer",
+      "text": "The close loop closes every mounted adapter because commit 14da5cf was written as a possible fix for issue #1036. Its author reasoned that the adapters are the only thing a session can close, so the Session close method closes all of them.\n\nNo recorded reason: The use of .values() instead of iterating over keys (commit 056da86). The mount() method, its signature and its docstring (commit d11522b).",
+      "citations": [
+        {
+          "sha": "14da5cf180c4776f6a4aeeb8a6979ee885fc8c82",
+          "quote": "I wrote the close method for a session object which closes all possible adapters.",
+          "tier": "developer"
+        },
+        {
+          "sha": "14da5cf180c4776f6a4aeeb8a6979ee885fc8c82",
+          "quote": "A possible fix for #1036",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4c8af1fff47eea5f52c7b333101c221399c8c613",
+        "056da86f6d547c727872f168608ab39a4fdbe16e",
+        "14da5cf180c4776f6a4aeeb8a6979ee885fc8c82",
+        "d11522b29e3d05017c1464f13dd3be70c3ffd1a4"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 28407,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4c8af1fff47eea5f52c7b333101c221399c8c613\", \"lines_owned\": 2, \"subject\": \"Fixes #1320: transport adapters stored in ordered form\"}, {\"sha\": \"056da86f6d547c727872f168608ab39a4fdbe16e\", \"lines_owned\": 1, \"subject\": \"Use values() when the keys are not being used\"}, {\"sha\": \"14da5cf180c4776f6a4"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4c8af1fff47eea5f52c7b333101c221399c8c613\"}",
+          "result": "{\"sha\": \"4c8af1fff47eea5f52c7b333101c221399c8c613\", \"developer\": \"Fixes #1320: transport adapters stored in ordered form\\nAs suggested in [this comment](https://github.com/kennethreitz/requests/issues/1320#issuecomment-16992832), I used an OrderedDict. All tests pass on Python 2.6 - 3.3 (provided #1"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"056da86f6d547c727872f168608ab39a4fdbe16e\"}",
+          "result": "{\"sha\": \"056da86f6d547c727872f168608ab39a4fdbe16e\", \"developer\": \"Use values() when the keys are not being used\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"14da5cf180c4776f6a4aeeb8a6979ee885fc8c82\"}",
+          "result": "{\"sha\": \"14da5cf180c4776f6a4aeeb8a6979ee885fc8c82\", \"developer\": \"A possible fix for #1036\\nI can only assume that the only possible thing to close on a session are the\\nadapters. As such, I wrote the close method for a session object which closes\\nall possible adapters.\\nI can only assume that the "
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"adapters OrderedDict prefix length sorted mount\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"1a63c21678a0896ba440bc0fda6ef58e3574510a\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"New line indent relative to length of the prefix When putting the arguments on the next line, indent them 4 spaces\\nmore than the \\\"Usage: \\\" prefix.\"}, {\"repo\": \"psf/reque"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d11522b29e3d05017c1464f13dd3be70c3ffd1a4\"}",
+          "result": "{\"sha\": \"d11522b29e3d05017c1464f13dd3be70c3ffd1a4\", \"developer\": \"Connection Adapter Mounting!\"}"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"session close adapters #1036\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"14da5cf180c4776f6a4aeeb8a6979ee885fc8c82\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"A possible fix for #1036 I can only assume that the only possible thing to close on a session are the\\nadapters. As such, I wrote the close method for a session object which"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"14da5cf180c4776f6a4aeeb8a6979ee885fc8c82\", \"quote\": \"I wrote the close method for a session object which closes all possible adapters.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"14da5cf180c4776f6a4aeeb8a6979ee885fc8c82\", \"quote\": \"A possible fix for #1036\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The close loop (`for v in self.adapters.values(): v.close()`) was added in commit 14da5cf, whose developer description says it was a possible fix for issue #1036: the author assumed the adap",
+          "result": "\"error: your answer text hedges ('no recorded reason'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 6,
+          "tool": "answer",
+          "args": "{\"text\": \"The close loop closes every mounted adapter because commit 14da5cf was written as a possible fix for issue #1036. Its author reasoned that the adapters are the only thing a session can close",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fixes #1320: transport adapters stored in ordered form",
+      "citations": [
+        {
+          "sha": "4c8af1fff47eea5f52c7b333101c221399c8c613",
+          "quote": "Fixes #1320: transport adapters stored in ordered form",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4c8af1fff47eea5f52c7b333101c221399c8c613"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

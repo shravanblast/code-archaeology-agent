@@ -1,0 +1,118 @@
+{
+  "window": {
+    "id": "urllib3-connection-296",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/connection.py",
+    "start": 296,
+    "end": 303,
+    "owners": [
+      "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+      "d494c47cbd6a82a94de02621426c973b562ceb86"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The header loop skips Transfer-Encoding: chunked for HTTP/2 requests and sends the other headers through putheader. The developer's commit for this (d494c47) was titled \"Exclude Transfer-Encoding: chunked header with HTTP/2\" and says it closes issue #3425. The recorded reason is that chunked transfer encoding is not valid in HTTP/2, so the header must not be forwarded.\n\nNo recorded reason: The history records no reason for the default user-agent check (the `if b\"user-agent\" not in dict(self._headers)` block that adds _get_default_user_agent()). It also records no reason for the `if body: self.endheaders(message_body=body)` call. Those lines come from commit 528b0b69, whose developer text covers only the request-body feature and the send() signature.",
+      "citations": [
+        {
+          "sha": "d494c47cbd6a82a94de02621426c973b562ceb86",
+          "quote": "Exclude Transfer-Encoding: chunked header with HTTP/2 (#3441)",
+          "tier": "developer"
+        },
+        {
+          "sha": "d494c47cbd6a82a94de02621426c973b562ceb86",
+          "quote": "Closes: #3425",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+        "d494c47cbd6a82a94de02621426c973b562ceb86"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 20722,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 6, \"subject\": \"Add support for sending a request body with HTTP/2\"}, {\"sha\": \"d494c47cbd6a82a94de02621426c973b562ceb86\", \"lines_owned\": 2, \"subject\": \"Exclude Transfer-Encoding: chunked header with HTTP/2 (#3441)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d494c47cbd6a82a94de02621426c973b562ceb86\"}",
+          "result": "{\"sha\": \"d494c47cbd6a82a94de02621426c973b562ceb86\", \"developer\": \"Exclude Transfer-Encoding: chunked header with HTTP/2 (#3441)\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/l"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"http2 user-agent default header\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"a5a45dc36f3821e97bb9d6f2b4cd438a3f518af3\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Add default user agent header (#1750) Co-authored-by: hodbn <hodbn@users.noreply.github.com>\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"adde463f32b7c52727211d10f45ae961650ffd"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"HTTP/2 request body endheaders message_body\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"3e5cbc4e03f36bbe067587f25803673d7c848a50\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"After applying [pull request #86](https://github.com/shazow/urllib3/pull/86), any `socket.error` raised by `ConnectionPool._make_request()` will not be caught, and will "
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"d494c47cbd6a82a94de02621426c973b562ceb86\", \"quote\": \"Exclude Transfer-Encoding: chunked header with HTTP/2 (#3441)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"d494c47cbd6a82a94de02621426c973b562ceb86\", \"quote\": \"Closes: #3425\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The header loop skips Transfer-Encoding: chunked for HTTP/2 requests and sends the other headers through putheader. The developer's commit for this (d494c47) was titled \\\"Exclude Transfer-En",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for sending a request body with HTTP/2",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Add support for sending a request body with HTTP/2",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

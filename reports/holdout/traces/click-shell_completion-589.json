@@ -1,0 +1,110 @@
+{
+  "window": {
+    "id": "click-shell_completion-589",
+    "repo": "pallets/click",
+    "path": "src/click/shell_completion.py",
+    "start": 589,
+    "end": 596,
+    "owners": [
+      "3c4cacb1bba9f2b6f62628cf1783ce64aed62436"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The lookup is a plain dictionary `.get()` on `_available_shells` because the shell completion system was redesigned to be extensible. The developer's commit (3c4cacb, \"redesign shell completion system\") created completion classes that extend `ShellComplete`, and let users supply their own class via `add_completion_class`. Registered classes live in the `_available_shells` mapping, so looking one up by the name from the completion instruction environment variable is a key lookup. Returning `None` for an unregistered name is the natural result of `.get()`, and the docstring documents that behavior. The history does not separately explain the choice of `.get()` over a raising lookup.",
+      "citations": [
+        {
+          "sha": "3c4cacb1bba9f2b6f62628cf1783ce64aed62436",
+          "quote": "Users can write their own class that extends `ShellComplete` via `add_completion_class`",
+          "tier": "developer"
+        },
+        {
+          "sha": "3c4cacb1bba9f2b6f62628cf1783ce64aed62436",
+          "quote": "Created completion classes that extend `ShellComplete`",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "3c4cacb1bba9f2b6f62628cf1783ce64aed62436"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14859,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\", \"lines_owned\": 8, \"subject\": \"redesign shell completion system\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\"}",
+          "result": "{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\", \"developer\": \"redesign shell completion system\\nCo-authored-by: Kai Chen <kaichen120@gmail.com>\\nCo-authored-by: David Lord <davidism@gmail.com>\\nResolves #1484\\r\\nResolves #780 (Files and paths)\\r\\n\\r\\nRedesign the Completion to be more extensible"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_available_shells get_completion_class\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"bb0cd175d574a06fb4a5a7276ebe9570bb5c083d\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"As promised in #3455, this improves several (static) types in `click.shell_completion`:\\r\\n\\r\\n- `shell_complete` narrowed return type\\r\\n- `CompletionItem` now has an opt"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"add_completion_class registry shell\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"e002dbc40ceb6a7e78dbe5e5868744690ba3120f\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fix return value and type signature of `shell_completion.add_completion_class` function (#2421) Co-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.norepl"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\", \"quote\": \"Users can write their own class that extends `ShellComplete` via `add_completion_class`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\", \"quote\": \"Created completion classes that extend `ShellComplete`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The lookup is a plain dictionary `.get()` on `_available_shells` because the shell completion system was redesigned to be extensible. The developer's commit (3c4cacb, \\\"redesign shell comple",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "redesign shell completion system",
+      "citations": [
+        {
+          "sha": "3c4cacb1bba9f2b6f62628cf1783ce64aed62436",
+          "quote": "redesign shell completion system",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "3c4cacb1bba9f2b6f62628cf1783ce64aed62436"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

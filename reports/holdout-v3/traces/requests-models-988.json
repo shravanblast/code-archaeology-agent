@@ -1,0 +1,81 @@
+{
+  "window": {
+    "id": "requests-models-988",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 988,
+    "end": 995,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines are the typing overloads for Response.iter_lines (decode_unicode: Literal[True] and the following implementation). They were introduced by commit 561e4b6 \"Add inline types to Requests (#7272)\", which owns all 8 lines. That PR's recorded reason is general: it adds inline type annotations to codify the type contract, establish intended APIs, and ease use in modern dev environments. Nothing in the developer-tier text explains why these specific overloads are split on decode_unicode or why they take this form. The only commit-specific detail found, a reviewer's suggestion to use Unpack[TypedDict] for kwargs, is reviewer commentary and does not explain these lines. The history does not record a reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10820,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 8, \"subject\": \"Add inline types to Requests (#7272)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"iter_lines overload decode_unicode Literal\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"a7aa86a933523a31e426d2e2aab01247c65ea87e\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Set iter_lines() decode_unicode default to False The docs just read a bit strange with `decode_unicode=None` as opposed to `False`.\"}, {\"repo\": \"pallets/click\", \"sha\": \"5a77"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are the typing overloads for Response.iter_lines (decode_unicode: Literal[True] and the following implementation). They were introduced by commit 561e4b6 \\\"Add inline types to Re",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

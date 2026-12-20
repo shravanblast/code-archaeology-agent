@@ -1,0 +1,130 @@
+{
+  "window": {
+    "id": "click-testing-27",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 27,
+    "end": 34,
+    "owners": [
+      "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+      "88b8e313f7ec09ddd16f33bded0b4c39d7935f58",
+      "e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc",
+      "ad39d749be85af02bf191636062eef51323ad5ab"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The lines are two pieces of code from two commits, each with a developer-stated reason.\n\n1. The `else:` branch that defines `CaptureMode` as `t.Literal[\"sys\", \"fd\"]` (the platform-dependent type alias) exists so type-checkers see that `\"fd\"` is only valid off Windows. `CliRunner.__init__` raises a `ValueError` for `capture=\"fd\"` on Windows, and the alias lets the type system catch that at check time, which improves type safety. The developer relied on type checkers understanding `sys.platform` checks.\n\n2. The `_CONTROL_ECHO` translation table (with its comment about Ctrl+D and Ctrl+Z) exists so that `CliRunner` echoes the `\\x04` and `\\x1a` input bytes that end `<stdin>` as `^D` and `^Z` in output, instead of passing them through. The developer also stopped passing these bytes to the command. The change was made to match how these keys look in a terminal, and it targets 8.6.0 because it changes behavior.\n\nNo recorded reason: The `# pyright: ignore[reportRedeclaration]` comment on the Literal alias line. Reviewers discussed it as a pyright false positive for mutually exclusive branches, but the developer's own description does not state this reason, so I am not presenting it as the recorded reason. The `ExceptionInfo` alias line is not explained by any commit I read.",
+      "citations": [
+        {
+          "sha": "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+          "quote": "This PR change `CliRunner` to translate the control bytes and render them differently on output:",
+          "tier": "developer"
+        },
+        {
+          "sha": "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+          "quote": "It also no longer passes these bytes to the command.",
+          "tier": "developer"
+        },
+        {
+          "sha": "88b8e313f7ec09ddd16f33bded0b4c39d7935f58",
+          "quote": "`CliRunner.__init__` will raise a `ValueError` if `capture=\"fd\"` on windows.",
+          "tier": "developer"
+        },
+        {
+          "sha": "88b8e313f7ec09ddd16f33bded0b4c39d7935f58",
+          "quote": "By using the fact that type-checkers are able to understand basic `sys.platform` checks",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+        "88b8e313f7ec09ddd16f33bded0b4c39d7935f58"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12710,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"f8c5a8efc17d01a9fb10bba961def4c3215ce369\", \"lines_owned\": 4, \"subject\": \"Print `\\\\x04` and `\\\\x1a` input bytes as `^D` and `^Z` in `CliRunner`\"}, {\"sha\": \"88b8e313f7ec09ddd16f33bded0b4c39d7935f58\", \"lines_owned\": 2, \"subject\": \"platform-dependent `testing.CaptureMode` type alias\"}, {\"sha\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f8c5a8efc17d01a9fb10bba961def4c3215ce369\"}",
+          "result": "{\"sha\": \"f8c5a8efc17d01a9fb10bba961def4c3215ce369\", \"developer\": \"Print `\\\\x04` and `\\\\x1a` input bytes as `^D` and `^Z` in `CliRunner`\\nThis PR change `CliRunner` to translate the control bytes and render them differently on output:\\r\\n\\r\\n| `<stdin>` byte | Echoed to `<stdout>` as | Pressed keys  "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"88b8e313f7ec09ddd16f33bded0b4c39d7935f58\"}",
+          "result": "{\"sha\": \"88b8e313f7ec09ddd16f33bded0b4c39d7935f58\", \"developer\": \"platform-dependent `testing.CaptureMode` type alias\\n`CliRunner.__init__` will raise a `ValueError` if `capture=\\\"fd\\\"` on windows. By using the fact that type-checkers are able to understand basic `sys.platform` checks (https://typin"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f8c5a8efc17d01a9fb10bba961def4c3215ce369\", \"quote\": \"This PR change `CliRunner` to translate the control bytes and render them differently on output:\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"f8c5a8efc17d01a9fb10bba961def4c3215ce369\", \"quote\": \"It also no longer passes these bytes to the command.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"88b8e313f7ec09ddd16f33bded0b4c39d7935f58\", \"quote\": \"`CliRunner.__init__` will raise a `ValueError` if `capture=\\\"fd\\\"` on windows.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"88b8e313f7ec09ddd16f33bded0b4c39d7935f58\", \"quote\": \"By using the fact that type-checkers are able to understand basic `sys.platform` checks\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are two pieces of code from two commits, each with a developer-stated reason.\\n\\n1. The `else:` branch that defines `CaptureMode` as `t.Literal[\\\"sys\\\", \\\"fd\\\"]` (the platform-depe",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+      "citations": [
+        {
+          "sha": "f8c5a8efc17d01a9fb10bba961def4c3215ce369",
+          "quote": "Print `\\x04` and `\\x1a` input bytes as `^D` and `^Z` in `CliRunner`",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "f8c5a8efc17d01a9fb10bba961def4c3215ce369"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-d03fe327-340",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 340,
+    "end": 360,
+    "lines_owned": 21,
+    "label": "abstain",
+    "gold_sha": "d03fe327a71d09728512217149f269763671f296",
+    "gold_rationale": "Fix HTTP tunneling with IPv6 in older Python versions",
+    "question": "Why is the code at src/urllib3/connection.py lines 340-360 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Fix HTTP tunneling with IPv6 in older Python versions",
+    "citations": [
+      {
+        "sha": "d03fe327a71d09728512217149f269763671f296",
+        "quote": "Fix HTTP tunneling with IPv6 in older Python versions"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "d03fe327a71d09728512217149f269763671f296"
+    ],
+    "trace": []
+  }
+}

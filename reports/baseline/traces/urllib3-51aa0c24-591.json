@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-51aa0c24-591",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 591,
+    "end": 594,
+    "lines_owned": 4,
+    "label": "abstain",
+    "gold_sha": "51aa0c24c1fc13adb07f43739766748ba8340608",
+    "gold_rationale": "First draft for chunked transfer encoding on requests",
+    "question": "Why is the code at src/urllib3/connection.py lines 591-594 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "First draft for chunked transfer encoding on requests",
+    "citations": [
+      {
+        "sha": "51aa0c24c1fc13adb07f43739766748ba8340608",
+        "quote": "First draft for chunked transfer encoding on requests"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "51aa0c24c1fc13adb07f43739766748ba8340608"
+    ],
+    "trace": []
+  }
+}

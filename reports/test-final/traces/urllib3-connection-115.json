@@ -1,0 +1,95 @@
+{
+  "window": {
+    "id": "urllib3-connection-115",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/connection.py",
+    "start": 115,
+    "end": 122,
+    "owners": [
+      "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+      "d7193ac1571022484c8078df6068dffa9f8c634d"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The check starts from socket.has_ipv6, but that flag only says whether Python was compiled with IPv6 support, not whether the host has IPv6 enabled. The commit that added this code (Fixes #838) records that the real test is an attempt to open a socket to ::1, since an exception is raised when IPv6 networking is disabled. It also notes that this is the limit of what can be checked: beyond compile-time support and that bind failure, there is no reliable way to detect IPv6 availability.\n\nNo recorded reason: The `sock = None` / `has_ipv6 = False` initialization and the exact bind call details have no separate recorded rationale beyond this.",
+      "citations": [
+        {
+          "sha": "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+          "quote": "Note that this will only work in cases where either Python has been compiled without IPv6 support or the host has IPv6 networking disabled (an exception is raised when opening a socket to `::1`); beyond that, we have no real way to check IPv6 availability.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+        "d7193ac1571022484c8078df6068dffa9f8c634d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 7304,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"lines_owned\": 7, \"subject\": \"Disables IPv6 DNS when IPv6 connections are not possible\"}, {\"sha\": \"d7193ac1571022484c8078df6068dffa9f8c634d\", \"lines_owned\": 1, \"subject\": \"Bump linter versions\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\"}",
+          "result": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"developer\": \"Disables IPv6 DNS when IPv6 connections are not possible\\nFixes #838 \\n\\nNote that this will only work in cases where either Python has been compiled without IPv6 support or the host has IPv6 networking disabled (an exception is raise"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d7193ac1571022484c8078df6068dffa9f8c634d\"}",
+          "result": "{\"sha\": \"d7193ac1571022484c8078df6068dffa9f8c634d\", \"developer\": \"Bump linter versions\", \"reviewers\": \"This is technically slower but unlikely to matter in practice\\nWhich tool does this change come from? We should file an issue that this construction shouldn't be modified.\\n@pquentin Filed this iss"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"quote\": \"Note that this will only work in cases where either Python has been compiled without IPv6 support or the host has IPv6 networking disabled",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "answer",
+          "args": "{\"text\": \"The check starts from socket.has_ipv6, but that flag only says whether Python was compiled with IPv6 support, not whether the host has IPv6 enabled. The commit that added this code (Fixes #8",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Disables IPv6 DNS when IPv6 connections are not possible",
+      "citations": [
+        {
+          "sha": "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+          "quote": "Disables IPv6 DNS when IPv6 connections are not possible",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "85e7dc7cdfbfde993656b284493b98a72e1dd0c4"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

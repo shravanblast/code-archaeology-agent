@@ -1,0 +1,95 @@
+{
+  "window": {
+    "id": "urllib3-fetch-577",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 577,
+    "end": 584,
+    "owners": [
+      "8b2474d32b57f096a815ab52f9b54a843d68c140",
+      "7eb4a2aafe49a279c29b6d1f0ed0f42e9736194f"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "Blame attributes lines 577-584 to commit 8b2474d (JavaScript Promise Integration, #3427) and a merge commit 7eb4a2a. Neither developer description says why the Node.js branch sets fetch_data[\"redirect\"] = \"manual\" or why the fetch is wrapped this way. The only redirect-related developer text I found is in commit f05b132 (\"Make urllib3 handle redirects instead of JS when JSPI is used\"), but blame does not attribute these lines to that commit, and I could not read it directly, so I did not use it as the reason. The history records no reason for these specific lines.",
+      "citations": [],
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140",
+        "7eb4a2aafe49a279c29b6d1f0ed0f42e9736194f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 17305,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"lines_owned\": 6, \"subject\": \"Add support for JavaScript Promise Integration (#3427)\"}, {\"sha\": \"7eb4a2aafe49a279c29b6d1f0ed0f42e9736194f\", \"lines_owned\": 2, \"subject\": \"Merge commit from fork\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\"}",
+          "result": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"developer\": \"Add support for JavaScript Promise Integration (#3427)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nThis PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7eb4a2aafe49a279c29b6d1f0ed0f42e9736194f\"}",
+          "result": "{\"sha\": \"7eb4a2aafe49a279c29b6d1f0ed0f42e9736194f\", \"developer\": \"Merge commit from fork\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"redirect manual emscripten fetch node\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly which allows webassembly code (i.e. python) to ca"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f05b1329126d5be6de501f9d1e3e36738bc08857\"}",
+          "result": "\"error: f05b1329126d5be6de501f9d1e3e36738bc08857 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Blame attributes lines 577-584 to commit 8b2474d (JavaScript Promise Integration, #3427) and a merge commit 7eb4a2a. Neither developer description says why the Node.js branch sets fetch_da",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for JavaScript Promise Integration (#3427)",
+      "citations": [
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "Add support for JavaScript Promise Integration (#3427)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

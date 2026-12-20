@@ -1,0 +1,128 @@
+{
+  "window": {
+    "id": "urllib3-pyopenssl-522",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/pyopenssl.py",
+    "start": 522,
+    "end": 529,
+    "owners": [
+      "13fa1e033b37405b228599ee590af485dc3e38aa",
+      "0716e31534345dc1599ea95d903c79f276239bd8"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The key-loading branch was written to fix a regression. Commit 0716e31 found that when load_cert_chain() was given an unencrypted client key together with a non-None password, the password was no longer ignored and the load failed with \"Password was given but private key is not encrypted.\" The fix loads the PEM key with cryptography's load_pem_private_key(key_data, None), which ignores any password, and then passes the key object to use_privatekey. This matches the standard SSL backend, and wrong passwords for encrypted keys are still rejected. The earlier change 13fa1e0 moved away from the deprecated Context.set_passwd_cb for this path by loading keys with cryptography directly.\n\nnot_covered: The `# type: ignore[arg-type]` comment and its type-mismatch explanation have no recorded developer rationale beyond the general deprecation change. The else branch that still calls set_passwd_cb and use_privatekey_file has no stated reason in the history.",
+      "citations": [
+        {
+          "sha": "0716e31534345dc1599ea95d903c79f276239bd8",
+          "quote": "When `load_cert_chain()` is called with an unencrypted client key and a non-`None` password (including an empty string or empty bytes).",
+          "tier": "developer"
+        },
+        {
+          "sha": "0716e31534345dc1599ea95d903c79f276239bd8",
+          "quote": "This restores the previous behavior, matching the standard SSL backend.",
+          "tier": "developer"
+        },
+        {
+          "sha": "13fa1e033b37405b228599ee590af485dc3e38aa",
+          "quote": "Replace deprecated pyOpenSSL `X509.get_subject` and `Context.set_passwd_cb` methods",
+          "tier": "developer"
+        },
+        {
+          "sha": "0716e31534345dc1599ea95d903c79f276239bd8",
+          "quote": "Previously, the unused password was ignored. After #5103, this configuration raised `ssl.SSLError` \"Unable to load certificate chain: TypeError('Password was given but private key is not encrypted.')\".",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0716e31534345dc1599ea95d903c79f276239bd8",
+        "13fa1e033b37405b228599ee590af485dc3e38aa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13010,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"13fa1e033b37405b228599ee590af485dc3e38aa\", \"lines_owned\": 6, \"subject\": \"Replace deprecated pyOpenSSL `X509.get_subject` and `Context.set_passwd_cb` methods (#5103)\"}, {\"sha\": \"0716e31534345dc1599ea95d903c79f276239bd8\", \"lines_owned\": 2, \"subject\": \"Fix loading unencrypted client keys with"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0716e31534345dc1599ea95d903c79f276239bd8\"}",
+          "result": "{\"sha\": \"0716e31534345dc1599ea95d903c79f276239bd8\", \"developer\": \"Fix loading unencrypted client keys with a password in pyOpenSSL (#5255)\\nWhile checking for unintended breaking changes before the next release, I found that #5103 introduced a small regression when `load_cert_chain()` is called with"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"13fa1e033b37405b228599ee590af485dc3e38aa\"}",
+          "result": "{\"sha\": \"13fa1e033b37405b228599ee590af485dc3e38aa\", \"developer\": \"Replace deprecated pyOpenSSL `X509.get_subject` and `Context.set_passwd_cb` methods (#5103)\\nFixes #5099 by replacing use of deprecated `X509.get_subject` and `Context.set_passwd_cb`.\\r\\n\\r\\nPreviously emitted warnings:\\r\\n- `Deprecat"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0716e31534345dc1599ea95d903c79f276239bd8\", \"quote\": \"When `load_cert_chain()` is called with an unencrypted client key and a non-`None` password (including an empty string or empty bytes).\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0716e31534345dc1599ea95d903c79f276239bd8\", \"quote\": \"This restores the previous behavior, matching the standard SSL backend.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"13fa1e033b37405b228599ee590af485dc3e38aa\", \"quote\": \"Replace deprecated pyOpenSSL `X509.get_subject` and `Context.set_passwd_cb` methods\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The key-loading branch was written to fix a regression. Commit 0716e31 found that when load_cert_chain() was given an unencrypted client key together with a non-None password, the password w",
+          "result": "{\"done\": true}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"0716e31534345dc1599ea95d903c79f276239bd8\", \"quote\": \"Previously, the unused password was ignored. After #5103, this configuration raised `ssl.SSLError` \\\"Unable to load certificate chain: Typ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Replace deprecated pyOpenSSL `X509.get_subject` and `Context.set_passwd_cb` methods (#5103)",
+      "citations": [
+        {
+          "sha": "13fa1e033b37405b228599ee590af485dc3e38aa",
+          "quote": "Replace deprecated pyOpenSSL `X509.get_subject` and `Context.set_passwd_cb` methods (#5103)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "13fa1e033b37405b228599ee590af485dc3e38aa"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

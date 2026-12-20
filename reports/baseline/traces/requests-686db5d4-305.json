@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-686db5d4-305",
+    "repo": "psf/requests",
+    "path": "src/requests/cookies.py",
+    "start": 305,
+    "end": 309,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "686db5d45253a721b60fb1e445aa4dff0fcf2e87",
+    "gold_rationale": "Defined keys(), values(), and items() in order to support dict-like client interface. Now, we throw exceptions if __getitem__() or __setitem__() is used when multiple domains are in jar.",
+    "question": "Why is the code at src/requests/cookies.py lines 305-309 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Defined keys(), values(), and items() in order to support dict-like client interface. Now, we throw exceptions if __getitem__() or __setitem__() is used when multiple domains are in jar.",
+    "citations": [
+      {
+        "sha": "686db5d45253a721b60fb1e445aa4dff0fcf2e87",
+        "quote": "Defined keys(), values(), and items() in order to support dict-like client interface. Now, we throw exceptions if __getitem__() or __setitem__() is used when multiple domains are in jar."
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "686db5d45253a721b60fb1e445aa4dff0fcf2e87"
+    ],
+    "trace": []
+  }
+}

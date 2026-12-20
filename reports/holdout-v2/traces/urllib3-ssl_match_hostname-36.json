@@ -1,0 +1,89 @@
+{
+  "window": {
+    "id": "urllib3-ssl_match_hostname-36",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssl_match_hostname.py",
+    "start": 36,
+    "end": 43,
+    "owners": [
+      "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86",
+      "0b83c988048cb35f7cca5b9a8a36c3878fa50e86"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The history does not record a reason for lines 36-43. Blame attributes them to two commits. 4bfcc1cf vendors ssl_match_hostname as a fallback, and its developer description covers only that fallback, not the wildcard parsing or the max_wildcards check. 0b83c988 (\"Applied patch mentioned in #227\") says only that the patch was applied by hand and links bugs.python.org issue 17997. That is a different issue number from the #17980 named in the code comment, and the message does not explain the wildcard logic. A search for the #17980 denial-of-service reasoning found no developer-tier explanation of these lines.",
+      "citations": [],
+      "read_shas": [
+        "0b83c988048cb35f7cca5b9a8a36c3878fa50e86",
+        "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10251,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"lines_owned\": 6, \"subject\": \"Implement checking of which match_hostname function to use inside of the packages module.\"}, {\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"lines_owned\": 2, \"subject\": \"Applied patch mentioned in #227.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\"}",
+          "result": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"developer\": \"Applied patch mentioned in #227.\\nDidn't apply cleanly so had to do it manually. Hopefully it didn't break\\nmuch.\\n\\nRelated: http://bugs.python.org/issue17997\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\"}",
+          "result": "{\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"developer\": \"Implement checking of which match_hostname function to use inside of the packages module.\\nThis pull request vendors the most recent version of backports.ssl_match_hostname and uses it as a fallback in case neither the stdlib nor the "
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"17980 wildcards denial of service ssl_match_hostname\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"38e5bec11f807e2dfeb150797a471a2199e29c49\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Make a note of ssl_match_hostname being under the PSF license\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"6af53ac41757399607382bf10a92b288fdf4951d\", \"source\": \"commit\", \"tier\""
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for lines 36-43. Blame attributes them to two commits. 4bfcc1cf vendors ssl_match_hostname as a fallback, and its developer description covers only tha",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Implement checking of which match_hostname function to use inside of the packages module.",
+      "citations": [
+        {
+          "sha": "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86",
+          "quote": "Implement checking of which match_hostname function to use inside of the packages module.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

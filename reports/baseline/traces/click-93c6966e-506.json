@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-93c6966e-506",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 506,
+    "end": 509,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "93c6966eb3a575c2b600434d1cc9f4b3aee505ac",
+    "gold_rationale": "testing/CliRunner: Fix regression related to EOF introduced in 262bdf0\nCommit 262bdf0 ensured to raise an EOFError exception on end of input\nto simulate tty behavior and avoid blocking prompt during tests when\nno more input is available.\n\nHowever the introduced implementation has a side effect when testing a\nclick command having a File type option or argument and when it is set\nto stdin: the command ends up with error due to the Abort exception\nbeing raised when the stdin EOFError exception is caught.\n\nTo prevent this undesirable side effect, prefer to raise the EOFError\nexceptions directly from the prompts functions inside the CliRunner\nclass instead of doing it in the method overriding the iterator protcol\nfor the _NamedTextIOWrapper class.\n\nRestore previous implementation of a test broken by changes of 262bdf0.\n\nFixes #2939.",
+    "question": "Why is the code at src/click/testing.py lines 506-509 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "testing/CliRunner: Fix regression related to EOF introduced in 262bdf0",
+    "citations": [
+      {
+        "sha": "93c6966eb3a575c2b600434d1cc9f4b3aee505ac",
+        "quote": "testing/CliRunner: Fix regression related to EOF introduced in 262bdf0"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "93c6966eb3a575c2b600434d1cc9f4b3aee505ac"
+    ],
+    "trace": []
+  }
+}

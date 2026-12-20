@@ -1,0 +1,102 @@
+{
+  "window": {
+    "id": "urllib3-timeout-143",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/timeout.py",
+    "start": 143,
+    "end": 150,
+    "owners": [
+      "80e87299a930f4e87fe2fe7183f5a9d4bcf6521a",
+      "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+      "40b3228495ad9848fae56928ad75a90cebeebc6e"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The boolean check (raising ValueError when the timeout is a bool) was added because boolean values passed to the timeout parameter were being evaluated as 1.0 and 0.0, which was the bug reported in kennethreitz/requests#2699. Rejecting bools up front prevents that silent coercion. The commit also addresses timeout=0 opening a non-blocking socket, though that concern is handled by a different check, not these lines.\n\nNo recorded reason: The try: float(value) block at the end of the excerpt (lines 149-150) has no recorded reason beyond the general validation it belongs to.",
+      "citations": [
+        {
+          "sha": "80e87299a930f4e87fe2fe7183f5a9d4bcf6521a",
+          "quote": "This should fix the issue addressed in kennethreitz/requests#2699 where boolean values passed to the `timeout` parameter are being evaluated at 1.0 and 0.0.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+        "80e87299a930f4e87fe2fe7183f5a9d4bcf6521a"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 9201,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"80e87299a930f4e87fe2fe7183f5a9d4bcf6521a\", \"lines_owned\": 5, \"subject\": \"adding in exception for booleans and zero values in timeouts\"}, {\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"lines_owned\": 2, \"subject\": \"Refactor urllib3/util.py into submodules\"}, {\"sha\": \"40b3228495ad9848fa"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{}",
+          "result": "\"error: bad arguments for read_commit: Session.read_commit() missing 1 required positional argument: 'sha'\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\"}",
+          "result": "{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"developer\": \"Refactor urllib3/util.py into submodules\\nNo code changes, just refactoring.\\n\\n(shazow edit: For rebasing #326)\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"80e87299a930f4e87fe2fe7183f5a9d4bcf6521a\"}",
+          "result": "{\"sha\": \"80e87299a930f4e87fe2fe7183f5a9d4bcf6521a\", \"developer\": \"adding in exception for booleans and zero values in timeouts\\nThis should fix the issue addressed in kennethreitz/requests#2699 where boolean values passed to the `timeout` parameter are being evaluated at 1.0 and 0.0. This also addre"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"80e87299a930f4e87fe2fe7183f5a9d4bcf6521a\", \"quote\": \"This should fix the issue addressed in kennethreitz/requests#2699 where boolean values passed to the `timeout` parameter are being evaluat",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The boolean check (raising ValueError when the timeout is a bool) was added because boolean values passed to the timeout parameter were being evaluated as 1.0 and 0.0, which was the bug repo",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "adding in exception for booleans and zero values in timeouts",
+      "citations": [
+        {
+          "sha": "80e87299a930f4e87fe2fe7183f5a9d4bcf6521a",
+          "quote": "adding in exception for booleans and zero values in timeouts",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "80e87299a930f4e87fe2fe7183f5a9d4bcf6521a"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

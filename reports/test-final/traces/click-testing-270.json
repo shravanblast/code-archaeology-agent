@@ -1,0 +1,136 @@
+{
+  "window": {
+    "id": "click-testing-270",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 270,
+    "end": 277,
+    "owners": [
+      "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+      "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+      "e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The lines are the docstring's versionchanged note describing the CliRunner result changes made in commit 0e0c003 (#2523). That change had three developer-stated goals: keep `result.stdout` as pure `<stdout>` output without `<stderr>` mixed in, keep `result.stderr` as pure `<stderr>` output without raising an error, and make `result.output` a faithful mix of both in their natural order. To do this it removed the `mix_stderr` parameter from `CliRunner`. The note records those changes for users, and the developer's checklist required `.. versionchanged::` entries for such changes.\n\nNo recorded reason: The \".. versionadded:: 8.0 Added return_value.\" lines and the `runner: CliRunner` annotation below them are not explained by the commits I read. The annotation comes from e39679a, which records no reason beyond type coverage and a Generator-vs-Iterator change.",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Let `result.stdout` always contain the pure output to `<stdout>`. Never mangle `<stderr>` in it.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Update `result.output` to be a perfect copy of what the user is expected to see in its terminal; i.e. produce a mix of `<stdout>` and `<stderr>`, in their natural order.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Remove the `mix_stderr` parameter from `CliRunner`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Add `.. versionchanged::` entries in any relevant code docs.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+        "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+        "e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13242,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"lines_owned\": 6, \"subject\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\"}, {\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\", \"lines_owned\": 1, \"subject\": \"Moved the test code into the API\"}, {\"sha\": \"e39679ab8d0c"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"developer\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nThis PR:\\r\\n- Fixes #2522\\r\\n- Let `result.stdout` always contain the pure output to `<stdout>`. Never mang"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\"}",
+          "result": "{\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\", \"developer\": \"Moved the test code into the API\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc\"}",
+          "result": "{\"sha\": \"e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc\", \"developer\": \"Add type annotations for instance attributes in `testing`\\nThis is basically the story as #3422, and increases type coverage by 1.18& (91.5% -> 92.68%). \\r\\n\\r\\nI also took the libery of narrowing the contextmanager return types from "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Let `result.stdout` always contain the pure output to `<stdout>`. Never mangle `<stderr>` in it.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Update `result.output` to be a perfect copy of what the user is expected to see in its terminal; i.e. produce a mix of `<stdout>` and `<st",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Remove the `mix_stderr` parameter from `CliRunner`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Add `.. versionchanged::` entries in any relevant code docs.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are the docstring's versionchanged note describing the CliRunner result changes made in commit 0e0c003 (#2523). That change had three developer-stated goals: keep `result.stdout` a",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

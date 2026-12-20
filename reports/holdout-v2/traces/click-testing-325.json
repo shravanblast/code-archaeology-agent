@@ -1,0 +1,108 @@
+{
+  "window": {
+    "id": "click-testing-325",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 325,
+    "end": 332,
+    "owners": [
+      "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+      "fdceb39d344603fc73a4d9761766b5701f69236d",
+      "0103c9570650daa59560baf42ad0a27e57b3157f"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The stderr property decodes the captured bytes with an error handler, so it never raises. This comes from PR #2523, which made `result.stderr` \"always contain the pure output to `<stderr>`\" and states \"Never raise an error.\" The \"replace\" decode mode is how that no-exception guarantee is implemented. The trailing `.replace(...)` call on the decoded string is not explained by the recorded history, so this answer covers only the decode step.",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+        "fdceb39d344603fc73a4d9761766b5701f69236d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 12697,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"lines_owned\": 5, \"subject\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\"}, {\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\", \"lines_owned\": 2, \"subject\": \"CliRunner: add stdout / stderr, allow separating standard"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{}",
+          "result": "\"error: bad arguments for read_commit: Session.read_commit() missing 1 required positional argument: 'sha'\""
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"developer\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nThis PR:\\r\\n- Fixes #2522\\r\\n- Let `result.stdout` always contain the pure output to `<stdout>`. Never mang"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\"}",
+          "result": "{\"sha\": \"fdceb39d344603fc73a4d9761766b5701f69236d\", \"developer\": \"CliRunner: add stdout / stderr, allow separating standard streams (#868)\\n* add separated stderr to test runner\\nattempt resolution of #371 (adding stdout / stderr)\\r\\n\\r\\nThis changes the internal API such that a singular out is neve"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"CliRunner stderr decode replace charset line endings\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523) Co-authored-by: Andreas Backx <andreas@backx.org>\"}, {\"repo\": \"pallets/click\", \"sha\": \"8a661423fe"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The stderr property decodes the captured bytes with an error handler, so it never raises. This comes from PR #2523, which made `result.stderr` \\\"always contain the pure output to `<stderr>`\\",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

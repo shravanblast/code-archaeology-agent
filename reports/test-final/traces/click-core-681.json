@@ -1,0 +1,98 @@
+{
+  "window": {
+    "id": "click-core-681",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 681,
+    "end": 688,
+    "owners": [
+      "89349070ae1cb2e6219cce9c0a4907c0f041cc87"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The lines are the docstring of Context.with_resource, which exists so a resource can be opened once and tied to the context's lifetime. The commit that added it says: \"This makes it possible to open a resource, make it available to callbacks and subcommands, then ensure the resource is cleaned up when the group ends and the context goes out of scope.\" It also states the motivation: \"This patch allows adding context managers to a command group's common code that are then usable in the group's statements. This reduces code duplication and lets us move code using the group's options closer to the options themselves.\" The example in the docstring (a pass_context callback assigning ctx.obj = ctx.with_resource(connect_db(name))) illustrates that pattern.\n\nNo recorded reason: The \".. versionadded:: 8.0\" line and the \":param/:return:\" wording are not explained beyond the general purpose of the feature.",
+      "citations": [
+        {
+          "sha": "89349070ae1cb2e6219cce9c0a4907c0f041cc87",
+          "quote": "This makes it possible to open a resource, make it available to\ncallbacks and subcommands, then ensure the resource is cleaned up when\nthe group ends and the context goes out of scope.",
+          "tier": "developer"
+        },
+        {
+          "sha": "89349070ae1cb2e6219cce9c0a4907c0f041cc87",
+          "quote": "This patch allows adding context managers to a command group's common code that are then usable in the group's statements.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "89349070ae1cb2e6219cce9c0a4907c0f041cc87"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 8752,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"89349070ae1cb2e6219cce9c0a4907c0f041cc87\", \"lines_owned\": 8, \"subject\": \"add an ExitStack to the context\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"89349070ae1cb2e6219cce9c0a4907c0f041cc87\"}",
+          "result": "{\"sha\": \"89349070ae1cb2e6219cce9c0a4907c0f041cc87\", \"developer\": \"add an ExitStack to the context\\nThis makes it possible to open a resource, make it available to\\ncallbacks and subcommands, then ensure the resource is cleaned up when\\nthe group ends and the context goes out of scope.\\nThis patch al"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"89349070ae1cb2e6219cce9c0a4907c0f041cc87\", \"quote\": \"This makes it possible to open a resource, make it available to\\ncallbacks and subcommands, then ensure the resource is cleaned up when\\nt",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"89349070ae1cb2e6219cce9c0a4907c0f041cc87\", \"quote\": \"This patch allows adding context managers to a command group's common code that are then usable in the group's statements.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are the docstring of Context.with_resource, which exists so a resource can be opened once and tied to the context's lifetime. The commit that added it says: \\\"This makes it possibl",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "add an ExitStack to the context",
+      "citations": [
+        {
+          "sha": "89349070ae1cb2e6219cce9c0a4907c0f041cc87",
+          "quote": "add an ExitStack to the context",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "89349070ae1cb2e6219cce9c0a4907c0f041cc87"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

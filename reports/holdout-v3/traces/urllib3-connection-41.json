@@ -1,0 +1,75 @@
+{
+  "window": {
+    "id": "urllib3-connection-41",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/connection.py",
+    "start": 41,
+    "end": 48,
+    "owners": [
+      "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 3,
+      "kind": "abstain",
+      "text": "Lines 41-48 are the opening docstring of _is_illegal_header_value, which quotes RFC 7230's rules on header field values. The only owning commit (528b0b69) is \"Add support for sending a request body with HTTP/2\". Its developer text says it \"Borrowed and re-implemented header validation patterns from built-in http library\", which explains why header validation exists and that it mirrors the stdlib. It does not say why this docstring quotes the RFC or why it is laid out this way. The reviewer comments only ask whether the code was copied from CPython and do not explain the docstring. So the history does not record a reason for these specific lines.",
+      "citations": [],
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 7203,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 8, \"subject\": \"Add support for sending a request body with HTTP/2\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Lines 41-48 are the opening docstring of _is_illegal_header_value, which quotes RFC 7230's rules on header field values. The only owning commit (528b0b69) is \\\"Add support for sending a re",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for sending a request body with HTTP/2",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Add support for sending a request body with HTTP/2",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

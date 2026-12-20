@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-2ed84f55-49",
+    "repo": "psf/requests",
+    "path": "src/requests/__init__.py",
+    "start": 49,
+    "end": 52,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+    "gold_rationale": "Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)\nAlthough using the (non-vendored) chardet library is fine for requests\nitself, but using a LGPL dependency the story is a lot less clear\nfor downstream projects, particularly ones that might like to bundle\nrequests (and thus chardet) in to a single binary -- think something\nsimilar to what docker-compose is doing. By including an LGPL'd module\nit is no longer clear if the resulting artefact must also be LGPL'd.\n\nBy changing out this dependency for one under MIT we remove all\nlicense ambiguity.\n\nAs an \"escape hatch\" I have made the code so that it will use chardet\nfirst if it is installed, but we no longer depend upon it directly,\nalthough there is a new extra added, `requests[lgpl]`. This should\nminimize the impact to users, and give them an escape hatch if\ncharset_normalizer turns out to be not as good. (In my non-exhaustive\ntests it detects the same encoding as chartdet in every case I threw at\nit)\n\nCo-authored-by: Jarek Potiuk <jarek@potiuk.com>\n\nCo-authored-by: Jarek Potiuk <jarek@potiuk.com>",
+    "question": "Why is the code at src/requests/__init__.py lines 49-52 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)",
+    "citations": [
+      {
+        "sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+        "quote": "Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "2ed84f55b22f19a1e1e8eea2e50963dce62052d3"
+    ],
+    "trace": []
+  }
+}

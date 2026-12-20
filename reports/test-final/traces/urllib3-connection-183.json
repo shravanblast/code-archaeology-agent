@@ -1,0 +1,142 @@
+{
+  "window": {
+    "id": "urllib3-connection-183",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 183,
+    "end": 190,
+    "owners": [
+      "905549d64a948abd4b6962edecb8dd5569166275",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+      "40b3228495ad9848fae56928ad75a90cebeebc6e",
+      "158228a8ff5f3ebd27174de4fa823e1398424f46"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 11,
+      "kind": "answer",
+      "text": "The `blocksize: int = 16384` default was changed so that the HTTPConnection classes match the high-level classes. The commit that set it says the previous default was 8KiB and was raised to 16KiB to match the high-level classes, and it closes issue #3066.\n\nNo recorded reason: The `timeout: _TYPE_TIMEOUT = _DEFAULT_TIMEOUT` sentinel line has no developer-stated reason. Its commit (40b3228) says only \"Add sentinel for default timeouts compatible with Mypy\" and \"Closes #2252\". The reviewer discussion says the sentinel is needed because socket.getdefaulttimeout() can change during execution, but that is reviewer context, not a recorded reason. The `source_address`, `socket_options` default, and type-annotation lines have no recorded developer reason either. Their commits are about typing namespaces, pre-commit tool upgrades, and creating BaseHTTPConnection APIs.",
+      "citations": [
+        {
+          "sha": "158228a8ff5f3ebd27174de4fa823e1398424f46",
+          "quote": "Fixed default blocksize of HTTPConnection classes to match high-level classes",
+          "tier": "developer"
+        },
+        {
+          "sha": "158228a8ff5f3ebd27174de4fa823e1398424f46",
+          "quote": "Previously was 8KiB, now 16KiB",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "905549d64a948abd4b6962edecb8dd5569166275",
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+        "40b3228495ad9848fae56928ad75a90cebeebc6e",
+        "158228a8ff5f3ebd27174de4fa823e1398424f46"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 26160,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"905549d64a948abd4b6962edecb8dd5569166275\", \"lines_owned\": 3, \"subject\": \"Upgrade Python pre-commit tools (#3529)\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 2, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"e0243ada1afb46f4"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"905549d64a948abd4b6962edecb8dd5569166275\"}",
+          "result": "{\"sha\": \"905549d64a948abd4b6962edecb8dd5569166275\", \"developer\": \"Upgrade Python pre-commit tools (#3529)\\n* Upgrade pyupgrade to 3.19.0\\n\\n* Upgrade black to 24.10.0\\n\\n* Upgrade isort to 5.13.2\\n\\n* Upgrade flake8 to 7.1.1\\n\\n---------\\n\\nCo-authored-by: Quentin Pradet <quentin.pradet@gmail.com>\\n"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\"}",
+          "result": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"developer\": \"Create BaseHTTPConnection APIs\\nCloses https://github.com/urllib3/urllib3/issues/1985\\r\\n\\r\\nStarted by taking apart and documenting the HTTP connection (+pool) lifecycle and what would be necessary at every stage. Decided it might be"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"40b3228495ad9848fae56928ad75a90cebeebc6e\"}",
+          "result": "{\"sha\": \"40b3228495ad9848fae56928ad75a90cebeebc6e\", \"developer\": \"Add sentinel for default timeouts compatible with Mypy\\nCloses #2252\", \"reviewers\": \"Maybe we can name the class `_TYPE_DEFAULT` and keep the sentinel at `_Default`.\\nDo we need separate classes for `SocketGlobalDefault` and `Urllib3D"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"158228a8ff5f3ebd27174de4fa823e1398424f46\"}",
+          "result": "{\"sha\": \"158228a8ff5f3ebd27174de4fa823e1398424f46\", \"developer\": \"Fixed default blocksize of HTTPConnection classes to match high-level classes\\nPreviously was 8KiB, now 16KiB\\n\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"blocksize 16KiB HTTPConnection default match high-level\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"158228a8ff5f3ebd27174de4fa823e1398424f46\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fixed default blocksize of HTTPConnection classes to match high-level classes Previously was 8KiB, now 16KiB\\n\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gma"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_DEFAULT_TIMEOUT sentinel socket.getdefaulttimeout\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"40b3228495ad9848fae56928ad75a90cebeebc6e\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"Switch `DEFAULT_TIMEOUT` to `DEFAULT_TIMEOUT: _TYPE_TIMEOUT = _Default` and then somewhere within the `Timeout` class we need to have a \\\"resolving\\\" function that es"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"158228a8ff5f3ebd27174de4fa823e1398424f46\", \"quote\": \"Fixed default blocksize of HTTPConnection classes to match high-level classes\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"158228a8ff5f3ebd27174de4fa823e1398424f46\", \"quote\": \"Previously was 8KiB, now 16KiB\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The `blocksize: int = 16384` default was changed so that the HTTPConnection classes match the high-level classes. The commit that set it says the previous default was 8KiB and was raised to ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Upgrade Python pre-commit tools (#3529)",
+      "citations": [
+        {
+          "sha": "905549d64a948abd4b6962edecb8dd5569166275",
+          "quote": "Upgrade Python pre-commit tools (#3529)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "905549d64a948abd4b6962edecb8dd5569166275"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

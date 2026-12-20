@@ -1,0 +1,118 @@
+{
+  "window": {
+    "id": "urllib3-fields-239",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/fields.py",
+    "start": 239,
+    "end": 246,
+    "owners": [
+      "58f2295bc3ad6559606de9862535a8bfbb933cc6",
+      "46331f94275a4c3b4c71a358a495b1caeaececa0",
+      "8e7f3142b54c4ce07e116d53679d6d3b95fb91c0",
+      "21db32727079b2cd3dccebcb988420e396df3903",
+      "13e82da1d6e000dc48af0098e1d4486fc9b66ab3",
+      "7daa44a2419d84906bba70ef6fd859ff29f944dd",
+      "8e8272efda077c5a9f464259bf2a71bb8ec393ad"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `_render_part` method at these lines is an overridable hook for rendering each multipart header. The history records that it was made into a documented, public extension point on purpose.\n\nThe commit \"Align multipart parameter encoding with current WHATWG HTML standard\" (8e8272ef) deprecated the `RequestField` `header_formatter` parameter in favour of subclassing and overriding `_render_part`. It also made `_render_part` part of the publicly documented API. Before this, the method was already meant to be overridden, but its private name kept it out of the docs.\n\nEarlier, the commit \"Handle non-ascii headers in multipart/form-data\" (7daa44a2) introduced this hook inside the RequestField infrastructure. A reviewer asked for the logic to move into a standalone helper while keeping `_render_part(...)` as an overrideable hook. A reviewer also noted that applications talking to non-standard web services might want to override it. Those comments are reviewer context, not the stated reason.",
+      "citations": [
+        {
+          "sha": "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+          "quote": "Deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+          "quote": "Made `_render_part` part of the publicly documented API. It was already documented as being something that could be overridden, but had a private name so was not shown in the docs.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "46331f94275a4c3b4c71a358a495b1caeaececa0",
+        "8e8272efda077c5a9f464259bf2a71bb8ec393ad",
+        "7daa44a2419d84906bba70ef6fd859ff29f944dd"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13070,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"58f2295bc3ad6559606de9862535a8bfbb933cc6\", \"lines_owned\": 2, \"subject\": \"Unify indentation to 4 spaces.\"}, {\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"lines_owned\": 1, \"subject\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\"}, {\"sha\": \"8e7f3142b54c4ce07e1"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\"}",
+          "result": "{\"sha\": \"46331f94275a4c3b4c71a358a495b1caeaececa0\", \"developer\": \"Encode field names using HTML5 by default instead of RFC 2231 (#1492)\\nThis is a re-open of #856 and basically just a merge of the work that Spryttan did with the current HEAD so that it can be tested and hopefully merged after review"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\"}",
+          "result": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"developer\": \"Align multipart parameter encoding with current WHATWG HTML standard\\nFormatting header parameters for `multipart/form-data` matches the current WHATWG HTML Standard. Closes #1062, which has a lot of background discussion.\\r\\n\\r\\n* Va"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7daa44a2419d84906bba70ef6fd859ff29f944dd\"}",
+          "result": "{\"sha\": \"7daa44a2419d84906bba70ef6fd859ff29f944dd\", \"developer\": \"Handle non-ascii headers in multipart/form-data\\nSecond stab at shazow/urllib3#119, now integrated with the RequestField\\ninfrastructure.\\nSecond stab at shazow/urllib3#119, after I left #121 lying around for far too long. Now this is"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"quote\": \"Deprecated the `RequestField` `header_formatter` parameter in favor of subclassing and overriding `RequestField._render_part`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8e8272efda077c5a9f464259bf2a71bb8ec393ad\", \"quote\": \"Made `_render_part` part of the publicly documented API. It was already documented as being something that could be overridden, but had a ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `_render_part` method at these lines is an overridable hook for rendering each multipart header. The history records that it was made into a documented, public extension point on purpose",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Unify indentation to 4 spaces.",
+      "citations": [
+        {
+          "sha": "58f2295bc3ad6559606de9862535a8bfbb933cc6",
+          "quote": "Unify indentation to 4 spaces.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "58f2295bc3ad6559606de9862535a8bfbb933cc6"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

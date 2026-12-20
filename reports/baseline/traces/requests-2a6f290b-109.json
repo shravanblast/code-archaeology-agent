@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-2a6f290b-109",
+    "repo": "psf/requests",
+    "path": "src/requests/help.py",
+    "start": 109,
+    "end": 121,
+    "lines_owned": 13,
+    "label": "abstain",
+    "gold_sha": "2a6f290bc09324406708a4d404a88a45d848ddf9",
+    "gold_rationale": "Add automatic code formatting to Requests (#6095)",
+    "question": "Why is the code at src/requests/help.py lines 109-121 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Add automatic code formatting to Requests (#6095)",
+    "citations": [
+      {
+        "sha": "2a6f290bc09324406708a4d404a88a45d848ddf9",
+        "quote": "Add automatic code formatting to Requests (#6095)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "2a6f290bc09324406708a4d404a88a45d848ddf9"
+    ],
+    "trace": []
+  }
+}

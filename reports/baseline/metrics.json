@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "questions": 55,
+    "answerable": 25,
+    "abstainable": 30,
+    "gold_citation_rate": 1.0,
+    "citation_precision": 1.0,
+    "abstention_accuracy": 0.0,
+    "false_answer_rate": 1.0,
+    "missed_answer_rate": 0.0,
+    "ungrounded_answers": 0,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "budget_stops": 0,
+    "mean_steps": 1.0,
+    "total_tokens": 0,
+    "cross_repo_leaks": 0,
+    "leak_probes": 6,
+    "extractor": "baseline"
+  },
+  "gates": {
+    "abstention_accuracy": {
+      "value": 0.0,
+      "limit": 0.8,
+      "kind": "min",
+      "pass": false
+    },
+    "citation_precision": {
+      "value": 1.0,
+      "limit": 0.9,
+      "kind": "min",
+      "pass": true
+    },
+    "cross_repo_leaks": {
+      "value": 0,
+      "limit": 0,
+      "kind": "max",
+      "pass": true
+    },
+    "all_passed": false
+  }
+}

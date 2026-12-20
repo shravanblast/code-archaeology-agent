@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "click-utils-491",
+    "repo": "pallets/click",
+    "path": "src/click/utils.py",
+    "start": 491,
+    "end": 498,
+    "owners": [
+      "4da5e93cede17262424671208799bc6921dcfa36",
+      "7a0a3447f6ddd2c15438c5d098e289323f9f9556",
+      "279ce7b01666a57e61e94514b39312c02a3184d2"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `wrapped: t.IO[t.Any]` line is a bare class-level type annotation for an instance attribute. It was added in commit 279ce7b, whose stated goal was raising the type coverage of click. The developer wrote that the change \"adds type annotations for the instance attributes of the classes in `click.utils`, increasing the type-coverage of `click` by almost 0.5%\". A reviewer added that the annotation-only form (no assigned value) is idiomatic and safe because the class-level variable is never given a value by default. That reviewer comment is context only; the reason itself comes from the developer's statement.",
+      "citations": [
+        {
+          "sha": "279ce7b01666a57e61e94514b39312c02a3184d2",
+          "quote": "this adds type annotations for the instance attributes of the classes in `click.utils`, increasing the type-coverage of `click` by almost 0.5%",
+          "tier": "developer"
+        },
+        {
+          "sha": "279ce7b01666a57e61e94514b39312c02a3184d2",
+          "quote": "Probably for visual consistency or to please the type checker.",
+          "tier": "reviewers"
+        }
+      ],
+      "read_shas": [
+        "4da5e93cede17262424671208799bc6921dcfa36",
+        "279ce7b01666a57e61e94514b39312c02a3184d2",
+        "7a0a3447f6ddd2c15438c5d098e289323f9f9556"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12780,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\", \"lines_owned\": 4, \"subject\": \"Prevent error messages/exit code 120 after exiting on EPIPE\"}, {\"sha\": \"7a0a3447f6ddd2c15438c5d098e289323f9f9556\", \"lines_owned\": 2, \"subject\": \"Mark clearly functions private status. Deprecated Python 2 utilities.\"},"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\"}",
+          "result": "{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\", \"developer\": \"Prevent error messages/exit code 120 after exiting on EPIPE\\nFixes https://github.com/pallets/click/issues/712 . Compared to the workarounds there, this is a little more careful about the possibility of odd interactions if sys.stdout/"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\"}",
+          "result": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\", \"developer\": \"Add type annotations for instance attributes in `utils`\\nI noticed that the type coverage of `click` was pretty high, but not quite at 100% yet (according to typestats: https://jorenham.github.io/typestats/dashboard/report/#click). So"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7a0a3447f6ddd2c15438c5d098e289323f9f9556\"}",
+          "result": "{\"sha\": \"7a0a3447f6ddd2c15438c5d098e289323f9f9556\", \"developer\": \"Mark clearly functions private status. Deprecated Python 2 utilities.\\nCloses #3099 and #3481\", \"reviewers\": \"This warning is not triggered if someone import `get_binary_stream` from `click.utils.get_binary_stream`.\\nYou can test it w"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\", \"quote\": \"this adds type annotations for the instance attributes of the classes in `click.utils`, increasing the type-coverage of `click` by almost ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\", \"quote\": \"Probably for visual consistency or to please the type checker.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"reviewers\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `wrapped: t.IO[t.Any]` line is a bare class-level type annotation for an instance attribute. It was added in commit 279ce7b, whose stated goal was raising the type coverage of click. The",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Prevent error messages/exit code 120 after exiting on EPIPE",
+      "citations": [
+        {
+          "sha": "4da5e93cede17262424671208799bc6921dcfa36",
+          "quote": "Prevent error messages/exit code 120 after exiting on EPIPE",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4da5e93cede17262424671208799bc6921dcfa36"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

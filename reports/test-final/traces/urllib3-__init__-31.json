@@ -1,0 +1,90 @@
+{
+  "window": {
+    "id": "urllib3-__init__-31",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/__init__.py",
+    "start": 31,
+    "end": 38,
+    "owners": [
+      "9316764e90aea8d193cd8f03b0caccdf02af3ba0",
+      "4e7be193564ffb21078453adb4e34dda780aa8a1",
+      "26a07dbd3267b174439f1fca0ab473dc79f473dc"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The history does not record a reason for lines 31-38. The blame attributes them to 9316764 (\"Probe and cache HTTP/2 support per-origin\") and 4e7be19 (\"Add rudimentary HTTP/2 connection and response\"). Neither developer message explains why HTTPSConnection is swapped globally or why orig_HTTPSConnection is saved. 4e7be19 only lists scope limits (no multiplexing, no request data, no streaming, no proxies), and 9316764 only describes the probe cache. The reviewer comments do not explain the patch either. A search for the monkey-patching turned up only unrelated commits. The TODO about offering 'http/1.1' has no recorded rationale beyond a testing convenience that appears only in the code comment.",
+      "citations": [],
+      "read_shas": [
+        "4e7be193564ffb21078453adb4e34dda780aa8a1",
+        "9316764e90aea8d193cd8f03b0caccdf02af3ba0"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12810,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"9316764e90aea8d193cd8f03b0caccdf02af3ba0\", \"lines_owned\": 5, \"subject\": \"Probe and cache HTTP/2 support per-origin\"}, {\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"lines_owned\": 2, \"subject\": \"Add rudimentary HTTP/2 connection and response\"}, {\"sha\": \"26a07dbd3267b174439f1fca0ab473d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\"}",
+          "result": "{\"sha\": \"4e7be193564ffb21078453adb4e34dda780aa8a1\", \"developer\": \"Add rudimentary HTTP/2 connection and response\\nPart of #3000. This connection and response class are basically as simple as they can get:\\r\\n\\r\\n* No multiplexing or connection reuse\\r\\n* No request data\\r\\n* No response streaming\\r\\"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9316764e90aea8d193cd8f03b0caccdf02af3ba0\"}",
+          "result": "{\"sha\": \"9316764e90aea8d193cd8f03b0caccdf02af3ba0\", \"developer\": \"Probe and cache HTTP/2 support per-origin\\nCo-authored-by: Quentin Pradet <quentin.pradet@gmail.com>\\nMoved `_LockedObject` to `urllib3._collections`.\\r\\n\\r\\nAdds an \\\"HTTP/2 support\\\" cache which does one of three things if HTTP/2 su"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"HTTP2Connection HTTPSConnection monkey patch urllib3_connection orig_HTTPSConnection\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"5f0916dc974e1e5ed0d0fcdecec42bb6d932feef\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"pyopenssl: fix monkeypatching for new code fixes kennethreitz/requests#1705\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"9782e1f866aa6d0d176dce8678aee448aeb492dd\", \"source\": \"c"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for lines 31-38. The blame attributes them to 9316764 (\\\"Probe and cache HTTP/2 support per-origin\\\") and 4e7be19 (\\\"Add rudimentary HTTP/2 connection ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Probe and cache HTTP/2 support per-origin",
+      "citations": [
+        {
+          "sha": "9316764e90aea8d193cd8f03b0caccdf02af3ba0",
+          "quote": "Probe and cache HTTP/2 support per-origin",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "9316764e90aea8d193cd8f03b0caccdf02af3ba0"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

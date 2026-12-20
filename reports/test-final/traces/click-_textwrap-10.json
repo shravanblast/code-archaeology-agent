@@ -1,0 +1,113 @@
+{
+  "window": {
+    "id": "click-_textwrap-10",
+    "repo": "pallets/click",
+    "path": "src/click/_textwrap.py",
+    "start": 10,
+    "end": 17,
+    "owners": [
+      "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+      "d946074a8fd4bd743dcde12e08e1561f062a2a68",
+      "da0a1647325677448efffd0a7649ec81edd6eb60"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The TextWrapper subclass exists because the standard library's textwrap.TextWrapper counts raw len(), so ANSI escape sequences were counted as visible width. That made styled help text (such as a styled Usage: prefix or a colorized option name) wrap earlier than its visible length warranted. The developer's fix was to copy textwrap's _wrap_chunks and replace len() with click's term_len(), which strips ANSI codes before counting. The copy was needed because the standard library's _wrap_chunks was too monolithic to patch cleanly. This also makes wrap_text, write_usage, write_text, write_dl and write_paragraph ANSI-aware.\n\nNo recorded reason: The developer's reason covers the ANSI-aware width handling. It does not explain the exact wording of the docstring's other sentences, or the delayed-import commit (da0a164) and the hyphenated-word commit (7996a89), which own other lines of this file.",
+      "citations": [
+        {
+          "sha": "d946074a8fd4bd743dcde12e08e1561f062a2a68",
+          "quote": "not aware of ANSI codes. Which are invisible to the user, but artificially inflate the line limit accounting used to decide when a long line of terminal text is going to be cut and put on a new line.",
+          "tier": "developer"
+        },
+        {
+          "sha": "d946074a8fd4bd743dcde12e08e1561f062a2a68",
+          "quote": "replaced the used of raw `len()` by our own `click._compat.term_len()`, which strip ANSI before counting.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "d946074a8fd4bd743dcde12e08e1561f062a2a68",
+        "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 17526,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce\", \"lines_owned\": 4, \"subject\": \"Help pages no longer break a line within a hyphenated word\"}, {\"sha\": \"d946074a8fd4bd743dcde12e08e1561f062a2a68\", \"lines_owned\": 3, \"subject\": \"Rewrite `_wrap_chunks` in `TextWrapper` to be ANSI-aware\"}, {\"sha\": \"da0a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d946074a8fd4bd743dcde12e08e1561f062a2a68\"}",
+          "result": "{\"sha\": \"d946074a8fd4bd743dcde12e08e1561f062a2a68\", \"developer\": \"Rewrite `_wrap_chunks` in `TextWrapper` to be ANSI-aware\\n### Bug description\\r\\n\\r\\n`click.formatting.wrap_text` and the underlying `click.formatting.TextWrapper` use the Python standard library implementation inherited from `textwra"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce\"}",
+          "result": "{\"sha\": \"7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce\", \"developer\": \"Help pages no longer break a line within a hyphenated word\\nCloses #3362, reverts part of #3420.\\nAlso fixes `write_usage` breaking a line inside an argument. Closes #3362.\\r\\n\\r\\nAlso reverts part of https://github.com/pallets/click/"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ANSI escape sequences width help text wrapping term_len\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"d946074a8fd4bd743dcde12e08e1561f062a2a68\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"### Bug description\\r\\n\\r\\n`click.formatting.wrap_text` and the underlying `click.formatting.TextWrapper` use the Python standard library implementation inherited from `te"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"d946074a8fd4bd743dcde12e08e1561f062a2a68\", \"quote\": \"not aware of ANSI codes. Which are invisible to the user, but artificially inflate the line limit accounting used to decide when a long li",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"d946074a8fd4bd743dcde12e08e1561f062a2a68\", \"quote\": \"replaced the used of raw `len()` by our own `click._compat.term_len()`, which strip ANSI before counting.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The TextWrapper subclass exists because the standard library's textwrap.TextWrapper counts raw len(), so ANSI escape sequences were counted as visible width. That made styled help text (such",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Help pages no longer break a line within a hyphenated word",
+      "citations": [
+        {
+          "sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+          "quote": "Help pages no longer break a line within a hyphenated word",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

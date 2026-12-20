@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-e0243ada-427",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 427,
+    "end": 439,
+    "lines_owned": 13,
+    "label": "abstain",
+    "gold_sha": "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+    "gold_rationale": "Create BaseHTTPConnection APIs",
+    "question": "Why is the code at src/urllib3/connection.py lines 427-439 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Create BaseHTTPConnection APIs",
+    "citations": [
+      {
+        "sha": "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+        "quote": "Create BaseHTTPConnection APIs"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "e0243ada1afb46f46ac9c5c25b8d638327a6e883"
+    ],
+    "trace": []
+  }
+}

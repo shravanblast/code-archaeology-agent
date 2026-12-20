@@ -1,0 +1,123 @@
+{
+  "window": {
+    "id": "requests-adapters-588",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 588,
+    "end": 595,
+    "owners": [
+      "e4d15c464929e87a6648c57f32c422dc5bfecef3",
+      "1c54014daff8fa237820d5c67dcbd1aa2f585927",
+      "08364c6739ef94d245327acf88359de371bbf3ba",
+      "60389df6d69ce833164696dcf36cbb43336d3426",
+      "6e1db21733214e4d6707b0bc91b80499d4e946db"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The lines that set `url = urldefragauth(request.url)` for proxied HTTP requests exist so that urllib3 receives the URL without authentication information. Without this, httplib parses the credentials as a netloc and includes them in the request line and the Host header. This is the fix for issue #2247.\n\nNo recorded reason: The SOCKS handling (the `proxy` parsing, `using_socks_proxy`, and the `and not using_socks_proxy` condition) and the default `url = request.path_url` line have no reason in the developer-written history. The SOCKS support commit only says it adds SOCKS proxy support, and the explanation of the short-circuit condition appears only in reviewer comments.",
+      "citations": [
+        {
+          "sha": "6e1db21733214e4d6707b0bc91b80499d4e946db",
+          "quote": "We have to pass urllib3 the url without the authentication information,",
+          "tier": "developer"
+        },
+        {
+          "sha": "6e1db21733214e4d6707b0bc91b80499d4e946db",
+          "quote": "else it will be parsed by httplib as a netloc and included in the request line",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "6e1db21733214e4d6707b0bc91b80499d4e946db",
+        "08364c6739ef94d245327acf88359de371bbf3ba",
+        "60389df6d69ce833164696dcf36cbb43336d3426",
+        "e4d15c464929e87a6648c57f32c422dc5bfecef3"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15669,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e4d15c464929e87a6648c57f32c422dc5bfecef3\", \"lines_owned\": 4, \"subject\": \"Help @sigmavirus24 with code golf.\"}, {\"sha\": \"1c54014daff8fa237820d5c67dcbd1aa2f585927\", \"lines_owned\": 1, \"subject\": \"Don't parse nonexistent URLs.\"}, {\"sha\": \"08364c6739ef94d245327acf88359de371bbf3ba\", \"lines_owned"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6e1db21733214e4d6707b0bc91b80499d4e946db\"}",
+          "result": "{\"sha\": \"6e1db21733214e4d6707b0bc91b80499d4e946db\", \"developer\": \"fix #2247\\nWe have to pass urllib3 the url without the authentication information,\\nelse it will be parsed by httplib as a netloc and included in the request line\\nand Host header\\nWe have to pass urllib3 the url without the authentic"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"08364c6739ef94d245327acf88359de371bbf3ba\"}",
+          "result": "{\"sha\": \"08364c6739ef94d245327acf88359de371bbf3ba\", \"developer\": \"Add support for SOCKS\\nThis pull request _finally_ adds SOCKS proxy support to the Requests module, pretty much four years _to the day_ since we were first asked (in #324 for those who want to follow it).\\n\\nThis pull request relies o"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"60389df6d69ce833164696dcf36cbb43336d3426\"}",
+          "result": "{\"sha\": \"60389df6d69ce833164696dcf36cbb43336d3426\", \"developer\": \"Trim excess leading path separators\\nA URL with excess leading / (path-separator)s would cause urllib3 to\\nattempt to reparse the request-uri as a full URI with a host and port.\\nThis bypasses that logic in ConnectionPool.urlopen by r"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e4d15c464929e87a6648c57f32c422dc5bfecef3\"}",
+          "result": "{\"sha\": \"e4d15c464929e87a6648c57f32c422dc5bfecef3\", \"developer\": \"Help @sigmavirus24 with code golf.\\nThis pull request _finally_ adds SOCKS proxy support to the Requests module, pretty much four years _to the day_ since we were first asked (in #324 for those who want to follow it).\\n\\nThis pull req"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6e1db21733214e4d6707b0bc91b80499d4e946db\", \"quote\": \"We have to pass urllib3 the url without the authentication information,\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6e1db21733214e4d6707b0bc91b80499d4e946db\", \"quote\": \"else it will be parsed by httplib as a netloc and included in the request line\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines that set `url = urldefragauth(request.url)` for proxied HTTP requests exist so that urllib3 receives the URL without authentication information. Without this, httplib parses the cr",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Help @sigmavirus24 with code golf.",
+      "citations": [
+        {
+          "sha": "e4d15c464929e87a6648c57f32c422dc5bfecef3",
+          "quote": "Help @sigmavirus24 with code golf.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "e4d15c464929e87a6648c57f32c422dc5bfecef3"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-e3c7b43f-702",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 702,
+    "end": 709,
+    "lines_owned": 8,
+    "label": "answerable",
+    "gold_sha": "e3c7b43fc98aab11bd228498a775a528a06429f0",
+    "gold_rationale": "#2532: Documented strange behaviour in \"PreparedRequest.prepare_cookies\", caused by cookielib. Also documented a workaround if absolutely necessary.",
+    "question": "Why is the code at src/requests/models.py lines 702-709 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "#2532: Documented strange behaviour in \"PreparedRequest.prepare_cookies\", caused by cookielib. Also documented a workaround if absolutely necessary.",
+    "citations": [
+      {
+        "sha": "e3c7b43fc98aab11bd228498a775a528a06429f0",
+        "quote": "#2532: Documented strange behaviour in \"PreparedRequest.prepare_cookies\", caused by cookielib. Also documented a workaround if absolutely necessary."
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "e3c7b43fc98aab11bd228498a775a528a06429f0"
+    ],
+    "trace": []
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "urllib3-exceptions-213",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/exceptions.py",
+    "start": 213,
+    "end": 220,
+    "owners": [
+      "3ba4755960f54a21a6a1e492aa0d1df8b88aaba6",
+      "41eae6450d38c6951d023d2330167db53d337ba8",
+      "dd9a013618b775b4477e65ca1c60e549b882643c",
+      "8790f4186c6b44fc80c1342068b8ec6d130d8c93"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The ResponseError class exists to represent error states that occur after a response has been downloaded from the server, such as a server returning many 500 errors when the Retry object forbids that, or a redirect cycle that exceeds the redirect limit. The commit also made sure that every object passed as the `reason` argument to MaxRetryError is an Exception.\n\nNo recorded reason: The GENERIC_ERROR and SPECIFIC_ERROR string templates (lines 218-219) have no recorded reason for their exact wording. The history only records that the class was added.",
+      "citations": [
+        {
+          "sha": "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+          "quote": "This class is for erroneous states that occur after a response has been\ndownloaded from the server.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+          "quote": "Examples include a server that is raising many 500\nserver errors (with a Retry object coded to forbid this) or a redirect cycle\nthat exceeds the specified redirect limit.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8790f4186c6b44fc80c1342068b8ec6d130d8c93",
+        "dd9a013618b775b4477e65ca1c60e549b882643c"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18439,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"3ba4755960f54a21a6a1e492aa0d1df8b88aaba6\", \"lines_owned\": 3, \"subject\": \"Raise a meaningful error for an unknown scheme (#1872)\"}, {\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\", \"lines_owned\": 2, \"subject\": \"Fix autodoc and intersphinx links in documentation (#1966)\"}, {\"sha\": \"dd9a01"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\"}",
+          "result": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"developer\": \"Add ResponseError exception class\\nThis class is for erroneous states that occur after a response has been\\ndownloaded from the server. Examples include a server that is raising many 500\\nserver errors (with a Retry object coded to fo"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dd9a013618b775b4477e65ca1c60e549b882643c\"}",
+          "result": "{\"sha\": \"dd9a013618b775b4477e65ca1c60e549b882643c\", \"developer\": \"go hard or go home\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ResponseError GENERIC_ERROR SPECIFIC_ERROR too many error responses\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"see #484.\\n\\n## \\n\\nKevin Burke\\nphone: 925.271.7005 | twentymilliseconds.com\\n\\nOn Sat, Oct 4, 2014 at 6:05 AM, Ian Cordasco notifications@github.com\\nwrote:\\n\\n> In"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"quote\": \"This class is for erroneous states that occur after a response has been\\ndownloaded from the server.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"8790f4186c6b44fc80c1342068b8ec6d130d8c93\", \"quote\": \"Examples include a server that is raising many 500\\nserver errors (with a Retry object coded to forbid this) or a redirect cycle\\nthat exc",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The ResponseError class exists to represent error states that occur after a response has been downloaded from the server, such as a server returning many 500 errors when the Retry object for",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Raise a meaningful error for an unknown scheme (#1872)",
+      "citations": [
+        {
+          "sha": "3ba4755960f54a21a6a1e492aa0d1df8b88aaba6",
+          "quote": "Raise a meaningful error for an unknown scheme (#1872)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "3ba4755960f54a21a6a1e492aa0d1df8b88aaba6"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

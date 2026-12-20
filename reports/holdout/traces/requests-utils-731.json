@@ -1,0 +1,100 @@
+{
+  "window": {
+    "id": "requests-utils-731",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 731,
+    "end": 738,
+    "owners": [
+      "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+      "542fbbc67fd07819551012295ff5468eb2714f62",
+      "947248129ba3b0917c86c013f24d7499c15cb8ae"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The function computes CIDR membership with only standard-library calls (socket.inet_aton and struct.unpack) because the commit that introduced it was meant to add IP-range support to the no_proxy environment variable, and it was written to use only stdlib functions. The developer explained that during an OpenStack deployment they found it was not possible to use IP ranges in no_proxy, and that they needed to exclude a whole range such as 172.28.1.0/24, not just domain names or single addresses. The commit message says the change makes no_proxy values like 192.168.0.0/24 work, so requests to matching addresses skip the proxy.\n\nThe history does not explain the specific details: why the address is packed with \"=L\" (native byte order), or why the netmask is built through dotted_netmask rather than another method. Those choices are not discussed in the recorded evidence.",
+      "citations": [
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "Redesigned no_proxy ip range imlementation to use only stdlib functions",
+          "tier": "developer"
+        },
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "During OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9037,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"lines_owned\": 5, \"subject\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\"}, {\"sha\": \"542fbbc67fd07819551012295ff5468eb2714f62\", \"lines_owned\": 2, \"subject\": \"Document bunch of return types\"}, {\"sha\": \"947248129ba3b0917"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\"}",
+          "result": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"developer\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\\nHello,\\n\\nDuring OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable. We needed to exclude whole rang"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"quote\": \"Redesigned no_proxy ip range imlementation to use only stdlib functions\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700\", \"quote\": \"During OpenStack implementation we found out that it is not possible to use IP ranges in no_proxy environment variable.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The function computes CIDR membership with only standard-library calls (socket.inet_aton and struct.unpack) because the commit that introduced it was meant to add IP-range support to the no_",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Redesigned no_proxy ip range imlementation to use only stdlib functions",
+      "citations": [
+        {
+          "sha": "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700",
+          "quote": "Redesigned no_proxy ip range imlementation to use only stdlib functions",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8aff6f5ed0aca2dbe5b2eba242f0e3b96285c700"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

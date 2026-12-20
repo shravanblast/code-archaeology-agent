@@ -1,0 +1,107 @@
+{
+  "window": {
+    "id": "urllib3-url-107",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/url.py",
+    "start": 107,
+    "end": 114,
+    "owners": [
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "5cf0247049a4baa02e830666de53431e5b575694",
+      "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+      "266b347d393a16684f2b5abb87aeb5b13ca4f0b7",
+      "3865d45d3dcb8b23097f3efc7f9cad31fd3c0389",
+      "6ab3a4d79ebce7f219f514f98d93f136e282fd14"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 7,
+      "kind": "abstain",
+      "text": "The history does not record a reason for lines 107-114. The `# type: ignore[no-untyped-def]` on the `__new__` line was added in commit 3865d45 (\"Specify the error code for mypy type ignores\"). Its developer text only says it adds the error code to mypy ignores, with a thanks to a reviewer's suggestion, and does not say why this function needed an ignore. The parameter lines are owned by other commits (fe39ebf, 5cf0247, 04cb87b, 266b347, 6ab3a4d), whose messages describe namespace imports, adding auth-decoding properties, module refactoring, black formatting and flake8 fixes, not the signature itself.",
+      "citations": [],
+      "read_shas": [
+        "3865d45d3dcb8b23097f3efc7f9cad31fd3c0389",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "6ab3a4d79ebce7f219f514f98d93f136e282fd14",
+        "5cf0247049a4baa02e830666de53431e5b575694"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14704,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"lines_owned\": 1, \"subject\": \"Add auth decoding properties to the URL class (#5055)\"}, {\"sha\": \"04"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3865d45d3dcb8b23097f3efc7f9cad31fd3c0389\"}",
+          "result": "{\"sha\": \"3865d45d3dcb8b23097f3efc7f9cad31fd3c0389\", \"developer\": \"Specify the error code for mypy type ignores\\nAdd error code to mypy `# type: ignore`. Thanks @bluetech for [suggestion].(https://github.com/urllib3/urllib3/pull/2359#discussion_r684764973)\\r\\n<!---\\r\\nThanks for your contribution! \\u"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6ab3a4d79ebce7f219f514f98d93f136e282fd14\"}",
+          "result": "{\"sha\": \"6ab3a4d79ebce7f219f514f98d93f136e282fd14\", \"developer\": \"Make util.url flake8 compliant\", \"reviewers\": \"Not a fan of how this got reformatted. :/ I'd probably de-indent L180-181 by one level.\\n\\nWeird re-indenting. :/\\n\\nYeah. The idea is that the continuation line (the ones I indented) sho"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\"}",
+          "result": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"developer\": \"Add auth decoding properties to the URL class (#5055)\\nResolves #4945\\r\\n\", \"reviewers\": \"Should we keep the colon when the password is empty? While the latest RFC isn't clear about this, https://stackoverflow.com/questions/14247637/c"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"no-untyped-def __new__ URL type ignore\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"11e4402e06b74d6b9eb0c92b10bcac207e40f003\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This is a draft PR to add type hint for `urllib3.poolmanager`. There are some mypy errors that we can ignore.\\r\\nHere is the list of errors:\\r\\n\\r\\n```\\r\\nsrc/urllib3/po"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for lines 107-114. The `# type: ignore[no-untyped-def]` on the `__new__` line was added in commit 3865d45 (\\\"Specify the error code for mypy type ignor",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Use the typing namespace and from __future__ import annotations",
+      "citations": [
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Use the typing namespace and from __future__ import annotations",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

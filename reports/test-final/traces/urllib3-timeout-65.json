@@ -1,0 +1,120 @@
+{
+  "window": {
+    "id": "urllib3-timeout-65",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/timeout.py",
+    "start": 65,
+    "end": 72,
+    "owners": [
+      "21671d8158966f1d1e194bd9cd1802cfe80ce16e",
+      "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab",
+      "90037e54ac19ae9c1fc0801f29ed5b98aec9a2ab"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The \"(in seconds)\" unit wording for the connect timeout was added so the docs state that timeouts are specified in seconds. This was the fix for issue #1625, per commit 21671d8 (#1630).\n\nNo recorded reason: The socket.py global-default sentence and the note that None sets an infinite connection timeout. Commits 90037e5 and 04cb87b do not record a reason for that wording.",
+      "citations": [
+        {
+          "sha": "21671d8158966f1d1e194bd9cd1802cfe80ce16e",
+          "quote": "specify that timeouts are specified in seconds.",
+          "tier": "developer"
+        },
+        {
+          "sha": "21671d8158966f1d1e194bd9cd1802cfe80ce16e",
+          "quote": "Fixes https://github.com/urllib3/urllib3/issues/1625",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "21671d8158966f1d1e194bd9cd1802cfe80ce16e",
+        "90037e54ac19ae9c1fc0801f29ed5b98aec9a2ab",
+        "04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 15902,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"21671d8158966f1d1e194bd9cd1802cfe80ce16e\", \"lines_owned\": 4, \"subject\": \"Clarify the units for timeouts within documentation (#1630)\"}, {\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"lines_owned\": 2, \"subject\": \"Refactor urllib3/util.py into submodules\"}, {\"sha\": \"90037e54ac19ae9c1fc"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"21671d8158966f1d1e194bd9cd1802cfe80ce16e\"}",
+          "result": "{\"sha\": \"21671d8158966f1d1e194bd9cd1802cfe80ce16e\", \"developer\": \"Clarify the units for timeouts within documentation (#1630)\\nIn both docstrings and in the user guide, specify that timeouts are specified in seconds.\\r\\n\\r\\nFixes https://github.com/urllib3/urllib3/issues/1625\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"90037e54ac19ae9c1fc0801f29ed5b98aec9a2ab\"}",
+          "result": "{\"sha\": \"90037e54ac19ae9c1fc0801f29ed5b98aec9a2ab\", \"developer\": \"Clean up the documentation for timeouts\\nYou can now specify Timeout values with \\n\\n``` python\\nfrom urllib3 import util\\nurlopen(timeout=util.Timeout(connect=5, read=20))\\n```\\n\\nin addition to the usual float/int ways of specifying"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\"}",
+          "result": "{\"sha\": \"04cb87bdbeff8ae5685bc3a5fd2afc70fb811aab\", \"developer\": \"Refactor urllib3/util.py into submodules\\nNo code changes, just refactoring.\\n\\n(shazow edit: For rebasing #326)\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"21671d8158966f1d1e194bd9cd1802cfe80ce16e\", \"quote\": \"specify that timeouts are specified in seconds.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"21671d8158966f1d1e194bd9cd1802cfe80ce16e\", \"quote\": \"Fixes https://github.com/urllib3/urllib3/issues/1625\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The \\\"(in seconds)\\\" wording in the connect parameter docs was added by commit 21671d8 (#1630), whose stated purpose was to make the docs specify that timeouts are in seconds. It fixed issue",
+          "result": "\"error: your answer text hedges ('no recorded reason'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The socket.py global-default sentence and the note that None sets an infinite connection timeout. Commits 90037e5 and 04cb87b do not record a reason for that wording.\", \"text\": \"The \\",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Clarify the units for timeouts within documentation (#1630)",
+      "citations": [
+        {
+          "sha": "21671d8158966f1d1e194bd9cd1802cfe80ce16e",
+          "quote": "Clarify the units for timeouts within documentation (#1630)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "21671d8158966f1d1e194bd9cd1802cfe80ce16e"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

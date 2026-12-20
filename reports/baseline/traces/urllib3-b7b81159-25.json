@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-b7b81159-25",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssl_.py",
+    "start": 25,
+    "end": 28,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "b7b811597aaad0cdcb78aef800e4eb04c5efee0a",
+    "gold_rationale": "Fix a crash where certain hash functions are absent (#3434)\n* util/ssl: make code resilient to missing hash functions\n\nIn certain environments such as in a FIPS enabled system,\ncertain algorithms such as md5 may be unavailable. Due\nto the importing of such a module on a system where it\nis unavailable, urllib will crash and is unusable.\n\nThis change makes the code more resilient by deferring the\nusage of the hash function module unless they are required.\nIf the hash function is unavailable but required, an SSLError\nis raised indicating the same. If the hash function is unavailable\nbut not required, urllib functions instead of crashing.\n\nPart of #3432",
+    "question": "Why is the code at src/urllib3/util/ssl_.py lines 25-28 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Fix a crash where certain hash functions are absent (#3434)",
+    "citations": [
+      {
+        "sha": "b7b811597aaad0cdcb78aef800e4eb04c5efee0a",
+        "quote": "Fix a crash where certain hash functions are absent (#3434)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "b7b811597aaad0cdcb78aef800e4eb04c5efee0a"
+    ],
+    "trace": []
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "window": {
+    "id": "urllib3-response-170",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/response.py",
+    "start": 170,
+    "end": 177,
+    "owners": [
+      "c19571de34c47de3a766541b041637ba5f716ed7",
+      "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The `ret: bytes | bytearray = b\"\"` initialization exists so that the first decompressor output can be kept as `bytes` without an extra copy. The developer's stated problem was that GzipDecoder.decompress() always copied decompressor output through a bytearray accumulator before returning bytes, even when only one output part was produced. The fix keeps the first zlib result as bytes and only promotes to the bytearray accumulator when a second non-empty output part appears. The developer reported about 26-27 \u00b5s saved per MiB of decoded output in single-output cases.\n\nNo recorded reason: The `data = self._unconsumed_tail + data` line, the zlib comment above it, and the `if not data and self._obj.eof: return b\"\"` early return. The history I read does not give a developer-recorded reason for these lines; they are owned by the merge commit c19571de, whose message is only \"Merge commit from fork\" and a list of unrelated changes.",
+      "citations": [
+        {
+          "sha": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+          "quote": "keep the first zlib result as `bytes`; only promote to the existing `bytearray` accumulator if a second non-empty output part appears.",
+          "tier": "developer"
+        },
+        {
+          "sha": "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+          "quote": "`GzipDecoder.decompress()` always copies decompressor output through a `bytearray` accumulator before returning `bytes`, even when decompression produces only one output part.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "5ebe9bf9f691646dcabdb259ffabfc6108ded5e8",
+        "c19571de34c47de3a766541b041637ba5f716ed7"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 25843,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\", \"lines_owned\": 6, \"subject\": \"Merge commit from fork\"}, {\"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"lines_owned\": 2, \"subject\": \"Avoid unnecessary copy in single-output gzip decompression (#5304)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\"}",
+          "result": "{\"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"developer\": \"Avoid unnecessary copy in single-output gzip decompression (#5304)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\n## TL;DR\\n\\n- **Problem:** `GzipDecoder.decompress()` always copies decompressor output through a `bytearra"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\"}",
+          "result": "{\"sha\": \"c19571de34c47de3a766541b041637ba5f716ed7\", \"developer\": \"Merge commit from fork\\n* Prevent decompression bomb for zstd in Python 3.14\\n\\n* Add experimental `decompress_iter` for Brotli\\n\\n* Update changes for Brotli\\n\\n* Add `GzipDecoder.decompress_iter`\\n\\n* Test https://github.com/python-"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"unconsumed_tail zlib decompress\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"## TL;DR\\n\\n- **Problem:** `GzipDecoder.decompress()` always copies decompressor output through a `bytearray` accumulator before returning `bytes`, even when decompressi"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"single-output gzip decompression bytearray accumulator promote\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"## TL;DR\\n\\n- **Problem:** `GzipDecoder.decompress()` always copies decompressor output through a `bytearray` accumulator before returning `bytes`, even when decompressi"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"quote\": \"keep the first zlib result as `bytes`; only promote to the existing `bytearray` accumulator if a second non-empty output part appears.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"5ebe9bf9f691646dcabdb259ffabfc6108ded5e8\", \"quote\": \"`GzipDecoder.decompress()` always copies decompressor output through a `bytearray` accumulator before returning `bytes`, even when decompr",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The `ret: bytes | bytearray = b\\\"\\\"` initialization exists so that the first decompressor output can be kept as `bytes` without an extra copy. The developer's stated problem was that GzipDec",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Merge commit from fork",
+      "citations": [
+        {
+          "sha": "c19571de34c47de3a766541b041637ba5f716ed7",
+          "quote": "Merge commit from fork",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c19571de34c47de3a766541b041637ba5f716ed7"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

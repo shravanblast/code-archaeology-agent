@@ -1,0 +1,113 @@
+{
+  "window": {
+    "id": "click-decorators-202",
+    "repo": "pallets/click",
+    "path": "src/click/decorators.py",
+    "start": 202,
+    "end": 209,
+    "owners": [
+      "74e7f7079cb31578fa2578f219d93a33cfeb46f8",
+      "e234cf958d2416d4b20b53ae850c487fed32fa35",
+      "ec258fef824347e61bd563e8d194ee726224e453"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `if callable(name):` branch exists so that `command` and `group` can be used without parentheses. The commit that introduced this behavior is titled \"command and group decorator parentheses are optional\" and says it fixes #1359. When the decorator is applied bare (`@command`), the function is passed in as `name`, so the code detects the callable, moves it into `func`, and clears `name`.",
+      "citations": [
+        {
+          "sha": "74e7f7079cb31578fa2578f219d93a33cfeb46f8",
+          "quote": "command and group decorator parentheses are optional",
+          "tier": "developer"
+        },
+        {
+          "sha": "74e7f7079cb31578fa2578f219d93a33cfeb46f8",
+          "quote": "- fixes #1359",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "e234cf958d2416d4b20b53ae850c487fed32fa35",
+        "74e7f7079cb31578fa2578f219d93a33cfeb46f8"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 16814,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"74e7f7079cb31578fa2578f219d93a33cfeb46f8\", \"lines_owned\": 4, \"subject\": \"command and group decorator parentheses are optional\"}, {\"sha\": \"e234cf958d2416d4b20b53ae850c487fed32fa35\", \"lines_owned\": 3, \"subject\": \"fix(types): decorator typing fails\"}, {\"sha\": \"ec258fef824347e61bd563e8d194ee72"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{}",
+          "result": "\"error: bad arguments for read_commit: Session.read_commit() missing 1 required positional argument: 'sha'\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e234cf958d2416d4b20b53ae850c487fed32fa35\"}",
+          "result": "{\"sha\": \"e234cf958d2416d4b20b53ae850c487fed32fa35\", \"developer\": \"fix(types): decorator typing fails\\n<!--\\r\\nBefore opening a PR, open a ticket describing the issue or feature the\\r\\nPR will address. Follow the steps in CONTRIBUTING.rst.\\r\\n\\r\\nReplace this comment with a description of the change."
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"74e7f7079cb31578fa2578f219d93a33cfeb46f8\"}",
+          "result": "{\"sha\": \"74e7f7079cb31578fa2578f219d93a33cfeb46f8\", \"developer\": \"command and group decorator parentheses are optional\\n<!--\\r\\nBefore opening a PR, open a ticket describing the issue or feature the\\r\\nPR will address. Follow the steps in CONTRIBUTING.rst.\\r\\n\\r\\nReplace this comment with a descript"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"74e7f7079cb31578fa2578f219d93a33cfeb46f8\", \"quote\": \"command and group decorator parentheses are optional\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"74e7f7079cb31578fa2578f219d93a33cfeb46f8\", \"quote\": \"- fixes #1359\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The `if callable(name):` branch exists so that `command` and `group` can be used without parentheses. The commit that introduced this behavior is titled \\\"command and group decorator parenth",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "command and group decorator parentheses are optional",
+      "citations": [
+        {
+          "sha": "74e7f7079cb31578fa2578f219d93a33cfeb46f8",
+          "quote": "command and group decorator parentheses are optional",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "74e7f7079cb31578fa2578f219d93a33cfeb46f8"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

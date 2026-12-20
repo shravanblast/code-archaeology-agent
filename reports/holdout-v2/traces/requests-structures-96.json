@@ -1,0 +1,83 @@
+{
+  "window": {
+    "id": "requests-structures-96",
+    "repo": "psf/requests",
+    "path": "src/requests/structures.py",
+    "start": 96,
+    "end": 103,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "6cead64345d875d0049ef27655c9d5f650033dc5"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The history does not explain these lines. The two commits that own them are \"supporting codes class\" (6cead64), which has no developer rationale, and \"Add inline types to Requests (#7272)\" (561e4b6). The #7272 description gives only file-wide goals for adding type annotations throughout Requests (\"codify the type contract\", \"make using Requests in a modern development environment easier\"). Nothing in it addresses LookupDict, the `name: Any` attribute, or the ordering of `self.name = name` before `super().__init__()`. Reviewer comments on that PR discuss kwargs typing and exposing type hints publicly, not these lines, so I can't use them either.",
+      "citations": [],
+      "read_shas": [
+        "6cead64345d875d0049ef27655c9d5f650033dc5",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 6736,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 4, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"6cead64345d875d0049ef27655c9d5f650033dc5\", \"lines_owned\": 4, \"subject\": \"supporting codes class\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6cead64345d875d0049ef27655c9d5f650033dc5\"}",
+          "result": "{\"sha\": \"6cead64345d875d0049ef27655c9d5f650033dc5\", \"developer\": \"supporting codes class\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not explain these lines. The two commits that own them are \\\"supporting codes class\\\" (6cead64), which has no developer rationale, and \\\"Add inline types to Requests (#727",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "window": {
+    "id": "urllib3-ssl_match_hostname-68",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssl_match_hostname.py",
+    "start": 68,
+    "end": 75,
+    "owners": [
+      "0b83c988048cb35f7cca5b9a8a36c3878fa50e86",
+      "4bfcc1cf1a6298a0d575e151fc1b329aefddcb86",
+      "b4b9391b189f8e1d667b5cf105d57e373d435cfc"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The lines (the non-leftmost wildcard handling that turns '*' into '[^.]*' and the loop that escapes the remaining fragments and ignores wildcards) are owned by commit 0b83c988, whose only developer-written text is \"Applied patch mentioned in #227. Didn't apply cleanly so had to do it manually. Hopefully it didn't break much. Related: http://bugs.python.org/issue17997\". That says a patch was applied by hand and links an upstream issue, but it does not state what problem these specific wildcard lines prevent or why they are written this way. Searches for #227 and related wildcard discussion found nothing further. The other owning commits (4bfcc1cf, b4b9391b) concern module selection and vendoring, not these lines. The history does not record a reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "0b83c988048cb35f7cca5b9a8a36c3878fa50e86",
+        "b4b9391b189f8e1d667b5cf105d57e373d435cfc"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11393,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"lines_owned\": 6, \"subject\": \"Applied patch mentioned in #227.\"}, {\"sha\": \"4bfcc1cf1a6298a0d575e151fc1b329aefddcb86\", \"lines_owned\": 1, \"subject\": \"Implement checking of which match_hostname function to use inside of the packages module.\"}, {\"sha\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\"}",
+          "result": "{\"sha\": \"0b83c988048cb35f7cca5b9a8a36c3878fa50e86\", \"developer\": \"Applied patch mentioned in #227.\\nDidn't apply cleanly so had to do it manually. Hopefully it didn't break\\nmuch.\\n\\nRelated: http://bugs.python.org/issue17997\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b4b9391b189f8e1d667b5cf105d57e373d435cfc\"}",
+          "result": "{\"sha\": \"b4b9391b189f8e1d667b5cf105d57e373d435cfc\", \"developer\": \"Vendored version of backports.ssl_match_hostname and use it as a fallback in case match_hostname isn't present in either the stdlib or a backports.ssl_match_hostname pypi module.\\nThis pull request vendors the most recent version of b"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"wildcard match_hostname partial wildcard fragments\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"f620d997134708b09560ca5797aa79a59a2ef4c0\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Resolves #258.\\n\\nThis is a complex and substantial change, and I'd like a lot of feedback from the other reviewers, as well as @shazow. There are several possible optio"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"#227\"}",
+          "result": "[]"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the non-leftmost wildcard handling that turns '*' into '[^.]*' and the loop that escapes the remaining fragments and ignores wildcards) are owned by commit 0b83c988, whose only ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Applied patch mentioned in #227.",
+      "citations": [
+        {
+          "sha": "0b83c988048cb35f7cca5b9a8a36c3878fa50e86",
+          "quote": "Applied patch mentioned in #227.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0b83c988048cb35f7cca5b9a8a36c3878fa50e86"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

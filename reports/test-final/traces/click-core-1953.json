@@ -1,0 +1,109 @@
+{
+  "window": {
+    "id": "click-core-1953",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 1953,
+    "end": 1960,
+    "owners": [
+      "6a559ecb18f8726b54a7f38ec007a656a361d28b",
+      "6439aaedbd886d2db6095e7677c7920b86839a88",
+      "4101de3daf91c6d35b92395a72bf84132ef48f7c",
+      "24d400f8807e6634a0475198bc8f5f93673c1415",
+      "ee4feaaa99a50831fb52963a08e16c9d3e70aacd"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `windows_expand_args` parameter exists because Windows terminals don't expand glob patterns, so Click simulates that expansion for command-line arguments (requested in #1096). Windows also has no way to escape a pattern so that its literal value is used, so a flag was added to let users turn the expansion off (#1901). The flag's documentation describes that option.\n\nNo recorded reason: The `:param extra:` entry (lines 1959-1960) has no reason recorded in the commits that own these lines.",
+      "citations": [
+        {
+          "sha": "6439aaedbd886d2db6095e7677c7920b86839a88",
+          "quote": "Windows terminals don't do pattern expansion, so #1096 requested simulating it in Click. However, Windows also doesn't have a way to escape patterns so that the literal value is used. This adds a flag `cli(windows_expand_args=False)` to disable expansion.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ee4feaaa99a50831fb52963a08e16c9d3e70aacd",
+          "quote": "On Unix shells it is left to the shell to handle expansion, but Windows cmd.exe and powershell don't do expansion, so Click will handle it.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "6439aaedbd886d2db6095e7677c7920b86839a88",
+        "ee4feaaa99a50831fb52963a08e16c9d3e70aacd"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12030,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"6a559ecb18f8726b54a7f38ec007a656a361d28b\", \"lines_owned\": 3, \"subject\": \"Added a way to disable the standalone mode on main.\"}, {\"sha\": \"6439aaedbd886d2db6095e7677c7920b86839a88\", \"lines_owned\": 2, \"subject\": \"flag to control Windows pattern expansion\"}, {\"sha\": \"4101de3daf91c6d35b92395a72"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6439aaedbd886d2db6095e7677c7920b86839a88\"}",
+          "result": "{\"sha\": \"6439aaedbd886d2db6095e7677c7920b86839a88\", \"developer\": \"flag to control Windows pattern expansion\\nWindows terminals don't do pattern expansion, so #1096 requested simulating it in Click. However, Windows also doesn't have a way to escape patterns so that the literal value is used. This ad"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ee4feaaa99a50831fb52963a08e16c9d3e70aacd\"}",
+          "result": "{\"sha\": \"ee4feaaa99a50831fb52963a08e16c9d3e70aacd\", \"developer\": \"expand patterns in Windows args\\nOn Windows, if a command is called from the command line (so it uses `sys.argv`), globs, user dir, and env vars will be expanded. Uses `glob.glob`, `os.path.expanduser`, and `os.path.expandvars`. On Un"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6439aaedbd886d2db6095e7677c7920b86839a88\", \"quote\": \"Windows terminals don't do pattern expansion, so #1096 requested simulating it in Click. However, Windows also doesn't have a way to escap",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ee4feaaa99a50831fb52963a08e16c9d3e70aacd\", \"quote\": \"On Unix shells it is left to the shell to handle expansion, but Windows cmd.exe and powershell don't do expansion, so Click will handle it",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `windows_expand_args` parameter exists because Windows terminals don't expand glob patterns, so Click simulates that expansion for command-line arguments (requested in #1096). Windows al",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Added a way to disable the standalone mode on main.",
+      "citations": [
+        {
+          "sha": "6a559ecb18f8726b54a7f38ec007a656a361d28b",
+          "quote": "Added a way to disable the standalone mode on main.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "6a559ecb18f8726b54a7f38ec007a656a361d28b"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

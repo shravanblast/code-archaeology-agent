@@ -1,0 +1,117 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-165",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 165,
+    "end": 172,
+    "owners": [
+      "7c14966fc134146223650a8393e17e91a358ba6d",
+      "e49bc4f223c3efecab9afe1f5ba5ec01dae4a85d",
+      "17d0102f3b5a36c7cf1fb2d0ce6f80a7689faa38",
+      "b22d7bead19c2eec47381a96694525661021d45a"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 9,
+      "kind": "abstain",
+      "text": "The history does not record a developer-stated reason for these lines. They are owned by four commits. The commits that introduced the per-scheme key function registry (e49bc4f, 17d0102) describe a feature and a rename, and 17d0102 only says it renames pool_key_funcs_by_scheme to key_fn_by_scheme and makes default_key_normalizer private. The commit that re-hoisted pool_classes_by_scheme (b22d7be) says the work was adopted from #692 and moved into a contrib module, but gives no reason for placing the dict at module level. The functools.partial form comes from f2a7263, which does not own these lines. The only explanation of module-level state is a reviewer comment on a later commit about keeping module-level attributes for backwards compatibility, and that is reviewer context, not a recorded reason for these lines. The comment about copying the dictionary per PoolManager is not explained in any developer evidence.",
+      "citations": [],
+      "read_shas": [
+        "e49bc4f223c3efecab9afe1f5ba5ec01dae4a85d",
+        "17d0102f3b5a36c7cf1fb2d0ce6f80a7689faa38",
+        "b22d7bead19c2eec47381a96694525661021d45a",
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 26959,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"lines_owned\": 4, \"subject\": \"The ``connection_from_*`` methods now accept pool_kwargs\"}, {\"sha\": \"e49bc4f223c3efecab9afe1f5ba5ec01dae4a85d\", \"lines_owned\": 2, \"subject\": \"Create connection pool keys by scheme\"}, {\"sha\": \"17d0102f3b5a36c7cf1fb2d0c"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e49bc4f223c3efecab9afe1f5ba5ec01dae4a85d\"}",
+          "result": "{\"sha\": \"e49bc4f223c3efecab9afe1f5ba5ec01dae4a85d\", \"developer\": \"Create connection pool keys by scheme\\nThis commit modifies how the PoolManager stores and retrieves\\n``ConnectionPool`` objects for later use. It adds a new instance\\nvariable to the class, ``pool_keys_by_scheme``, which allows a use"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"17d0102f3b5a36c7cf1fb2d0ce6f80a7689faa38\"}",
+          "result": "{\"sha\": \"17d0102f3b5a36c7cf1fb2d0ce6f80a7689faa38\", \"developer\": \"Rename pool_key_funcs_by_scheme to key_fn_by_scheme\\nThis also changes `default_key_normalizer` to `_default_key_normalizer`.\\nThis commit modifies how the PoolManager stores and retrieves `ConnectionPool` objects for later use. It ad"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b22d7bead19c2eec47381a96694525661021d45a\"}",
+          "result": "{\"sha\": \"b22d7bead19c2eec47381a96694525661021d45a\", \"developer\": \"Re-hoist pool_classes_by_scheme\\n@Anorov did fantastic work in #692 but did not have time to go back through and respond to code review, so I've adopted the work done there and refactored it. Credit should be joint between me and @Ano"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\"}",
+          "result": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"developer\": \"The ``connection_from_*`` methods now accept pool_kwargs\\nThis introduces two changes. The first is that connection pools are\\nkeyed off the entire request context rather than a sub-set of the\\nrequest context. The second is that it i"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"key_fn_by_scheme\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"17d0102f3b5a36c7cf1fb2d0ce6f80a7689faa38\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Rename pool_key_funcs_by_scheme to key_fn_by_scheme This also changes `default_key_normalizer` to `_default_key_normalizer`.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"f2a726"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"pool_classes_by_scheme\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"b22d7bead19c2eec47381a96694525661021d45a\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Re-hoist pool_classes_by_scheme\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"Th"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f2a72638a94c77fb24b024ef380df0b0293106e0\"}",
+          "result": "\"error: f2a72638a94c77fb24b024ef380df0b0293106e0 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a developer-stated reason for these lines. They are owned by four commits. The commits that introduced the per-scheme key function registry (e49bc4f, 17d0102) d",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "The ``connection_from_*`` methods now accept pool_kwargs",
+      "citations": [
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "The ``connection_from_*`` methods now accept pool_kwargs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

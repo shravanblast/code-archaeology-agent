@@ -1,0 +1,158 @@
+{
+  "window": {
+    "id": "requests-sessions-92",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 92,
+    "end": 99,
+    "owners": [
+      "98114245c686ef7cd62c9932071fd972ad3efedb",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "68edcd12b12818f773581397399ec73b055681d7",
+      "65a765fe882ab30f794be8108abf9defd05900c5",
+      "4947cd01ae4ebcfb1ce97345d1e9232c331331da"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 12,
+      "kind": "answer",
+      "text": "The lines are part of `merge_kwargs` for sessions, and the history explains two parts of them.\n\n1. The `None` removal loop (the comment \"Extract keys first to avoid altering...\") collects the keys to delete before deleting them. Commit 4947cd01 made this change to avoid altering the dictionary's size during iteration, which raised a `RuntimeError` on Python 3. That change was made after commit 53ea2312 introduced the bug.\n\n2. The overall shape of the merge (building `dict_class(to_key_val_list(session_setting))` and then calling `update` with the request settings) comes from commit 98114245, \"Refactor merge_kwargs for clarity and to fix a few bugs.\" That commit was meant to make the function clearer and fix issue #1321. It also stopped arguments other than headers from being merged case-insensitively.\n\nI did not find a recorded reason for the early `return request_setting` when the settings are not both mappings, so I cannot explain that part.",
+      "citations": [
+        {
+          "sha": "4947cd01ae4ebcfb1ce97345d1e9232c331331da",
+          "quote": "Avoid altering dictionary size during iteration, by gathering keys that need to be deleted first.",
+          "tier": "developer"
+        },
+        {
+          "sha": "4947cd01ae4ebcfb1ce97345d1e9232c331331da",
+          "quote": "Fixes `RuntimeError` on Python 3 introduced in 53ea23128e375ef84511fd2b22b740eca15d0854",
+          "tier": "developer"
+        },
+        {
+          "sha": "98114245c686ef7cd62c9932071fd972ad3efedb",
+          "quote": "This refactors the `merge_kwargs` function for sessions to (hopefully) be clearer, and fix some bugs with it.",
+          "tier": "developer"
+        },
+        {
+          "sha": "98114245c686ef7cd62c9932071fd972ad3efedb",
+          "quote": "fixing an issue where arguments other than headers were being improperly merged case insensitively.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "98114245c686ef7cd62c9932071fd972ad3efedb",
+        "4947cd01ae4ebcfb1ce97345d1e9232c331331da",
+        "68edcd12b12818f773581397399ec73b055681d7",
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "65a765fe882ab30f794be8108abf9defd05900c5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 22813,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"98114245c686ef7cd62c9932071fd972ad3efedb\", \"lines_owned\": 3, \"subject\": \"Refactor merge_kwargs for clarity and to fix a few bugs\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 2, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"68edcd12b12818f773581397399"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"98114245c686ef7cd62c9932071fd972ad3efedb\"}",
+          "result": "{\"sha\": \"98114245c686ef7cd62c9932071fd972ad3efedb\", \"developer\": \"Refactor merge_kwargs for clarity and to fix a few bugs\\nThis refactors the `merge_kwargs` function for sessions to (hopefully) be clearer, and fix some bugs with it. It fixes #1321, as well as fixing an issue where arguments other th"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4947cd01ae4ebcfb1ce97345d1e9232c331331da\"}",
+          "result": "{\"sha\": \"4947cd01ae4ebcfb1ce97345d1e9232c331331da\", \"developer\": \"Avoid altering dictionary size during iteration, by gathering keys that need to be deleted first.\\nFixes `RuntimeError` on Python 3 introduced in 53ea23128e375ef84511fd2b22b740eca15d0854\\nFixes `RuntimeError` on Python 3 introduced in"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"68edcd12b12818f773581397399ec73b055681d7\"}",
+          "result": "{\"sha\": \"68edcd12b12818f773581397399ec73b055681d7\", \"developer\": \"Make merge_kwargs case-insensitive when looking up keys.\\nThis GET request spuriously returns a 400\\n\\n``` python\\n>>> import requests\\n>>> url = \\\"http://www.stackoverflow.com\\\"\\n>>> headers ={\\\"User-agent\\\": \\\"Mozilla/5.0\\\"}\\n>>> re"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"65a765fe882ab30f794be8108abf9defd05900c5\"}",
+          "result": "{\"sha\": \"65a765fe882ab30f794be8108abf9defd05900c5\", \"developer\": \"new local merging of keyword arguments for sessions\"}"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"merge_setting dict_class OrderedDict session request settings None\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"3c4b3747e45318ba8df2224fea13895e5210915f\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Merge pull request #1921 from sigmavirus24/fix-session-header-none Do not set headers with None value\"}, {\"repo\": \"psf/requests\", \"sha\": \"b4a7906bca61f94a5b7a0e177b0d85b3ee1"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"4947cd01ae4ebcfb1ce97345d1e9232c331331da\", \"quote\": \"Avoid altering dictionary size during iteration, by gathering keys that need to be deleted first.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"4947cd01ae4ebcfb1ce97345d1e9232c331331da\", \"quote\": \"Fixes `RuntimeError` on Python 3 introduced in 53ea23128e375ef84511fd2b22b740eca15d0854\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"98114245c686ef7cd62c9932071fd972ad3efedb\", \"quote\": \"This refactors the `merge_kwargs` function for sessions to (hopefully) be clearer, and fix some bugs with it.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"98114245c686ef7cd62c9932071fd972ad3efedb\", \"quote\": \"fixing an issue where arguments other than headers were being improperly merged case insensitively.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are part of `merge_kwargs` for sessions, and the history explains two parts of them.\\n\\n1. The `None` removal loop (the comment \\\"Extract keys first to avoid altering...\\\") collect",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Refactor merge_kwargs for clarity and to fix a few bugs",
+      "citations": [
+        {
+          "sha": "98114245c686ef7cd62c9932071fd972ad3efedb",
+          "quote": "Refactor merge_kwargs for clarity and to fix a few bugs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "98114245c686ef7cd62c9932071fd972ad3efedb"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

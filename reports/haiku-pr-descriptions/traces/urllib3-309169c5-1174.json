@@ -1,0 +1,71 @@
+{
+  "question": {
+    "id": "urllib3-309169c5-1174",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1174,
+    "end": 1178,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "309169c5cc3c4915b4fd1a705c58d47ae56e13b1",
+    "gold_rationale": "Extract _match_hostname function\nand rename exception attribute from `cert` to `_peer_cert`.",
+    "question": "Why is the code at src/urllib3/connection.py lines 1174-1178 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "The lines attach the peer certificate to the raised exception (as `_peer_cert`) and re-raise, so calling code can inspect the certificate that was presented when a hostname check fails. The developer's motivation, from commit 309169c5 (\"Extract _match_hostname function and rename exception attribute from `cert` to `_peer_cert`\"), was that a hostname mismatch error alone gave too little information for debugging. They wrote: \"I found that it was surprisingly difficult to see the server certificate, so I decided to see if urllib3 could show the certificate.\" They added: \"It would be nice to see the server certificate that was presented.\" The same commit extracted the hostname matching into a `_match_hostname` function and renamed the attribute from `cert` to `_peer_cert`. Note that the commit's own message describes this as an error log with the certificate, and the attribute-on-exception behavior is what the code lines implement.",
+    "citations": [
+      {
+        "sha": "309169c5cc3c4915b4fd1a705c58d47ae56e13b1",
+        "quote": "I found that it was surprisingly difficult to see the server certificate, so I decided to see if urllib3 could show the certificate.",
+        "tier": "developer"
+      },
+      {
+        "sha": "309169c5cc3c4915b4fd1a705c58d47ae56e13b1",
+        "quote": "It would be nice to see the server certificate that was presented.",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "309169c5cc3c4915b4fd1a705c58d47ae56e13b1"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 7867,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"309169c5cc3c4915b4fd1a705c58d47ae56e13b1\", \"lines_owned\": 5, \"subject\": \"Extract _match_hostname function\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"309169c5cc3c4915b4fd1a705c58d47ae56e13b1\"}",
+        "result": "{\"sha\": \"309169c5cc3c4915b4fd1a705c58d47ae56e13b1\", \"developer\": \"Extract _match_hostname function\\nand rename exception attribute from `cert` to `_peer_cert`.\\nI am getting a hostname mismatch error for one of three servers in a pool so I am suspecting that one server has an invalid certificate.\\n\\"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"309169c5cc3c4915b4fd1a705c58d47ae56e13b1\", \"quote\": \"I found that it was surprisingly difficult to see the server certificate, so I decided to see if urllib3 could show the certificate.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"309169c5cc3c4915b4fd1a705c58d47ae56e13b1\", \"quote\": \"It would be nice to see the server certificate that was presented.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The lines attach the peer certificate to the raised exception (as `_peer_cert`) and re-raise, so calling code can inspect the certificate that was presented when a hostname check fails. The ",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "window": {
+    "id": "requests-utils-1140",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 1140,
+    "end": 1147,
+    "owners": [
+      "40402cd0dd044b640b984d25233e1095fae9ec16",
+      "661970d171d9c3e12e4c789c4768db647d8c4da0",
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The block exists to rewind a file-like request body before Requests re-sends it on a redirect, so a re-POST doesn't hang. The developer's commit (40402cd, \"adding rewind for re-POST bodies\") says it \"addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect.\"\n\nThe `seek` and `integer_types` guard is only partly explained by the developer's text. The developer says the approach has open problems: the position is stored as `_body_position`, and a body with `tell` but no `seek` could still hang. Reviewers suggested a sentinel object for cases where `tell` fails, and they discussed that Python 2.7 returns `long` from `tell`, which is why the check uses `integer_types`. Those reviewer comments are context only, not the developer's stated reason. The history does not explicitly justify the exact `integer_types` check beyond that.",
+      "citations": [
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "This addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect.",
+          "tier": "developer"
+        },
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "It just seems problematic to provide any encouragement to manually set `body_position` since it will lead to fairly unintuitive behaviour.",
+          "tier": "developer"
+        },
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "The fact that Python 2.7 returns a long is, I suspect, meaningful.",
+          "tier": "reviewers"
+        }
+      ],
+      "read_shas": [
+        "40402cd0dd044b640b984d25233e1095fae9ec16",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11964,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"lines_owned\": 6, \"subject\": \"adding rewind for re-POST bodies\"}, {\"sha\": \"661970d171d9c3e12e4c789c4768db647d8c4da0\", \"lines_owned\": 1, \"subject\": \"Disable commonly ignored Pyright linting rules (#7497)\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a4"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\"}",
+          "result": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"developer\": \"adding rewind for re-POST bodies\\nThis addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect. This currently has the unmerged tests from #3536, so I'll need to remove those i"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"quote\": \"This addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"quote\": \"It just seems problematic to provide any encouragement to manually set `body_position` since it will lead to fairly unintuitive behaviour.",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"quote\": \"The fact that Python 2.7 returns a long is, I suspect, meaningful.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"reviewers\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The block exists to rewind a file-like request body before Requests re-sends it on a redirect, so a re-POST doesn't hang. The developer's commit (40402cd, \\\"adding rewind for re-POST bodies\\",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "adding rewind for re-POST bodies",
+      "citations": [
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "adding rewind for re-POST bodies",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "40402cd0dd044b640b984d25233e1095fae9ec16"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

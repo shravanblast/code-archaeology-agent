@@ -1,0 +1,71 @@
+{
+  "question": {
+    "id": "requests-99b3b492-933",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 933,
+    "end": 941,
+    "lines_owned": 9,
+    "label": "answerable",
+    "gold_sha": "99b3b492418d0751ca960178d274f89805095e4c",
+    "gold_rationale": "Refactor rebuild_proxies to allow proxy resolution (#5924)\nwithout stripping Proxy-Authorization header",
+    "question": "Why is the code at src/requests/utils.py lines 933-941 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "These lines are part of the rebuild_proxies refactor in commit 99b3b49 (#5924). The developer's stated goal was to stop stripping the Proxy-Authorization header from requests sent through Session.send. The change restructured rebuild_proxies so that it resolves proxies from the environment for the request URL, instead of dropping the proxy handling. The commit does not separately explain the per-scheme lookup, the \"all\" fallback, or the setdefault precedence.\n\nNo recorded reason: The specific lookup order (scheme first, then the \"all\" key), the `if proxy:` check, and the use of setdefault so that existing entries take precedence are not explained by the recorded history.",
+    "citations": [
+      {
+        "sha": "99b3b492418d0751ca960178d274f89805095e4c",
+        "quote": "The approach taken here is to mitigate the incorrect behavior of stripping `Proxy-Authorization` headers off all requests sent with `Session.send`.",
+        "tier": "developer"
+      },
+      {
+        "sha": "99b3b492418d0751ca960178d274f89805095e4c",
+        "quote": "Refactor rebuild_proxies to allow proxy resolution",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "99b3b492418d0751ca960178d274f89805095e4c"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 9397,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"99b3b492418d0751ca960178d274f89805095e4c\", \"lines_owned\": 9, \"subject\": \"Refactor rebuild_proxies to allow proxy resolution (#5924)\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"99b3b492418d0751ca960178d274f89805095e4c\"}",
+        "result": "{\"sha\": \"99b3b492418d0751ca960178d274f89805095e4c\", \"developer\": \"Refactor rebuild_proxies to allow proxy resolution (#5924)\\nwithout stripping Proxy-Authorization header\\nThis is a proposal for handling #5888 that's come out of discussion in an alternative PR (#5893). Given that we've stalled out o"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"99b3b492418d0751ca960178d274f89805095e4c\", \"quote\": \"The approach taken here is to mitigate the incorrect behavior of stripping `Proxy-Authorization` headers off all requests sent with `Sessi",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"99b3b492418d0751ca960178d274f89805095e4c\", \"quote\": \"Refactor rebuild_proxies to allow proxy resolution\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"These lines are part of the rebuild_proxies refactor in commit 99b3b49 (#5924). The developer's stated goal was to stop stripping the Proxy-Authorization header from requests sent through Se",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

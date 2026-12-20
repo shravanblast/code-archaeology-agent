@@ -1,0 +1,120 @@
+{
+  "window": {
+    "id": "urllib3-pyopenssl-540",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/pyopenssl.py",
+    "start": 540,
+    "end": 547,
+    "owners": [
+      "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+      "4c0fcafce3c418e2ddcb78a1c865820d6ed6703f",
+      "fe39ebfb948db43002547b9258273182705b5434"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The history gives only a general reason for this area, not a specific one for these lines. The `wrap_socket` method is part of a PyOpenSSL wrapper context added in commit 4c0fcaf (\"Add initial PyOpenSSL wrapper context\"). That commit's stated goal was to keep the same experience for users of PyOpenSSL contexts, with a wrapper context that has a similar interface to the builtin context. It also says the code reuses the existing `ssl_wrap_socket` logic instead of duplicating it. The commit does not explain the `OpenSSL.SSL.Connection(self._ctx, sock)` call itself. The signature's type hints came from 563f28a, whose message only says the mypy errors were reviewed and most would be ignored. I found no developer-recorded reason for the specific construction.",
+      "citations": [
+        {
+          "sha": "4c0fcafce3c418e2ddcb78a1c865820d6ed6703f",
+          "quote": "Adds PyOpenSSL support, including a new wrapper context object for PyOpenSSL that has a similar interface to the builtin context. The goal here is to keep the experience the same for users who are using PyOpenSSL contexts.",
+          "tier": "developer"
+        },
+        {
+          "sha": "4c0fcafce3c418e2ddcb78a1c865820d6ed6703f",
+          "quote": "This patch has been adjusted to do that, ensuring that code coverage remains high and that logic exists in as few places as possible.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+        "4c0fcafce3c418e2ddcb78a1c865820d6ed6703f",
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18934,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\", \"lines_owned\": 5, \"subject\": \"Add type hints to urllib3.contrib.pyopenssl\"}, {\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\", \"lines_owned\": 2, \"subject\": \"Add initial PyOpenSSL wrapper context.\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\"}",
+          "result": "{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\", \"developer\": \"Add type hints to urllib3.contrib.pyopenssl\\nHere are the errors. I think we have to ignore most of them.\\r\\n```\\r\\nsrc/urllib3/contrib/pyopenssl.py:126: error: Incompatible types in assignment (expression has type \\\"Type[PyOpenSSLCon"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\"}",
+          "result": "{\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\", \"developer\": \"Add initial PyOpenSSL wrapper context.\\nThis builds upon the work done by @sigmavirus24 in #507.\\n\\nThe differences between this PR and the original are:\\n- The tests pass! The original PR had failing tests, and was written at a time "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"OpenSSL.SSL.Connection pyopenssl wrap_socket\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"80f724b194f019a4d9fc9cdd5bb6976660eb2930\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Add ssl_context parameter to Connection classes After creating a shim SSLContext class in urllib3.util.ssl_, we now want\\nto start accepting instances of that class in ge"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\", \"quote\": \"Adds PyOpenSSL support, including a new wrapper context object for PyOpenSSL that has a similar interface to the builtin context. The goal",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\", \"quote\": \"This patch has been adjusted to do that, ensuring that code coverage remains high and that logic exists in as few places as possible.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The history gives only a general reason for this area, not a specific one for these lines. The `wrap_socket` method is part of a PyOpenSSL wrapper context added in commit 4c0fcaf (\\\"Add init",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add type hints to urllib3.contrib.pyopenssl",
+      "citations": [
+        {
+          "sha": "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+          "quote": "Add type hints to urllib3.contrib.pyopenssl",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "563f28a2c183f663c61eabcc0eef0423fb75f3c4"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "questions": 100,
+  "agent_tokens": 1320861,
+  "agent_answers": 59,
+  "page": "reports/holdout/grade.html",
+  "skipped": {
+    "psf/requests": {
+      "too_little_code": 3,
+      "overlap": 3,
+      "tuned_question": 3
+    },
+    "pallets/click": {
+      "too_little_code": 4,
+      "overlap": 1,
+      "tuned_question": 2
+    },
+    "urllib3/urllib3": {
+      "too_little_code": 1,
+      "overlap": 1,
+      "tuned_question": 1
+    }
+  },
+  "model": "claude-haiku-5-5",
+  "seed": 2026
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-acc91bc4-337",
+    "repo": "pallets/click",
+    "path": "src/click/_termui_impl.py",
+    "start": 337,
+    "end": 342,
+    "lines_owned": 6,
+    "label": "abstain",
+    "gold_sha": "acc91bc4f47e38f43277fcdfd8ca855734c4fbbc",
+    "gold_rationale": "skip frequent progress bar renders (#1698)",
+    "question": "Why is the code at src/click/_termui_impl.py lines 337-342 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "skip frequent progress bar renders (#1698)",
+    "citations": [
+      {
+        "sha": "acc91bc4f47e38f43277fcdfd8ca855734c4fbbc",
+        "quote": "skip frequent progress bar renders (#1698)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "acc91bc4f47e38f43277fcdfd8ca855734c4fbbc"
+    ],
+    "trace": []
+  }
+}

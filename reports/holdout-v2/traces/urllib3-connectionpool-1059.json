@@ -1,0 +1,99 @@
+{
+  "window": {
+    "id": "urllib3-connectionpool-1059",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 1059,
+    "end": 1066,
+    "owners": [
+      "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+      "8bdac9c94efb8ec8343ff48d34b641b1c552bc28",
+      "4d7f0844e76828e872ac64cb9ebe9bed275d7d0a",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "eea79db91bb20ec465bd176f6c726304155db2f5"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 6,
+      "kind": "abstain",
+      "text": "The lines (the tail of the proxy-tunnel helper: host=self._tunnel_host, port=self.port, headers=self.proxy_headers, then conn.connect()) are owned by commits e0243ada, 8bdac9c, 4d7f084 and others. Their developer-written messages describe general goals: documenting the connection lifecycle, \"fix up a bit of our super complicated proxy situation\", restoring the old interface and adding a connect_proxy_early method so the timeout is set for proxy connection attempts, and moving connection-related code out of _new_conn() into a helper. None of them says why the tunnel call takes these specific arguments or why it connects this way. The explanation that the proxy host/port are used to set up the tunnel appears only in reviewer comments on 4d7f084, which cannot serve as the recorded reason. The history does not explain these specific lines.",
+      "citations": [],
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+        "8bdac9c94efb8ec8343ff48d34b641b1c552bc28",
+        "4d7f0844e76828e872ac64cb9ebe9bed275d7d0a"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14954,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"lines_owned\": 4, \"subject\": \"Create BaseHTTPConnection APIs\"}, {\"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\", \"lines_owned\": 1, \"subject\": \"Restore old interface; add connect_proxy_early def\"}, {\"sha\": \"4d7f0844e76828e872ac64cb9ebe9bed275d7d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\"}",
+          "result": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"developer\": \"Create BaseHTTPConnection APIs\\nCloses https://github.com/urllib3/urllib3/issues/1985\\r\\n\\r\\nStarted by taking apart and documenting the HTTP connection (+pool) lifecycle and what would be necessary at every stage. Decided it might be"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\"}",
+          "result": "{\"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\", \"developer\": \"Restore old interface; add connect_proxy_early def\\nInstead of passing through a timeout object and changing the _new_conn and\\n_get_conn interfaces, check for a proxy connection and add a separate method to\\nconnect() if necessary.\\n"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4d7f0844e76828e872ac64cb9ebe9bed275d7d0a\"}",
+          "result": "{\"sha\": \"4d7f0844e76828e872ac64cb9ebe9bed275d7d0a\", \"developer\": \"Moved all connection-related block from _new_conn() to a helper function\\nThis is a cleaned up version of #139 rebased against current master.\\n\\nCurrent todo:\\n\\n**All discussions in the diff**\\n- [x] proxy\\\\* private: https://github"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"connect_proxy_early\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Restore old interface; add connect_proxy_early def Instead of passing through a timeout object and changing the _new_conn and\\n_get_conn interfaces, check for a proxy con"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines (the tail of the proxy-tunnel helper: host=self._tunnel_host, port=self.port, headers=self.proxy_headers, then conn.connect()) are owned by commits e0243ada, 8bdac9c, 4d7f084 and",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Create BaseHTTPConnection APIs",
+      "citations": [
+        {
+          "sha": "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+          "quote": "Create BaseHTTPConnection APIs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

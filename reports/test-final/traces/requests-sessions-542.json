@@ -1,0 +1,120 @@
+{
+  "window": {
+    "id": "requests-sessions-542",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 542,
+    "end": 549,
+    "owners": [
+      "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+      "04ed1e512214a9065ee083b525f2a31d43a82aeb",
+      "8f17741849edb5e7eba0356f90cb17e43c938a2f"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The headers argument is built by merging the session's default headers into the request's headers at the moment the PreparedRequest is created. The commit that introduced this (0ab7a52) was titled \"Merge settings when creating PreparedRequest, don't copy Request,\" and its message says it was an attempt to address issue #1445. The fix merges settings into the prepared request rather than copying the Request object.\n\nNo recorded reason: The method=method.upper(), url, files, data and json lines have no reason recorded for this specific code. The json=request.json line came from a separate commit (8f17741) whose recorded reason concerns adding a json parameter to prepare(), not this call site.",
+      "citations": [
+        {
+          "sha": "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+          "quote": "Merge settings when creating PreparedRequest, don't copy Request.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+          "quote": "Attempt to address #1445.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+        "04ed1e512214a9065ee083b525f2a31d43a82aeb",
+        "8f17741849edb5e7eba0356f90cb17e43c938a2f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 17259,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"lines_owned\": 5, \"subject\": \"Merge settings when creating PreparedRequest, don't copy Request.\"}, {\"sha\": \"04ed1e512214a9065ee083b525f2a31d43a82aeb\", \"lines_owned\": 2, \"subject\": \"cleanup sessions.py\"}, {\"sha\": \"8f17741849edb5e7eba0356f90cb17e43c"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\"}",
+          "result": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"developer\": \"Merge settings when creating PreparedRequest, don't copy Request.\\nAttempt to address #1445. All tests pass.\\n\\nNote that I think it could likely make sense to change `Session.update_request` to be an internal method, since `Session.p"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"04ed1e512214a9065ee083b525f2a31d43a82aeb\"}",
+          "result": "{\"sha\": \"04ed1e512214a9065ee083b525f2a31d43a82aeb\", \"developer\": \"cleanup sessions.py\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8f17741849edb5e7eba0356f90cb17e43c938a2f\"}",
+          "result": "{\"sha\": \"8f17741849edb5e7eba0356f90cb17e43c938a2f\", \"developer\": \"Adds json parameter for POST requests\\nCloses #2025\\n\", \"reviewers\": \"This would get passed through with the kwargs, right, so I guess this is just so people know about the parameter? \\n\\ns/attach the request/attach to the request :)\\"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"quote\": \"Merge settings when creating PreparedRequest, don't copy Request.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"quote\": \"Attempt to address #1445.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"#1445 merge session headers PreparedRequest\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"3c4b3747e45318ba8df2224fea13895e5210915f\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Merge pull request #1921 from sigmavirus24/fix-session-header-none Do not set headers with None value\"}, {\"repo\": \"psf/requests\", \"sha\": \"31b35ab838dfab92ea199a2688fefb74215"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The headers argument is built by merging the session's default headers into the request's headers at the moment the PreparedRequest is created. The commit that introduced this (0ab7a52) was ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Merge settings when creating PreparedRequest, don't copy Request.",
+      "citations": [
+        {
+          "sha": "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+          "quote": "Merge settings when creating PreparedRequest, don't copy Request.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0ab7a52f7c04998ae68ed7da442fce32293e0fb5"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

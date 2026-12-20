@@ -1,0 +1,98 @@
+{
+  "window": {
+    "id": "click-testing-572",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 572,
+    "end": 579,
+    "owners": [
+      "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The lines are documentation of the `CliRunner` behavior that lets debuggers work during tests. The commit that introduced this behavior says the problem is that `CliRunner` captures stdout, which breaks `pdb.set_trace()` and interactive debuggers, so debugging inside an invoked command was not possible. The patch exists to allow pdb interactions in tests, and the docstring describes that outcome.",
+      "citations": [
+        {
+          "sha": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+          "quote": "`CliRunner` captures `stdout`, which breaks `pdb.set_trace()` and interactive debuggers. You can't debug inside an invoked command because `stdout` is redirected.",
+          "tier": "developer"
+        },
+        {
+          "sha": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+          "quote": "This PR patches `CliRunner` to allow `pdb` interactions in tests.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9078,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"lines_owned\": 8, \"subject\": \"Patch `pdb` in `CliRunner` to allow debugger interactions in tests\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\"}",
+          "result": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"developer\": \"Patch `pdb` in `CliRunner` to allow debugger interactions in tests\\nFixes #654, #824, #843 and #951\\nThis PR patches `CliRunner` to allow `pdb` interactions in tests.\\r\\n\\r\\n`CliRunner` captures `stdout`, which breaks `pdb.set_trace()"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"quote\": \"`CliRunner` captures `stdout`, which breaks `pdb.set_trace()` and interactive debuggers. You can't debug inside an invoked command because",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"quote\": \"This PR patches `CliRunner` to allow `pdb` interactions in tests.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are documentation of the `CliRunner` behavior that lets debuggers work during tests. The commit that introduced this behavior says the problem is that `CliRunner` captures stdout, ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+      "citations": [
+        {
+          "sha": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+          "quote": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

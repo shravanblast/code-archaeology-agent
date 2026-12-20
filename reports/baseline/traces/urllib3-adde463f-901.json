@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-adde463f-901",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 901,
+    "end": 905,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "adde463f32b7c52727211d10f45ae961650ffd4c",
+    "gold_rationale": "Drop request body framing state on 303 redirects (#5161)\n* Drop request body framing state on 303 redirects\n\nA 303 makes urllib3 switch the method to GET and discard the request\nbody per RFC 9110, Section 15.4.4, but the state describing that body\nsurvived the switch.\n\nThe redirected request kept its chunked framing, so a bodyless GET went\nout carrying \"Transfer-Encoding: chunked\" and an empty chunked body. It\nalso kept body_pos, so a file-like body made the redirect fail with\n\"ValueError: body_pos must be of type integer, instead it was\n<class 'int'>\" while trying to rewind a body that no longer existed.\n\nReset chunked and body_pos alongside the body in both\nHTTPConnectionPool.urlopen() and PoolManager.urlopen(), and discard\nTransfer-Encoding in HTTPHeaderDict._prepare_for_method_change() to\ncover bodies framed by an explicit header rather than the chunked\nkeyword.\n\ntest_redirect_with_failed_tell used /redirect, which defaults to 303, so\nit asserted UnrewindableBodyError for a body that never needed rewinding.\nPoint it at status=307, which preserves the body and genuinely requires a\nrewind, matching how test_redirect_put_file already selects 307 for\nbody-preserving coverage. The 303 case is now covered explicitly by\ntest_303_redirect_with_failed_tell.\n\n* Test 303 redirect body framing against the dummy server\n\nReplace the socket-level tests with assertions on the headers echoed back\nby the dummy server, next to the existing 303 tests, and shorten the\nchangelog entry.\n\n* Trigger CI after flaky job timeout\n\n* Close the connection in the 303 body framing tests\n\nThe chunked request body is never read by the server, since nothing\nroutes it to a form parser, so reusing the connection let the leftover\nbody desynchronize the redirected GET and hang the client. Ask for the\nconnection to be closed instead.\n\n* Let the server read the body in the 303 framing tests\n\nThe chunked body is only read when it is announced as a form. Left\nunread, it desynchronized the redirected request on the reused\nconnection and hung the client until the job timed out.\n\nName the headers being sent apart from the ones echoed back, since the\ntwo are different types.\n\n* Drain the request body in dummyserver's redirect handler\n\n/redirect read the body through `request.values`, which only parses it\nfor form content types. A request carrying any other kind of body got\nits redirect while the body was still sitting in the socket, and the\nleftover bytes then desynchronized the next request on the reused\nconnection.\n\nRead the body unconditionally, keeping form parsing for the handlers and\ntests that depend on it. The 303 framing tests no longer have to disguise\ntheir bodies as forms to avoid hanging.",
+    "question": "Why is the code at src/urllib3/connectionpool.py lines 901-905 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Drop request body framing state on 303 redirects (#5161)",
+    "citations": [
+      {
+        "sha": "adde463f32b7c52727211d10f45ae961650ffd4c",
+        "quote": "Drop request body framing state on 303 redirects (#5161)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "adde463f32b7c52727211d10f45ae961650ffd4c"
+    ],
+    "trace": []
+  }
+}

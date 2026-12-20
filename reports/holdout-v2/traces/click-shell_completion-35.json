@@ -1,0 +1,106 @@
+{
+  "window": {
+    "id": "click-shell_completion-35",
+    "repo": "pallets/click",
+    "path": "src/click/shell_completion.py",
+    "start": 35,
+    "end": 42,
+    "owners": [
+      "3c4cacb1bba9f2b6f62628cf1783ce64aed62436",
+      "7e4a27fc273ceb2af3b790434e6b5470237c6168"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines split the instruction string on the first \"_\" and treat the part before it as the shell name, so the instruction is parsed as `{shell}_{action}` (e.g. `bash_source`). This order was chosen deliberately. The old order was `source_{shell}` and `complete_{shell}`, which existed because support for other shells was added later, and the old scheme assumed Bash when no shell was given. The rewrite made the shell always required, so the developer moved it to the front. Because the rewrite already invalidated existing completion instructions and scripts, they took the chance to change the order. The developer also noted that keeping the old order would only have allowed shell autodetection, which they judged not useful since scripts and activation differ per shell anyway.",
+      "citations": [
+        {
+          "sha": "7e4a27fc273ceb2af3b790434e6b5470237c6168",
+          "quote": "The order was previously `source_{shell}` and `complete_{shell}` because support for other shells was added later. In the new system the shell is always required, there is no longer the assumption of Bash if none is given.",
+          "tier": "developer"
+        },
+        {
+          "sha": "7e4a27fc273ceb2af3b790434e6b5470237c6168",
+          "quote": "Since we've rewritten the system and all existing completion instructions and scripts are invalid anyway, take the opportunity to move the shell first. The order is now `{shell}_source` and `{shell}_complete`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "7e4a27fc273ceb2af3b790434e6b5470237c6168",
+        "3c4cacb1bba9f2b6f62628cf1783ce64aed62436"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11039,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\", \"lines_owned\": 7, \"subject\": \"redesign shell completion system\"}, {\"sha\": \"7e4a27fc273ceb2af3b790434e6b5470237c6168\", \"lines_owned\": 1, \"subject\": \"swap order of instruction string\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7e4a27fc273ceb2af3b790434e6b5470237c6168\"}",
+          "result": "{\"sha\": \"7e4a27fc273ceb2af3b790434e6b5470237c6168\", \"developer\": \"swap order of instruction string\\nThe order was previously `source_{shell}` and `complete_{shell}` because support for other shells was added later. In the new system the shell is always required, there is no longer the assumption of "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\"}",
+          "result": "{\"sha\": \"3c4cacb1bba9f2b6f62628cf1783ce64aed62436\", \"developer\": \"redesign shell completion system\\nCo-authored-by: Kai Chen <kaichen120@gmail.com>\\nCo-authored-by: David Lord <davidism@gmail.com>\\nResolves #1484\\r\\nResolves #780 (Files and paths)\\r\\n\\r\\nRedesign the Completion to be more extensible"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"7e4a27fc273ceb2af3b790434e6b5470237c6168\", \"quote\": \"The order was previously `source_{shell}` and `complete_{shell}` because support for other shells was added later. In the new system the s",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"7e4a27fc273ceb2af3b790434e6b5470237c6168\", \"quote\": \"Since we've rewritten the system and all existing completion instructions and scripts are invalid anyway, take the opportunity to move the",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines split the instruction string on the first \\\"_\\\" and treat the part before it as the shell name, so the instruction is parsed as `{shell}_{action}` (e.g. `bash_source`). This order ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "redesign shell completion system",
+      "citations": [
+        {
+          "sha": "3c4cacb1bba9f2b6f62628cf1783ce64aed62436",
+          "quote": "redesign shell completion system",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "3c4cacb1bba9f2b6f62628cf1783ce64aed62436"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

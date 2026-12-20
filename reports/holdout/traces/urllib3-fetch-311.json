@@ -1,0 +1,81 @@
+{
+  "window": {
+    "id": "urllib3-fetch-311",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 311,
+    "end": 318,
+    "owners": [
+      "8b2474d32b57f096a815ab52f9b54a843d68c140"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The only commit that owns lines 311-318 is 8b2474d32b57f096a815ab52f9b54a843d68c140, \"Add support for JavaScript Promise Integration (#3427)\". Its developer-written message and PR description cover the JSPI feature and say nothing about why this docstring is laid out as it is. The only related material is reviewer comments asking for the docstring to be moved into Sphinx format, and reviewer comments cannot supply the recorded reason. A separate commit, d7f52e5 (\"Converted docstrings to sphinx format\"), does not own these lines and does not mention them, so I can't connect it to this block. The history therefore records no developer reason for this specific code.",
+      "citations": [],
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9052,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"lines_owned\": 8, \"subject\": \"Add support for JavaScript Promise Integration (#3427)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\"}",
+          "result": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"developer\": \"Add support for JavaScript Promise Integration (#3427)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nThis PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch.py docstring Sphinx format parameters\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Converted docstrings to sphinx format, added more docs, minor fixes.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"source\": \"pr_comme"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The only commit that owns lines 311-318 is 8b2474d32b57f096a815ab52f9b54a843d68c140, \\\"Add support for JavaScript Promise Integration (#3427)\\\". Its developer-written message and PR descri",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for JavaScript Promise Integration (#3427)",
+      "citations": [
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "Add support for JavaScript Promise Integration (#3427)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

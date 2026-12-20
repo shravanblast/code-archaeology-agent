@@ -1,0 +1,81 @@
+{
+  "window": {
+    "id": "urllib3-fetch-270",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 270,
+    "end": 277,
+    "owners": [
+      "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines owned by commit 1812eac7 (\"Add native Emscripten support\") decode a length-prefixed JSON response header buffer from the worker and parse it with json.loads. The developer's message only describes the overall feature (XMLHttpRequest fallback, streaming on a web worker, cross-origin isolation requirements) and never explains why the response metadata is passed as a length-prefixed JSON byte buffer rather than another mechanism. A search for related discussion found nothing that addresses these lines. The history does not record a reason for this code.",
+      "citations": [],
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10417,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"lines_owned\": 8, \"subject\": \"Add native Emscripten support\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\"}",
+          "result": "{\"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"developer\": \"Add native Emscripten support\\nFixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnection` with `EmscriptenHTTP(s)Connect"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch json response string_len js_byte_buffer\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines owned by commit 1812eac7 (\\\"Add native Emscripten support\\\") decode a length-prefixed JSON response header buffer from the worker and parse it with json.loads. The developer's me",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add native Emscripten support",
+      "citations": [
+        {
+          "sha": "1812eac7115b3a4e9a5feece5fae0c9cffe8c585",
+          "quote": "Add native Emscripten support",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "1812eac7115b3a4e9a5feece5fae0c9cffe8c585"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

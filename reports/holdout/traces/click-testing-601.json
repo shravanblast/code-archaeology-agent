@@ -1,0 +1,103 @@
+{
+  "window": {
+    "id": "click-testing-601",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 601,
+    "end": 608,
+    "owners": [
+      "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+      "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+      "00883dd3d0a29f68f375cab5e21cef0669941aba"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 7,
+      "kind": "abstain",
+      "text": "Blame attributes the lines to c265355 (\"Moved the test code into the API\"), whose developer-tier message is only that subject line and says nothing about why the environment variables are set or restored this way. The other owning commits (0e0c003 for the stdout/stderr mix, 00883dd for _compat cleanup) don't address this block. Searches for env var isolation and restore in CliRunner returned no developer-tier evidence about this code. The history records what changed, but not why.",
+      "citations": [],
+      "read_shas": [
+        "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+        "00883dd3d0a29f68f375cab5e21cef0669941aba"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11638,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\", \"lines_owned\": 6, \"subject\": \"Moved the test code into the API\"}, {\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"lines_owned\": 1, \"subject\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\"}, {\"sha\": \"00883dd3d0a2"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\"}",
+          "result": "{\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\", \"developer\": \"Moved the test code into the API\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"developer\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nThis PR:\\r\\n- Fixes #2522\\r\\n- Let `result.stdout` always contain the pure output to `<stdout>`. Never mang"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"00883dd3d0a29f68f375cab5e21cef0669941aba\"}",
+          "result": "{\"sha\": \"00883dd3d0a29f68f375cab5e21cef0669941aba\", \"developer\": \"remove py2 parts of _compat module\\nUnlike the other projects, `_compat` is still here for Windows / str / bytes handling. Some of that can probably be cleaned up, but that's left for later.\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"isolation env os.environ restore CliRunner\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"f6f8976900d9c9d65e82d61477a626545c58f054\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #1101 and some related issues with `CliRunner(echo_stdin=True)`.\\r\\n\\r\\nAs raised in #1101, with Python 2 any prompted input appears twice in the output recorded by "
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"isolated_filesystem env vars None unset\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"5fc3423ae54990cec5a8b41d2c7b489da41475b0\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This PR demonstrate and confirm the issue reported in #3066.\\r\\n\\r\\nIt was originally mentioned in #3065.\\r\\n\\r\\n### Context\\r\\n\\r\\nThis issue follow the introduction in 8"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Blame attributes the lines to c265355 (\\\"Moved the test code into the API\\\"), whose developer-tier message is only that subject line and says nothing about why the environment variables ar",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Moved the test code into the API",
+      "citations": [
+        {
+          "sha": "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+          "quote": "Moved the test code into the API",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c265355bcd50a0848cb973e8e83b3e21ee60a775"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

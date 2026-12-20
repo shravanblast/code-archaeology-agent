@@ -1,0 +1,153 @@
+{
+  "window": {
+    "id": "requests-models-157",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 157,
+    "end": 164,
+    "owners": [
+      "037b38badb31cd379e985881b8077a4aa148fd58",
+      "0aedef07c3df33727b0d76a9e8323e07a9a76b6f",
+      "023ab755e5404fe379a22e0b8536aa668792b71a",
+      "c5d787d6fd57b3cea6731c2afd5ba9de05cda720",
+      "42ddc4c9e8faff8103adf1e083f0260945357646",
+      "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+      "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+      "366e8e849877aea44ce96abebd4f26f5bcce12fb"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 11,
+      "kind": "answer",
+      "text": "The two early-return checks have recorded reasons from two different commits.\n\n1. `if isinstance(data, (str, bytes)): return data` comes from fc8fa1aa, \"Fix regression from #2844 regarding binary bodies.\" The commit says it resolves #2930. The check passes str and bytes bodies through unchanged rather than encoding them as form parameters, which is the binary-body behaviour that the #2844 change had broken.\n\n2. `elif _t.has_read(data): return data` comes from 6f66281a, \"Add hasattr checks for remaining protocol isinstance checks (#7505).\" The PR says that instead of adding `or hasattr(data, \"read\")` at every call site, it uses one `SupportsRead` check, which \"scopes typing correctly for proxy objects.\" Objects with a `read` method, such as file-like bodies, are therefore returned as-is.",
+      "citations": [
+        {
+          "sha": "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+          "quote": "Fix regression from #2844 regarding binary bodies.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+          "quote": "Rather than put `or hasattr(data, \"read\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scopes typing correctly for proxy objects.",
+          "tier": "developer"
+        },
+        {
+          "sha": "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+          "quote": "Fix regression from #2844 regarding binary bodies.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+          "quote": "this combines it into a single check that scopes typing correctly for proxy objects.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+        "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+        "0aedef07c3df33727b0d76a9e8323e07a9a76b6f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 21619,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"037b38badb31cd379e985881b8077a4aa148fd58\", \"lines_owned\": 1, \"subject\": \"Fixed typos\"}, {\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\", \"lines_owned\": 1, \"subject\": \"Improve _encode_params to handle lists of two-element tuples\"}, {\"sha\": \"023ab755e5404fe379a22e0b8536aa668792b71a\", \"lin"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\"}",
+          "result": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"developer\": \"Fix regression from #2844 regarding binary bodies.\\nResolves #2930.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\"}",
+          "result": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"developer\": \"Add hasattr checks for remaining protocol isinstance checks (#7505)\\nThis PR is a successor to #7502. The proxied-read case appears in the standard library which points to it being a pretty well established pattern. A quick search sho"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\"}",
+          "result": "{\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\", \"developer\": \"Improve _encode_params to handle lists of two-element tuples\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"binary bodies regression 2844 str bytes _encode_params\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fix regression from #2844 regarding binary bodies.\"}, {\"repo\": \"pallets/click\", \"sha\": \"2c1a6ef34b37bf8e07fd1914da84448859e191c6\", \"source\": \"commit\", \"tier\": \"developer\", \""
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"quote\": \"Fix regression from #2844 regarding binary bodies.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"quote\": \"Rather than put `or hasattr(data, \\\"read\\\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scope",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The two early-return checks in this snippet have recorded reasons from two different commits.\\n\\n1. `if isinstance(data, (str, bytes)): return data` came from fc8fa1aa, \\\"Fix regression from",
+          "result": "\"error: your answer says the history does not clearly explain these lines ('does not explain'). If the developer did state why these lines are written this way, answer plainly with that reason; otherwise abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"quote\": \"Fix regression from #2844 regarding binary bodies.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"quote\": \"this combines it into a single check that scopes typing correctly for proxy objects.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The two early-return checks have recorded reasons from two different commits.\\n\\n1. `if isinstance(data, (str, bytes)): return data` comes from fc8fa1aa, \\\"Fix regression from #2844 regardin",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fixed typos",
+      "citations": [
+        {
+          "sha": "037b38badb31cd379e985881b8077a4aa148fd58",
+          "quote": "Fixed typos",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "037b38badb31cd379e985881b8077a4aa148fd58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "window": {
+    "id": "click-testing-572",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 572,
+    "end": 579,
+    "owners": [
+      "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The lines are part of the CliRunner docstring describing how `pdb` is patched. They were written this way because `CliRunner` redirects stdout, which breaks `pdb.set_trace()` and interactive debuggers inside an invoked command. The commit that added this patch, \"Patch `pdb` in `CliRunner` to allow debugger interactions in tests\", states that the PR patches CliRunner to allow pdb interactions in tests, so debuggers can reach the real terminal streams while click.echo output is still captured. It also references fixes for issues #654, #824, #843 and #951.",
+      "citations": [
+        {
+          "sha": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+          "quote": "`CliRunner` captures `stdout`, which breaks `pdb.set_trace()` and interactive debuggers. You can't debug inside an invoked command because `stdout` is redirected.",
+          "tier": "developer"
+        },
+        {
+          "sha": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+          "quote": "This PR patches `CliRunner` to allow `pdb` interactions in tests.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 5506,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"lines_owned\": 8, \"subject\": \"Patch `pdb` in `CliRunner` to allow debugger interactions in tests\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\"}",
+          "result": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"developer\": \"Patch `pdb` in `CliRunner` to allow debugger interactions in tests\\nFixes #654, #824, #843 and #951\\nThis PR patches `CliRunner` to allow `pdb` interactions in tests.\\r\\n\\r\\n`CliRunner` captures `stdout`, which breaks `pdb.set_trace()"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"quote\": \"`CliRunner` captures `stdout`, which breaks `pdb.set_trace()` and interactive debuggers. You can't debug inside an invoked command because",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"4f9086bf8fd98aca1d804bf742f4f1ceb6c12295\", \"quote\": \"This PR patches `CliRunner` to allow `pdb` interactions in tests.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are part of the CliRunner docstring describing how `pdb` is patched. They were written this way because `CliRunner` redirects stdout, which breaks `pdb.set_trace()` and interactive",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+      "citations": [
+        {
+          "sha": "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295",
+          "quote": "Patch `pdb` in `CliRunner` to allow debugger interactions in tests",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4f9086bf8fd98aca1d804bf742f4f1ceb6c12295"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

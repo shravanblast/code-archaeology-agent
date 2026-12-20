@@ -1,0 +1,82 @@
+{
+  "question": {
+    "id": "requests-2ed84f55-14",
+    "repo": "psf/requests",
+    "path": "src/requests/help.py",
+    "start": 14,
+    "end": 19,
+    "lines_owned": 6,
+    "label": "answerable",
+    "gold_sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+    "gold_rationale": "Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)\nAlthough using the (non-vendored) chardet library is fine for requests\nitself, but using a LGPL dependency the story is a lot less clear\nfor downstream projects, particularly ones that might like to bundle\nrequests (and thus chardet) in to a single binary -- think something\nsimilar to what docker-compose is doing. By including an LGPL'd module\nit is no longer clear if the resulting artefact must also be LGPL'd.\n\nBy changing out this dependency for one under MIT we remove all\nlicense ambiguity.\n\nAs an \"escape hatch\" I have made the code so that it will use chardet\nfirst if it is installed, but we no longer depend upon it directly,\nalthough there is a new extra added, `requests[lgpl]`. This should\nminimize the impact to users, and give them an escape hatch if\ncharset_normalizer turns out to be not as good. (In my non-exhaustive\ntests it detects the same encoding as chartdet in every case I threw at\nit)\n\nCo-authored-by: Jarek Potiuk <jarek@potiuk.com>\n\nCo-authored-by: Jarek Potiuk <jarek@potiuk.com>",
+    "question": "Why is the code at src/requests/help.py lines 14-19 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 6,
+    "kind": "answer",
+    "text": "The code tries to import charset_normalizer and falls back to None if it is missing, because requests switched its character-detection dependency from the LGPL-licensed chardet to the MIT-licensed charset_normalizer. The developer's stated goal was to remove license ambiguity for downstream projects that bundle requests into a single binary, since including an LGPL module made it unclear whether the resulting artefact had to be LGPL too. The same commit kept chardet as an \"escape hatch\": if chardet is installed it is still used first, so existing users are not disrupted, and LGPL support is offered as an optional extra (requests[lgpl]) rather than a hard dependency.\n\nNo recorded reason: The developer's commit message does not explicitly explain the fallback-to-None pattern for the chardet import on line 19 onward beyond the escape-hatch description; the snippet is truncated, so the exact chardet handling is inferred only from the commit's description of its behaviour.",
+    "citations": [
+      {
+        "sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+        "quote": "using a LGPL dependency the story is a lot less clear",
+        "tier": "developer"
+      },
+      {
+        "sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+        "quote": "By changing out this dependency for one under MIT we remove all",
+        "tier": "developer"
+      },
+      {
+        "sha": "2ed84f55b22f19a1e1e8eea2e50963dce62052d3",
+        "quote": "it will use chardet",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "2ed84f55b22f19a1e1e8eea2e50963dce62052d3"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 10782,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"lines_owned\": 6, \"subject\": \"Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\"}",
+        "result": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"developer\": \"Switch LGPL'd chardet for MIT licensed charset_normalizer (#5797)\\nAlthough using the (non-vendored) chardet library is fine for requests\\nitself, but using a LGPL dependency the story is a lot less clear\\nfor downstream projects, par"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"quote\": \"using a LGPL dependency the story is a lot less clear\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"quote\": \"By changing out this dependency for one under MIT we remove all\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"2ed84f55b22f19a1e1e8eea2e50963dce62052d3\", \"quote\": \"it will use chardet\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The code tries to import charset_normalizer and falls back to None if it is missing, because requests switched its character-detection dependency from the LGPL-licensed chardet to the MIT-li",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

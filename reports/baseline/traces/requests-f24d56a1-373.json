@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-f24d56a1-373",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 373,
+    "end": 377,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "f24d56a1ce658a20577517d05bcb92e44e3ffc53",
+    "gold_rationale": "Consolidate logic for changing method during redirects\nI only moved the code into a function, there was no actual change to\nthe code. I added a few tests to ensure we're doing things correctly.\n\nThe real point of me doing this is to make it easier to bring back\n`strict_mode` functionality. For you requests youngsters in the crowd,\n`strict_mode` followed the spec for redirects meaning the method\nwouldn't change to a GET. The current code follows the browser\nconvention of changing the method to a GET when doing a 302 redirect.\nHowever, lots of servers want you to follow the standards (the nerve!)\nso I'd like to override the logic. Now that the method changing logic\nis in `rebuild_method`, I can simply override that function instead of\noverriding the entire `resolve_redirects` function as suggested by\nkennethreitz/requests#1325",
+    "question": "Why is the code at src/requests/sessions.py lines 373-377 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Consolidate logic for changing method during redirects",
+    "citations": [
+      {
+        "sha": "f24d56a1ce658a20577517d05bcb92e44e3ffc53",
+        "quote": "Consolidate logic for changing method during redirects"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "f24d56a1ce658a20577517d05bcb92e44e3ffc53"
+    ],
+    "trace": []
+  }
+}

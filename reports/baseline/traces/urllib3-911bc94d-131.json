@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-911bc94d-131",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 131,
+    "end": 134,
+    "lines_owned": 4,
+    "label": "abstain",
+    "gold_sha": "911bc94d227519483c82e516e2bf10860396afd5",
+    "gold_rationale": "Document upload buffering and `blocksize` tuning (#5269)",
+    "question": "Why is the code at src/urllib3/connection.py lines 131-134 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Document upload buffering and `blocksize` tuning (#5269)",
+    "citations": [
+      {
+        "sha": "911bc94d227519483c82e516e2bf10860396afd5",
+        "quote": "Document upload buffering and `blocksize` tuning (#5269)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "911bc94d227519483c82e516e2bf10860396afd5"
+    ],
+    "trace": []
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "window": {
+    "id": "requests-models-369",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 369,
+    "end": 376,
+    "owners": [
+      "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+      "366e8e849877aea44ce96abebd4f26f5bcce12fb",
+      "8f17741849edb5e7eba0356f90cb17e43c938a2f"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The lines build the PreparedRequest from the Request's own settings, so they are merged at preparation time instead of copying the Request. Commit 0ab7a52 (\"Merge settings when creating PreparedRequest, don't copy Request.\") was an attempt to address issue #1445.\n\nNo recorded reason: json=self.json (line 369) comes from commit 8f17741 (\"Adds json parameter for POST requests\", closing #2025), which gives no reason for passing it this way. The closing parenthesis and return p come from commit 366e8e8 (\"basics working\"), which has no reason recorded.",
+      "citations": [
+        {
+          "sha": "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+          "quote": "Merge settings when creating PreparedRequest, don't copy Request.\nAttempt to address #1445.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+          "quote": "Merge settings when creating PreparedRequest, don't copy Request.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+        "366e8e849877aea44ce96abebd4f26f5bcce12fb",
+        "8f17741849edb5e7eba0356f90cb17e43c938a2f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 20942,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"lines_owned\": 5, \"subject\": \"Merge settings when creating PreparedRequest, don't copy Request.\"}, {\"sha\": \"366e8e849877aea44ce96abebd4f26f5bcce12fb\", \"lines_owned\": 2, \"subject\": \"basics working\"}, {\"sha\": \"8f17741849edb5e7eba0356f90cb17e43c938a2"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\"}",
+          "result": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"developer\": \"Merge settings when creating PreparedRequest, don't copy Request.\\nAttempt to address #1445. All tests pass.\\n\\nNote that I think it could likely make sense to change `Session.update_request` to be an internal method, since `Session.p"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"366e8e849877aea44ce96abebd4f26f5bcce12fb\"}",
+          "result": "{\"sha\": \"366e8e849877aea44ce96abebd4f26f5bcce12fb\", \"developer\": \"basics working\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8f17741849edb5e7eba0356f90cb17e43c938a2f\"}",
+          "result": "{\"sha\": \"8f17741849edb5e7eba0356f90cb17e43c938a2f\", \"developer\": \"Adds json parameter for POST requests\\nCloses #2025\\n\", \"reviewers\": \"This would get passed through with the kwargs, right, so I guess this is just so people know about the parameter? \\n\\ns/attach the request/attach to the request :)\\"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"#1445\"}",
+          "result": "[]"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"quote\": \"Merge settings when creating PreparedRequest, don't copy Request.\\nAttempt to address #1445.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"0ab7a52f7c04998ae68ed7da442fce32293e0fb5\", \"quote\": \"Merge settings when creating PreparedRequest, don't copy Request.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The block builds the PreparedRequest by passing the Request's own params, auth, cookies and hooks into prepare, which is how settings get merged at preparation time rather than by copying th",
+          "result": "\"error: your answer text hedges ('does not explain'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines build the PreparedRequest from the Request's own settings, so they are merged at preparation time instead of copying the Request. Commit 0ab7a52 (\\\"Merge settings when creating Pre",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Merge settings when creating PreparedRequest, don't copy Request.",
+      "citations": [
+        {
+          "sha": "0ab7a52f7c04998ae68ed7da442fce32293e0fb5",
+          "quote": "Merge settings when creating PreparedRequest, don't copy Request.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0ab7a52f7c04998ae68ed7da442fce32293e0fb5"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

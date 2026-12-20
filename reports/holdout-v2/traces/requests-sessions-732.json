@@ -1,0 +1,115 @@
+{
+  "window": {
+    "id": "requests-sessions-732",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 732,
+    "end": 739,
+    "owners": [
+      "d72d1162142d1bf8b1b5711c664fbbd674f349d1",
+      "2d1b4482c5916433a642d66c6b3d0cd28058b39e",
+      "2b3bd78685f9d30bf29e090b58f5aa1a3b799cdf",
+      "44277441d6bc55254a54d827fcae9cb025371465",
+      "2981366f56d1e5b8d6cd26ca5b33d52fc55515c9"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "Two lines in this docstring have stated reasons in the history.\n\n1. The escaped `\\*\\*kwargs` in the `:param` line is there because Sphinx fails to build when `**kwargs` is unescaped. Commit 44277441 states: \"Sphinx throws an error if you don't escape ** in **kwargs\".\n\n2. The `:rtype: requests.Response` line was added in commit 2981366 so that IDEs show the return type. Its message reads: \"add rtype in session.request,help pycharm easy.\"",
+      "citations": [
+        {
+          "sha": "44277441d6bc55254a54d827fcae9cb025371465",
+          "quote": "Sphinx throws an error if you don't escape ** in **kwargs",
+          "tier": "developer"
+        },
+        {
+          "sha": "2981366f56d1e5b8d6cd26ca5b33d52fc55515c9",
+          "quote": "add rtype in session.request,help pycharm easy.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "44277441d6bc55254a54d827fcae9cb025371465",
+        "2981366f56d1e5b8d6cd26ca5b33d52fc55515c9"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 12870,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"d72d1162142d1bf8b1b5711c664fbbd674f349d1\", \"lines_owned\": 2, \"subject\": \"Move request and get to session\"}, {\"sha\": \"2d1b4482c5916433a642d66c6b3d0cd28058b39e\", \"lines_owned\": 2, \"subject\": \"Document that 'data' can be a list of tuples everywhere\"}, {\"sha\": \"2b3bd78685f9d30bf29e090b58f5aa1a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"44277441d6bc55254a54d827fcae9cb025371465\"}",
+          "result": "{\"sha\": \"44277441d6bc55254a54d827fcae9cb025371465\", \"developer\": \"Sphinx throws an error if you don't escape ** in **kwargs\\nI'm including requests as part of a project I'm working on and noticed that Sphinx complains about **kwargs unless the stars are escaped. If you want them these commits fix th"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2981366f56d1e5b8d6cd26ca5b33d52fc55515c9\"}",
+          "result": "{\"sha\": \"2981366f56d1e5b8d6cd26ca5b33d52fc55515c9\", \"developer\": \"add rtype in session.request\\nadd rtype in session.request,help pycharm easy.\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"44277441d6bc55254a54d827fcae9cb025371465\", \"quote\": \"Sphinx throws an error if you don't escape ** in **kwargs\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2981366f56d1e5b8d6cd26ca5b33d52fc55515c9\", \"quote\": \"add rtype in session.request,help pycharm easy.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The two docstring lines in this block have recorded reasons from separate commits.\\n\\n1. The escaped `:param \\\\*\\\\*kwargs:` line exists so Sphinx builds the docs. The commit 44277441 says: \\",
+          "result": "\"error: your answer says the history does not clearly explain these lines ('does not explain'). If the developer did state why these lines are written this way, answer plainly with that reason; otherwise abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"Two lines in this docstring have stated reasons in the history.\\n\\n1. The escaped `\\\\*\\\\*kwargs` in the `:param` line is there because Sphinx fails to build when `**kwargs` is unescaped. Com",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Move request and get to session",
+      "citations": [
+        {
+          "sha": "d72d1162142d1bf8b1b5711c664fbbd674f349d1",
+          "quote": "Move request and get to session",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "d72d1162142d1bf8b1b5711c664fbbd674f349d1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

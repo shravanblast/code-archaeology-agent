@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-3671b807-258",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/ssltransport.py",
+    "start": 258,
+    "end": 274,
+    "lines_owned": 17,
+    "label": "answerable",
+    "gold_sha": "3671b807e83e28971cfe2ae75de7a9fb2742cee3",
+    "gold_rationale": "Add SSLTransport to support TLS in TLS connections\nTLS within TLS is not supported easily within the ssl library. The\nSSLSocket actually takes over the existing socket\n(https://github.com/python/cpython/blob/master/Lib/ssl.py#L999-L1006)\ninstead of wrapping it entirely. The only way to support to TLS within\nTLS is with the wrap_bio methods.\n\nThis commit introduces SSLTransport which wraps a socket in TLS using\nthe provided SSL context. Rather than taking over the socket it uses the\nwrap_bio methods to perform TLS on top of that socket.\n\nSigned-off-by: Jorge Lopez Silva <jalopezsilva@gmail.com>",
+    "question": "Why is the code at src/urllib3/util/ssltransport.py lines 258-274 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Add SSLTransport to support TLS in TLS connections",
+    "citations": [
+      {
+        "sha": "3671b807e83e28971cfe2ae75de7a9fb2742cee3",
+        "quote": "Add SSLTransport to support TLS in TLS connections"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "3671b807e83e28971cfe2ae75de7a9fb2742cee3"
+    ],
+    "trace": []
+  }
+}

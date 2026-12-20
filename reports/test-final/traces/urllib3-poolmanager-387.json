@@ -1,0 +1,104 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-387",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 387,
+    "end": 394,
+    "owners": [
+      "7c14966fc134146223650a8393e17e91a358ba6d"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines document the `pool_kwargs` parameter added by commit 7c14966 to the `connection_from_*` methods. That commit adds it so callers can override connection pool keyword arguments per call. Without it, a user who wants to change settings such as SSL configuration must update the manager's stored keyword arguments and obtain a new pool in a thread-safe way. The commit also keys connection pools off the entire request context rather than a subset of it.\n\nNo recorded reason: The note that provided pool_kwargs are ignored when an existing pool is reused has no recorded reason in the commit.",
+      "citations": [
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "it is possible to override connection pool keyword arguments when calling ``connection_from_*`` by providing a new keyword argument, ``pool_kwargs``. This is nice because without it, users that want to change these arguments (when, say, adjusting SSL configurations) need to make sure they update the keyword arguments and get a new pool in a thread-safe manner.",
+          "tier": "developer"
+        },
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "connection pools are keyed off the entire request context rather than a sub-set of the request context.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 15042,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"lines_owned\": 8, \"subject\": \"The ``connection_from_*`` methods now accept pool_kwargs\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\"}",
+          "result": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"developer\": \"The ``connection_from_*`` methods now accept pool_kwargs\\nThis introduces two changes. The first is that connection pools are\\nkeyed off the entire request context rather than a sub-set of the\\nrequest context. The second is that it i"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"quote\": \"it is possible to override connection pool keyword arguments when calling ``connection_from_*`` by providing a new keyword argument, ``poo",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"quote\": \"connection pools are keyed off the entire request context rather than a sub-set of the request context.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The docstring describes the `pool_kwargs` parameter that commit 7c14966 added to the `connection_from_*` methods. That commit adds it so callers can override connection pool keyword argument",
+          "result": "\"error: your answer text hedges ('does not explicitly'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The note that provided pool_kwargs are ignored when an existing pool is reused has no recorded reason in the commit.\", \"text\": \"The lines document the `pool_kwargs` parameter added by",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "The ``connection_from_*`` methods now accept pool_kwargs",
+      "citations": [
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "The ``connection_from_*`` methods now accept pool_kwargs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

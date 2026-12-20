@@ -1,0 +1,118 @@
+{
+  "window": {
+    "id": "urllib3-connection-381",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 381,
+    "end": 388,
+    "owners": [
+      "d03fe327a71d09728512217149f269763671f296",
+      "e18a0d1a159210a5b64354a435b6e5437c80e0d6"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "Only part of this block has a recorded reason. The header-value check (`if self._is_illegal_header_value(value_bytes): raise ValueError(...)`) was added by commit e18a0d1a, \"Port \"Reject CR/LF in HTTP tunnel request headers\" (#5091)\". That commit says it ports fixes from a CPython issue to urllib3's copies of the code for older Python versions, so the check rejects CR/LF in tunnel header values. I could not confirm line-by-line which commit owns each of the 8 lines, so the attribution to this check is based on the commit's subject and description.\n\nThe single `self.send(b\"\".join(headers))` call and its comment about packet size have no recorded rationale. The only explanation is the inline comment itself (\"Making a single send() call instead of one per line encourages the host OS to use a more optimal packet size...\"), which is code, not commit or PR evidence. My searches turned up no commit or discussion that explains the batching.",
+      "citations": [
+        {
+          "sha": "e18a0d1a159210a5b64354a435b6e5437c80e0d6",
+          "quote": "Port \"Reject CR/LF in HTTP tunnel request headers\" (#5091)",
+          "tier": "developer"
+        },
+        {
+          "sha": "e18a0d1a159210a5b64354a435b6e5437c80e0d6",
+          "quote": "This ports fixes from https://github.com/python/cpython/issues/146211 to our copies of the code for older Python versions.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "d03fe327a71d09728512217149f269763671f296",
+        "e18a0d1a159210a5b64354a435b6e5437c80e0d6"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19503,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"d03fe327a71d09728512217149f269763671f296\", \"lines_owned\": 5, \"subject\": \"Fix HTTP tunneling with IPv6 in older Python versions\"}, {\"sha\": \"e18a0d1a159210a5b64354a435b6e5437c80e0d6\", \"lines_owned\": 3, \"subject\": \"Port \\\"Reject CR/LF in HTTP tunnel request headers\\\" (#5091)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d03fe327a71d09728512217149f269763671f296\"}",
+          "result": "{\"sha\": \"d03fe327a71d09728512217149f269763671f296\", \"developer\": \"Fix HTTP tunneling with IPv6 in older Python versions\\nFixes #3615 \\r\\n\\r\\nMy first time contributing. Thanks for taking the time to look at this PR. Let me know if there's anything I can do better.\\r\\n\\r\\nTesting without the `_wrap_i"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e18a0d1a159210a5b64354a435b6e5437c80e0d6\"}",
+          "result": "{\"sha\": \"e18a0d1a159210a5b64354a435b6e5437c80e0d6\", \"developer\": \"Port \\\"Reject CR/LF in HTTP tunnel request headers\\\" (#5091)\\nhttps://github.com/python/cpython/issues/146211\\n\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\nThis ports fixes from https://github.com/python/cpytho"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"single send() call instead of one per line packet size tunnel headers\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"68ff852cbcd32004f70d6bf036f4cdd4eabf3abb\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"IPv6 bracket missing when IPv6 proxy is used Currently, I am trying to connect to an https IPv6 host via IPv6 proxy. Here is my example:\\n\\n```\\nimport requests\\nurl = 'h"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_is_illegal_header_value CR/LF tunnel request headers\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"e18a0d1a159210a5b64354a435b6e5437c80e0d6\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Port \\\"Reject CR/LF in HTTP tunnel request headers\\\" (#5091) https://github.com/python/cpython/issues/146211\\n\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gma"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"e18a0d1a159210a5b64354a435b6e5437c80e0d6\", \"quote\": \"Port \\\"Reject CR/LF in HTTP tunnel request headers\\\" (#5091)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"e18a0d1a159210a5b64354a435b6e5437c80e0d6\", \"quote\": \"This ports fixes from https://github.com/python/cpython/issues/146211 to our copies of the code for older Python versions.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"Only part of this block has a recorded reason. The header-value check (`if self._is_illegal_header_value(value_bytes): raise ValueError(...)`) was added by commit e18a0d1a, \\\"Port \\\"Reject C",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix HTTP tunneling with IPv6 in older Python versions",
+      "citations": [
+        {
+          "sha": "d03fe327a71d09728512217149f269763671f296",
+          "quote": "Fix HTTP tunneling with IPv6 in older Python versions",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "d03fe327a71d09728512217149f269763671f296"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

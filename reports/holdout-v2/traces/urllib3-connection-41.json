@@ -1,0 +1,98 @@
+{
+  "window": {
+    "id": "urllib3-connection-41",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/connection.py",
+    "start": 41,
+    "end": 48,
+    "owners": [
+      "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The header validation in this function was borrowed from Python's built-in `http` library. The commit that added it (528b0b69) says it \"Borrowed and re-implemented header validation patterns from built-in `http` library.\" The validation logic mirrors that library's header checks rather than being designed from scratch.",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Borrowed and re-implemented header validation patterns from built-in `http` library.",
+          "tier": "developer"
+        },
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Support identical method signature on `send` as built-in `http` library.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9801,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 8, \"subject\": \"Add support for sending a request body with HTTP/2\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Borrowed and re-implemented header validation patterns from built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Support identical method signature on `send` as built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The header validation in this function was borrowed from Python's built-in `http` library. The commit that added it (528b0b69) says it \\\"Borrowed and re-implemented header validation pattern",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for sending a request body with HTTP/2",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Add support for sending a request body with HTTP/2",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

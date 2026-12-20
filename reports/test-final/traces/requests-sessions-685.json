@@ -1,0 +1,135 @@
+{
+  "window": {
+    "id": "requests-sessions-685",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 685,
+    "end": 692,
+    "owners": [
+      "d72d1162142d1bf8b1b5711c664fbbd674f349d1",
+      "2b3bd78685f9d30bf29e090b58f5aa1a3b799cdf",
+      "ead8fba84b12e7496c65272a07de47d553aa0ca0",
+      "44277441d6bc55254a54d827fcae9cb025371465",
+      "2981366f56d1e5b8d6cd26ca5b33d52fc55515c9",
+      "709828204a7f6f23a52a5169430c52d6913a9fc2"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The line `kwargs.setdefault(\"allow_redirects\", False)` is there because HEAD requests don't follow redirects by default: the developer's commit message states \"HEADs don't follow redirects by default.\" The docstring's `r\"\"\"` prefix and escaped `\\*\\*kwargs` are separate choices: the raw string was introduced to fix DeprecationWarnings on Python 3.6 from invalid escape sequences (issue #3954), and the escaped stars were added because Sphinx fails on an unescaped `**kwargs` in the docstring.\n\nNo recorded reason: The docstring text itself (the :param url: and :rtype: lines) has no separate recorded reason beyond the escape-related changes above.",
+      "citations": [
+        {
+          "sha": "709828204a7f6f23a52a5169430c52d6913a9fc2",
+          "quote": "HEADs don't follow redirects by default.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ead8fba84b12e7496c65272a07de47d553aa0ca0",
+          "quote": "Fixes DeprecationWarnings in Python 3.6 due to invalid escape sequences.",
+          "tier": "developer"
+        },
+        {
+          "sha": "44277441d6bc55254a54d827fcae9cb025371465",
+          "quote": "Sphinx throws an error if you don't escape ** in **kwargs",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "709828204a7f6f23a52a5169430c52d6913a9fc2",
+        "2b3bd78685f9d30bf29e090b58f5aa1a3b799cdf",
+        "ead8fba84b12e7496c65272a07de47d553aa0ca0",
+        "44277441d6bc55254a54d827fcae9cb025371465"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 17115,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"d72d1162142d1bf8b1b5711c664fbbd674f349d1\", \"lines_owned\": 2, \"subject\": \"Move request and get to session\"}, {\"sha\": \"2b3bd78685f9d30bf29e090b58f5aa1a3b799cdf\", \"lines_owned\": 2, \"subject\": \"Add all methods to session\"}, {\"sha\": \"ead8fba84b12e7496c65272a07de47d553aa0ca0\", \"lines_owned\": 1, "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"709828204a7f6f23a52a5169430c52d6913a9fc2\"}",
+          "result": "{\"sha\": \"709828204a7f6f23a52a5169430c52d6913a9fc2\", \"developer\": \"HEADs don't follow redirects by default.\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2b3bd78685f9d30bf29e090b58f5aa1a3b799cdf\"}",
+          "result": "{\"sha\": \"2b3bd78685f9d30bf29e090b58f5aa1a3b799cdf\", \"developer\": \"Add all methods to session\\nThe primary API will create and discard sessions.\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ead8fba84b12e7496c65272a07de47d553aa0ca0\"}",
+          "result": "{\"sha\": \"ead8fba84b12e7496c65272a07de47d553aa0ca0\", \"developer\": \"Fixes DeprecationWarnings in Python 3.6 due to invalid escape sequences. Fixes #3954\\nFixes #3954\"}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"709828204a7f6f23a52a5169430c52d6913a9fc2\", \"quote\": \"HEADs don't follow redirects by default.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"ead8fba84b12e7496c65272a07de47d553aa0ca0\", \"quote\": \"Fixes DeprecationWarnings in Python 3.6 due to invalid escape sequences.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"44277441d6bc55254a54d827fcae9cb025371465\"}",
+          "result": "{\"sha\": \"44277441d6bc55254a54d827fcae9cb025371465\", \"developer\": \"Sphinx throws an error if you don't escape ** in **kwargs\\nI'm including requests as part of a project I'm working on and noticed that Sphinx complains about **kwargs unless the stars are escaped. If you want them these commits fix th"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"44277441d6bc55254a54d827fcae9cb025371465\", \"quote\": \"Sphinx throws an error if you don't escape ** in **kwargs\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The line `kwargs.setdefault(\\\"allow_redirects\\\", False)` is there because HEAD requests don't follow redirects by default: the developer's commit message states \\\"HEADs don't follow redirect",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Move request and get to session",
+      "citations": [
+        {
+          "sha": "d72d1162142d1bf8b1b5711c664fbbd674f349d1",
+          "quote": "Move request and get to session",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "d72d1162142d1bf8b1b5711c664fbbd674f349d1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

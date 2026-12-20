@@ -1,0 +1,89 @@
+{
+  "question": {
+    "id": "urllib3-b6447295-890",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 890,
+    "end": 898,
+    "lines_owned": 9,
+    "label": "answerable",
+    "gold_sha": "b6447295fff7b38fdffc67e0df9712d60cef3cc3",
+    "gold_rationale": "Fix `proxy_ssl_context` ignored for HTTPS forwarding proxies (#3786)\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>",
+    "question": "Why is the code at src/urllib3/connection.py lines 890-898 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 8,
+    "kind": "answer",
+    "text": "The branch exists because, for HTTPS forwarding proxies, there is only one TLS handshake, and it is the connection to the proxy. Before the fix, that handshake always used the destination's ssl_context, so a proxy_ssl_context was ignored. Tunneling proxies did not have this bug because they already get a dedicated TLS step (_connect_tls_proxy()) that uses the proxy's context. The fix picks the proxy context for forwarding and leaves tunneling on the connection's own context.\n\nNo recorded reason: The fallback to the connection's SSL context when a forwarding proxy has no proxy SSL context (kept for backwards compatibility until urllib3 v3.0) is not explained in the commit or PR text I found. The commit has no recorded reason for that part.",
+    "citations": [
+      {
+        "sha": "b6447295fff7b38fdffc67e0df9712d60cef3cc3",
+        "quote": "In forwarding mode there's only one TLS handshake and it was always using the destination ssl_context instead of the proxy one.",
+        "tier": "developer"
+      },
+      {
+        "sha": "b6447295fff7b38fdffc67e0df9712d60cef3cc3",
+        "quote": "Tunneling already worked because it has a dedicated _connect_tls_proxy() call.",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "b6447295fff7b38fdffc67e0df9712d60cef3cc3"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 29538,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\", \"lines_owned\": 9, \"subject\": \"Fix `proxy_ssl_context` ignored for HTTPS forwarding proxies (#3786)\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\"}",
+        "result": "{\"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\", \"developer\": \"Fix `proxy_ssl_context` ignored for HTTPS forwarding proxies (#3786)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nFound this while debugging SSL issues behind a corporate proxy in #3782. In forwarding mode there's only "
+      },
+      {
+        "step": 2,
+        "tool": "search_discussions",
+        "args": "{\"query\": \"proxy_ssl_context fallback backwards compatibility forwarding proxy v3.0\"}",
+        "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Found this while debugging SSL issues behind a corporate proxy in #3782. In forwarding mode there's only one TLS handshake and it was always using the destination ssl_co"
+      },
+      {
+        "step": 3,
+        "tool": "search_discussions",
+        "args": "{\"query\": \"forwarding proxy no proxy_ssl_context fall back to connection ssl_context warning ProxyManager __init__\"}",
+        "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Found this while debugging SSL issues behind a corporate proxy in #3782. In forwarding mode there's only one TLS handshake and it was always using the destination ssl_co"
+      },
+      {
+        "step": 4,
+        "tool": "cite",
+        "args": "{\"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\", \"quote\": \"In forwarding mode there's only one TLS handshake and it was always using the destination ssl_context instead of the proxy one.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 4,
+        "tool": "cite",
+        "args": "{\"sha\": \"b6447295fff7b38fdffc67e0df9712d60cef3cc3\", \"quote\": \"Tunneling already worked because it has a dedicated _connect_tls_proxy() call.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 5,
+        "tool": "search_discussions",
+        "args": "{\"query\": \"backwards compatibility proxy_ssl_context forwarding warning urllib3 v3.0\"}",
+        "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"0aa3e24fcd75f1bb59ab159e9f8adb44055b2271\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This PR adds the `rfc3986` module into `urllib3.packages` and replaces our current URL parser with the one from `rfc3986`. This brings our URL parser in-line with Python"
+      },
+      {
+        "step": 6,
+        "tool": "answer",
+        "args": "{\"text\": \"The branch exists because, for HTTPS forwarding proxies, there is only one TLS handshake, and it is the connection to the proxy. Before the fix, that handshake always used the destination's ",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

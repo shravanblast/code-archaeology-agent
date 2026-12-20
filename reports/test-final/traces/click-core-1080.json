@@ -1,0 +1,130 @@
+{
+  "window": {
+    "id": "click-core-1080",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 1080,
+    "end": 1087,
+    "owners": [
+      "0103c9570650daa59560baf42ad0a27e57b3157f",
+      "ec258fef824347e61bd563e8d194ee726224e453",
+      "5961d31fb566f089ad468a5b26a32f1ebfa7f63e",
+      "9659523177b4c68df46e6b1f062587407717341b",
+      "4101de3daf91c6d35b92395a72bf84132ef48f7c"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The `deprecated: bool | str = False` parameter exists because of the change that introduced deprecation messages for options and commands (#2271, implementing issue #2263). Its stated purpose is showing a deprecation message with `--help`. The `bool | str` type lets callers pass either a simple flag or a custom message string.\n\nNo recorded reason: The other lines in the range have no recorded reason. The `options_metavar`, `add_help_option`, `no_args_is_help` and `hidden` annotations come from the general \"add typing annotations\" and \"use modern typing features\" commits, which record no reason beyond the typing work itself. The `#:` name comment and docstring lines were changed in a \"Docs: docstring fixes\" commit with no message.",
+      "citations": [
+        {
+          "sha": "5961d31fb566f089ad468a5b26a32f1ebfa7f63e",
+          "quote": "Implement of #2263, Showing deprecation message with `--help` for `@click.option`",
+          "tier": "developer"
+        },
+        {
+          "sha": "5961d31fb566f089ad468a5b26a32f1ebfa7f63e",
+          "quote": "Introduce Parameter.deprecated + Command.deprecated message customization (#2271)",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "5961d31fb566f089ad468a5b26a32f1ebfa7f63e",
+        "0103c9570650daa59560baf42ad0a27e57b3157f",
+        "9659523177b4c68df46e6b1f062587407717341b",
+        "ec258fef824347e61bd563e8d194ee726224e453",
+        "4101de3daf91c6d35b92395a72bf84132ef48f7c"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13606,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0103c9570650daa59560baf42ad0a27e57b3157f\", \"lines_owned\": 4, \"subject\": \"add typing annotations\"}, {\"sha\": \"ec258fef824347e61bd563e8d194ee726224e453\", \"lines_owned\": 1, \"subject\": \"use modern typing features\"}, {\"sha\": \"5961d31fb566f089ad468a5b26a32f1ebfa7f63e\", \"lines_owned\": 1, \"subject\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5961d31fb566f089ad468a5b26a32f1ebfa7f63e\"}",
+          "result": "{\"sha\": \"5961d31fb566f089ad468a5b26a32f1ebfa7f63e\", \"developer\": \"Introduce Parameter.deprecated + Command.deprecated message customization (#2271)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nImplement of #2263, Showing deprecation message with `--help` for `@click.option`\\r\\n\\r\\n- fixes #22"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0103c9570650daa59560baf42ad0a27e57b3157f\"}",
+          "result": "{\"sha\": \"0103c9570650daa59560baf42ad0a27e57b3157f\", \"developer\": \"add typing annotations\\nAdds full type annotations, with a strict config. `py.typed` file is added, so these annotations will be preferred over typeshed. Notes on some issues discovered / future work:\\r\\n\\r\\n* `Command.name`, `Paramet"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9659523177b4c68df46e6b1f062587407717341b\"}",
+          "result": "{\"sha\": \"9659523177b4c68df46e6b1f062587407717341b\", \"developer\": \"Docs: docstring fixes\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ec258fef824347e61bd563e8d194ee726224e453\"}",
+          "result": "{\"sha\": \"ec258fef824347e61bd563e8d194ee726224e453\", \"developer\": \"use modern typing features\\nThis PR reduces the time at startup that is taken at import time. This is achieved by delaying the evaluation of type imports.\\r\\n\\r\\n- https://github.com/pallets/click/issues/2267\\r\\n\\r\\n<!--\\r\\nEnsure eac"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4101de3daf91c6d35b92395a72bf84132ef48f7c\"}",
+          "result": "{\"sha\": \"4101de3daf91c6d35b92395a72bf84132ef48f7c\", \"developer\": \"(no message recorded)\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5961d31fb566f089ad468a5b26a32f1ebfa7f63e\", \"quote\": \"Implement of #2263, Showing deprecation message with `--help` for `@click.option`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"5961d31fb566f089ad468a5b26a32f1ebfa7f63e\", \"quote\": \"Introduce Parameter.deprecated + Command.deprecated message customization (#2271)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `deprecated: bool | str = False` parameter exists because of the change that introduced deprecation messages for options and commands (#2271, implementing issue #2263). Its stated purpos",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "add typing annotations",
+      "citations": [
+        {
+          "sha": "0103c9570650daa59560baf42ad0a27e57b3157f",
+          "quote": "add typing annotations",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0103c9570650daa59560baf42ad0a27e57b3157f"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

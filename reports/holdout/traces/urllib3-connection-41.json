@@ -1,0 +1,104 @@
+{
+  "window": {
+    "id": "urllib3-connection-41",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/http2/connection.py",
+    "start": 41,
+    "end": 48,
+    "owners": [
+      "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The history records that this header validation code was taken from Python's built-in `http` library. The commit that introduced it (528b0b69, \"Add support for sending a request body with HTTP/2\") says it \"Borrowed and re-implemented header validation patterns from built-in `http` library.\" The same commit also says the work was meant to \"Support identical method signature on `send` as built-in `http` library.\"\n\nThe commit does not explain the specific rules in the function, such as why NUL, LF and CR are rejected or why leading and trailing whitespace is disallowed. The docstring quotes the RFC, but no developer-tier text in this commit gives that as the reason. I found no other developer-recorded rationale for these lines, so the explanation above is limited to the borrowing.",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Borrowed and re-implemented header validation patterns from built-in `http` library.",
+          "tier": "developer"
+        },
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Support identical method signature on `send` as built-in `http` library.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 14761,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"lines_owned\": 8, \"subject\": \"Add support for sending a request body with HTTP/2\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\"}",
+          "result": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"developer\": \"Add support for sending a request body with HTTP/2\\n* Support identical method signature on `send` as built-in `http` library.\\r\\n* Borrowed and re-implemented header validation patterns from built-in `http` library.\\r\\n* Removed `h2_"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_is_illegal_header_value RFC 7230 field value NUL line feed\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"96449eb1ac8cfca8fb9605b8bbff7a5fe0081dd2\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"`http.client` accepts bare-LF line endings and joins a whitespace-led continuation line onto the previous header, so a response such as `Set-Cookie: sessionid=abc\\\\n evi"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Borrowed and re-implemented header validation patterns from built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"528b0b69d2b66c4c7b99a5f13c314001b0bd91fa\", \"quote\": \"Support identical method signature on `send` as built-in `http` library.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The history records that this header validation code was taken from Python's built-in `http` library. The commit that introduced it (528b0b69, \\\"Add support for sending a request body with H",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for sending a request body with HTTP/2",
+      "citations": [
+        {
+          "sha": "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa",
+          "quote": "Add support for sending a request body with HTTP/2",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "528b0b69d2b66c4c7b99a5f13c314001b0bd91fa"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

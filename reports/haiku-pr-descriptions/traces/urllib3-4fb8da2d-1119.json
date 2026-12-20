@@ -1,0 +1,71 @@
+{
+  "question": {
+    "id": "urllib3-4fb8da2d-1119",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1119,
+    "end": 1144,
+    "lines_owned": 26,
+    "label": "answerable",
+    "gold_sha": "4fb8da2d4e7b7488b432118efe1007d00c81bb53",
+    "gold_rationale": "Ensure SSLSocket is closed after failure verifying cert hostname or fingerprint",
+    "question": "Why is the code at src/urllib3/connection.py lines 1119-1144 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "The block is wrapped in a try so that the SSL socket gets closed when certificate verification fails. Commit 4fb8da2d4e7b7488b432118efe1007d00c81bb53 is titled \"Ensure SSLSocket is closed after failure verifying cert hostname or fingerprint\" and says it closes issues #2991 and #2999. Those are the two checks in this block: the fingerprint assertion and the hostname match. The commit message also notes that the bug was introduced in an earlier commit, so the change does not need a backport to v1.26. The commit message does not explain the specific structure of the conditions (the assert_fingerprint branch, the check_hostname/verify_mode condition, or the hostname_checks_common_name logic), so the history gives no recorded reason for those details.",
+    "citations": [
+      {
+        "sha": "4fb8da2d4e7b7488b432118efe1007d00c81bb53",
+        "quote": "Ensure SSLSocket is closed after failure verifying cert hostname or fingerprint",
+        "tier": "developer"
+      },
+      {
+        "sha": "4fb8da2d4e7b7488b432118efe1007d00c81bb53",
+        "quote": "Closes #2991",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "4fb8da2d4e7b7488b432118efe1007d00c81bb53"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 8565,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"4fb8da2d4e7b7488b432118efe1007d00c81bb53\", \"lines_owned\": 26, \"subject\": \"Ensure SSLSocket is closed after failure verifying cert hostname or fingerprint\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"4fb8da2d4e7b7488b432118efe1007d00c81bb53\"}",
+        "result": "{\"sha\": \"4fb8da2d4e7b7488b432118efe1007d00c81bb53\", \"developer\": \"Ensure SSLSocket is closed after failure verifying cert hostname or fingerprint\\nCloses #2991\\r\\nCloses #2999 \\r\\n\\r\\nextracted from https://github.com/urllib3/urllib3/pull/2842\\r\\n\\r\\nthis doesn't need a backport to v1.26 because the"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"4fb8da2d4e7b7488b432118efe1007d00c81bb53\", \"quote\": \"Ensure SSLSocket is closed after failure verifying cert hostname or fingerprint\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"4fb8da2d4e7b7488b432118efe1007d00c81bb53\", \"quote\": \"Closes #2991\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The block is wrapped in a try so that the SSL socket gets closed when certificate verification fails. Commit 4fb8da2d4e7b7488b432118efe1007d00c81bb53 is titled \\\"Ensure SSLSocket is closed a",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

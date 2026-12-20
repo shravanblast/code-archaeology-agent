@@ -1,0 +1,126 @@
+{
+  "window": {
+    "id": "urllib3-exceptions-255",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/exceptions.py",
+    "start": 255,
+    "end": 262,
+    "owners": [
+      "97e9939581abb2855d282a581c3ca793e7c92aeb",
+      "41eae6450d38c6951d023d2330167db53d337ba8",
+      "0a2a2dc49814c8b2c980e02c0def3b5d63cea954",
+      "266b347d393a16684f2b5abb87aeb5b13ca4f0b7"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The docstring describes the body type that read_chunked() requires (an HTTPResponse-like object with an fp attribute). It was added with a guard in read_chunked() that fails early with an explicit error, because stream() had started assuming that any file-like body of a chunked response was httplib.HTTPResponse-like. That broke third-party file-like bodies such as StringIO, which the previous urllib3 behaviour had supported. The developer's stated reason is that the patch restores the old behaviour for file-like bodies and makes the chunked path fail early with a clear message instead of failing obscurely.\n\nNo recorded reason: The class header on the IncompleteRead line (class IncompleteRead(HTTPError, httplib_IncompleteRead)) has no recorded reason in the commits I read. The only related evidence is a reviewer comment suggesting it should inherit from httplib's IncompleteRead, which is reviewer context, not a developer-stated reason.",
+      "citations": [
+        {
+          "sha": "97e9939581abb2855d282a581c3ca793e7c92aeb",
+          "quote": "Previously urllib's HTTPResponse would work correctly with any file like object.",
+          "tier": "developer"
+        },
+        {
+          "sha": "97e9939581abb2855d282a581c3ca793e7c92aeb",
+          "quote": "This patch adds a guard in stream() to fall back to the old behaviour (delegate to the underlying file-like object as for unchunked responses) and another one to read_chunked() (fail early with an explicit error message).",
+          "tier": "developer"
+        },
+        {
+          "sha": "0a2a2dc49814c8b2c980e02c0def3b5d63cea954",
+          "quote": "`httplib` raises `IncompleteRead`s appropriately everywhere except on incrementally read data.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "97e9939581abb2855d282a581c3ca793e7c92aeb",
+        "0a2a2dc49814c8b2c980e02c0def3b5d63cea954",
+        "41eae6450d38c6951d023d2330167db53d337ba8"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 20651,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"97e9939581abb2855d282a581c3ca793e7c92aeb\", \"lines_owned\": 3, \"subject\": \"Make HTTPResponse.stream() work with file-like body of non-HTTPResponse type (eg StringIO)\"}, {\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\", \"lines_owned\": 2, \"subject\": \"Fix autodoc and intersphinx links in docu"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"97e9939581abb2855d282a581c3ca793e7c92aeb\"}",
+          "result": "{\"sha\": \"97e9939581abb2855d282a581c3ca793e7c92aeb\", \"developer\": \"Make HTTPResponse.stream() work with file-like body of non-HTTPResponse type (eg StringIO)\\nPreviously urllib's HTTPResponse would work correctly with any file like object. The 3rd party project requests_mock takes advantage of this b"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0a2a2dc49814c8b2c980e02c0def3b5d63cea954\"}",
+          "result": "{\"sha\": \"0a2a2dc49814c8b2c980e02c0def3b5d63cea954\", \"developer\": \"enforce_content_length for incrementally read responses\\nSo here's a pass at #723. This is kind of a weird edge case but it particularly prominent in the default configuration of Requests. Most calls performed by `urllib3` will raise "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\"}",
+          "result": "{\"sha\": \"41eae6450d38c6951d023d2330167db53d337ba8\", \"developer\": \"Fix autodoc and intersphinx links in documentation (#1966)\\nMostly fixes for CPython intersphinx since we're using Python 3.x versus 2.x and making sure our autodoc links are consistent.\\r\\n\\r\\nAlso removes mentions of `VerifiedHTTPSC"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"97e9939581abb2855d282a581c3ca793e7c92aeb\", \"quote\": \"Previously urllib's HTTPResponse would work correctly with any file like object.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"97e9939581abb2855d282a581c3ca793e7c92aeb\", \"quote\": \"This patch adds a guard in stream() to fall back to the old behaviour (delegate to the underlying file-like object as for unchunked respon",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"`httplib` raises `IncompleteRead`s appropriately everywhere except on incrementally read data.\", \"sha\": \"0a2a2dc49814c8b2c980e02c0def3b5d63cea954\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The docstring describes the body type that read_chunked() requires (an HTTPResponse-like object with an fp attribute). It was added with a guard in read_chunked() that fails early with an ex",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Make HTTPResponse.stream() work with file-like body of non-HTTPResponse type (eg StringIO)",
+      "citations": [
+        {
+          "sha": "97e9939581abb2855d282a581c3ca793e7c92aeb",
+          "quote": "Make HTTPResponse.stream() work with file-like body of non-HTTPResponse type (eg StringIO)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "97e9939581abb2855d282a581c3ca793e7c92aeb"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

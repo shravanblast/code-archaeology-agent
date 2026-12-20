@@ -1,0 +1,109 @@
+{
+  "window": {
+    "id": "click-testing-665",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 665,
+    "end": 672,
+    "owners": [
+      "0e0c00324a5af35f8995c7ff88df67b0f5594a58"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines document the CliRunner result change made in commit 0e0c00324a5af35f8995c7ff88df67b0f5594a58 (#2523), which fixed issue #2522. Before this change, CliRunner had a mix_stderr parameter and stderr could be mangled into result.stdout or raise an error when accessed. The developer's stated goals were: result.stdout always holds the pure <stdout> output, never mangled with <stderr>; result.stderr always holds the pure <stderr> output and never raises an error; and result.output becomes a mix of stdout and stderr in their natural order, matching what a user sees in a terminal. The mix_stderr parameter was removed. The 8.2 version notes in the docstring (output_bytes as the terminal-order mix, and stderr_bytes always returned) describe that behavior.",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Update `result.output` to be a perfect copy of what the user is expected to see in its terminal; i.e. produce a mix of `<stdout>` and `<stderr>`, in their natural order.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.",
+          "tier": "developer"
+        },
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Let `result.stdout` always contain the pure output to `<stdout>`. Never mangle `<stderr>` in it.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9729,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"lines_owned\": 8, \"subject\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"developer\": \"Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nThis PR:\\r\\n- Fixes #2522\\r\\n- Let `result.stdout` always contain the pure output to `<stdout>`. Never mang"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Update `result.output` to be a perfect copy of what the user is expected to see in its terminal; i.e. produce a mix of `<stdout>` and `<st",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\", \"quote\": \"Let `result.stderr` always contain the pure output to `<stderr>`. Never raise an error.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"Let `result.stdout` always contain the pure output to `<stdout>`. Never mangle `<stderr>` in it.\", \"sha\": \"0e0c00324a5af35f8995c7ff88df67b0f5594a58\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines document the CliRunner result change made in commit 0e0c00324a5af35f8995c7ff88df67b0f5594a58 (#2523), which fixed issue #2522. Before this change, CliRunner had a mix_stderr parame",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+      "citations": [
+        {
+          "sha": "0e0c00324a5af35f8995c7ff88df67b0f5594a58",
+          "quote": "Keep track of `<stderr>` and `<stdout>` mix in `CliRunner` results (#2523)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0e0c00324a5af35f8995c7ff88df67b0f5594a58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-ea96fde9-1049",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1049,
+    "end": 1074,
+    "lines_owned": 26,
+    "label": "abstain",
+    "gold_sha": "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+    "gold_rationale": "Change proxy TLS flow to match destination TLS flow",
+    "question": "Why is the code at src/urllib3/connection.py lines 1049-1074 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Change proxy TLS flow to match destination TLS flow",
+    "citations": [
+      {
+        "sha": "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+        "quote": "Change proxy TLS flow to match destination TLS flow"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "ea96fde9450b2d0d233f0414c7be0a75148fae8b"
+    ],
+    "trace": []
+  }
+}

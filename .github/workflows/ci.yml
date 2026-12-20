@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:       # run the metered evaluation by hand
+  schedule:
+    - cron: "37 6 * * 1"   # weekly, for the metered evaluation job
+
+jobs:
+  tests:
+    # Hermetic: no network, no keys. Runs on every push and pull request.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Byte-compile every module
+        run: python -m compileall -q archaeology tests
+
+  container:
+    # Proves the image builds and that its embedded test run passes.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t code-archaeology .
+
+  evaluation:
+    # Metered: needs ANTHROPIC_API_KEY, so it runs on a schedule or by hand, not per push.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Clone the corpus (full history; blame needs it)
+        run: python -m archaeology.cli fetch
+      - name: Ingest history
+        run: python -m archaeology.cli ingest --enrich 10
+      - name: Baseline, for comparison
+        run: python -m archaeology.cli eval --extractor baseline --out reports/baseline || true
+      - name: Agent, gated
+        run: python -m archaeology.cli eval --extractor agent --judge --out reports/agent
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-reports
+          path: reports/

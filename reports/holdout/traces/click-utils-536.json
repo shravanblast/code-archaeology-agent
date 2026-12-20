@@ -1,0 +1,112 @@
+{
+  "window": {
+    "id": "click-utils-536",
+    "repo": "pallets/click",
+    "path": "src/click/utils.py",
+    "start": 536,
+    "end": 543,
+    "owners": [
+      "faaec8294eb819e9f8e6f568ae81b711a861ebbe",
+      "810644614022d8835b7d78d1afe074387605e1a3"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The `if _main is None: _main = sys.modules[\"__main__\"]` lookup is deferred to call time rather than done at import time. The commit that made this change says it was made because the eager reference broke other code just from importing click: it \"breaks anyio (and presumably other things that do multiprocessing stuff) _just from an import_.\" Moving the `sys.modules[\"__main__\"]` access into the function body fixes that.\n\nThe `if not path: path = sys.argv[0]` fallback has no specific reason in the recorded history. The commit that introduced the surrounding program-name detection, faaec8294eb8, is titled \"detect program name when run with python -m\" and references issue #1603, but its message gives no further explanation of why `sys.argv[0]` is used here. I can't tell from the history why that fallback was chosen over other options.",
+      "citations": [
+        {
+          "sha": "810644614022d8835b7d78d1afe074387605e1a3",
+          "quote": "postpone referencing sys.modules[\"__main\"] in click.utils._detect_program_name",
+          "tier": "developer"
+        },
+        {
+          "sha": "810644614022d8835b7d78d1afe074387605e1a3",
+          "quote": "This currently breaks anyio (and presumably other things that do multiprocessing stuff) _just from an import_.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "faaec8294eb819e9f8e6f568ae81b711a861ebbe",
+        "810644614022d8835b7d78d1afe074387605e1a3"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12145,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"faaec8294eb819e9f8e6f568ae81b711a861ebbe\", \"lines_owned\": 5, \"subject\": \"detect program name when run with python -m\"}, {\"sha\": \"810644614022d8835b7d78d1afe074387605e1a3\", \"lines_owned\": 3, \"subject\": \"postpone referencing sys.modules[\\\"__main\\\"] in click.utils._detect_program_name\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"faaec8294eb819e9f8e6f568ae81b711a861ebbe\"}",
+          "result": "{\"sha\": \"faaec8294eb819e9f8e6f568ae81b711a861ebbe\", \"developer\": \"detect program name when run with python -m\\nCo-authored-by: Gabriel de Melo Cruz <gabrieldemelocruz@gmail.com>\\nFixes #1603\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"810644614022d8835b7d78d1afe074387605e1a3\"}",
+          "result": "{\"sha\": \"810644614022d8835b7d78d1afe074387605e1a3\", \"developer\": \"postpone referencing sys.modules[\\\"__main\\\"] in click.utils._detect_program_name\\nThis currently breaks anyio (and presumably other things that do multiprocessing stuff) _just from an import_. \\r\\nTo reproduce:\\r\\n\\r\\n```python\\r\\nfro"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"810644614022d8835b7d78d1afe074387605e1a3\", \"quote\": \"postpone referencing sys.modules[\\\"__main\\\"] in click.utils._detect_program_name\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"810644614022d8835b7d78d1afe074387605e1a3\", \"quote\": \"This currently breaks anyio (and presumably other things that do multiprocessing stuff) _just from an import_.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_detect_program_name python -m\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"1167ebe1f2b678b58394332e82675300d4a0299a\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"use os.fsdecode to display paths Works with pathlib, consistent with Python's output.\"}, {\"repo\": \"pallets/click\", \"sha\": \"11a662df615c302e50a5d387df0803cbe2398d43\", \"sourc"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The `if _main is None: _main = sys.modules[\\\"__main__\\\"]` lookup is deferred to call time rather than done at import time. The commit that made this change says it was made because the eager",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "detect program name when run with python -m",
+      "citations": [
+        {
+          "sha": "faaec8294eb819e9f8e6f568ae81b711a861ebbe",
+          "quote": "detect program name when run with python -m",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "faaec8294eb819e9f8e6f568ae81b711a861ebbe"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

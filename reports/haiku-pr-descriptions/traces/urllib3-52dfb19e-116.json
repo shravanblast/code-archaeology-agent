@@ -1,0 +1,71 @@
+{
+  "question": {
+    "id": "urllib3-52dfb19e-116",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 116,
+    "end": 120,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "52dfb19e055baacc4ebc432a2e6012b6d489e4b6",
+    "gold_rationale": "Resolve default pool queue lazily (#5057)\nCo-authored-by: Seth Larson <sethmichaellarson@gmail.com>",
+    "question": "Why is the code at src/urllib3/connectionpool.py lines 116-120 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "The default queue class is resolved at pool-creation time rather than bound once at import. The commit (#5057, fixing #3289) says the change keeps `QueueCls` as the override point but resolves the default when a pool is created: \"resolving the default queue class when a pool is created. If `queue.LifoQueue` has been monkey-patched after urllib3 was imported, new pools now pick up the patched class.\" The `is _DEFAULT_QUEUE_CLASS` check preserves the explicit override: \"Explicit `QueueCls` overrides still win.\"",
+    "citations": [
+      {
+        "sha": "52dfb19e055baacc4ebc432a2e6012b6d489e4b6",
+        "quote": "resolving the default queue class when a pool is created. If `queue.LifoQueue` has been monkey-patched after urllib3 was imported, new pools now pick up the patched class.",
+        "tier": "developer"
+      },
+      {
+        "sha": "52dfb19e055baacc4ebc432a2e6012b6d489e4b6",
+        "quote": "Explicit `QueueCls` overrides still win.",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "52dfb19e055baacc4ebc432a2e6012b6d489e4b6"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 7398,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"52dfb19e055baacc4ebc432a2e6012b6d489e4b6\", \"lines_owned\": 5, \"subject\": \"Resolve default pool queue lazily (#5057)\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"52dfb19e055baacc4ebc432a2e6012b6d489e4b6\"}",
+        "result": "{\"sha\": \"52dfb19e055baacc4ebc432a2e6012b6d489e4b6\", \"developer\": \"Resolve default pool queue lazily (#5057)\\nCo-authored-by: Seth Larson <sethmichaellarson@gmail.com>\\nThis fixes #3289 by keeping `QueueCls` as the override point, but resolving the default queue class when a pool is created. If `queu"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"52dfb19e055baacc4ebc432a2e6012b6d489e4b6\", \"quote\": \"resolving the default queue class when a pool is created. If `queue.LifoQueue` has been monkey-patched after urllib3 was imported, new poo",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"52dfb19e055baacc4ebc432a2e6012b6d489e4b6\", \"quote\": \"Explicit `QueueCls` overrides still win.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The default queue class is resolved at pool-creation time rather than bound once at import. The commit (#5057, fixing #3289) says the change keeps `QueueCls` as the override point but resolv",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

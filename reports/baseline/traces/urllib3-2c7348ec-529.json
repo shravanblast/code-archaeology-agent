@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-2c7348ec-529",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 529,
+    "end": 533,
+    "lines_owned": 5,
+    "label": "abstain",
+    "gold_sha": "2c7348ecd0954986adc25fed417c80ffb43019e7",
+    "gold_rationale": "Fix socket timeout value when HTTPConnection is reused",
+    "question": "Why is the code at src/urllib3/connection.py lines 529-533 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Fix socket timeout value when HTTPConnection is reused",
+    "citations": [
+      {
+        "sha": "2c7348ecd0954986adc25fed417c80ffb43019e7",
+        "quote": "Fix socket timeout value when HTTPConnection is reused"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "2c7348ecd0954986adc25fed417c80ffb43019e7"
+    ],
+    "trace": []
+  }
+}

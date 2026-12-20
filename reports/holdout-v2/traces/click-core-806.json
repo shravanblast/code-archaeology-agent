@@ -1,0 +1,125 @@
+{
+  "window": {
+    "id": "click-core-806",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 806,
+    "end": 813,
+    "owners": [
+      "78a62b37c956e71b32689a0d5c75a684aa9ab56d",
+      "6de212151893e4072ca21779b7b6f4cb82452f51",
+      "e77783dcd9b9b74f0f53c3b5857407cef07fba87"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The guard calls `self._default_map_has(name)` and returns `None` when it is false. This comes from the commit \"Treat `UNSET` in a `default_map` as absent\". Default handling is spread across `lookup_default`, `get_default` and `consume_value`, and each of them treated `UNSET` as a truthy value, so the bug leaked between them. The commit added `_default_map_has` as the single source of truth for whether a default_map entry counts, so each of these paths checks the same condition.",
+      "citations": [
+        {
+          "sha": "6de212151893e4072ca21779b7b6f4cb82452f51",
+          "quote": "I added a private `_default_map_has` utility method whose role is to be the single source of truth.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6de212151893e4072ca21779b7b6f4cb82452f51",
+          "quote": "they all leaks into each other because they evaluate `UNSET` as a truthy value",
+          "tier": "developer"
+        },
+        {
+          "sha": "78a62b37c956e71b32689a0d5c75a684aa9ab56d",
+          "quote": "Applies overrides consistently for defaults, help text, prompts, and",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "78a62b37c956e71b32689a0d5c75a684aa9ab56d",
+        "6de212151893e4072ca21779b7b6f4cb82452f51",
+        "e77783dcd9b9b74f0f53c3b5857407cef07fba87"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11084,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"78a62b37c956e71b32689a0d5c75a684aa9ab56d\", \"lines_owned\": 4, \"subject\": \"check default_map in param.get_default\"}, {\"sha\": \"6de212151893e4072ca21779b7b6f4cb82452f51\", \"lines_owned\": 3, \"subject\": \"Treat `UNSET` in a `default_map` as absent\"}, {\"sha\": \"e77783dcd9b9b74f0f53c3b5857407cef07fba"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"78a62b37c956e71b32689a0d5c75a684aa9ab56d\"}",
+          "result": "{\"sha\": \"78a62b37c956e71b32689a0d5c75a684aa9ab56d\", \"developer\": \"check default_map in param.get_default\\nApplies overrides consistently for defaults, help text, prompts, and\\ninvoke().\\nCloses #1548 \\r\\n\\r\\nIt's my first PR on this project, so I may have missed things.\\r\\n\\r\\n- Not sure if a ``vers"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6de212151893e4072ca21779b7b6f4cb82452f51\"}",
+          "result": "{\"sha\": \"6de212151893e4072ca21779b7b6f4cb82452f51\", \"developer\": \"Treat `UNSET` in a `default_map` as absent\\nRefs: https://github.com/pallets/click/pull/3224#issuecomment-3968643305\\nThis PR reproduce the case pointed out at https://github.com/pallets/click/pull/3224#issuecomment-3968643305 , as we"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e77783dcd9b9b74f0f53c3b5857407cef07fba87\"}",
+          "result": "{\"sha\": \"e77783dcd9b9b74f0f53c3b5857407cef07fba87\", \"developer\": \"Added support for default overrides.  This fixes #42\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6de212151893e4072ca21779b7b6f4cb82452f51\", \"quote\": \"I added a private `_default_map_has` utility method whose role is to be the single source of truth.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6de212151893e4072ca21779b7b6f4cb82452f51\", \"quote\": \"they all leaks into each other because they evaluate `UNSET` as a truthy value\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"78a62b37c956e71b32689a0d5c75a684aa9ab56d\", \"quote\": \"Applies overrides consistently for defaults, help text, prompts, and\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The guard calls `self._default_map_has(name)` and returns `None` when it is false. This comes from the commit \\\"Treat `UNSET` in a `default_map` as absent\\\". Default handling is spread acros",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "check default_map in param.get_default",
+      "citations": [
+        {
+          "sha": "78a62b37c956e71b32689a0d5c75a684aa9ab56d",
+          "quote": "check default_map in param.get_default",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "78a62b37c956e71b32689a0d5c75a684aa9ab56d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

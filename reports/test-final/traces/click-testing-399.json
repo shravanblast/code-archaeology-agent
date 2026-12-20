@@ -1,0 +1,106 @@
+{
+  "window": {
+    "id": "click-testing-399",
+    "repo": "pallets/click",
+    "path": "src/click/testing.py",
+    "start": 399,
+    "end": 406,
+    "owners": [
+      "ad39d749be85af02bf191636062eef51323ad5ab",
+      "c265355bcd50a0848cb973e8e83b3e21ee60a775",
+      "e39679ab8d0cf0a8ce203a881c5ae7f44fadaebc"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The capture-mode validation exists because CliRunner gained a `capture` parameter that offers two modes, 'sys' and 'fd', mirroring pytest's capsys and capfd. The change was made to fix a conflict: an earlier change had CliRunner replace stdout and stderr with its own wrappers, which broke users who duplicate the standard streams with os.dup2. Offering a choice of capture mode lets each user pick the behavior they need, so an unrecognized mode must be rejected.\n\nNo recorded reason: The specific Windows check that rejects capture='fd' on win32 has no stated reason in the commit that added the parameter. The lines that set self.charset and self.env are not explained by any recorded reason.",
+      "citations": [
+        {
+          "sha": "ad39d749be85af02bf191636062eef51323ad5ab",
+          "quote": "To fix this tension, we extend the solution introduced in #3244 by adding a capture mode parameter to the `CliRunner`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ad39d749be85af02bf191636062eef51323ad5ab",
+          "quote": "Unfortunately this broke tests for users bypassing the bypass and duplicating standard streams is duplicated with `os.dup2`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "ad39d749be85af02bf191636062eef51323ad5ab"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 16208,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"ad39d749be85af02bf191636062eef51323ad5ab\", \"lines_owned\": 6, \"subject\": \"Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure\"}, {\"sha\": \"c265355bcd50a0848cb973e8e83b3e21ee60a775\", \"lines_owned\": 1, \"subject\": \"Moved the test code into the API\"}, {\"sha\": \"e39679"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ad39d749be85af02bf191636062eef51323ad5ab\"}",
+          "result": "{\"sha\": \"ad39d749be85af02bf191636062eef51323ad5ab\", \"developer\": \"Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure\\nCloses: #3384\\nRefs: #3244\\nThis follows up on #3244 which worked great to fix #2865 where a user was bitten `CliRunner` wholesale substitution of `stdo"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"CliRunner capture fd win32 Windows\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"88b8e313f7ec09ddd16f33bded0b4c39d7935f58\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"`CliRunner.__init__` will raise a `ValueError` if `capture=\\\"fd\\\"` on windows. By using the fact that type-checkers are able to understand basic `sys.platform` checks (htt"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"ad39d749be85af02bf191636062eef51323ad5ab\", \"quote\": \"To fix this tension, we extend the solution introduced in #3244 by adding a capture mode parameter to the `CliRunner`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"ad39d749be85af02bf191636062eef51323ad5ab\", \"quote\": \"Unfortunately this broke tests for users bypassing the bypass and duplicating standard streams is duplicated with `os.dup2`.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The capture-mode validation exists because CliRunner gained a `capture` parameter that offers two modes, 'sys' and 'fd', mirroring pytest's capsys and capfd. The change was made to fix a con",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure",
+      "citations": [
+        {
+          "sha": "ad39d749be85af02bf191636062eef51323ad5ab",
+          "quote": "Add `capture` parameter to `CliRunner` and revert default-mode `fileno` exposure",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "ad39d749be85af02bf191636062eef51323ad5ab"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

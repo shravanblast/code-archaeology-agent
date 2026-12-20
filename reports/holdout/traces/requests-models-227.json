@@ -1,0 +1,125 @@
+{
+  "window": {
+    "id": "requests-models-227",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 227,
+    "end": 234,
+    "owners": [
+      "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+      "f3ad56f103e364671504bb0d960a0ed69c2eafbc",
+      "20b10aed1bbe277745a74953b6dc73290bfa82fa"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The `files` value is unpacked by tuple length because the library accepts several shapes for each file entry, and each added shape came from a separate commit.\n\n- A 3-tuple `(filename, fileobj, content_type)` lets the caller set an explicit content type. The developer wrote that this \"allow[s] for third argument in file dict value to support explicit file content type,\" and noted that \"urllib3 allows for explicit content types to be specified for file data\" (commit 20b10aed).\n- A 4-tuple adds a per-file headers dict as the last element. The commit af4fb8ce message says \"Each file in the `files` argument can now be a 4-tuple, instead of just a file, 2-tuple, or 3-tuple. If it is, the last value in the tuple is a dictionary of extra headers.\" This is the `else` branch that unpacks `fn, fp, ft, fh`.\n- A bare value (not a tuple) takes the `else` branch at the bottom: the filename is guessed from the object, falling back to the dict key, and the value itself is the file.\n\nThe history does not explain why the length checks are structured as a single if/elif/else chain rather than some other approach.",
+      "citations": [
+        {
+          "sha": "20b10aed1bbe277745a74953b6dc73290bfa82fa",
+          "quote": "Allow for third argument in file dict value to support explicit file content type.",
+          "tier": "developer"
+        },
+        {
+          "sha": "20b10aed1bbe277745a74953b6dc73290bfa82fa",
+          "quote": "urllib3 allows for explicit content types to be specified for file data",
+          "tier": "developer"
+        },
+        {
+          "sha": "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+          "quote": "Each file in the `files` argument can now be a 4-tuple, instead of just a file, 2-tuple, or 3-tuple. If it is, the last value in the tuple is a dictionary of extra headers.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+        "f3ad56f103e364671504bb0d960a0ed69c2eafbc",
+        "20b10aed1bbe277745a74953b6dc73290bfa82fa"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9444,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"lines_owned\": 3, \"subject\": \"Accept per-file headers in multipart file POST messages.\"}, {\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\", \"lines_owned\": 3, \"subject\": \"Encode Multipart Post data at Request creation\"}, {\"sha\": \"20b10aed1bbe2777"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\"}",
+          "result": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"developer\": \"Accept per-file headers in multipart file POST messages.\\n- Each file in the `files` argument can now be a 4-tuple, instead of\\n  just a file, 2-tuple, or 3-tuple. If it is, the last value in the\\n  tuple is a dictionary of extra head"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\"}",
+          "result": "{\"sha\": \"f3ad56f103e364671504bb0d960a0ed69c2eafbc\", \"developer\": \"Encode Multipart Post data at Request creation\\nThis fixes #298 (File upload not working with\\nHTTP digest authentication)\\nThe most straightforward way to fix #541 seems to be to deregister the hook on the first 401. This is what I h"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\"}",
+          "result": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"developer\": \"Allow for third argument in file dict value to support explicit file content type.\\nurllib3 allows for explicit content types to be specified for file data: https://github.com/kennethreitz/requests/blob/master/requests/packages/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"quote\": \"Allow for third argument in file dict value to support explicit file content type.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"20b10aed1bbe277745a74953b6dc73290bfa82fa\", \"quote\": \"urllib3 allows for explicit content types to be specified for file data\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"af4fb8cedca7c331b8c914a40c477a2cb02055e1\", \"quote\": \"Each file in the `files` argument can now be a 4-tuple, instead of just a file, 2-tuple, or 3-tuple. If it is, the last value in the tuple",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `files` value is unpacked by tuple length because the library accepts several shapes for each file entry, and each added shape came from a separate commit.\\n\\n- A 3-tuple `(filename, fil",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Accept per-file headers in multipart file POST messages.",
+      "citations": [
+        {
+          "sha": "af4fb8cedca7c331b8c914a40c477a2cb02055e1",
+          "quote": "Accept per-file headers in multipart file POST messages.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "af4fb8cedca7c331b8c914a40c477a2cb02055e1"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

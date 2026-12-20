@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "click-utils-491",
+    "repo": "pallets/click",
+    "path": "src/click/utils.py",
+    "start": 491,
+    "end": 498,
+    "owners": [
+      "4da5e93cede17262424671208799bc6921dcfa36",
+      "7a0a3447f6ddd2c15438c5d098e289323f9f9556",
+      "279ce7b01666a57e61e94514b39312c02a3184d2"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The bare `wrapped: t.IO[t.Any]` line is a type annotation for an instance attribute. It was added in commit 279ce7b, whose stated purpose is to add type annotations for the instance attributes of the classes in `click.utils`, to raise the project's type coverage. The blame output does not map individual lines, so I could not confirm that this exact line is one of the two that commit owns.\n\nThe surrounding class and its docstring about broken pipes come from a different commit, 4da5e93 (\"Prevent error messages/exit code 120 after exiting on EPIPE\"). That commit explains the wrapper's design: it is more careful than the earlier workarounds about odd interactions when sys.stdout/sys.stderr are replaced and other cleanup runs after sys.exit(...). The history does not record a separate reason for why the annotation takes the declaration form rather than an assigned value.",
+      "citations": [
+        {
+          "sha": "279ce7b01666a57e61e94514b39312c02a3184d2",
+          "quote": "this adds type annotations for the instance attributes of the classes in `click.utils`",
+          "tier": "developer"
+        },
+        {
+          "sha": "4da5e93cede17262424671208799bc6921dcfa36",
+          "quote": "this is a little more careful about the possibility of odd interactions if sys.stdout/sys.stderr being replaced and then some kind of other cleanup running after sys.exit(...)",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "4da5e93cede17262424671208799bc6921dcfa36",
+        "7a0a3447f6ddd2c15438c5d098e289323f9f9556",
+        "279ce7b01666a57e61e94514b39312c02a3184d2"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11716,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\", \"lines_owned\": 4, \"subject\": \"Prevent error messages/exit code 120 after exiting on EPIPE\"}, {\"sha\": \"7a0a3447f6ddd2c15438c5d098e289323f9f9556\", \"lines_owned\": 2, \"subject\": \"Mark clearly functions private status. Deprecated Python 2 utilities.\"},"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\"}",
+          "result": "{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\", \"developer\": \"Prevent error messages/exit code 120 after exiting on EPIPE\\nFixes https://github.com/pallets/click/issues/712 . Compared to the workarounds there, this is a little more careful about the possibility of odd interactions if sys.stdout/"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7a0a3447f6ddd2c15438c5d098e289323f9f9556\"}",
+          "result": "{\"sha\": \"7a0a3447f6ddd2c15438c5d098e289323f9f9556\", \"developer\": \"Mark clearly functions private status. Deprecated Python 2 utilities.\\nCloses #3099 and #3481\", \"reviewers\": \"This warning is not triggered if someone import `get_binary_stream` from `click.utils.get_binary_stream`.\\nYou can test it w"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\"}",
+          "result": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\", \"developer\": \"Add type annotations for instance attributes in `utils`\\nI noticed that the type coverage of `click` was pretty high, but not quite at 100% yet (according to typestats: https://jorenham.github.io/typestats/dashboard/report/#click). So"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"279ce7b01666a57e61e94514b39312c02a3184d2\", \"quote\": \"this adds type annotations for the instance attributes of the classes in `click.utils`\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"4da5e93cede17262424671208799bc6921dcfa36\", \"quote\": \"this is a little more careful about the possibility of odd interactions if sys.stdout/sys.stderr being replaced and then some kind of othe",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The bare `wrapped: t.IO[t.Any]` line is a type annotation for an instance attribute. It was added in commit 279ce7b, whose stated purpose is to add type annotations for the instance attribut",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Prevent error messages/exit code 120 after exiting on EPIPE",
+      "citations": [
+        {
+          "sha": "4da5e93cede17262424671208799bc6921dcfa36",
+          "quote": "Prevent error messages/exit code 120 after exiting on EPIPE",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "4da5e93cede17262424671208799bc6921dcfa36"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "window": {
+    "id": "urllib3-pyopenssl-125",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/pyopenssl.py",
+    "start": 125,
+    "end": 132,
+    "owners": [
+      "5e996b74c2e5c899e4bb21f30cceb6782833979e",
+      "66981b5dea3b007da99d9e57d6b10d286fba615d",
+      "ca6954abe904f0107fb6dba7b266043b31c5b3e1"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 12,
+      "kind": "answer",
+      "text": "The lines map each TLS version to the OpenSSL option flags that must be set to disable everything outside that version. Every entry includes _OP_NO_SSLv2_OR_SSLv3 because the project chose to stop pyOpenSSL from ever using SSLv2 or SSLv3 (issue #2233). The commit that introduced this states only that goal, so that is the recorded reason for the SSLv2/SSLv3 part of these entries.\n\nNo recorded reason: The per-version exclusions (_OP_NO_TLSv1_2, _OP_NO_TLSv1_3, and the choice of which versions each entry disables) have no recorded reason in the commits that own them. The commit that switched to SSLContext.minimum/maximum_version does not explain why this table is shaped this way. The trailing comment \"OpenSSL will only write 16K at a time\" is also unexplained by the owning commits. The 16K rationale is in commit 4aebc69, which does not own these lines.",
+      "citations": [
+        {
+          "sha": "5e996b74c2e5c899e4bb21f30cceb6782833979e",
+          "quote": "Disallow pyOpenSSL from using SSLv2 and SSLv3",
+          "tier": "developer"
+        },
+        {
+          "sha": "5e996b74c2e5c899e4bb21f30cceb6782833979e",
+          "quote": "Disallow pyOpenSSL from using SSLv2 and SSLv3",
+          "tier": "developer"
+        },
+        {
+          "sha": "5e996b74c2e5c899e4bb21f30cceb6782833979e",
+          "quote": "Closes https://github.com/urllib3/urllib3/issues/2233",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "ca6954abe904f0107fb6dba7b266043b31c5b3e1",
+        "66981b5dea3b007da99d9e57d6b10d286fba615d",
+        "5e996b74c2e5c899e4bb21f30cceb6782833979e"
+      ],
+      "rejected_quotes": 1,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 38452,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"5e996b74c2e5c899e4bb21f30cceb6782833979e\", \"lines_owned\": 4, \"subject\": \"Disallow pyOpenSSL from using SSLv2 and SSLv3\"}, {\"sha\": \"66981b5dea3b007da99d9e57d6b10d286fba615d\", \"lines_owned\": 3, \"subject\": \"Use 'SSLContext.minimum|maximum_version' when passed 'ssl_version'\"}, {\"sha\": \"ca6954a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ca6954abe904f0107fb6dba7b266043b31c5b3e1\"}",
+          "result": "{\"sha\": \"ca6954abe904f0107fb6dba7b266043b31c5b3e1\", \"developer\": \"pyopenssl sendall: magic number to named constant\\nTrying to address the feedback from #626 and #627\\n- no semi-magic number\\n- use a memoryview, even if PyOpenSSL will still perform a conversion to string (to make cffi happy) today. "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"66981b5dea3b007da99d9e57d6b10d286fba615d\"}",
+          "result": "{\"sha\": \"66981b5dea3b007da99d9e57d6b10d286fba615d\", \"developer\": \"Use 'SSLContext.minimum|maximum_version' when passed 'ssl_version'\\nCloses #2110\\r\\nCloses https://github.com/urllib3/urllib3/issues/2373\\r\\n\\r\\n- [x] Adding `minimum_version` and `maximum_version` converters to the PyOpenSSL and Secu"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5e996b74c2e5c899e4bb21f30cceb6782833979e\"}",
+          "result": "{\"sha\": \"5e996b74c2e5c899e4bb21f30cceb6782833979e\", \"developer\": \"Disallow pyOpenSSL from using SSLv2 and SSLv3\\nCloses https://github.com/urllib3/urllib3/issues/2233\", \"reviewers\": \"Only note is \\u201cNowadays\\u201d is a bit colloquial for non-native English speakers. Maybe you\\u2019re going for th"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"OpenSSL will only write 16K at a time\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"4aebc69dbf1f2eecbff61c3902a9074be4722837\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Fix performance of sendall() on large files, fixes #626 OpenSSL will only write out 16K at once (max length of a single chunk of\\nplaintext data) before returning from SS"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_TLS_VERSION_TO_OP_NO minimum_version pyopenssl\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"66981b5dea3b007da99d9e57d6b10d286fba615d\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Closes #2110\\r\\nCloses https://github.com/urllib3/urllib3/issues/2373\\r\\n\\r\\n- [x] Adding `minimum_version` and `maximum_version` converters to the PyOpenSSL and SecureT"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4aebc69dbf1f2eecbff61c3902a9074be4722837\"}",
+          "result": "\"error: 4aebc69dbf1f2eecbff61c3902a9074be4722837 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"5e996b74c2e5c899e4bb21f30cceb6782833979e\", \"quote\": \"Disallow pyOpenSSL from using SSLv2 and SSLv3\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"4aebc69dbf1f2eecbff61c3902a9074be4722837\", \"quote\": \"OpenSSL will only write out 16K at once (max length of a single chunk of plaintext data) before returning from SSL_write, so there's no po",
+          "result": "\"error: 4aebc69dbf1f2eecbff61c3902a9074be4722837 is not among the commits owning these lines\""
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"quote\": \"Disallow pyOpenSSL from using SSLv2 and SSLv3\", \"sha\": \"5e996b74c2e5c899e4bb21f30cceb6782833979e\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"quote\": \"Closes https://github.com/urllib3/urllib3/issues/2233\", \"sha\": \"5e996b74c2e5c899e4bb21f30cceb6782833979e\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 6,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines map each TLS version to the OpenSSL option flags that must be set to disable everything outside that version. Every entry includes _OP_NO_SSLv2_OR_SSLv3 because the project chose t",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Disallow pyOpenSSL from using SSLv2 and SSLv3",
+      "citations": [
+        {
+          "sha": "5e996b74c2e5c899e4bb21f30cceb6782833979e",
+          "quote": "Disallow pyOpenSSL from using SSLv2 and SSLv3",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "5e996b74c2e5c899e4bb21f30cceb6782833979e"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

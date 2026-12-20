@@ -1,0 +1,122 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-175",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 175,
+    "end": 182,
+    "owners": [
+      "8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef",
+      "12b73e80b4f46a4d8fcc568f8e7e0aa7605ae1b9",
+      "a53c7a48446aae015593bc9d69f04fac26669239",
+      "d7f52e573fee695281b4fb39980f503d3c471a86"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The history gives only a partial reason. The docstring's `:param num_pools:` field-list layout traces to commit d7f52e5, whose message says the docstrings were \"Converted ... to sphinx format, added more docs, minor fixes.\" That explains the Sphinx `:param:` style. The history does not explain the specific wording of the num_pools description (what it says about discarding the least recently used pool). The PoolManager class itself was added in 8bcc2fe, which is described only as \"first crack at a PoolManager, completely untested,\" so it gives no rationale for these lines either.",
+      "citations": [
+        {
+          "sha": "d7f52e573fee695281b4fb39980f503d3c471a86",
+          "quote": "Converted docstrings to sphinx format, added more docs, minor fixes.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef",
+        "12b73e80b4f46a4d8fcc568f8e7e0aa7605ae1b9",
+        "d7f52e573fee695281b4fb39980f503d3c471a86"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 18489,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef\", \"lines_owned\": 4, \"subject\": \"Adding first crack at a PoolManager, completely untested.\"}, {\"sha\": \"12b73e80b4f46a4d8fcc568f8e7e0aa7605ae1b9\", \"lines_owned\": 2, \"subject\": \"pep8 conformity\"}, {\"sha\": \"a53c7a48446aae015593bc9d69f04fac26669239\", \"li"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef\"}",
+          "result": "{\"sha\": \"8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef\", \"developer\": \"Adding first crack at a PoolManager, completely untested.\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"12b73e80b4f46a4d8fcc568f8e7e0aa7605ae1b9\"}",
+          "result": "{\"sha\": \"12b73e80b4f46a4d8fcc568f8e7e0aa7605ae1b9\", \"developer\": \"pep8 conformity\\nWhen a request specifies both an Accept header and a proxy server, the Accept header value is overwritten.\\n(https://github.com/kennethreitz/requests/issues/821)\\n\", \"reviewers\": \"Why the space?\\n\\nThat's great, thank"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\"}",
+          "result": "{\"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\", \"developer\": \"Converted docstrings to sphinx format, added more docs, minor fixes.\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"PoolManager num_pools docstring\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"0d0dfbec835a0d74f8af2358619742e78b2438df\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Update PoolManager docstring. (Fixed #98).\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"70b1cdff41788805d6481941da4af6533633b589\", \"source\": \"commit\", \"tier\": \"developer\", \"tex"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0d0dfbec835a0d74f8af2358619742e78b2438df\"}",
+          "result": "\"error: 0d0dfbec835a0d74f8af2358619742e78b2438df does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"70b1cdff41788805d6481941da4af6533633b589\"}",
+          "result": "\"error: 70b1cdff41788805d6481941da4af6533633b589 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\", \"quote\": \"Converted docstrings to sphinx format, added more docs, minor fixes.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The history gives only a partial reason. The docstring's `:param num_pools:` field-list layout traces to commit d7f52e5, whose message says the docstrings were \\\"Converted ... to sphinx form",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Adding first crack at a PoolManager, completely untested.",
+      "citations": [
+        {
+          "sha": "8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef",
+          "quote": "Adding first crack at a PoolManager, completely untested.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

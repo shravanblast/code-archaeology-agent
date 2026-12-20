@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-7e255177-1",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 1,
+    "end": 4,
+    "lines_owned": 4,
+    "label": "abstain",
+    "gold_sha": "7e255177dc206ec22118ef98b3b857c598073bd9",
+    "gold_rationale": "get cookies from response #116",
+    "question": "Why is the code at src/requests/utils.py lines 1-4 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "get cookies from response #116",
+    "citations": [
+      {
+        "sha": "7e255177dc206ec22118ef98b3b857c598073bd9",
+        "quote": "get cookies from response #116"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "7e255177dc206ec22118ef98b3b857c598073bd9"
+    ],
+    "trace": []
+  }
+}

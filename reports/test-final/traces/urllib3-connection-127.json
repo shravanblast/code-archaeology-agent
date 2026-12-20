@@ -1,0 +1,106 @@
+{
+  "window": {
+    "id": "urllib3-connection-127",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/connection.py",
+    "start": 127,
+    "end": 134,
+    "owners": [
+      "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+      "645b82c3d1e23ef7b1fc44782d7501a16496c3a2"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines probe whether IPv6 is usable. The code tries to bind a socket to the IPv6 loopback address (::1). If that bind succeeds, has_ipv6 is set to True; if it raises, the exception is swallowed and has_ipv6 stays False. The developer's stated purpose is to disable IPv6 DNS lookups when IPv6 connections are not possible (fixing issue #838). The developer also notes the limit of this check: it only detects Python compiled without IPv6 support or a host with IPv6 networking disabled, since an exception is raised when opening a socket to ::1, and there is no other practical way to check IPv6 availability.\n\nNo recorded reason: The developer's text does not explain why the handler catches the broad Exception type rather than a narrower socket error, or why the socket is closed before returning. Reviewer comments touch on the broad catch but are not a recorded reason.",
+      "citations": [
+        {
+          "sha": "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+          "quote": "Disables IPv6 DNS when IPv6 connections are not possible",
+          "tier": "developer"
+        },
+        {
+          "sha": "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+          "quote": "an exception is raised when opening a socket to `::1`); beyond that, we have no real way to check IPv6 availability.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+        "645b82c3d1e23ef7b1fc44782d7501a16496c3a2"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11965,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"lines_owned\": 7, \"subject\": \"Disables IPv6 DNS when IPv6 connections are not possible\"}, {\"sha\": \"645b82c3d1e23ef7b1fc44782d7501a16496c3a2\", \"lines_owned\": 1, \"subject\": \"Narrowing exception-catching scope; renaming and documenting code\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\"}",
+          "result": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"developer\": \"Disables IPv6 DNS when IPv6 connections are not possible\\nFixes #838 \\n\\nNote that this will only work in cases where either Python has been compiled without IPv6 support or the host has IPv6 networking disabled (an exception is raise"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"645b82c3d1e23ef7b1fc44782d7501a16496c3a2\"}",
+          "result": "{\"sha\": \"645b82c3d1e23ef7b1fc44782d7501a16496c3a2\", \"developer\": \"Narrowing exception-catching scope; renaming and documenting code\\nFixes #838 \\n\\nNote that this will only work in cases where either Python has been compiled without IPv6 support or the host has IPv6 networking disabled (an exception"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"quote\": \"Disables IPv6 DNS when IPv6 connections are not possible\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"85e7dc7cdfbfde993656b284493b98a72e1dd0c4\", \"quote\": \"an exception is raised when opening a socket to `::1`); beyond that, we have no real way to check IPv6 availability.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines probe whether IPv6 is usable. The code tries to bind a socket to the IPv6 loopback address (::1). If that bind succeeds, has_ipv6 is set to True; if it raises, the exception is swa",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Disables IPv6 DNS when IPv6 connections are not possible",
+      "citations": [
+        {
+          "sha": "85e7dc7cdfbfde993656b284493b98a72e1dd0c4",
+          "quote": "Disables IPv6 DNS when IPv6 connections are not possible",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "85e7dc7cdfbfde993656b284493b98a72e1dd0c4"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

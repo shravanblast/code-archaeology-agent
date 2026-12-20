@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-36093e69-486",
+    "repo": "psf/requests",
+    "path": "src/requests/cookies.py",
+    "start": 486,
+    "end": 493,
+    "lines_owned": 8,
+    "label": "answerable",
+    "gold_sha": "36093e69c70b9b24dd1e007befa35ad891313f51",
+    "gold_rationale": "Copy a PreparedRequest's CookieJar reliably\nWhen a PreparedRequests's cookie jar is not a RequestsCookieJar instance, it\nwill not have a \"copy\" method. By adding _copy_cookie_jar we can reliably copy\ncookie jars so that we have an actual copy instead of the same instance on\ndifferent prepared requests.\n\nThis also updates the RequestsCookieJar.update logic to create copies of\ncookies from the other jar.\n\nCloses #2527",
+    "question": "Why is the code at src/requests/cookies.py lines 486-493 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Copy a PreparedRequest's CookieJar reliably",
+    "citations": [
+      {
+        "sha": "36093e69c70b9b24dd1e007befa35ad891313f51",
+        "quote": "Copy a PreparedRequest's CookieJar reliably"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "36093e69c70b9b24dd1e007befa35ad891313f51"
+    ],
+    "trace": []
+  }
+}

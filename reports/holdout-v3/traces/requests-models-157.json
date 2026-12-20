@@ -1,0 +1,125 @@
+{
+  "window": {
+    "id": "requests-models-157",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 157,
+    "end": 164,
+    "owners": [
+      "037b38badb31cd379e985881b8077a4aa148fd58",
+      "0aedef07c3df33727b0d76a9e8323e07a9a76b6f",
+      "023ab755e5404fe379a22e0b8536aa668792b71a",
+      "c5d787d6fd57b3cea6731c2afd5ba9de05cda720",
+      "42ddc4c9e8faff8103adf1e083f0260945357646",
+      "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+      "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+      "366e8e849877aea44ce96abebd4f26f5bcce12fb"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The early return for str and bytes bodies was added to fix a regression with binary bodies (commit fc8fa1aa: \"Fix regression from #2844 regarding binary bodies\", resolving #2930). The has_read check was added in commit 6f66281a so that proxied file-like objects are recognised as readable; its PR says this replaces scattered isinstance checks with a single SupportsRead-style check that scopes typing correctly for proxy objects.\n\nNo recorded reason: The docstring lines and the surrounding method structure have no recorded reason.",
+      "citations": [
+        {
+          "sha": "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+          "quote": "Fix regression from #2844 regarding binary bodies.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+          "quote": "Rather than put `or hasattr(data, \"read\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scopes typing correctly for proxy objects.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+        "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+        "0aedef07c3df33727b0d76a9e8323e07a9a76b6f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 1,
+      "injection_hits": 0,
+      "tokens": 15847,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"037b38badb31cd379e985881b8077a4aa148fd58\", \"lines_owned\": 1, \"subject\": \"Fixed typos\"}, {\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\", \"lines_owned\": 1, \"subject\": \"Improve _encode_params to handle lists of two-element tuples\"}, {\"sha\": \"023ab755e5404fe379a22e0b8536aa668792b71a\", \"lin"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\"}",
+          "result": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"developer\": \"Fix regression from #2844 regarding binary bodies.\\nResolves #2930.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\"}",
+          "result": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"developer\": \"Add hasattr checks for remaining protocol isinstance checks (#7505)\\nThis PR is a successor to #7502. The proxied-read case appears in the standard library which points to it being a pretty well established pattern. A quick search sho"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\"}",
+          "result": "{\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\", \"developer\": \"Improve _encode_params to handle lists of two-element tuples\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"quote\": \"Fix regression from #2844 regarding binary bodies.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"quote\": \"Rather than put `or hasattr(data, \\\"read\\\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scope",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The early return for str and bytes bodies, and the has_read check, were added for recorded reasons. The str/bytes return was part of a fix for a regression with binary bodies (commit fc8fa1a",
+          "result": "\"error: your answer text hedges ('no recorded reason'). State the recorded reason plainly for the lines it covers and put the rest in not_covered; if no part of the lines has a recorded reason, abstain()\""
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"not_covered\": \"The docstring lines and the surrounding method structure have no recorded reason.\", \"text\": \"The early return for str and bytes bodies was added to fix a regression with binary bodies",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fixed typos",
+      "citations": [
+        {
+          "sha": "037b38badb31cd379e985881b8077a4aa148fd58",
+          "quote": "Fixed typos",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "037b38badb31cd379e985881b8077a4aa148fd58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

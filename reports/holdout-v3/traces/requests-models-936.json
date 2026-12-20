@@ -1,0 +1,135 @@
+{
+  "window": {
+    "id": "requests-models-936",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 936,
+    "end": 943,
+    "owners": [
+      "c6c8d649af10cd5660b625fca4f44bd00541d518",
+      "b15056d1d3c4ca3546c88b9fe390f0721b198c2e",
+      "79f3e69f5eecdcd2dc09b234d72305a180f149d3",
+      "16b418b44a04981ec452df607730079a6178a804",
+      "47d0517d66e8cf5832768262221f0357ae134ad1",
+      "aad828704d1772138dc52a3bebc5964defe8a1e6"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The try/except blocks translate urllib3's exceptions into requests' own exception types. The ProtocolError (IncompleteRead) is wrapped in ChunkedEncodingError to improve the user experience reported in #1397. DecodeError is re-raised as ContentDecodingError for issue #1815. The later urllib3 API change (#2045) is the reason this block catches and rethrows these exceptions at all, since urllib3 now catches the errors that requests had been working around.\n\nNo recorded reason: The hasattr(self.raw, \"stream\") guard and the use of \"yield from\" have no recorded reason beyond the general urllib3 compatibility context. The commit that introduced the AttributeError guard gives no explanation beyond its subject line.",
+      "citations": [
+        {
+          "sha": "79f3e69f5eecdcd2dc09b234d72305a180f149d3",
+          "quote": "This should improve the user experience from #1397.",
+          "tier": "developer"
+        },
+        {
+          "sha": "aad828704d1772138dc52a3bebc5964defe8a1e6",
+          "quote": "Re-raise DecodeError in urllib3 for https://github.com/kennethreitz/requests/issues/1815.",
+          "tier": "developer"
+        },
+        {
+          "sha": "47d0517d66e8cf5832768262221f0357ae134ad1",
+          "quote": "urllib3 changed and now catches all of the exceptions in `iter_content` that requests was working around. This patch addresses those changes so that the proper exceptions are being caught and rethrown.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "c6c8d649af10cd5660b625fca4f44bd00541d518",
+        "79f3e69f5eecdcd2dc09b234d72305a180f149d3",
+        "aad828704d1772138dc52a3bebc5964defe8a1e6",
+        "47d0517d66e8cf5832768262221f0357ae134ad1"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12566,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"c6c8d649af10cd5660b625fca4f44bd00541d518\", \"lines_owned\": 2, \"subject\": \"do not blindly catch all AttributeErrors\"}, {\"sha\": \"b15056d1d3c4ca3546c88b9fe390f0721b198c2e\", \"lines_owned\": 2, \"subject\": \"Revert \\\"#4965 fix: Accessing response.content twice removes forgets read error.\\\"\"}, {\"sha"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c6c8d649af10cd5660b625fca4f44bd00541d518\"}",
+          "result": "{\"sha\": \"c6c8d649af10cd5660b625fca4f44bd00541d518\", \"developer\": \"do not blindly catch all AttributeErrors\\nsee shazow/urllib3#618\\nsee shazow/urllib3#618\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"79f3e69f5eecdcd2dc09b234d72305a180f149d3\"}",
+          "result": "{\"sha\": \"79f3e69f5eecdcd2dc09b234d72305a180f149d3\", \"developer\": \"Wrap IncompleteRead in ChunkedEncodingError.\\nThis should improve the user experience from #1397.\\n\\n@sigmavirus24, @kennethreitz: I'm not really happy with the nested try...except blocks here. Suggestions for a better style? Nothing "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"aad828704d1772138dc52a3bebc5964defe8a1e6\"}",
+          "result": "{\"sha\": \"aad828704d1772138dc52a3bebc5964defe8a1e6\", \"developer\": \"Re-raise DecodeError\\nRe-raise DecodeError in urllib3 for https://github.com/kennethreitz/requests/issues/1815.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"47d0517d66e8cf5832768262221f0357ae134ad1\"}",
+          "result": "{\"sha\": \"47d0517d66e8cf5832768262221f0357ae134ad1\", \"developer\": \"handle urllib3 api changes; closes #2045\\nurllib3 changed and now catches all of the exceptions in `iter_content` that requests was working around. This patch addresses those changes so that the proper exceptions are being caught and "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"79f3e69f5eecdcd2dc09b234d72305a180f149d3\", \"quote\": \"This should improve the user experience from #1397.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"aad828704d1772138dc52a3bebc5964defe8a1e6\", \"quote\": \"Re-raise DecodeError in urllib3 for https://github.com/kennethreitz/requests/issues/1815.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"47d0517d66e8cf5832768262221f0357ae134ad1\", \"quote\": \"urllib3 changed and now catches all of the exceptions in `iter_content` that requests was working around. This patch addresses those chang",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The try/except blocks translate urllib3's exceptions into requests' own exception types. The ProtocolError (IncompleteRead) is wrapped in ChunkedEncodingError to improve the user experience ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "do not blindly catch all AttributeErrors",
+      "citations": [
+        {
+          "sha": "c6c8d649af10cd5660b625fca4f44bd00541d518",
+          "quote": "do not blindly catch all AttributeErrors",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "c6c8d649af10cd5660b625fca4f44bd00541d518"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

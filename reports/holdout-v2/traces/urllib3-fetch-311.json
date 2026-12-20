@@ -1,0 +1,81 @@
+{
+  "window": {
+    "id": "urllib3-fetch-311",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 311,
+    "end": 318,
+    "owners": [
+      "8b2474d32b57f096a815ab52f9b54a843d68c140"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The only commit that owns lines 311-318 is 8b2474d3 (\"Add support for JavaScript Promise Integration (#3427)\"), which added the whole emscripten fetch backend. Its developer-written description explains the feature (JSPI letting Python call async JavaScript APIs like fetch, and Node.js use), but says nothing about these docstring lines or why the parameters are documented in this layout. The only reasoning about docstring format is in reviewer comments asking for Sphinx-style docstrings and moving the argument list to the class docstring. Reviewer comments can't supply the recorded reason, and no developer-tier evidence explains these lines, so I'm abstaining.",
+      "citations": [],
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10227,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"lines_owned\": 8, \"subject\": \"Add support for JavaScript Promise Integration (#3427)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\"}",
+          "result": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"developer\": \"Add support for JavaScript Promise Integration (#3427)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nThis PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch.py docstring param timeout request response\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"1812eac7115b3a4e9a5feece5fae0c9cffe8c585\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"Fixes #2951 \\r\\n\\r\\nThis is a non-trivial PR, and I've included a bunch of tests due to that - it does the following:\\r\\n1) Overrides `HTTPConnection` and `HTTPSConnecti"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The only commit that owns lines 311-318 is 8b2474d3 (\\\"Add support for JavaScript Promise Integration (#3427)\\\"), which added the whole emscripten fetch backend. Its developer-written desc",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for JavaScript Promise Integration (#3427)",
+      "citations": [
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "Add support for JavaScript Promise Integration (#3427)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

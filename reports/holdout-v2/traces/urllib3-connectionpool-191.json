@@ -1,0 +1,116 @@
+{
+  "window": {
+    "id": "urllib3-connectionpool-191",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 191,
+    "end": 198,
+    "owners": [
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+      "c08c7c1dabb3d492546c438f8394bfe3afd583f6",
+      "f4089584ae04e6de6e96b4335e73bacfc0247033",
+      "85886d53c053f9b4e55b2f1a308224d89fd98343"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The explicit `RequestMethods.__init__(self, headers)` call in this constructor exists because `RequestMethods` was made headers-aware and given an initializer, and every subclass must call it to set the default headers. The commit that introduced this, dfe0ea1, was a fix for default headers not being applied in some cases (Fixed #99): \"RequestMethods is now headers-aware and has an initializer. All inheriting classes call it to set the default headers.\" The history does not give a recorded reason for the other lines in the range (the proxy parameters, the `**conn_kw` signature, or the `ConnectionPool.__init__` call).",
+      "citations": [
+        {
+          "sha": "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+          "quote": "RequestMethods is now headers-aware and has an initializer. All\ninheriting classes call it to set the default headers.",
+          "tier": "developer"
+        },
+        {
+          "sha": "85886d53c053f9b4e55b2f1a308224d89fd98343",
+          "quote": "You can now specify Timeout values with urlopen(timeout=util.Timeout(request=20))\nin addition to the usual float/int ways of specifying it.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "dfe0ea1f96dc64a1b0dd26f3029cf3f239087745",
+        "85886d53c053f9b4e55b2f1a308224d89fd98343",
+        "c08c7c1dabb3d492546c438f8394bfe3afd583f6"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12567,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"lines_owned\": 3, \"subject\": \"Use the typing namespace and from __future__ import annotations\"}, {\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"lines_owned\": 2, \"subject\": \"Fixed default headers not getting fixed in some cases. (Fixed #99)\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\"}",
+          "result": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"developer\": \"Fixed default headers not getting fixed in some cases. (Fixed #99)\\nRequestMethods is now headers-aware and has an initializer. All\\ninheriting classes call it to set the default headers.\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\"}",
+          "result": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\", \"developer\": \"Add rudimentary Timeout class\\nThis is just to get the tests passing, it doesn't change behavior\\n\\nYou can now specify Timeout values with urlopen(timeout=util.Timeout(request=20))\\nin addition to the usual float/int ways of specifyi"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\"}",
+          "result": "{\"sha\": \"c08c7c1dabb3d492546c438f8394bfe3afd583f6\", \"developer\": \"Huge refactoring, discovered some critical flaws.\\nFork of @kevinburke's #326 pull request.\\n\\nTrying to simplify the code, maybe cut out some less critical features.\\n\", \"reviewers\": \":+1: I like this much better.\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"dfe0ea1f96dc64a1b0dd26f3029cf3f239087745\", \"quote\": \"RequestMethods is now headers-aware and has an initializer. All\\ninheriting classes call it to set the default headers.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"85886d53c053f9b4e55b2f1a308224d89fd98343\", \"quote\": \"You can now specify Timeout values with urlopen(timeout=util.Timeout(request=20))\\nin addition to the usual float/int ways of specifying i",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The explicit `RequestMethods.__init__(self, headers)` call in this constructor exists because `RequestMethods` was made headers-aware and given an initializer, and every subclass must call i",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Use the typing namespace and from __future__ import annotations",
+      "citations": [
+        {
+          "sha": "fe39ebfb948db43002547b9258273182705b5434",
+          "quote": "Use the typing namespace and from __future__ import annotations",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "window": {
+    "id": "urllib3-pyopenssl-540",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/pyopenssl.py",
+    "start": 540,
+    "end": 547,
+    "owners": [
+      "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+      "4c0fcafce3c418e2ddcb78a1c865820d6ed6703f",
+      "fe39ebfb948db43002547b9258273182705b5434"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 5,
+      "kind": "abstain",
+      "text": "The history does not explain lines 540-547. Blame attributes them to three commits: the type-hint commit (563f28a), the initial PyOpenSSL context commit (4c0fcafc), and the typing-namespace commit (fe39ebf). The type-hint commit's message is about mypy errors in the file in general and says nothing about this signature or the OpenSSL.SSL.Connection line. The initial context commit explains reusing ssl_wrap_socket and the wrapper context design, not these specific lines. No developer-tier evidence addresses this code, so I am abstaining.",
+      "citations": [],
+      "read_shas": [
+        "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+        "4c0fcafce3c418e2ddcb78a1c865820d6ed6703f",
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 8055,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\", \"lines_owned\": 5, \"subject\": \"Add type hints to urllib3.contrib.pyopenssl\"}, {\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\", \"lines_owned\": 2, \"subject\": \"Add initial PyOpenSSL wrapper context.\"}, {\"sha\": \"fe39ebfb948db43002547b9258273182705b5"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\"}",
+          "result": "{\"sha\": \"563f28a2c183f663c61eabcc0eef0423fb75f3c4\", \"developer\": \"Add type hints to urllib3.contrib.pyopenssl\\nHere are the errors. I think we have to ignore most of them.\\r\\n```\\r\\nsrc/urllib3/contrib/pyopenssl.py:126: error: Incompatible types in assignment (expression has type \\\"Type[PyOpenSSLCon"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\"}",
+          "result": "{\"sha\": \"4c0fcafce3c418e2ddcb78a1c865820d6ed6703f\", \"developer\": \"Add initial PyOpenSSL wrapper context.\\nThis builds upon the work done by @sigmavirus24 in #507.\\n\\nThe differences between this PR and the original are:\\n- The tests pass! The original PR had failing tests, and was written at a time "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not explain lines 540-547. Blame attributes them to three commits: the type-hint commit (563f28a), the initial PyOpenSSL context commit (4c0fcafc), and the typing-namespac",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add type hints to urllib3.contrib.pyopenssl",
+      "citations": [
+        {
+          "sha": "563f28a2c183f663c61eabcc0eef0423fb75f3c4",
+          "quote": "Add type hints to urllib3.contrib.pyopenssl",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "563f28a2c183f663c61eabcc0eef0423fb75f3c4"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

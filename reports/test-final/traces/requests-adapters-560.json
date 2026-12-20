@@ -1,0 +1,107 @@
+{
+  "window": {
+    "id": "requests-adapters-560",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 560,
+    "end": 567,
+    "owners": [
+      "88d41430186b98166e20f7b6d8f100c72fcd07b3",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "2029a8a93113dbcd0fab98f987933794d6ac3094"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The loop that calls proxy.clear() on each ProxyManager in self.proxy_manager exists to close pooled proxy connections. Before this change, HTTPAdapter.close() only cleared the direct-connection pool (self.poolmanager), so pooled connections held by proxy managers stayed open. The developer added the loop to fix that: it iterates over every ProxyManager the session has created and clears each one. The fix was based on the bug explanation in issue #3090.\n\nNo recorded reason: The self.poolmanager.clear() line predates this change and has no reason recorded in the commits I read. The request_url signature (lines 565-567) comes from the inline type-annotation commit 561e4b68, whose recorded reasons are general goals for the whole codebase, not a reason for these specific lines.",
+      "citations": [
+        {
+          "sha": "2029a8a93113dbcd0fab98f987933794d6ac3094",
+          "quote": "As well as clearing any pooled direct connections, iterate over any\nProxyManager objects and clear any pooled proxy connections there as well.",
+          "tier": "developer"
+        },
+        {
+          "sha": "2029a8a93113dbcd0fab98f987933794d6ac3094",
+          "quote": "Based on the explanation of the bug in #3090 this PR closes any pooled connections for any active ProxyManager object associated with the session.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "2029a8a93113dbcd0fab98f987933794d6ac3094",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11674,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"88d41430186b98166e20f7b6d8f100c72fcd07b3\", \"lines_owned\": 3, \"subject\": \"base adapter\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 3, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"2029a8a93113dbcd0fab98f987933794d6ac3094\", \"lines_owned\": 2, \"subject\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2029a8a93113dbcd0fab98f987933794d6ac3094\"}",
+          "result": "{\"sha\": \"2029a8a93113dbcd0fab98f987933794d6ac3094\", \"developer\": \"Clear any pooled proxy connections\\nAs well as clearing any pooled direct connections, iterate over any\\nProxyManager objects and clear any pooled proxy connections there as well.\\nBased on the explanation of the bug in #3090 this PR "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2029a8a93113dbcd0fab98f987933794d6ac3094\", \"quote\": \"As well as clearing any pooled direct connections, iterate over any\\nProxyManager objects and clear any pooled proxy connections there as ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2029a8a93113dbcd0fab98f987933794d6ac3094\", \"quote\": \"Based on the explanation of the bug in #3090 this PR closes any pooled connections for any active ProxyManager object associated with the ",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The loop that calls proxy.clear() on each ProxyManager in self.proxy_manager exists to close pooled proxy connections. Before this change, HTTPAdapter.close() only cleared the direct-connect",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "base adapter",
+      "citations": [
+        {
+          "sha": "88d41430186b98166e20f7b6d8f100c72fcd07b3",
+          "quote": "base adapter",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "88d41430186b98166e20f7b6d8f100c72fcd07b3"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

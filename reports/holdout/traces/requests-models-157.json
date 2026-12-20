@@ -1,0 +1,119 @@
+{
+  "window": {
+    "id": "requests-models-157",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 157,
+    "end": 164,
+    "owners": [
+      "037b38badb31cd379e985881b8077a4aa148fd58",
+      "0aedef07c3df33727b0d76a9e8323e07a9a76b6f",
+      "023ab755e5404fe379a22e0b8536aa668792b71a",
+      "c5d787d6fd57b3cea6731c2afd5ba9de05cda720",
+      "42ddc4c9e8faff8103adf1e083f0260945357646",
+      "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+      "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+      "366e8e849877aea44ce96abebd4f26f5bcce12fb"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The two checks in this block exist for different reasons, and the history records a reason for each.\n\n1. `if isinstance(data, (str, bytes)): return data` is there to fix a regression with binary bodies. The commit that owns this line says: \"Fix regression from #2844 regarding binary bodies. Resolves #2930.\" The history does not say more than that about the exact mechanics, so this is the recorded reason.\n\n2. `elif _t.has_read(data): return data` checks for file-like objects by protocol rather than by type. The commit that owns this line says that the check replaces scattered `isinstance` checks: \"Rather than put `or hasattr(data, \"read\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scopes typing correctly for proxy objects.\" It also notes that \"The proxied-read case appears in the standard library which points to it being a pretty well established pattern.\" So objects that expose `read` through a proxy are passed through unchanged, and the check is centralized so future call sites don't miss this case.\n\nThe history gives no separate rationale for the surrounding encoding logic, such as why ordering is retained for lists of 2-tuples. That behavior is described in the docstring, and I did not find a commit message that explains it.",
+      "citations": [
+        {
+          "sha": "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+          "quote": "Fix regression from #2844 regarding binary bodies.",
+          "tier": "developer"
+        },
+        {
+          "sha": "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+          "quote": "Rather than put `or hasattr(data, \"read\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scopes typing correctly for proxy objects.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fc8fa1aa265bb14d59c68eb68a179bce17953967",
+        "6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43",
+        "0aedef07c3df33727b0d76a9e8323e07a9a76b6f"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10096,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"037b38badb31cd379e985881b8077a4aa148fd58\", \"lines_owned\": 1, \"subject\": \"Fixed typos\"}, {\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\", \"lines_owned\": 1, \"subject\": \"Improve _encode_params to handle lists of two-element tuples\"}, {\"sha\": \"023ab755e5404fe379a22e0b8536aa668792b71a\", \"lin"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\"}",
+          "result": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"developer\": \"Fix regression from #2844 regarding binary bodies.\\nResolves #2930.\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\"}",
+          "result": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"developer\": \"Add hasattr checks for remaining protocol isinstance checks (#7505)\\nThis PR is a successor to #7502. The proxied-read case appears in the standard library which points to it being a pretty well established pattern. A quick search sho"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\"}",
+          "result": "{\"sha\": \"0aedef07c3df33727b0d76a9e8323e07a9a76b6f\", \"developer\": \"Improve _encode_params to handle lists of two-element tuples\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"fc8fa1aa265bb14d59c68eb68a179bce17953967\", \"quote\": \"Fix regression from #2844 regarding binary bodies.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"6f66281a1d6326b1b9c4ac09ca30de0fc4e6ef43\", \"quote\": \"Rather than put `or hasattr(data, \\\"read\\\")` everywhere we use want to use `SupportsRead`, this combines it into a single check that scope",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The two checks in this block exist for different reasons, and the history records a reason for each.\\n\\n1. `if isinstance(data, (str, bytes)): return data` is there to fix a regression with ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fixed typos",
+      "citations": [
+        {
+          "sha": "037b38badb31cd379e985881b8077a4aa148fd58",
+          "quote": "Fixed typos",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "037b38badb31cd379e985881b8077a4aa148fd58"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

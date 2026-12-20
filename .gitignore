@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Large or rebuildable local data
+repos/
+store/
+cache/
+
+# Evaluation output: keep only the runs the documentation cites
+reports/*
+!reports/baseline/
+!reports/haiku-pr-descriptions/
+!reports/haiku-final/
+!reports/holdout/
+!reports/holdout-v2/
+!reports/holdout-v3/
+!reports/test-final/
+
+__pycache__/
+*.pyc
+.DS_Store

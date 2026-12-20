@@ -1,0 +1,102 @@
+{
+  "window": {
+    "id": "requests-sessions-825",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 825,
+    "end": 832,
+    "owners": [
+      "59c8d813818110aac29fd104c2fa012387c2004c",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "ce64cce14ef5914216fe52a40496f47b4631d13c",
+      "92d57036f3805f1c6a7ff97758c0f70d17bd7191",
+      "19e1f2037c3db6269635b1e9de749efa29b1c8e1"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The content read at the end of Session.send was moved there from Adapter.send so that decoding errors are handled in one place. The developer's commit says it \"addresses the issue that a decoding error is already thrown in Adapter.send by moving the content reading part at the end of Session.send.\" It also says the move fixes the handling of exceptions that were missed earlier: ChunkedEncodingError was not caught, and RuntimeError was not handled correctly because it means the content was already consumed.\n\nNo recorded reason: The history does not explain the specific `if not stream:` guard. The developer's reason covers the placement of the content read at the end of Session.send, not why it is skipped when stream is true.",
+      "citations": [
+        {
+          "sha": "59c8d813818110aac29fd104c2fa012387c2004c",
+          "quote": "This also addresses the issue that a decoding error is already thrown in Adapter.send by moving the content reading part at the end of Session.send.",
+          "tier": "developer"
+        },
+        {
+          "sha": "59c8d813818110aac29fd104c2fa012387c2004c",
+          "quote": "@sigmavirus24 missed one possible exception in #1940 (ChunkedEncodingError) and didn't handle RuntimeError correctly (because this means that the content is already consumed).",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "59c8d813818110aac29fd104c2fa012387c2004c"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9381,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"59c8d813818110aac29fd104c2fa012387c2004c\", \"lines_owned\": 3, \"subject\": \"Read content in Session.send instead of Adapter.send.\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 2, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"ce64cce14ef5914216fe52a40496f"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"59c8d813818110aac29fd104c2fa012387c2004c\"}",
+          "result": "{\"sha\": \"59c8d813818110aac29fd104c2fa012387c2004c\", \"developer\": \"Read content in Session.send instead of Adapter.send.\\nThis is my proposal which fixes #1939 completely.\\n\\n@sigmavirus24 missed one possible exception in #1940 (ChunkedEncodingError) and didn't handle RuntimeError correctly (because "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"59c8d813818110aac29fd104c2fa012387c2004c\", \"quote\": \"This also addresses the issue that a decoding error is already thrown in Adapter.send by moving the content reading part at the end of Ses",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"59c8d813818110aac29fd104c2fa012387c2004c\", \"quote\": \"@sigmavirus24 missed one possible exception in #1940 (ChunkedEncodingError) and didn't handle RuntimeError correctly (because this means t",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The content read at the end of Session.send was moved there from Adapter.send so that decoding errors are handled in one place. The developer's commit says it \\\"addresses the issue that a de",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Read content in Session.send instead of Adapter.send.",
+      "citations": [
+        {
+          "sha": "59c8d813818110aac29fd104c2fa012387c2004c",
+          "quote": "Read content in Session.send instead of Adapter.send.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "59c8d813818110aac29fd104c2fa012387c2004c"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

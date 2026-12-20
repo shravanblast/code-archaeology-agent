@@ -1,0 +1,82 @@
+{
+  "question": {
+    "id": "urllib3-f5a5dae3-98",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 98,
+    "end": 119,
+    "lines_owned": 22,
+    "label": "answerable",
+    "gold_sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+    "gold_rationale": "Unfold obsolete folded response header values (#5020)",
+    "question": "Why is the code at src/urllib3/connection.py lines 98-119 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 6,
+    "kind": "answer",
+    "text": "The block exists to unfold obsolete folded response header values (RFC 9112 obs-fold) and to keep the original HTTPMessage in sync with the normalized values. Python's http.client keeps folded header lines in HTTPMessage values, and the change replaces each OWS CRLF RWS sequence with a single space before urllib3 or downstream consumers read the value. The developer states the sync purpose directly: it keeps urllib3's HTTPHeaderDict and the original HTTPMessage synchronized, which prevents cookie consumers such as Requests from re-emitting raw CRLF. The delete-and-re-add loop is what does that sync while preserving header names, ordering, duplicate fields, and parser state. The headers_changed flag is the common-case fast path, so the message is only rewritten when a value actually changed.\n\nNo recorded reason: The specific choice of the per-value regex and its linear-time form is discussed only in reviewer comments, so the regex internals are not explained by the developer's stated reasons.",
+    "citations": [
+      {
+        "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+        "quote": "preventing cookie consumers such as Requests from re-emitting raw CRLF",
+        "tier": "developer"
+      },
+      {
+        "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+        "quote": "preserves header names, ordering, duplicate fields, and parser state",
+        "tier": "developer"
+      },
+      {
+        "sha": "f5a5dae331c7014f8aed83159dd30710e74eb353",
+        "quote": "uses a common-case fast path and a linear-time pattern for long field values",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "f5a5dae331c7014f8aed83159dd30710e74eb353"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 11834,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"lines_owned\": 22, \"subject\": \"Unfold obsolete folded response header values (#5020)\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\"}",
+        "result": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"developer\": \"Unfold obsolete folded response header values (#5020)\\nAddresses the original obs-fold response-header case discussed in #1362.\\n\\nPython's `http.client` preserves obsolete folded response header lines in\\n`HTTPMessage` values. This c"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"preventing cookie consumers such as Requests from re-emitting raw CRLF\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"preserves header names, ordering, duplicate fields, and parser state\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"f5a5dae331c7014f8aed83159dd30710e74eb353\", \"quote\": \"uses a common-case fast path and a linear-time pattern for long field values\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The block exists to unfold obsolete folded response header values (RFC 9112 obs-fold) and to keep the original HTTPMessage in sync with the normalized values. Python's http.client keeps fold",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

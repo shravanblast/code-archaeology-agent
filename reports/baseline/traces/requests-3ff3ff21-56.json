@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-3ff3ff21-56",
+    "repo": "psf/requests",
+    "path": "src/requests/exceptions.py",
+    "start": 56,
+    "end": 64,
+    "lines_owned": 9,
+    "label": "answerable",
+    "gold_sha": "3ff3ff21dd45957c9e143cd500291959bb15f690",
+    "gold_rationale": "Fix #6628 - JSONDecodeError are not deserializable\nrequests.exceptions.JSONDecodeError are not deserializable: calling\n`pickle.dumps` followed by `pickle.loads` will trigger an error.\n\nThis is particularly a problem in a process pool, as an attempt to\ndecode json on an invalid json document will result in the entire\nprocess pool crashing.\n\nThis is due to the MRO of the `requests.exceptions.JSONDecodeError`\nclass: the `__reduce__` method called when pickling an instance is not\nthe one from the JSON library parent: two out of three args expected\nfor instantiation will be dropped, and the instance can't be\ndeserialised.\n\nBy specifying in the class which parent `__reduce__` method should be\ncalled, the bug is fixed as all args are carried over in the resulting\npickled bytes.",
+    "question": "Why is the code at src/requests/exceptions.py lines 56-64 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Fix #6628 - JSONDecodeError are not deserializable",
+    "citations": [
+      {
+        "sha": "3ff3ff21dd45957c9e143cd500291959bb15f690",
+        "quote": "Fix #6628 - JSONDecodeError are not deserializable"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "3ff3ff21dd45957c9e143cd500291959bb15f690"
+    ],
+    "trace": []
+  }
+}

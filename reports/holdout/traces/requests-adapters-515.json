@@ -1,0 +1,106 @@
+{
+  "window": {
+    "id": "requests-adapters-515",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 515,
+    "end": 522,
+    "owners": [
+      "aa1461b68aa73e2f6ec0e78c8853b635c76fd099",
+      "c73f65335268da9b7ee9a793d8923ab8ce710457"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The lines are the docstring of the legacy `get_connection` method, marked DEPRECATED. The history records that this method was deprecated when the public `get_connection_with_tls_context` API was added, as part of the CVE-2024-35195 fix. The developer said the existing `get_connection` API would be deprecated and that custom adapters must migrate to the new method. The docstring points users there, which is why it reads this way. The other commit that owns lines here, c73f653 (\"Add HTTPAdapter to API docs\"), only added the adapter to the API documentation and does not explain this text.",
+      "citations": [
+        {
+          "sha": "aa1461b68aa73e2f6ec0e78c8853b635c76fd099",
+          "quote": "we will be deprecating the existing `get_connection` API, and custom adapters will need to migrate their existing `get_connection` implementations to use `get_connection_with_tls_context`",
+          "tier": "developer"
+        },
+        {
+          "sha": "aa1461b68aa73e2f6ec0e78c8853b635c76fd099",
+          "quote": "This PR is meant to provide a new publicly supported api `get_connection_with_tls_context` to better facilitate custom adapters with our recent fix for CVE-2024-35195.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "aa1461b68aa73e2f6ec0e78c8853b635c76fd099",
+        "c73f65335268da9b7ee9a793d8923ab8ce710457"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 9266,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"aa1461b68aa73e2f6ec0e78c8853b635c76fd099\", \"lines_owned\": 4, \"subject\": \"Move _get_connection to get_connection_with_tls_context\"}, {\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"lines_owned\": 4, \"subject\": \"Add HTTPAdapter to API docs.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"aa1461b68aa73e2f6ec0e78c8853b635c76fd099\"}",
+          "result": "{\"sha\": \"aa1461b68aa73e2f6ec0e78c8853b635c76fd099\", \"developer\": \"Move _get_connection to get_connection_with_tls_context\\nThis PR is meant to provide a new publicly supported api `get_connection_with_tls_context` to better facilitate custom adapters with our recent fix for CVE-2024-35195.\\r\\n\\r\\nAs"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\"}",
+          "result": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"developer\": \"Add HTTPAdapter to API docs.\\nA documentation Pull Request, from @Lukasa? How unexpected! :grin: \\n\\nThere comes a point where I should stop writing blog articles about Requests-y things and start actually adding some documentation to"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"aa1461b68aa73e2f6ec0e78c8853b635c76fd099\", \"quote\": \"we will be deprecating the existing `get_connection` API, and custom adapters will need to migrate their existing `get_connection` impleme",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"aa1461b68aa73e2f6ec0e78c8853b635c76fd099\", \"quote\": \"This PR is meant to provide a new publicly supported api `get_connection_with_tls_context` to better facilitate custom adapters with our r",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines are the docstring of the legacy `get_connection` method, marked DEPRECATED. The history records that this method was deprecated when the public `get_connection_with_tls_context` AP",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Move _get_connection to get_connection_with_tls_context",
+      "citations": [
+        {
+          "sha": "aa1461b68aa73e2f6ec0e78c8853b635c76fd099",
+          "quote": "Move _get_connection to get_connection_with_tls_context",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "aa1461b68aa73e2f6ec0e78c8853b635c76fd099"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

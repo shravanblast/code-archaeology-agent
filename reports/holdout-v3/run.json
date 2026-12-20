@@ -1,0 +1,9 @@
+{
+  "questions": 100,
+  "agent_tokens": 1560567,
+  "agent_answers": 53,
+  "page": "reports/holdout-v3/grade.html",
+  "skipped": {},
+  "model": "claude-haiku-5-5",
+  "seed": 2026
+}

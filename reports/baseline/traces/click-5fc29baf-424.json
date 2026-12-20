@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-5fc29baf-424",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 424,
+    "end": 428,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "5fc29baf75897d594fe06ba085955d8068e22554",
+    "gold_rationale": "Fixed `invoked_subcommand`.\nThis is actually a very painful commit to make because it has to\nchange behavior.  On the bright side, this has actually been\nbroken from 3.1 and people have not noticed much yet, so maybe\nit's not a big deal.  The docs also kinda left out the invoked\nsubcommands bit so I presume it is fine.\n\nThis fixes #205",
+    "question": "Why is the code at src/click/core.py lines 424-428 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Fixed `invoked_subcommand`.",
+    "citations": [
+      {
+        "sha": "5fc29baf75897d594fe06ba085955d8068e22554",
+        "quote": "Fixed `invoked_subcommand`."
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "5fc29baf75897d594fe06ba085955d8068e22554"
+    ],
+    "trace": []
+  }
+}

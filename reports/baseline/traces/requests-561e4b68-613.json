@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-561e4b68-613",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 613,
+    "end": 623,
+    "lines_owned": 11,
+    "label": "abstain",
+    "gold_sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+    "gold_rationale": "Add inline types to Requests (#7272)",
+    "question": "Why is the code at src/requests/utils.py lines 613-623 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Add inline types to Requests (#7272)",
+    "citations": [
+      {
+        "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+        "quote": "Add inline types to Requests (#7272)"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "trace": []
+  }
+}

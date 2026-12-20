@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "requests-utils-530",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 530,
+    "end": 537,
+    "owners": [
+      "d505b94fa47dbce4eae4db09d0056b7808b71b01",
+      "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+      "b9b5be7c4c78e02f83464d8e332a1bf819853b60"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 7,
+      "kind": "abstain",
+      "text": "The history does not explain these two regex lines. Blame attributes them to commits whose developer text only says what changed: b9b5be7 (\"Improved content encoding detection\") says get_encodings_from_content() can now detect HTML5, HTML4, and XHTML declarations, and cites the W3C encoding-declarations page. That explains the feature these patterns support, but not why these specific patterns are written this way (the `<meta ... charset=` form, the `content=...;charset=` pragma form, the quote handling, or the `re.I` flag). The other owning commits (d505b94, the DeprecationWarning change, and 8fbb1e6, the move into utils) concern the surrounding warning and the function move, not these lines.",
+      "citations": [
+        {
+          "sha": "b9b5be7c4c78e02f83464d8e332a1bf819853b60",
+          "quote": "get_encodings_from_content() can now detect HTML in-document content\nencoding declarations in the following formats:",
+          "tier": "developer"
+        },
+        {
+          "sha": "b9b5be7c4c78e02f83464d8e332a1bf819853b60",
+          "quote": "Ref: http://www.w3.org/International/questions/qa-html-encoding-declarations",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+        "b9b5be7c4c78e02f83464d8e332a1bf819853b60",
+        "d505b94fa47dbce4eae4db09d0056b7808b71b01"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11276,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"d505b94fa47dbce4eae4db09d0056b7808b71b01\", \"lines_owned\": 5, \"subject\": \"Add DeprecationWarnings to inform users of plans\"}, {\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\", \"lines_owned\": 2, \"subject\": \"move encoding methods into utils for external consumption\"}, {\"sha\": \"b9b5be7c4c78e"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\"}",
+          "result": "{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\", \"developer\": \"move encoding methods into utils for external consumption\\n@mitsuhiko\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b9b5be7c4c78e02f83464d8e332a1bf819853b60\"}",
+          "result": "{\"sha\": \"b9b5be7c4c78e02f83464d8e332a1bf819853b60\", \"developer\": \"Improved content encoding detection.\\nget_encodings_from_content() can now detect HTML in-document content\\nencoding declarations in the following formats:\\n\\n - HTML5\\n - HTML4\\n - XHTML 1.x served with text/html MIME type\\n - XHTML "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d505b94fa47dbce4eae4db09d0056b7808b71b01\"}",
+          "result": "{\"sha\": \"d505b94fa47dbce4eae4db09d0056b7808b71b01\", \"developer\": \"Add DeprecationWarnings to inform users of plans\\nAfter a long discussion in IRC and on several issues, the developers of\\nrequests have decided to remove specific functions from requests.utils\\nin version 3.0.0. To give users ample t"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"b9b5be7c4c78e02f83464d8e332a1bf819853b60\", \"quote\": \"get_encodings_from_content() can now detect HTML in-document content\\nencoding declarations in the following formats:\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"b9b5be7c4c78e02f83464d8e332a1bf819853b60\", \"quote\": \"Ref: http://www.w3.org/International/questions/qa-html-encoding-declarations\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not explain these two regex lines. Blame attributes them to commits whose developer text only says what changed: b9b5be7 (\\\"Improved content encoding detection\\\") says get",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add DeprecationWarnings to inform users of plans",
+      "citations": [
+        {
+          "sha": "d505b94fa47dbce4eae4db09d0056b7808b71b01",
+          "quote": "Add DeprecationWarnings to inform users of plans",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "d505b94fa47dbce4eae4db09d0056b7808b71b01"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "window": {
+    "id": "requests-models-52",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 52,
+    "end": 59,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "661970d171d9c3e12e4c789c4768db647d8c4da0",
+      "79f3e69f5eecdcd2dc09b234d72305a180f149d3",
+      "925e975295e2fe772268e748c6c074af7b0ae47d",
+      "db575eeedcfdb03bf31285afd3033e301df8b685"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 7,
+      "kind": "abstain",
+      "text": "The history does not record a reason for lines 52-59. They are a parenthesized, one-name-per-line import from .cookies and .exceptions. The commits that own these lines (561e4b6 inline types, 661970d Pyright rule changes, 79f3e69 ChunkedEncodingError wrapping, 925e975 Response.ok, db575ee JSON decode exception) either describe other changes or give no reason for this import layout. The only developer text that bears on the ChunkedEncodingError import is \"This should improve the user experience from #1397,\" which says why that exception was wrapped, not why these lines are formatted this way. Reviewer comments are not enough to support an answer.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "79f3e69f5eecdcd2dc09b234d72305a180f149d3",
+        "661970d171d9c3e12e4c789c4768db647d8c4da0",
+        "db575eeedcfdb03bf31285afd3033e301df8b685"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15605,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 4, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"661970d171d9c3e12e4c789c4768db647d8c4da0\", \"lines_owned\": 1, \"subject\": \"Disable commonly ignored Pyright linting rules (#7497)\"}, {\"sha\": \"79f3e69f5eecdcd2dc09b234d723"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"79f3e69f5eecdcd2dc09b234d72305a180f149d3\"}",
+          "result": "{\"sha\": \"79f3e69f5eecdcd2dc09b234d72305a180f149d3\", \"developer\": \"Wrap IncompleteRead in ChunkedEncodingError.\\nThis should improve the user experience from #1397.\\n\\n@sigmavirus24, @kennethreitz: I'm not really happy with the nested try...except blocks here. Suggestions for a better style? Nothing "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"661970d171d9c3e12e4c789c4768db647d8c4da0\"}",
+          "result": "{\"sha\": \"661970d171d9c3e12e4c789c4768db647d8c4da0\", \"developer\": \"Disable commonly ignored Pyright linting rules (#7497)\\nI noticed that some Pyright error codes were often ignored, and that most of those were opinionated lints that aren't related to type-checking.\\r\\n\\r\\nBy globally disabled these "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"db575eeedcfdb03bf31285afd3033e301df8b685\"}",
+          "result": "{\"sha\": \"db575eeedcfdb03bf31285afd3033e301df8b685\", \"developer\": \"Fix inconsistent exception type in response.json() method (#5856)\\n## Summary\\r\\nFixes the inconsistency of errors thrown in the `response.json()` method in `models.py`, while preserving backwards compatibility. \\r\\n\\r\\n### What we us"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"models.py import cookies exceptions multi-line import style\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"2a6f290bc09324406708a4d404a88a45d848ddf9\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"### Overview\\r\\nThis is a draft PR for adding standardized code formatting to Requests. Now that we intend to drop Python 2 support, we have the opportunity to clean up mul"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for lines 52-59. They are a parenthesized, one-name-per-line import from .cookies and .exceptions. The commits that own these lines (561e4b6 inline typ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

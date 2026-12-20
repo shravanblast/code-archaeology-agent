@@ -1,0 +1,113 @@
+{
+  "window": {
+    "id": "urllib3-connectionpool-1059",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 1059,
+    "end": 1066,
+    "owners": [
+      "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+      "8bdac9c94efb8ec8343ff48d34b641b1c552bc28",
+      "4d7f0844e76828e872ac64cb9ebe9bed275d7d0a",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "eea79db91bb20ec465bd176f6c726304155db2f5"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 8,
+      "kind": "abstain",
+      "text": "The history does not record a reason for these specific lines. The lines are owned by commit e0243ada (\"Create BaseHTTPConnection APIs\"), whose developer text only says the author wanted to \"fix up a bit of our super complicated proxy situation\" and document the connection lifecycle. It does not explain why the tunnel connection is built with host=self._tunnel_host, port=self.port, headers=self.proxy_headers and then connect() is called. The other owning commits (8bdac9c, 4d7f084, fe39ebf, eea79db) have developer messages about timeouts, proxy helpers, typing imports, and HTTPS refactoring, none of which address this block. The search turned up older _tunnel_host compatibility commits for Python 2.6, but they concern a different code path and do not explain these lines. Reviewer comments on e0243ada discuss set_cert and _prepare_conn, not this block, so they cannot supply a reason either.",
+      "citations": [],
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+        "4d7f0844e76828e872ac64cb9ebe9bed275d7d0a",
+        "8bdac9c94efb8ec8343ff48d34b641b1c552bc28",
+        "eea79db91bb20ec465bd176f6c726304155db2f5",
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19685,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"lines_owned\": 4, \"subject\": \"Create BaseHTTPConnection APIs\"}, {\"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\", \"lines_owned\": 1, \"subject\": \"Restore old interface; add connect_proxy_early def\"}, {\"sha\": \"4d7f0844e76828e872ac64cb9ebe9bed275d7d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\"}",
+          "result": "{\"sha\": \"e0243ada1afb46f46ac9c5c25b8d638327a6e883\", \"developer\": \"Create BaseHTTPConnection APIs\\nCloses https://github.com/urllib3/urllib3/issues/1985\\r\\n\\r\\nStarted by taking apart and documenting the HTTP connection (+pool) lifecycle and what would be necessary at every stage. Decided it might be"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"4d7f0844e76828e872ac64cb9ebe9bed275d7d0a\"}",
+          "result": "{\"sha\": \"4d7f0844e76828e872ac64cb9ebe9bed275d7d0a\", \"developer\": \"Moved all connection-related block from _new_conn() to a helper function\\nThis is a cleaned up version of #139 rebased against current master.\\n\\nCurrent todo:\\n\\n**All discussions in the diff**\\n- [x] proxy\\\\* private: https://github"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\"}",
+          "result": "{\"sha\": \"8bdac9c94efb8ec8343ff48d34b641b1c552bc28\", \"developer\": \"Restore old interface; add connect_proxy_early def\\nInstead of passing through a timeout object and changing the _new_conn and\\n_get_conn interfaces, check for a proxy connection and add a separate method to\\nconnect() if necessary.\\n"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_connect_tls_proxy tunnel_host proxy_headers\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"00a17a292989e78a6bdbb7a6a474cce70e0b03f2\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Better comment here. Don't set proxy_headers twice.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"02503b53665fb4041419eeb22958e5e26958e9fd\", \"source\": \"commit\", \"tier\": \"develop"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"eea79db91bb20ec465bd176f6c726304155db2f5\"}",
+          "result": "{\"sha\": \"eea79db91bb20ec465bd176f6c726304155db2f5\", \"developer\": \"Refactored HTTPS code, added unit tests\"}"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for these specific lines. The lines are owned by commit e0243ada (\\\"Create BaseHTTPConnection APIs\\\"), whose developer text only says the author wanted",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Create BaseHTTPConnection APIs",
+      "citations": [
+        {
+          "sha": "e0243ada1afb46f46ac9c5c25b8d638327a6e883",
+          "quote": "Create BaseHTTPConnection APIs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "e0243ada1afb46f46ac9c5c25b8d638327a6e883"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

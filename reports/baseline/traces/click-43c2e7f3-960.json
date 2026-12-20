@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-43c2e7f3-960",
+    "repo": "pallets/click",
+    "path": "src/click/types.py",
+    "start": 960,
+    "end": 964,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "43c2e7f331e78684d2549439c3338335f0ddb854",
+    "gold_rationale": "format_filename replaces invalid bytes\n-   Names are converted to bytes, handling surrogate escapes, then\n    invalid bytes are replaced.\n-   Remove _compat.get_filesystem_encoding, sys.getfilesystemencoding\n    does not return None since Python 3.2.\n-   Use format_filename in more places.\n-   Test that surrogate escapes are not present in error messages.\n-   Add information about when surrogate escapes are safe for output to\n    format_filename docstring.\n-   Move supports_symlinks check next to test instead of importing.\n-   Improve click.Path documentation about str/bytes handling.",
+    "question": "Why is the code at src/click/types.py lines 960-964 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "format_filename replaces invalid bytes",
+    "citations": [
+      {
+        "sha": "43c2e7f331e78684d2549439c3338335f0ddb854",
+        "quote": "format_filename replaces invalid bytes"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "43c2e7f331e78684d2549439c3338335f0ddb854"
+    ],
+    "trace": []
+  }
+}

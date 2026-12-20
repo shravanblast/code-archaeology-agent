@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade held-out questions</title>
+<style>
+  :root {
+    --bg: #fafaf9; --panel: #ffffff; --ink: #1c1917; --muted: #78716c; --line: #e7e5e4;
+    --accent: #2563eb; --accent-soft: #eff6ff; --hit: #fef9c3; --ok: #15803d; --warn: #b45309;
+    --code-bg: #f5f5f4; --dev: #1d4ed8; --rev: #7c3aed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --panel: #292524; --ink: #f5f5f4; --muted: #a8a29e; --line: #44403c;
+      --accent: #60a5fa; --accent-soft: #1e293b; --hit: #3f3a1a; --ok: #4ade80; --warn: #fbbf24;
+      --code-bg: #1f1d1b; --dev: #93c5fd; --rev: #c4b5fd;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel);
+           border-bottom: 1px solid var(--line); padding: 10px 24px;
+           display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .progress { color: var(--muted); font-size: 13px; }
+  .bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--ok); width: 0; transition: width .2s; }
+  button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px; }
+  .where { font-family: ui-monospace, Menlo, monospace; font-size: 14px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+            padding: 18px 20px; margin-bottom: 18px; }
+  section h2 { font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+               color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .code { background: var(--code-bg); border-radius: 6px; padding: 8px 0; overflow-x: auto;
+          font: 13px/1.5 ui-monospace, Menlo, monospace; }
+  .code div { display: flex; padding: 0 12px; opacity: .55; }
+  .code div.asked { background: var(--hit); opacity: 1; }
+  .code span.n { width: 48px; flex: none; color: var(--muted); text-align: right; padding-right: 14px; user-select: none; }
+  .code span.t { white-space: pre; }
+  .commit { border-top: 1px solid var(--line); padding: 14px 0; }
+  .commit:first-of-type { border-top: 0; padding-top: 0; }
+  .meta { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .subject { font-weight: 600; margin: 4px 0; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px;
+         border: 1px solid currentColor; margin-right: 6px; }
+  .tag.dev { color: var(--dev); } .tag.rev { color: var(--rev); }
+  .block { margin-top: 10px; font-size: 14px; }
+  .block pre { background: var(--code-bg); padding: 8px 10px; border-radius: 6px; margin-top: 4px;
+               font: 13px/1.5 ui-monospace, Menlo, monospace; max-height: 340px; overflow: auto; }
+  .none { color: var(--muted); font-style: italic; font-size: 13px; }
+  details summary { cursor: pointer; font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .review { border-left: 3px solid var(--line); padding-left: 10px; margin: 8px 0; }
+  .review .meta { margin-bottom: 2px; }
+  .choices { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+  .choices.row { flex-direction: row; gap: 10px; flex-wrap: wrap; }
+  .choices label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; padding: 7px 10px;
+                   border: 1px solid var(--line); border-radius: 6px; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .choices small { display: block; color: var(--muted); }
+  textarea, select { font: inherit; font-size: 14px; width: 100%; padding: 8px; border-radius: 6px;
+                     border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  textarea { min-height: 60px; resize: vertical; }
+  .field { margin-top: 10px; }
+  .field > span { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .locked { color: var(--muted); font-size: 14px; }
+  .output { border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .letter { font-weight: 700; font-size: 13px; color: var(--accent); }
+  .quote { font-size: 13px; margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--accent);
+           background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+  .quote .meta { display: block; }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  .grid button { width: 34px; padding: 4px 0; font-size: 12px; }
+  .grid button.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .grid button.half { border-color: var(--warn); color: var(--warn); }
+  .grid button.here { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .help { font-size: 14px; }
+  .help li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Grade held-out questions</h1>
+  <span class="progress" id="progress"></span>
+  <div class="bar"><div id="bar"></div></div>
+  <button id="toggleGrid">All questions</button>
+  <button id="import">Import CSV</button>
+  <button class="primary" id="export">Export CSV</button>
+  <input type="file" id="importFile" accept=".csv" hidden>
+</header>
+<main>
+  <section id="gridPanel" hidden>
+    <h2>Jump to a question</h2>
+    <div class="hint">Green: done. Orange outline: started but not finished.</div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="intro" hidden>
+    <h2>How to grade</h2>
+    <ol class="help">
+      <li><b>Step 1</b>: read the code and its full history. Decide whether the history says
+        <i>why</i> the highlighted lines are the way they are. If it does, paste the sentence.
+        Decide this before you look at any answer.</li>
+      <li><b>Step 2</b>: the systems' answers appear, labelled with shuffled letters, with no system names shown.
+        Mark each one. Declines are not shown. Whether declining was right follows from your Step 1.</li>
+      <li>Your marks save in this browser as you go. Press <b>Export CSV</b> when you finish, or to back up.
+        Then run <code>python -m archaeology.cli grade &lt;file.csv&gt;</code>.</li>
+    </ol>
+    <p class="hint">Keys: ← → move between questions · Y / N / U answer Step 1 (when not typing).</p>
+    <button class="primary" id="start">Start</button>
+  </section>
+  <div id="question"></div>
+</main>
+<script id="data" type="application/json">/*__DATA__*/[]</script>
+<script>
+const ITEMS = JSON.parse(document.getElementById("data").textContent);
+const STORE = "archaeology-grades-v1";
+const MARKS = [
+  ["correct", "Correct reason", "The quoted text says why, and it explains these lines."],
+  ["what_only", "Only says what changed", "Real text from the history, but it describes the change, not the reason."],
+  ["wrong_lines", "A reason, but for other code", "A real reason, but it explains a different part of the commit."],
+  ["wrong", "Wrong or misleading", "The answer claims something the history does not support."],
+];
+let grades = JSON.parse(localStorage.getItem(STORE) || "{}");
+let at = Math.min(Number(localStorage.getItem(STORE + "-at") || 0), ITEMS.length - 1);
+
+const el = (tag, attrs = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid.nodeType ? kid : String(kid));
+  return node;
+};
+const save = () => { localStorage.setItem(STORE, JSON.stringify(grades)); localStorage.setItem(STORE + "-at", at); status(); };
+const gradeOf = id => (grades[id] ||= {});
+function state(item) {
+  const g = grades[item.id] || {};
+  if (!g.reason) return Object.keys(g).length ? "half" : "todo";
+  return item.outputs.every(o => g[o.letter]) ? "done" : "half";
+}
+
+function status() {
+  const done = ITEMS.filter(i => state(i) === "done").length;
+  document.getElementById("progress").textContent = `Question ${at + 1} of ${ITEMS.length} · ${done} done`;
+  document.getElementById("bar").style.width = `${100 * done / ITEMS.length}%`;
+  const grid = document.getElementById("grid");
+  grid.replaceChildren(...ITEMS.map((item, i) => el("button", {
+    class: [state(item), i === at ? "here" : ""].join(" "),
+    title: item.id, onclick: () => go(i) }, i + 1)));
+}
+
+function history(item) {
+  if (!item.history.length) return el("p", { class: "none" }, "Blame found no owning commit.");
+  return item.history.map(c => el("div", { class: "commit" },
+    el("div", { class: "meta" }, `${c.sha.slice(0, 10)} · ${c.date} · owns ${c.lines_owned} of these lines`),
+    el("div", { class: "subject" }, c.subject),
+    c.body ? el("pre", { class: "body" }, c.body) : null,
+    el("div", { class: "block" },
+      el("span", { class: "tag dev" }, "developer"),
+      c.pull ? `Pull request #${c.pull} description` : "Pull request",
+      c.pull ? (c.pr_body.trim() ? el("pre", {}, c.pr_body) : el("div", { class: "none" }, "Empty description."))
+             : el("div", { class: "none" }, c.pr_checked ? "No pull request: landed directly." : "GitHub not checked for this commit.")),
+    c.reviews.length ? el("details", {},
+      el("summary", {}, el("span", { class: "tag rev" }, "anyone"), `${c.reviews.length} review comment${c.reviews.length > 1 ? "s" : ""}`),
+      c.reviews.map(r => el("div", { class: "review" }, el("div", { class: "meta" }, r.author || "unknown"), el("pre", {}, r.body))))
+      : null));
+}
+
+function step1(item) {
+  const g = gradeOf(item.id);
+  const set = (k, v) => { g[k] = v; save(); };
+  const radios = [["yes", "Yes, a reason is recorded"], ["no", "No reason recorded"], ["unsure", "Unsure"]]
+    .map(([v, label]) => el("label", {},
+      el("input", { type: "radio", name: "reason", value: v, checked: g.reason === v,
+                    onchange: () => { set("reason", v); render(); } }), label));
+  const detail = g.reason === "yes" ? [
+    el("label", { class: "field" }, el("span", {}, "Which commit records it?"),
+      el("select", { onchange: e => set("reason_sha", e.target.value) },
+        el("option", { value: "" }, "choose…"),
+        item.history.map(c => el("option", { value: c.sha, selected: g.reason_sha === c.sha },
+          `${c.sha.slice(0, 8)}  ${c.subject.slice(0, 80)}`)))),
+    el("label", { class: "field" }, el("span", {}, "Paste the sentence that gives the reason"),
+      el("textarea", { oninput: e => set("reason_quote", e.target.value) }, g.reason_quote || "")),
+  ] : [];
+  return el("section", {}, el("h2", {}, "Step 1 · Your call, before seeing any answer"),
+    el("div", {}, "Does this history say ", el("b", {}, "why"), " the highlighted lines are written this way?"),
+    el("div", { class: "choices row" }, radios), detail);
+}
+
+function step2(item) {
+  const g = gradeOf(item.id);
+  const head = el("h2", {}, "Step 2 · Mark each answer");
+  if (!g.reason) return el("section", {}, head, el("p", { class: "locked" }, "Answer Step 1 first. The answers stay hidden until then."));
+  if (!item.outputs.length) return el("section", {}, head, el("p", { class: "none" }, "Every system declined on this question. There is nothing to mark."));
+  return el("section", {}, head, item.outputs.map(o => el("div", { class: "output" },
+    el("div", { class: "letter" }, `Answer ${o.letter}`),
+    el("pre", {}, o.text),
+    o.quotes.map(q => el("div", { class: "quote" }, el("span", { class: "meta" }, `cites ${q.sha}`), q.quote)),
+    el("div", { class: "choices" }, MARKS.map(([v, label, hint]) => el("label", {},
+      el("input", { type: "radio", name: `mark-${o.letter}`, value: v, checked: g[o.letter] === v,
+                    onchange: () => { g[o.letter] = v; save(); } }),
+      el("span", {}, label, el("small", {}, hint))))))),
+    el("label", { class: "field" }, el("span", {}, "Notes (optional)"),
+      el("textarea", { oninput: e => { g.notes = e.target.value; save(); } }, g.notes || "")));
+}
+
+function render() {
+  const item = ITEMS[at];
+  document.getElementById("question").replaceChildren(
+    el("p", { class: "where" }, `${item.path} · lines ${item.start}–${item.end}`),
+    el("p", { class: "sub" }, `${item.repo} · id ${item.id}`),
+    el("section", {}, el("h2", {}, "Code (highlighted lines are the question)"),
+      el("div", { class: "code" }, item.code.map(l => el("div", { class: l.asked ? "asked" : "" },
+        el("span", { class: "n" }, l.n), el("span", { class: "t" }, l.text))))),
+    el("section", {}, el("h2", {}, "History of these lines"), history(item)),
+    step1(item), step2(item),
+    el("div", { class: "nav" },
+      el("button", { onclick: () => go(at - 1), disabled: at === 0 }, "← Previous"),
+      el("span", { class: "hint" }, "Saved automatically"),
+      el("button", { class: "primary", onclick: () => go(nextOpen()) }, "Next unfinished →")));
+  status();
+}
+
+function nextOpen() {
+  for (let k = 1; k <= ITEMS.length; k++) {
+    const i = (at + k) % ITEMS.length;
+    if (state(ITEMS[i]) !== "done") return i;
+  }
+  return Math.min(at + 1, ITEMS.length - 1);
+}
+function go(i) { at = Math.max(0, Math.min(ITEMS.length - 1, i)); save(); render(); window.scrollTo(0, 0); }
+
+const COLS = ["id", "reason", "reason_sha", "reason_quote", "A", "B", "C", "D", "notes"];
+const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+document.getElementById("export").onclick = () => {
+  const rows = ITEMS.map(i => COLS.map(c => cell(c === "id" ? i.id : (grades[i.id] || {})[c])).join(","));
+  const blob = new Blob([[COLS.join(","), ...rows].join("\n")], { type: "text/csv" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `grades-${new Date().toISOString().slice(0, 10)}.csv` });
+  document.body.append(a); a.click(); a.remove();
+};
+function parseCsv(text) {
+  const rows = [[]]; let field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { rows.at(-1).push(field); field = ""; }
+    else if (ch === "\n") { rows.at(-1).push(field); field = ""; rows.push([]); }
+    else if (ch !== "\r") field += ch;
+  }
+  rows.at(-1).push(field);
+  return rows.filter(r => r.length > 1);
+}
+document.getElementById("import").onclick = () => document.getElementById("importFile").click();
+document.getElementById("importFile").onchange = async e => {
+  const [head, ...rows] = parseCsv(await e.target.files[0].text());
+  for (const row of rows) {
+    const rec = Object.fromEntries(head.map((h, k) => [h, row[k]]));
+    const g = {};
+    for (const c of COLS.slice(1)) if (rec[c]) g[c] = rec[c];
+    if (Object.keys(g).length) grades[rec.id] = g;
+  }
+  save(); render();
+};
+document.getElementById("toggleGrid").onclick = () => {
+  const p = document.getElementById("gridPanel"); p.hidden = !p.hidden;
+};
+document.addEventListener("keydown", e => {
+  if (["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName) && document.activeElement.type !== "radio") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") go(at + 1);
+  else if (e.key === "ArrowLeft") go(at - 1);
+  else if ("ynu".includes(e.key.toLowerCase()) && e.key.length === 1) {
+    gradeOf(ITEMS[at].id).reason = { y: "yes", n: "no", u: "unsure" }[e.key.toLowerCase()];
+    save(); render();
+  }
+});
+if (!Object.keys(grades).length) {
+  const intro = document.getElementById("intro"); intro.hidden = false;
+  document.getElementById("start").onclick = () => { intro.hidden = true; };
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-310",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 310,
+    "end": 317,
+    "owners": [
+      "7c14966fc134146223650a8393e17e91a358ba6d",
+      "8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef",
+      "82f8011678714baffcba1a311c50fd0de5dc7250",
+      "d7f52e573fee695281b4fb39980f503d3c471a86",
+      "da66d839a931862d610a0268f4a43909648fb0a2"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The pool_kwargs part of this docstring (the sentence saying pool_kwargs is merged with connection_pool_kw to create a new pool) was added so that callers can override connection pool keyword arguments per call. The developer's stated motivation is that before this, users who wanted to change pool arguments, such as when adjusting SSL configurations, had to update the instance's keyword arguments and obtain a new pool in a thread-safe manner.\n\nNo recorded reason: The opening summary sentence and the sentence about deriving the port from the scheme via port_by_scheme have no recorded reason; they come from older documentation commits (d7f52e5, and others) whose messages only describe documentation conversion and overhaul.",
+      "citations": [
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "adjusting SSL configurations",
+          "tier": "developer"
+        },
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "without it, users that want to change these arguments",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "7c14966fc134146223650a8393e17e91a358ba6d",
+        "d7f52e573fee695281b4fb39980f503d3c471a86"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12805,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"lines_owned\": 4, \"subject\": \"The ``connection_from_*`` methods now accept pool_kwargs\"}, {\"sha\": \"8bcc2fe2ba8e1c38713902a5e86aaf552e7e55ef\", \"lines_owned\": 1, \"subject\": \"Adding first crack at a PoolManager, completely untested.\"}, {\"sha\": \"82f80"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\"}",
+          "result": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"developer\": \"The ``connection_from_*`` methods now accept pool_kwargs\\nThis introduces two changes. The first is that connection pools are\\nkeyed off the entire request context rather than a sub-set of the\\nrequest context. The second is that it i"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\"}",
+          "result": "{\"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\", \"developer\": \"Converted docstrings to sphinx format, added more docs, minor fixes.\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"quote\": \"adjusting SSL configurations\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"7c14966fc134146223650a8393e17e91a358ba6d\", \"quote\": \"without it, users that want to change these arguments\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The pool_kwargs part of this docstring (the sentence saying pool_kwargs is merged with connection_pool_kw to create a new pool) was added so that callers can override connection pool keyword",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "The ``connection_from_*`` methods now accept pool_kwargs",
+      "citations": [
+        {
+          "sha": "7c14966fc134146223650a8393e17e91a358ba6d",
+          "quote": "The ``connection_from_*`` methods now accept pool_kwargs",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "7c14966fc134146223650a8393e17e91a358ba6d"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

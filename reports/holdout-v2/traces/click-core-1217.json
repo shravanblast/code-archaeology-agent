@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "click-core-1217",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 1217,
+    "end": 1224,
+    "owners": [
+      "3495fba163dd61dea837cd557095df6c21515ac8",
+      "0103c9570650daa59560baf42ad0a27e57b3157f",
+      "8645e70266479a4c3abd9b821eca608971a8c051",
+      "46c32a1afcb9ae94d222eacaa6143e8afb6dbd65"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The help option stores its value under a reserved internal name, `_click_default_help`, so that a user-defined parameter named `help` does not break parsing. The commit that introduced this (3495fba1) says it fixes parsing when a parameter is named `help` (issue #2819). Its approach is that the pre-configured `--help` parameter changes its internal storage name when a user's own argument or option conflicts with it, by adding underscores until there is no conflict. The docstring's versionchanged note records this as the 8.5.0 behaviour.",
+      "citations": [
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "Fix parsing when a parameter is named `help`, closing #2819",
+          "tier": "developer"
+        },
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "in the case of a user providing its own argument or option conflicting with ours.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "3495fba163dd61dea837cd557095df6c21515ac8",
+        "46c32a1afcb9ae94d222eacaa6143e8afb6dbd65"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10364,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"lines_owned\": 5, \"subject\": \"Warn when an argument name collide with other parameters\"}, {\"sha\": \"0103c9570650daa59560baf42ad0a27e57b3157f\", \"lines_owned\": 1, \"subject\": \"add typing annotations\"}, {\"sha\": \"8645e70266479a4c3abd9b821eca608971a8c051"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\"}",
+          "result": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"developer\": \"Warn when an argument name collide with other parameters\\nFix parsing when a parameter is named `help`, closing #2819\\nThis PR fixes #2819 by having ou pre-configured `--help` parameter automatically change its internal name used to s"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46c32a1afcb9ae94d222eacaa6143e8afb6dbd65\"}",
+          "result": "{\"sha\": \"46c32a1afcb9ae94d222eacaa6143e8afb6dbd65\", \"developer\": \"Reconcile #2811 and #2840\\nIn order to test the upcoming 8.2.0 release, I'm working on this PR that is trying to reconcile `stable` branch with the `main` branch.\\r\\n\\r\\nBoth branches have diverged a lot, and cannot be merged naively."
+        },
+        {
+          "step": 1,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_click_default_help\"}",
+          "result": "[]"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"quote\": \"Fix parsing when a parameter is named `help`, closing #2819\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"quote\": \"in the case of a user providing its own argument or option conflicting with ours.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The help option stores its value under a reserved internal name, `_click_default_help`, so that a user-defined parameter named `help` does not break parsing. The commit that introduced this ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Warn when an argument name collide with other parameters",
+      "citations": [
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "Warn when an argument name collide with other parameters",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "3495fba163dd61dea837cd557095df6c21515ac8"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

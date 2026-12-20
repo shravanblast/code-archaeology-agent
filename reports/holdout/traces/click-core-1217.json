@@ -1,0 +1,125 @@
+{
+  "window": {
+    "id": "click-core-1217",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 1217,
+    "end": 1224,
+    "owners": [
+      "3495fba163dd61dea837cd557095df6c21515ac8",
+      "0103c9570650daa59560baf42ad0a27e57b3157f",
+      "8645e70266479a4c3abd9b821eca608971a8c051",
+      "46c32a1afcb9ae94d222eacaa6143e8afb6dbd65"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The help option stores its value under an internal name, `_click_default_help`, instead of `help`, so that a user's own parameter named `help` cannot collide with it and break parsing. The commit that introduced this (3495fba, \"Warn when an argument name collide with other parameters\") says it fixes parsing when a parameter is named `help` (closing #2819). Its approach is that the pre-configured `--help` parameter automatically changes its internal storage name when a user-provided argument or option conflicts with it. The author noted that the rule used is to keep adding underscores to the internal name until no other parameter conflicts with it. The docstring's versionchanged note (8.5.0) documents this behavior. The history I found does not separately explain the choice of the specific `_click_default_help` string.",
+      "citations": [
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "Fix parsing when a parameter is named `help`, closing #2819",
+          "tier": "developer"
+        },
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "having ou pre-configured `--help` parameter automatically change its internal name used to store its value, in the case of a user providing its own argument or option conflicting with ours.",
+          "tier": "developer"
+        },
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "adding underscores `_` to that internal name until no other parameter conflict with it",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "3495fba163dd61dea837cd557095df6c21515ac8",
+        "46c32a1afcb9ae94d222eacaa6143e8afb6dbd65"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12533,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"lines_owned\": 5, \"subject\": \"Warn when an argument name collide with other parameters\"}, {\"sha\": \"0103c9570650daa59560baf42ad0a27e57b3157f\", \"lines_owned\": 1, \"subject\": \"add typing annotations\"}, {\"sha\": \"8645e70266479a4c3abd9b821eca608971a8c051"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\"}",
+          "result": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"developer\": \"Warn when an argument name collide with other parameters\\nFix parsing when a parameter is named `help`, closing #2819\\nThis PR fixes #2819 by having ou pre-configured `--help` parameter automatically change its internal name used to s"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"46c32a1afcb9ae94d222eacaa6143e8afb6dbd65\"}",
+          "result": "{\"sha\": \"46c32a1afcb9ae94d222eacaa6143e8afb6dbd65\", \"developer\": \"Reconcile #2811 and #2840\\nIn order to test the upcoming 8.2.0 release, I'm working on this PR that is trying to reconcile `stable` branch with the `main` branch.\\r\\n\\r\\nBoth branches have diverged a lot, and cannot be merged naively."
+        },
+        {
+          "step": 1,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"_click_default_help reserved name help option parameter\"}",
+          "result": "[{\"repo\": \"pallets/click\", \"sha\": \"361915bbc3ccbe59a09585ecfd1fc30bb0697272\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Merge branch 'stable-into-main-2' * stable-into-main-2: (23 commits)\\n  use global contributing guide\\n  release version 8.1.8\\n  Add links to third-party projects\\n  Remov"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"quote\": \"Fix parsing when a parameter is named `help`, closing #2819\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"quote\": \"having ou pre-configured `--help` parameter automatically change its internal name used to store its value, in the case of a user providin",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"3495fba163dd61dea837cd557095df6c21515ac8\", \"quote\": \"adding underscores `_` to that internal name until no other parameter conflict with it\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The help option stores its value under an internal name, `_click_default_help`, instead of `help`, so that a user's own parameter named `help` cannot collide with it and break parsing. The c",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Warn when an argument name collide with other parameters",
+      "citations": [
+        {
+          "sha": "3495fba163dd61dea837cd557095df6c21515ac8",
+          "quote": "Warn when an argument name collide with other parameters",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "3495fba163dd61dea837cd557095df6c21515ac8"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

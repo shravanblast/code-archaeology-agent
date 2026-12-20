@@ -1,0 +1,117 @@
+{
+  "window": {
+    "id": "urllib3-connectionpool-356",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connectionpool.py",
+    "start": 356,
+    "end": 363,
+    "owners": [
+      "ea13ad8032da9b8b05c16a9d494999340d2f1ebd",
+      "27fffe19531d00636930a4de9ad39c84c19b9681"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The code accepts either a `Timeout` object or a plain int/float so that callers can pass a `Timeout` while the old float/int style keeps working. The `isinstance` check clones a `Timeout` that is passed in. Anything else goes through `Timeout.from_float`.\n\nThe developer commit that introduced this (ea13ad8, \"Whoops\") says it sets the timeout at a higher level and lets callers use `util.Timeout(connect=5, read=20)` \"in addition to the usual float/int ways of specifying it.\" The same wording appears in 27fffe1, which first added the connect/read timeout support.\n\nThe code comment calling the float/int path \"backwards compatibility\" that \"can be removed later\" is not from the developer evidence. A reviewer asked for that note on the earlier commit, so I am treating it as context only, not as the recorded reason.",
+      "citations": [
+        {
+          "sha": "ea13ad8032da9b8b05c16a9d494999340d2f1ebd",
+          "quote": "You can now specify Timeout values with",
+          "tier": "developer"
+        },
+        {
+          "sha": "ea13ad8032da9b8b05c16a9d494999340d2f1ebd",
+          "quote": "in addition to the usual float/int ways of specifying it.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ea13ad8032da9b8b05c16a9d494999340d2f1ebd",
+          "quote": "Sets the timeout at",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "ea13ad8032da9b8b05c16a9d494999340d2f1ebd",
+        "27fffe19531d00636930a4de9ad39c84c19b9681"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10952,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"ea13ad8032da9b8b05c16a9d494999340d2f1ebd\", \"lines_owned\": 7, \"subject\": \"Whoops\"}, {\"sha\": \"27fffe19531d00636930a4de9ad39c84c19b9681\", \"lines_owned\": 1, \"subject\": \"Add an EnhancedHTTPConnection class\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ea13ad8032da9b8b05c16a9d494999340d2f1ebd\"}",
+          "result": "{\"sha\": \"ea13ad8032da9b8b05c16a9d494999340d2f1ebd\", \"developer\": \"Whoops\\nTurns out we didn't need to override HTTPConnection at all. Sets the timeout at\\na higher level and gets rid of a ton of code and complexity.\\n\\nUpdates the tests to not refer to the unused classes.\\nYou can now specify Timeou"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"27fffe19531d00636930a4de9ad39c84c19b9681\"}",
+          "result": "{\"sha\": \"27fffe19531d00636930a4de9ad39c84c19b9681\", \"developer\": \"Add an EnhancedHTTPConnection class\\nWe need to override the default connect() method so we can set our own connect\\ntimeout. Also adds two new error classes, ConnectTimeoutError and\\nRequestTimeoutError\\n\\nAdds a bunch of tests that "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ea13ad8032da9b8b05c16a9d494999340d2f1ebd\", \"quote\": \"You can now specify Timeout values with\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ea13ad8032da9b8b05c16a9d494999340d2f1ebd\", \"quote\": \"in addition to the usual float/int ways of specifying it.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ea13ad8032da9b8b05c16a9d494999340d2f1ebd\", \"quote\": \"Sets the timeout at\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The code accepts either a `Timeout` object or a plain int/float so that callers can pass a `Timeout` while the old float/int style keeps working. The `isinstance` check clones a `Timeout` th",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Whoops",
+      "citations": [
+        {
+          "sha": "ea13ad8032da9b8b05c16a9d494999340d2f1ebd",
+          "quote": "Whoops",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "ea13ad8032da9b8b05c16a9d494999340d2f1ebd"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "window": {
+    "id": "requests-models-239",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 239,
+    "end": 246,
+    "owners": [
+      "8546a15587b2a240c1d1404d3ef99365b911bf13",
+      "ec700a9a1338975cbd340001091aa2c6d98c8988",
+      "e50e5945294f79ee9ab4ec69de24d14f9b26a7ae",
+      "74609c5c8f94cbae3d3fc72e0b0a53cae19cc29c",
+      "af4fb8cedca7c331b8c914a40c477a2cb02055e1"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The lines have two recorded reasons.\n\n1. The `elif fp is None: continue` branch (with its \"defensive check for untyped callers\" comment) makes a None file value behave like None in params or json. The developer explained that passing `files={\"file-name\": None}` used to crash with `AttributeError: 'NoneType' object has no attribute 'read'`, while a None param or json field is simply left out of the request. The commit makes file handling consistent with that, so a None file is skipped instead of raising.\n\n2. The `else: fdata = fp` branch exists so that str/bytes/bytearray file contents are passed straight to RequestField. The developer's reason was to avoid copying the data. Wrapping it in BytesIO/StringIO made extra copies of the input, and passing it through directly avoids those copies, for a reported 30-40% speedup on files over 5 MB.\n\nThe `rf = RequestField(...)` and `rf.make_multipart(...)` lines are not explained by the commits I read, so they are listed under not_covered.\n\nNo recorded reason: Lines 245-246 (the RequestField construction and make_multipart call) have no recorded reason in the commits I read.",
+      "citations": [
+        {
+          "sha": "8546a15587b2a240c1d1404d3ef99365b911bf13",
+          "quote": "This commit makes the beahviour consistent for files.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8546a15587b2a240c1d1404d3ef99365b911bf13",
+          "quote": "The library raises NoneType error when file-pointer (fp) resolves to None.",
+          "tier": "developer"
+        },
+        {
+          "sha": "ec700a9a1338975cbd340001091aa2c6d98c8988",
+          "quote": "If we instead of creating BytesIO/StringIO objects just pass the str/bytes/bytearray on to RequestField, we avoid making the two duplicates of the data.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8546a15587b2a240c1d1404d3ef99365b911bf13",
+        "ec700a9a1338975cbd340001091aa2c6d98c8988"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13169,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8546a15587b2a240c1d1404d3ef99365b911bf13\", \"lines_owned\": 3, \"subject\": \"The library raises NoneType error when file-pointer (fp) resolves to None.\"}, {\"sha\": \"ec700a9a1338975cbd340001091aa2c6d98c8988\", \"lines_owned\": 2, \"subject\": \"Avoid duplicating files data when creating a Request with"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8546a15587b2a240c1d1404d3ef99365b911bf13\"}",
+          "result": "{\"sha\": \"8546a15587b2a240c1d1404d3ef99365b911bf13\", \"developer\": \"The library raises NoneType error when file-pointer (fp) resolves to None.\\n>>> from requests import post\\n>>> r = post(\\\"https://example.com\\\", files={\\\"file-name\\\": None})\\n\\nHowever, when a param value or json field is None they ar"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ec700a9a1338975cbd340001091aa2c6d98c8988\"}",
+          "result": "{\"sha\": \"ec700a9a1338975cbd340001091aa2c6d98c8988\", \"developer\": \"Avoid duplicating files data when creating a Request with str/bytes/bytearray in the files argument. 30-40% performance improvement.\\nI've worked on the idea discussed in #2468 regarding avoiding duplicating the file data when creatin"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8546a15587b2a240c1d1404d3ef99365b911bf13\", \"quote\": \"This commit makes the beahviour consistent for files.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"8546a15587b2a240c1d1404d3ef99365b911bf13\", \"quote\": \"The library raises NoneType error when file-pointer (fp) resolves to None.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ec700a9a1338975cbd340001091aa2c6d98c8988\", \"quote\": \"If we instead of creating BytesIO/StringIO objects just pass the str/bytes/bytearray on to RequestField, we avoid making the two duplicate",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines have two recorded reasons.\\n\\n1. The `elif fp is None: continue` branch (with its \\\"defensive check for untyped callers\\\" comment) makes a None file value behave like None in param",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "The library raises NoneType error when file-pointer (fp) resolves to None.",
+      "citations": [
+        {
+          "sha": "8546a15587b2a240c1d1404d3ef99365b911bf13",
+          "quote": "The library raises NoneType error when file-pointer (fp) resolves to None.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8546a15587b2a240c1d1404d3ef99365b911bf13"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

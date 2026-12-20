@@ -1,0 +1,129 @@
+{
+  "window": {
+    "id": "requests-models-827",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 827,
+    "end": 834,
+    "owners": [
+      "512beb8795f49ed474e3d679dda9524853853378",
+      "ee7fe02953d864021298ed8d3e3e5f6aff1f6731",
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The method restores the object's saved attributes from the pickled state, which is what makes Response and Request objects pickleable. The commit that added this said \"Response and Request objects are pickleable\" and that it \"should fix #1367\". The explicit `raw` line exists so that code expecting `.raw` does not fail on an unpickled Response. The developer wrote that \"Some people will assume that .raw() is present, and they shouldn't get AttributeErrors when they make that assumption on a pickled Response.\" It is set to None rather than a urllib3 response because \"@kennethreitz has asked that we not be too dependent on urllib3. For that reason, set to None.\"\n\nNo recorded reason: The `_content_consumed = True` line has no specific recorded reason beyond the general pickling change. The developer evidence does not say why it is set to True.",
+      "citations": [
+        {
+          "sha": "ee7fe02953d864021298ed8d3e3e5f6aff1f6731",
+          "quote": "Some people will assume that .raw() is present, and they shouldn't get",
+          "tier": "developer"
+        },
+        {
+          "sha": "ee7fe02953d864021298ed8d3e3e5f6aff1f6731",
+          "quote": "However, @kennethreitz has asked that we not be too dependent on\nurllib3. For that reason, set to None.",
+          "tier": "developer"
+        },
+        {
+          "sha": "512beb8795f49ed474e3d679dda9524853853378",
+          "quote": "Response and Request objects are pickleable.",
+          "tier": "developer"
+        },
+        {
+          "sha": "512beb8795f49ed474e3d679dda9524853853378",
+          "quote": "This should fix #1367.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "512beb8795f49ed474e3d679dda9524853853378",
+        "ee7fe02953d864021298ed8d3e3e5f6aff1f6731"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13864,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"512beb8795f49ed474e3d679dda9524853853378\", \"lines_owned\": 6, \"subject\": \"Response and Request objects are pickleable.\"}, {\"sha\": \"ee7fe02953d864021298ed8d3e3e5f6aff1f6731\", \"lines_owned\": 1, \"subject\": \"Ensure that .raw() is present after unpickling.\"}, {\"sha\": \"561e4b6889f53584c39a67f8794"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"512beb8795f49ed474e3d679dda9524853853378\"}",
+          "result": "{\"sha\": \"512beb8795f49ed474e3d679dda9524853853378\", \"developer\": \"Response and Request objects are pickleable.\\nIncludes a basic test. More could be add to confirm known attributes\\nthat could cause problems.\\nIncludes a basic test. More could be add to confirm known attributes\\nthat could cause pro"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ee7fe02953d864021298ed8d3e3e5f6aff1f6731\"}",
+          "result": "{\"sha\": \"ee7fe02953d864021298ed8d3e3e5f6aff1f6731\", \"developer\": \"Ensure that .raw() is present after unpickling.\\nSome people will assume that .raw() is present, and they shouldn't get\\nAttributeErrors when they make that assumption on a pickled Response.\\nHowever, @kennethreitz has asked that we n"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ee7fe02953d864021298ed8d3e3e5f6aff1f6731\", \"quote\": \"Some people will assume that .raw() is present, and they shouldn't get\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"ee7fe02953d864021298ed8d3e3e5f6aff1f6731\", \"quote\": \"However, @kennethreitz has asked that we not be too dependent on\\nurllib3. For that reason, set to None.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"512beb8795f49ed474e3d679dda9524853853378\", \"quote\": \"Response and Request objects are pickleable.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"512beb8795f49ed474e3d679dda9524853853378\", \"quote\": \"This should fix #1367.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The method restores the object's saved attributes from the pickled state, which is what makes Response and Request objects pickleable. The commit that added this said \\\"Response and Request ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Response and Request objects are pickleable.",
+      "citations": [
+        {
+          "sha": "512beb8795f49ed474e3d679dda9524853853378",
+          "quote": "Response and Request objects are pickleable.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "512beb8795f49ed474e3d679dda9524853853378"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

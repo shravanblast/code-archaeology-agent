@@ -1,0 +1,115 @@
+{
+  "window": {
+    "id": "requests-utils-852",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 852,
+    "end": 859,
+    "owners": [
+      "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "2255c34a65b5b1353004dc8d49cc397cd794ec15",
+      "6d7e8a97bbefa287366bc5d0b0b8f789532e853a"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The endswith check against \".\" + host is there to make no_proxy matching respect domain boundaries. The commit porting CPython's bpo-39057 fix says it was made \"to constrain no_proxy behavior to domain boundaries,\" and that the original no_proxy behavior was undefined. The goal was to match ecosystem expectations and resolve issue #4795. So a bypass entry only matches the exact host or a true subdomain of it, not any hostname that merely ends with the same characters.\n\nNo recorded reason: The host.lstrip(\".\") line at the top of the loop, and the exact-equality checks (hostname == host or host_with_port == host), have no recorded reason in the commits I read. The history I found does not explain them separately.",
+      "citations": [
+        {
+          "sha": "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+          "quote": "This PR ports a [fix](https://bugs.python.org/issue39057) from CPython to constrain no_proxy behavior to domain boundaries.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+          "quote": "We'll follow suit to conform with ecosystem expectations and resolve long standing issue #4795.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+        "2255c34a65b5b1353004dc8d49cc397cd794ec15",
+        "6d7e8a97bbefa287366bc5d0b0b8f789532e853a"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13186,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f\", \"lines_owned\": 4, \"subject\": \"Port bpo-39057 to Requests (#7427)\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 2, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"2255c34a65b5b1353004dc8d49cc397cd794ec15\", \"line"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f\"}",
+          "result": "{\"sha\": \"a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f\", \"developer\": \"Port bpo-39057 to Requests (#7427)\\nThis PR ports a [fix](https://bugs.python.org/issue39057) from CPython to constrain no_proxy behavior to domain boundaries. This was originally undefined behavior when Requests implemented `no_proxy"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2255c34a65b5b1353004dc8d49cc397cd794ec15\"}",
+          "result": "{\"sha\": \"2255c34a65b5b1353004dc8d49cc397cd794ec15\", \"developer\": \"Fix DNS resolution by using hostname instead of netloc and strip username and password when comparing against proxy bypass items.\\nFixes #4275 and fixes #4158 by passing only the hostname/IP to urllib's `proxy_bypass` function which w"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"6d7e8a97bbefa287366bc5d0b0b8f789532e853a\"}",
+          "result": "{\"sha\": \"6d7e8a97bbefa287366bc5d0b0b8f789532e853a\", \"developer\": \"Split get_environ_proxies into two methods.\\nThis makes it possible to get at the no_proxy logic separately.\\nThis pull request falls into three commits.\\n\\nThe first is a refactoring of the `get_environ_proxies` method to make it pos"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f\", \"quote\": \"This PR ports a [fix](https://bugs.python.org/issue39057) from CPython to constrain no_proxy behavior to domain boundaries.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f\", \"quote\": \"We'll follow suit to conform with ecosystem expectations and resolve long standing issue #4795.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The endswith check against \\\".\\\" + host is there to make no_proxy matching respect domain boundaries. The commit porting CPython's bpo-39057 fix says it was made \\\"to constrain no_proxy beha",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Port bpo-39057 to Requests (#7427)",
+      "citations": [
+        {
+          "sha": "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f",
+          "quote": "Port bpo-39057 to Requests (#7427)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "a4f9a5999bdb9bf2d6e7c8aa973b28cacb17134f"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

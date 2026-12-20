@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "click-d88d0a73-2471",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 2471,
+    "end": 2476,
+    "lines_owned": 6,
+    "label": "answerable",
+    "gold_sha": "d88d0a73eb97abcd11fa5bcffee23f1980acfb75",
+    "gold_rationale": "Defer subcommand context creation until later.\nThis fixes a regression that was introduced with the 3.0\nrelease.  This broke well established patters and was never\nintended to break.\n\nThis fixes #200",
+    "question": "Why is the code at src/click/core.py lines 2471-2476 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Defer subcommand context creation until later.",
+    "citations": [
+      {
+        "sha": "d88d0a73eb97abcd11fa5bcffee23f1980acfb75",
+        "quote": "Defer subcommand context creation until later."
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "d88d0a73eb97abcd11fa5bcffee23f1980acfb75"
+    ],
+    "trace": []
+  }
+}

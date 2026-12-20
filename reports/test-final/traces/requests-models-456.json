@@ -1,0 +1,118 @@
+{
+  "window": {
+    "id": "requests-models-456",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 456,
+    "end": 463,
+    "owners": [
+      "b84547d78699a3a5c75dbdf2c2e422dbaa83b988",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "36093e69c70b9b24dd1e007befa35ad891313f51"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The cookie jar line, `p._cookies = _copy_cookie_jar(self._cookies)`, uses a helper instead of calling `.copy()` on the jar because a PreparedRequest's cookie jar is not always a RequestsCookieJar, and such a jar has no `copy` method. The helper makes a real copy so that prepared requests do not share the same jar instance. The method as a whole exists to replace duplicated code that copied PreparedRequests to keep the history of sent requests and to make new ones.\n\nNo recorded reason: The header copy line (`self.headers.copy() if self.headers is not None else None`), and the `# type: ignore[assignment]` comment, have no recorded reason. The lines for method, url, body and hooks are only covered by the general purpose of the copy method.",
+      "citations": [
+        {
+          "sha": "36093e69c70b9b24dd1e007befa35ad891313f51",
+          "quote": "When a PreparedRequests's cookie jar is not a RequestsCookieJar instance, it",
+          "tier": "developer"
+        },
+        {
+          "sha": "36093e69c70b9b24dd1e007befa35ad891313f51",
+          "quote": "will not have a \"copy\" method. By adding _copy_cookie_jar we can reliably copy",
+          "tier": "developer"
+        },
+        {
+          "sha": "b84547d78699a3a5c75dbdf2c2e422dbaa83b988",
+          "quote": "Currently, we have duplicated code to make copies of `PreparedRequests` to preserve the history of the requests sent and be able to make new ones.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "36093e69c70b9b24dd1e007befa35ad891313f51",
+        "b84547d78699a3a5c75dbdf2c2e422dbaa83b988"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10962,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"b84547d78699a3a5c75dbdf2c2e422dbaa83b988\", \"lines_owned\": 5, \"subject\": \"Add copy method to PreparedRequest objects\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 2, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"36093e69c70b9b24dd1e007befa35ad891313f51"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"36093e69c70b9b24dd1e007befa35ad891313f51\"}",
+          "result": "{\"sha\": \"36093e69c70b9b24dd1e007befa35ad891313f51\", \"developer\": \"Copy a PreparedRequest's CookieJar reliably\\nWhen a PreparedRequests's cookie jar is not a RequestsCookieJar instance, it\\nwill not have a \\\"copy\\\" method. By adding _copy_cookie_jar we can reliably copy\\ncookie jars so that we have a"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b84547d78699a3a5c75dbdf2c2e422dbaa83b988\"}",
+          "result": "{\"sha\": \"b84547d78699a3a5c75dbdf2c2e422dbaa83b988\", \"developer\": \"Add copy method to PreparedRequest objects\\nI really think it is only needed for `PreparedRequest` objects, but I could see a desire to implement it on `Request` objects too.\\n\\nThe reasoning is simple. Currently, we have duplicated c"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"36093e69c70b9b24dd1e007befa35ad891313f51\", \"quote\": \"When a PreparedRequests's cookie jar is not a RequestsCookieJar instance, it\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"36093e69c70b9b24dd1e007befa35ad891313f51\", \"quote\": \"will not have a \\\"copy\\\" method. By adding _copy_cookie_jar we can reliably copy\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"quote\": \"Currently, we have duplicated code to make copies of `PreparedRequests` to preserve the history of the requests sent and be able to make new ones.\", \"sha\": \"b84547d78699a3a5c75dbdf2c2e422db",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The cookie jar line, `p._cookies = _copy_cookie_jar(self._cookies)`, uses a helper instead of calling `.copy()` on the jar because a PreparedRequest's cookie jar is not always a RequestsCook",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add copy method to PreparedRequest objects",
+      "citations": [
+        {
+          "sha": "b84547d78699a3a5c75dbdf2c2e422dbaa83b988",
+          "quote": "Add copy method to PreparedRequest objects",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "b84547d78699a3a5c75dbdf2c2e422dbaa83b988"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

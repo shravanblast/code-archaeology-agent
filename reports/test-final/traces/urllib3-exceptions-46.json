@@ -1,0 +1,139 @@
+{
+  "window": {
+    "id": "urllib3-exceptions-46",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/exceptions.py",
+    "start": 46,
+    "end": 53,
+    "owners": [
+      "9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab",
+      "80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8",
+      "089e46663ea5820790a8e243220b815d7421c62c",
+      "89ca490bfc15b7b4762676b5b51bf57e8912d80f",
+      "e29db82a6df5f9a9acbb6997899f93bda79bb61e",
+      "045c179cad2db3edaf802d03a07a5a02e341e145"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The `__reduce__` method exists so the exception can be pickled without its pool. The commit that introduced it (\"Fix pickling by adding a reduce that strips out the pool\") was a step toward a related bug report in celery/billiard issue #18, and it returns the class with `None` in place of the pool plus the url and message, so the connection pool (which holds a Lock and cannot be pickled) is not serialized. The later commit that moved this class under RequestError records that the earlier PoolError `__reduce__` was broken because it assumed the `url` attribute was set, which it was not; the pickling support was kept for these exception classes, and a reviewer noted that it is needed because the connection pool's Lock would otherwise break pickling.\n\nNo recorded reason: The `self.url = url` assignment and the `super().__init__(pool, message)` call are not explained by a developer-stated reason in the commits I read; the reason covers the __reduce__ method (and the pool-stripping behaviour).",
+      "citations": [
+        {
+          "sha": "80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8",
+          "quote": "Fix pickling by adding a reduce that strips out the pool.",
+          "tier": "developer"
+        },
+        {
+          "sha": "80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8",
+          "quote": "Related bug report: https://github.com/celery/billiard/issues/18",
+          "tier": "developer"
+        },
+        {
+          "sha": "9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab",
+          "quote": "The former PoolError `__reduce__` method was broken as it assumed the `url` attribute was set, when in fact it was not.",
+          "tier": "developer"
+        },
+        {
+          "sha": "9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab",
+          "quote": "As per issue #174, this commit creates a `RequestError` subclass of `PoolError` and makes `MaxRetryError` and `TimeoutError` a subclass of `RequestError`.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8",
+        "e29db82a6df5f9a9acbb6997899f93bda79bb61e",
+        "9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 18342,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab\", \"lines_owned\": 2, \"subject\": \"Add RequestError subclass to PoolError.\"}, {\"sha\": \"80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8\", \"lines_owned\": 2, \"subject\": \"Fix pickling by adding a reduce that strips out the pool.\"}, {\"sha\": \"089e46663ea5820790a8e2"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8\"}",
+          "result": "{\"sha\": \"80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8\", \"developer\": \"Fix pickling by adding a reduce that strips out the pool.\\nProgress branch for #100.\\n\\nRelated bug report: https://github.com/celery/billiard/issues/18\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"e29db82a6df5f9a9acbb6997899f93bda79bb61e\"}",
+          "result": "{\"sha\": \"e29db82a6df5f9a9acbb6997899f93bda79bb61e\", \"developer\": \"Update exceptions to have more of their attributes pickled (#3572)\\nUpdate tests to try to stimulate the same changes.\\r\\n\\r\\nref: #3567 \\r\\n\", \"reviewers\": \"Please format the message according to https://github.com/urllib3/urllib3/tr"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8\", \"quote\": \"Fix pickling by adding a reduce that strips out the pool.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"80272d69b77dbd6d3d2f031f1fff0fd9b7cae3c8\", \"quote\": \"Related bug report: https://github.com/celery/billiard/issues/18\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab\"}",
+          "result": "{\"sha\": \"9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab\", \"developer\": \"Add RequestError subclass to PoolError.\\nThe former PoolError `__reduce__` method was broken as it assumed the `url`\\nattribute was set, when in fact it was not.\\n\\nAs per issue #174, this commit creates a `RequestError` subclass of `"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"quote\": \"The former PoolError `__reduce__` method was broken as it assumed the `url` attribute was set, when in fact it was not.\", \"sha\": \"9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"quote\": \"As per issue #174, this commit creates a `RequestError` subclass of `PoolError` and makes `MaxRetryError` and `TimeoutError` a subclass of `RequestError`.\", \"sha\": \"9a2e8e0a247e5fc2fc5aba0c",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 4}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The `__reduce__` method exists so the exception can be pickled without its pool. The commit that introduced it (\\\"Fix pickling by adding a reduce that strips out the pool\\\") was a step towar",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add RequestError subclass to PoolError.",
+      "citations": [
+        {
+          "sha": "9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab",
+          "quote": "Add RequestError subclass to PoolError.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "9a2e8e0a247e5fc2fc5aba0cdec93d1cde8bfaab"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

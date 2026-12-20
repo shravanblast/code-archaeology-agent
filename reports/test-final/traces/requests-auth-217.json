@@ -1,0 +1,105 @@
+{
+  "window": {
+    "id": "requests-auth-217",
+    "repo": "psf/requests",
+    "path": "src/requests/auth.py",
+    "start": 217,
+    "end": 224,
+    "owners": [
+      "5017aeb06c3893a1e500ae73d7d343b480a9c8c2",
+      "fb1971778f0a199e65193af4bbd0a040fd3808f8",
+      "f65b790e9dcf688ac68024044a60d63004b65cda",
+      "fecb35a08ec77d6392bdc609ab1ea21943e40228",
+      "6931bd67153f92246c2fdd69d2c0ec29c13bb885"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `path = p_parsed.path or \"/\"` fallback exists so the digest auth \"uri\" field is never empty. The developer's fix for a redirect bug states that the uri field in digest authentication should not be empty when an HTTP redirect is encountered, which is why an empty URL path falls back to \"/\".\n\nNo recorded reason: The query-string append (`if p_parsed.query: path += ...`), and the A1, A2 and HA1 hash computations have no recorded reason in the history.",
+      "citations": [
+        {
+          "sha": "fb1971778f0a199e65193af4bbd0a040fd3808f8",
+          "quote": "Bug fix: field uri in digest authentication should not be empty when encounter http redirections",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "fb1971778f0a199e65193af4bbd0a040fd3808f8",
+        "5017aeb06c3893a1e500ae73d7d343b480a9c8c2",
+        "f65b790e9dcf688ac68024044a60d63004b65cda"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 7363,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"5017aeb06c3893a1e500ae73d7d343b480a9c8c2\", \"lines_owned\": 4, \"subject\": \"Save credentials in the HTTPDigestAuth object and replay them if the user reuses the object.\"}, {\"sha\": \"fb1971778f0a199e65193af4bbd0a040fd3808f8\", \"lines_owned\": 1, \"subject\": \"Bug fix: field uri in digest authentica"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fb1971778f0a199e65193af4bbd0a040fd3808f8\"}",
+          "result": "{\"sha\": \"fb1971778f0a199e65193af4bbd0a040fd3808f8\", \"developer\": \"Bug fix: field uri in digest authentication should not be empty when encounter http redirections\\n...ounter http redirections.\\n\\nhttps://github.com/kennethreitz/requests/issues/2426\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5017aeb06c3893a1e500ae73d7d343b480a9c8c2\"}",
+          "result": "{\"sha\": \"5017aeb06c3893a1e500ae73d7d343b480a9c8c2\", \"developer\": \"Save credentials in the HTTPDigestAuth object and replay them if the user reuses the object.\\nFixes issues described in #788.\\n\\nAlso extended the digest test case to do two requests with digest auth and check the history length to co"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f65b790e9dcf688ac68024044a60d63004b65cda\"}",
+          "result": "{\"sha\": \"f65b790e9dcf688ac68024044a60d63004b65cda\", \"developer\": \"Cleanup #800\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"fb1971778f0a199e65193af4bbd0a040fd3808f8\", \"quote\": \"Bug fix: field uri in digest authentication should not be empty when encounter http redirections\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "answer",
+          "args": "{\"text\": \"The `path = p_parsed.path or \\\"/\\\"` fallback exists so the digest auth \\\"uri\\\" field is never empty. The developer's fix for a redirect bug states that the uri field in digest authentication",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Save credentials in the HTTPDigestAuth object and replay them if the user reuses the object.",
+      "citations": [
+        {
+          "sha": "5017aeb06c3893a1e500ae73d7d343b480a9c8c2",
+          "quote": "Save credentials in the HTTPDigestAuth object and replay them if the user reuses the object.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "5017aeb06c3893a1e500ae73d7d343b480a9c8c2"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "urllib3-64adf9f9-297",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/_collections.py",
+    "start": 297,
+    "end": 300,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "64adf9f9df6a4e76f921a13ec81744af7438c4b2",
+    "gold_rationale": "Change HTTPHeaderDict superclass to MutableMapping\nFix dict(HTTPHeaderDict(other_dict)) and deal with changes in how we\nimplement the HTTPHeaderDict as a MutableMapping subclass instead of\nas a dict subclass.",
+    "question": "Why is the code at src/urllib3/_collections.py lines 297-300 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "Change HTTPHeaderDict superclass to MutableMapping",
+    "citations": [
+      {
+        "sha": "64adf9f9df6a4e76f921a13ec81744af7438c4b2",
+        "quote": "Change HTTPHeaderDict superclass to MutableMapping"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "64adf9f9df6a4e76f921a13ec81744af7438c4b2"
+    ],
+    "trace": []
+  }
+}

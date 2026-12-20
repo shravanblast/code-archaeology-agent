@@ -1,0 +1,108 @@
+{
+  "window": {
+    "id": "urllib3-_request_methods-63",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/_request_methods.py",
+    "start": 63,
+    "end": 70,
+    "owners": [
+      "9a6bee90ef50265367b850d4c4321d37cbfb9455",
+      "d39d6a6d01083280554fbe1a240bc85ddd88fdd3",
+      "a53c7a48446aae015593bc9d69f04fac26669239",
+      "bf094618842b3dfc53a979f576e58604956a29cb"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `raise NotImplementedError(...)` in the base `urlopen` is written this way because raising the singleton `NotImplemented` was a bug: it actually raises a TypeError rather than NotImplementedError, which can cause wrong exception handling or no handling at all. The fix changed it to raise the `NotImplementedError` exception class explicitly.\n\nNo recorded reason: The `) -> BaseHTTPResponse:  # Abstract` signature line has no recorded reason in the history; it was added in the BaseHTTPResponse commit, which does not explain the abstract annotation.",
+      "citations": [
+        {
+          "sha": "9a6bee90ef50265367b850d4c4321d37cbfb9455",
+          "quote": "Raising the signleton NotImplemented actually raises a TypeError and not NotImplementedError",
+          "tier": "developer"
+        },
+        {
+          "sha": "9a6bee90ef50265367b850d4c4321d37cbfb9455",
+          "quote": "This issue can cause wrong exception handling or even no handling",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "9a6bee90ef50265367b850d4c4321d37cbfb9455",
+        "d39d6a6d01083280554fbe1a240bc85ddd88fdd3"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 11067,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"9a6bee90ef50265367b850d4c4321d37cbfb9455\", \"lines_owned\": 4, \"subject\": \"raising the signleton NotImplemented actually raises a TypeError and not NotImplementedError - This issue can cause wrong exception handling or even no handling\"}, {\"sha\": \"d39d6a6d01083280554fbe1a240bc85ddd88fdd3\", \""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"9a6bee90ef50265367b850d4c4321d37cbfb9455\"}",
+          "result": "{\"sha\": \"9a6bee90ef50265367b850d4c4321d37cbfb9455\", \"developer\": \"raising the signleton NotImplemented actually raises a TypeError and not NotImplementedError - This issue can cause wrong exception handling or even no handling\\nRaising the signleton NotImplemented actually raises a TypeError and not"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d39d6a6d01083280554fbe1a240bc85ddd88fdd3\"}",
+          "result": "{\"sha\": \"d39d6a6d01083280554fbe1a240bc85ddd88fdd3\", \"developer\": \"Add BaseHTTPResponse base class\\n- Adds the `BaseHTTPResponse` base type and moved many agnostic functions to the class\\r\\n- Adds the `ContentDecoder` base type\\r\\n- Changes the return type of `HTTPResponse.getheaders()` to a list of "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"9a6bee90ef50265367b850d4c4321d37cbfb9455\", \"quote\": \"Raising the signleton NotImplemented actually raises a TypeError and not NotImplementedError\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"9a6bee90ef50265367b850d4c4321d37cbfb9455\", \"quote\": \"This issue can cause wrong exception handling or even no handling\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `raise NotImplementedError(...)` in the base `urlopen` is written this way because raising the singleton `NotImplemented` was a bug: it actually raises a TypeError rather than NotImpleme",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "raising the signleton NotImplemented actually raises a TypeError and not NotImplementedError - This issue can cause wrong exception handling or even no handling",
+      "citations": [
+        {
+          "sha": "9a6bee90ef50265367b850d4c4321d37cbfb9455",
+          "quote": "raising the signleton NotImplemented actually raises a TypeError and not NotImplementedError - This issue can cause wrong exception handling or even no handling",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "9a6bee90ef50265367b850d4c4321d37cbfb9455"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

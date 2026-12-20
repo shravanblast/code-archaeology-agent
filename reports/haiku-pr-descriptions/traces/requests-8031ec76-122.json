@@ -1,0 +1,71 @@
+{
+  "question": {
+    "id": "requests-8031ec76-122",
+    "repo": "psf/requests",
+    "path": "src/requests/status_codes.py",
+    "start": 122,
+    "end": 125,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+    "gold_rationale": "Do not alter status_codes docstring if it is None\nWith PYTHONOPTIMIZE=2, the current code breaks with TypeError.",
+    "question": "Why is the code at src/requests/status_codes.py lines 122-125 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "The conditional exists so the module doesn't crash when its docstring is None. The docstring is only extended with the generated per-status-code documentation when `__doc__` is not None; otherwise the attribute is set to None. The commit that introduced this (8031ec76) states the reason: under PYTHONOPTIMIZE=2, docstrings are stripped, so `__doc__` is None and the previous unconditional concatenation raised a TypeError. That breakage also broke dask's tests.",
+    "citations": [
+      {
+        "sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+        "quote": "With PYTHONOPTIMIZE=2, the current code breaks with TypeError.",
+        "tier": "developer"
+      },
+      {
+        "sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+        "quote": "Do not alter status_codes docstring if it is None",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "8031ec76b88b8039b46a6c5782677746442a9121"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 6633,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"lines_owned\": 4, \"subject\": \"Do not alter status_codes docstring if it is None\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\"}",
+        "result": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"developer\": \"Do not alter status_codes docstring if it is None\\nWith PYTHONOPTIMIZE=2, the current code breaks with TypeError.\\nFollowing https://github.com/requests/requests/pull/4394/files, with PYTHONOPTIMIZE=2, the current code breaks with Typ"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"quote\": \"With PYTHONOPTIMIZE=2, the current code breaks with TypeError.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"quote\": \"Do not alter status_codes docstring if it is None\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The conditional exists so the module doesn't crash when its docstring is None. The docstring is only extended with the generated per-status-code documentation when `__doc__` is not None; oth",
+        "result": "{\"done\": true}"
+      }
+    ]
+  }
+}

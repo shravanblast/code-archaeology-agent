@@ -1,0 +1,145 @@
+{
+  "window": {
+    "id": "urllib3-retry-220",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/util/retry.py",
+    "start": 220,
+    "end": 227,
+    "owners": [
+      "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab",
+      "b4321fb5010b8e283c010205c86fa4258993fe44",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "62136b323a1244fc1d8dfc86e4d7e806daffc0b2"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 11,
+      "kind": "answer",
+      "text": "The `DEFAULT_RETRY_AFTER_MAX = 21600` constant exists to cap massive `Retry-After` values. `Retry.parse_retry_after(...)` accepted any integer the server sent as a delay in seconds, and `sleep_for_retry(...)` passed it straight to `time.sleep(...)`, which raises OverflowError for very large values. The developer's commit message says the type was checked but not the value, and it added a sanity check with an upper bound. The constant's value of 21600 (6 hours) is not justified in the developer text. A reviewer later said it matches other popular libraries, but that is reviewer context, not the developer's stated reason.\n\nThe `DEFAULT: typing.ClassVar[Retry]` annotation and its \"Backward compatibility; assigned outside of the class\" comment are not explained by developer-tier evidence. The only reasoning I found is in reviewer comments on commit b4321fb, which say `DEFAULT` is kept for backward compatibility and suggest it could be dropped in 2.0. I am not treating that as the recorded reason.",
+      "citations": [
+        {
+          "sha": "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab",
+          "quote": "The type is checked but not the value.",
+          "tier": "developer"
+        },
+        {
+          "sha": "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab",
+          "quote": "This minimal PR adds a sanity check to confirm that the value of the `Retry-After` header is < 2147483647 (2 ** 31 - 1) in value.",
+          "tier": "developer"
+        },
+        {
+          "sha": "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab",
+          "quote": "The type is checked but not the value.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab",
+        "fe39ebfb948db43002547b9258273182705b5434",
+        "62136b323a1244fc1d8dfc86e4d7e806daffc0b2",
+        "b4321fb5010b8e283c010205c86fa4258993fe44"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 25730,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab\", \"lines_owned\": 2, \"subject\": \"Handle massive values in Retry-After when calculating time to sleep for (#3743)\"}, {\"sha\": \"b4321fb5010b8e283c010205c86fa4258993fe44\", \"lines_owned\": 2, \"subject\": \"Add type hints to test.test_poolmanager\"}, {\"sha\": \""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab\"}",
+          "result": "{\"sha\": \"13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab\", \"developer\": \"Handle massive values in Retry-After when calculating time to sleep for (#3743)\\nThe method `Retry.parse_retry_after(...)` will accept any integer returned by the remote server in the `Retry-After` header when the server returns a num"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"62136b323a1244fc1d8dfc86e4d7e806daffc0b2\"}",
+          "result": "{\"sha\": \"62136b323a1244fc1d8dfc86e4d7e806daffc0b2\", \"developer\": \"Add 'status' counter for 'status_forcelist'\\nTo tackle https://github.com/shazow/urllib3/issues/1147.\\r\\n\\r\\nNot sure about naming, but `status` property name follows naming convention of other counters...\", \"reviewers\": \"Should be `s"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"DEFAULT_RETRY_AFTER_MAX\"}",
+          "result": "[]"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"Retry DEFAULT backward compatibility\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"b4321fb5010b8e283c010205c86fa4258993fe44\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"Ah got it. It seems like maybe something we can drop for 2.0? The comment says \\\"For backwards compatibility (equivalent to pre-v1.9)\\\" which was a long time ago...\\r"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b4321fb5010b8e283c010205c86fa4258993fe44\"}",
+          "result": "{\"sha\": \"b4321fb5010b8e283c010205c86fa4258993fe44\", \"developer\": \"Add type hints to test.test_poolmanager\\n<!---\\r\\nThanks for your contribution! \\u2665\\ufe0f\\r\\n\\r\\nIf this is your first PR to urllib3 please review the Contributing Guide:\\r\\nhttps://urllib3.readthedocs.io/en/latest/contributing.htm"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab\", \"quote\": \"The type is checked but not the value.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 4,
+          "tool": "cite",
+          "args": "{\"sha\": \"13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab\", \"quote\": \"This minimal PR adds a sanity check to confirm that the value of the `Retry-After` header is < 2147483647 (2 ** 31 - 1) in value.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 5,
+          "tool": "answer",
+          "args": "{\"text\": \"The `DEFAULT_RETRY_AFTER_MAX = 21600` constant exists to cap massive `Retry-After` values. `Retry.parse_retry_after(...)` accepted any integer the server sent as a delay in seconds, and `sle",
+          "result": "{\"done\": true}"
+        },
+        {
+          "step": 5,
+          "tool": "cite",
+          "args": "{\"sha\": \"13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab\", \"quote\": \"The type is checked but not the value.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Handle massive values in Retry-After when calculating time to sleep for (#3743)",
+      "citations": [
+        {
+          "sha": "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab",
+          "quote": "Handle massive values in Retry-After when calculating time to sleep for (#3743)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "13f0bfd55e4468fe1ea9c6f809d3a87b0f93ebab"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

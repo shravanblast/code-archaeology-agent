@@ -1,0 +1,34 @@
+{
+  "question": {
+    "id": "requests-264f5bd5-40",
+    "repo": "psf/requests",
+    "path": "src/requests/_internal_utils.py",
+    "start": 40,
+    "end": 47,
+    "lines_owned": 8,
+    "label": "abstain",
+    "gold_sha": "264f5bd5e1a74b44fadc6a29cdaeb6e5e1b77936",
+    "gold_rationale": "adding unicode_is_ascii utility function",
+    "question": "Why is the code at src/requests/_internal_utils.py lines 40-47 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "kind": "answer",
+    "text": "adding unicode_is_ascii utility function",
+    "citations": [
+      {
+        "sha": "264f5bd5e1a74b44fadc6a29cdaeb6e5e1b77936",
+        "quote": "adding unicode_is_ascii utility function"
+      }
+    ],
+    "steps": 1,
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "read_shas": [
+      "264f5bd5e1a74b44fadc6a29cdaeb6e5e1b77936"
+    ],
+    "trace": []
+  }
+}

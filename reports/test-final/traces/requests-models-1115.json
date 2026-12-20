@@ -1,0 +1,125 @@
+{
+  "window": {
+    "id": "requests-models-1115",
+    "repo": "psf/requests",
+    "path": "src/requests/models.py",
+    "start": 1115,
+    "end": 1122,
+    "owners": [
+      "db575eeedcfdb03bf31285afd3033e301df8b685",
+      "2d5517682b3b38547634d153cea43d48fbc8cdb5",
+      "5ee8b348ebab9a7c427a87355dd089c83ee74be9"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The block does two things, and the history records a reason for each.\n\n1. The final `try` decodes `self.text` and re-raises any `JSONDecodeError` as `requests.JSONDecodeError`. The reason is consistency: before this change, the exception type from `response.json()` depended on whether simplejson was installed and on the Python version, so users had to catch `simplejson.JSONDecodeError`, `json.JSONDecodeError`, or `ValueError`. The fix gives callers one exception class, and it stays backwards compatible because the new class inherits from the earlier ones. A follow-up fixed the other path: the earlier change only covered decoding directly from `.text`, so the encoding-guessing path (the `pass`/`except` branch above) also needed to raise the same exception.\n\n2. The fallback to `self.text` exists because a JSON response with no declared encoding is first decoded with a detected UTF codec. If that fails, the guess was wrong, so the code falls back to character detection through `self.text`. The developer reinstated this after it had been removed by accident, to fix issue #1674.\n\nReviewers noted that the project later moved to chardet, and that the exception class was meant to be documented as `requests.exceptions.JSONDecodeError`. Those comments add context only; the reasons above come from the developer descriptions.",
+      "citations": [
+        {
+          "sha": "db575eeedcfdb03bf31285afd3033e301df8b685",
+          "quote": "There is now one error class in `exceptions.py` that will represent all errors that can be thrown or caught in the `response.json()` method: `requests.JSONDecodeError`.",
+          "tier": "developer"
+        },
+        {
+          "sha": "2d5517682b3b38547634d153cea43d48fbc8cdb5",
+          "quote": "The previous change in #5856 only accounted for the happy path where we would attempt to load directly from `.text`. This patch will now ensure we're also catching and raising the appropriate exception when we guess the encoding based on byte sequencing.",
+          "tier": "developer"
+        },
+        {
+          "sha": "5ee8b348ebab9a7c427a87355dd089c83ee74be9",
+          "quote": "if that fails, we guessed wrong and need to fall back to charade character detection (via `self.text`)",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "db575eeedcfdb03bf31285afd3033e301df8b685",
+        "2d5517682b3b38547634d153cea43d48fbc8cdb5",
+        "5ee8b348ebab9a7c427a87355dd089c83ee74be9"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 19102,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"db575eeedcfdb03bf31285afd3033e301df8b685\", \"lines_owned\": 5, \"subject\": \"Fix inconsistent exception type in response.json() method (#5856)\"}, {\"sha\": \"2d5517682b3b38547634d153cea43d48fbc8cdb5\", \"lines_owned\": 2, \"subject\": \"Fix inconsistent exception for JSONDecode error (#6097)\"}, {\"sha\":"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"db575eeedcfdb03bf31285afd3033e301df8b685\"}",
+          "result": "{\"sha\": \"db575eeedcfdb03bf31285afd3033e301df8b685\", \"developer\": \"Fix inconsistent exception type in response.json() method (#5856)\\n## Summary\\r\\nFixes the inconsistency of errors thrown in the `response.json()` method in `models.py`, while preserving backwards compatibility. \\r\\n\\r\\n### What we us"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2d5517682b3b38547634d153cea43d48fbc8cdb5\"}",
+          "result": "{\"sha\": \"2d5517682b3b38547634d153cea43d48fbc8cdb5\", \"developer\": \"Fix inconsistent exception for JSONDecode error (#6097)\\nWhen calling .json() it was possible to raise a\\nrequests.exceptions.JSONDecodeError or ValueError\\ndepending on whether the encoding is set.\\nThis PR should address #6084 by ad"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5ee8b348ebab9a7c427a87355dd089c83ee74be9\"}",
+          "result": "{\"sha\": \"5ee8b348ebab9a7c427a87355dd089c83ee74be9\", \"developer\": \"Reinstate falling back to self.text for JSON responses\\nA JSON response that has no encoding specified will be decoded with a detected UTF codec (compliant with the JSON RFC), but if that fails, we guessed wrong and need to fall back "
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"db575eeedcfdb03bf31285afd3033e301df8b685\", \"quote\": \"There is now one error class in `exceptions.py` that will represent all errors that can be thrown or caught in the `response.json()` metho",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"2d5517682b3b38547634d153cea43d48fbc8cdb5\", \"quote\": \"The previous change in #5856 only accounted for the happy path where we would attempt to load directly from `.text`. This patch will now e",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"5ee8b348ebab9a7c427a87355dd089c83ee74be9\", \"quote\": \"if that fails, we guessed wrong and need to fall back to charade character detection (via `self.text`)\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 3}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The block does two things, and the history records a reason for each.\\n\\n1. The final `try` decodes `self.text` and re-raises any `JSONDecodeError` as `requests.JSONDecodeError`. The reason ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Fix inconsistent exception type in response.json() method (#5856)",
+      "citations": [
+        {
+          "sha": "db575eeedcfdb03bf31285afd3033e301df8b685",
+          "quote": "Fix inconsistent exception type in response.json() method (#5856)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "db575eeedcfdb03bf31285afd3033e301df8b685"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "window": {
+    "id": "urllib3-poolmanager-690",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/poolmanager.py",
+    "start": 690,
+    "end": 697,
+    "owners": [
+      "966840dabfa0fe1a774f600d4e0cf98f1fd863f9",
+      "3316f5b4078c7cdaa67decf47dd71f7dfa5b0601",
+      "fbe9620784b130dcdccf43cd3105940152c4d762",
+      "70628ce8ebb2c0232f2ef472271c0929558aa82c",
+      "8a8fb03664201e872aba7b28b32788bde0c6ad22",
+      "fe39ebfb948db43002547b9258273182705b5434",
+      "b247c55094f7bd7f9d64ce7a6223d271a7e2372d"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 14,
+      "kind": "abstain",
+      "text": "The history does not record a developer-stated reason for these lines. The closest commit is 3316f5b, a revert of \"Stop applying special headers to proxies.\" Its message only says \"See #270 for the 'discussion',\" and the reasoning is not in the commit or its PR text. The reverted commit (09d03c9) and the merge that resolved #270 (44f40f2) are not readable through the tools available here, so I could not check them. The other owning commits (966840d, fbe9620, 70628ce, 8a8fb03, fe39ebf, b247c55) give only general context, such as \"Trying to simplify the code,\" and do not explain why `headers` is read from `kw.get(\"headers\", self.headers)` and passed through `_set_proxy_headers`. The only explanation in reviewer comments is a request for one (\"An explanation of why we only do this for HTTP would be handy\"), which is not a recorded reason.",
+      "citations": [],
+      "read_shas": [
+        "3316f5b4078c7cdaa67decf47dd71f7dfa5b0601",
+        "966840dabfa0fe1a774f600d4e0cf98f1fd863f9",
+        "b247c55094f7bd7f9d64ce7a6223d271a7e2372d",
+        "8a8fb03664201e872aba7b28b32788bde0c6ad22",
+        "70628ce8ebb2c0232f2ef472271c0929558aa82c",
+        "fbe9620784b130dcdccf43cd3105940152c4d762",
+        "fe39ebfb948db43002547b9258273182705b5434"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 3,
+      "injection_hits": 0,
+      "tokens": 27044,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"966840dabfa0fe1a774f600d4e0cf98f1fd863f9\", \"lines_owned\": 2, \"subject\": \"Progress: Unifying legacy conversion.\"}, {\"sha\": \"3316f5b4078c7cdaa67decf47dd71f7dfa5b0601\", \"lines_owned\": 1, \"subject\": \"Revert \\\"Stop applying special headers to proxies.\\\"\"}, {\"sha\": \"fbe9620784b130dcdccf43cd31059"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"3316f5b4078c7cdaa67decf47dd71f7dfa5b0601\"}",
+          "result": "{\"sha\": \"3316f5b4078c7cdaa67decf47dd71f7dfa5b0601\", \"developer\": \"Revert \\\"Stop applying special headers to proxies.\\\"\\nThis reverts commit 09d03c9a75ba81d4469920b2d91df6d3ab4d7499.\\nSee #270 for the 'discussion'.\\n\", \"reviewers\": \"An explanation of why we only do this for HTTP would be handy for fu"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"966840dabfa0fe1a774f600d4e0cf98f1fd863f9\"}",
+          "result": "{\"sha\": \"966840dabfa0fe1a774f600d4e0cf98f1fd863f9\", \"developer\": \"Progress: Unifying legacy conversion.\\nFork of @kevinburke's #326 pull request.\\n\\nTrying to simplify the code, maybe cut out some less critical features.\\n\", \"reviewers\": \":+1: I like this much better.\\n\"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"Stop applying special headers to proxies\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"09d03c9a75ba81d4469920b2d91df6d3ab4d7499\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Stop applying special headers to proxies.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"3316f5b4078c7cdaa67decf47dd71f7dfa5b0601\", \"source\": \"commit\", \"tier\": \"developer\", \"text"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"#270 proxy headers\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"00a17a292989e78a6bdbb7a6a474cce70e0b03f2\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Better comment here. Don't set proxy_headers twice.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"02503b53665fb4041419eeb22958e5e26958e9fd\", \"source\": \"commit\", \"tier\": \"develop"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"09d03c9a75ba81d4469920b2d91df6d3ab4d7499\"}",
+          "result": "\"error: 09d03c9a75ba81d4469920b2d91df6d3ab4d7499 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"44f40f2460d8a20268a68e6ed4da530f364c8c69\"}",
+          "result": "\"error: 44f40f2460d8a20268a68e6ed4da530f364c8c69 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1111b5e62bb9ac04e8a07d6a078aa94d1687c796\"}",
+          "result": "\"error: 1111b5e62bb9ac04e8a07d6a078aa94d1687c796 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b247c55094f7bd7f9d64ce7a6223d271a7e2372d\"}",
+          "result": "{\"sha\": \"b247c55094f7bd7f9d64ce7a6223d271a7e2372d\", \"developer\": \"At least, HTTP(S) proxy support works now...\\nThis is a cleaned up version of #139 rebased against current master.\\n\\nCurrent todo:\\n\\n**All discussions in the diff**\\n- [x] proxy\\\\* private: https://github.com/shazow/urllib3/pull/170"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8a8fb03664201e872aba7b28b32788bde0c6ad22\"}",
+          "result": "{\"sha\": \"8a8fb03664201e872aba7b28b32788bde0c6ad22\", \"developer\": \"First attempt at a ProxyManager object. (Untested)\"}"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"70628ce8ebb2c0232f2ef472271c0929558aa82c\"}",
+          "result": "{\"sha\": \"70628ce8ebb2c0232f2ef472271c0929558aa82c\", \"developer\": \"ProxyManager PEP8 love\\nThis is a cleaned up version of #139 rebased against current master.\\n\\nCurrent todo:\\n\\n**All discussions in the diff**\\n- [x] proxy\\\\* private: https://github.com/shazow/urllib3/pull/170#discussion-diff-40873"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fbe9620784b130dcdccf43cd3105940152c4d762\"}",
+          "result": "{\"sha\": \"fbe9620784b130dcdccf43cd3105940152c4d762\", \"developer\": \"Remove support for Python 2 and 3.5\\n- Upgrades syntax to Python 3.6+ with f-strings\\n- Removes most usage of six\\n- Removes documentation relevant to Python 2\\n- Removes universal wheel config\\n- Removes mock dependency for testing\\n"
+        },
+        {
+          "step": 4,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\"}",
+          "result": "{\"sha\": \"fe39ebfb948db43002547b9258273182705b5434\", \"developer\": \"Use the typing namespace and from __future__ import annotations\\nCo-authored-by: Thomas Grainger <tagrain@gmail.com>\\nthis PR replaces `import typing.X; X` with `import typing; typing.X`\\r\\n\\r\\nit is based on https://github.com/urllib"
+        },
+        {
+          "step": 5,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a developer-stated reason for these lines. The closest commit is 3316f5b, a revert of \\\"Stop applying special headers to proxies.\\\" Its message only says \\\"See ",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Progress: Unifying legacy conversion.",
+      "citations": [
+        {
+          "sha": "966840dabfa0fe1a774f600d4e0cf98f1fd863f9",
+          "quote": "Progress: Unifying legacy conversion.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "966840dabfa0fe1a774f600d4e0cf98f1fd863f9"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

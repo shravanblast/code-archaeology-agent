@@ -1,0 +1,115 @@
+{
+  "window": {
+    "id": "urllib3-connection-1086",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1086,
+    "end": 1093,
+    "owners": [
+      "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+      "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+      "312a47b596859fe8ae1cea228e4525f2d0345a75"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 9,
+      "kind": "abstain",
+      "text": "The history does not record a reason for this condition. Blame attributes these lines to three commits (691679f TLS-in-TLS integration, ea96fde proxy TLS flow change, 312a47b dropping SecureTransport), but none of their developer-tier evidence (commit messages and PR descriptions) mentions the no-CA-arguments check, default_ssl_context, or the hasattr(context, \"load_default_certs\") guard. Searches for load_default_certs, default_ssl_context, and ca_cert_data found no developer-tier explanation. The only related material is reviewer discussion of creating a default proxy SSL context when none is supplied, which is not a recorded reason for this specific check. I can't say why this is written this way from the recorded history.",
+      "citations": [],
+      "read_shas": [
+        "ea96fde9450b2d0d233f0414c7be0a75148fae8b",
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+        "312a47b596859fe8ae1cea228e4525f2d0345a75"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 15877,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"lines_owned\": 4, \"subject\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\"}, {\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\", \"lines_owned\": 3, \"subject\": \"Change proxy TLS flow to match destination TLS flow\"}, {\"sha\": \"312a47b596859fe8ae"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\"}",
+          "result": "{\"sha\": \"ea96fde9450b2d0d233f0414c7be0a75148fae8b\", \"developer\": \"Change proxy TLS flow to match destination TLS flow\\nCloses https://github.com/urllib3/urllib3/issues/2190 Part of https://github.com/urllib3/urllib3/issues/2530\", \"reviewers\": \"Should maybe only import this on type checking time.\\n``"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\"}",
+          "result": "{\"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"developer\": \"Integrate TLS-in-TLS support into urllib3 (#1923)\\nIntegration PR after https://github.com/urllib3/urllib3/pull/1806 is closed.\\r\\n\\r\\nThe PR finally integrates the ``SSLTransport`` class to support TLS-in-TLS tunnels through proxies."
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"312a47b596859fe8ae1cea228e4525f2d0345a75\"}",
+          "result": "{\"sha\": \"312a47b596859fe8ae1cea228e4525f2d0345a75\", \"developer\": \"Drop support for SecureTransport (#3146)\\nCloses #2681 \"}"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"load_default_certs\"}",
+          "result": "[]"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"default_ssl_context\"}",
+          "result": "[]"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"default certs ssl context proxy\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"691679f738ae098ce024aeae90cfdd8013b8e1e7\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"What I was thinking about this:  If the user needs to provide custom client certificates or a custom CA to validate the proxy or wants to use a specific SSL version t"
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"ca_cert_data\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"287052a16a59bcaba5772387de36fa9a49eb8378\", \"source\": \"pr_comment\", \"tier\": \"reviewers\", \"text\": \"Can `ca_cert_data` be of type `bytes`? I'm not sure\"}]"
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for this condition. Blame attributes these lines to three commits (691679f TLS-in-TLS integration, ea96fde proxy TLS flow change, 312a47b dropping Secu",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+      "citations": [
+        {
+          "sha": "691679f738ae098ce024aeae90cfdd8013b8e1e7",
+          "quote": "Integrate TLS-in-TLS support into urllib3 (#1923)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "691679f738ae098ce024aeae90cfdd8013b8e1e7"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

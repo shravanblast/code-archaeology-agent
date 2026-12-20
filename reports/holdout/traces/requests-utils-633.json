@@ -1,0 +1,110 @@
+{
+  "window": {
+    "id": "requests-utils-633",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 633,
+    "end": 640,
+    "owners": [
+      "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "055f7c1eb6172736e830120532934077ee87c102",
+      "873d128c5a75bb862a6a857c9a72aa7c916659af",
+      "596aceb185c3ca013e83db70eeeff3014d8e3a40"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 8,
+      "kind": "abstain",
+      "text": "The history does not record a reason for these lines. Blame attributes the lines to commit 8fbb1e6d (\"move encoding methods into utils for external consumption\"), whose developer message says only that the encoding methods were moved into utils. It says nothing about the function's signature, its docstring, or the order of its fallback steps (\"Tried: 1. charset from content-type...\"). Other commits that mention get_unicode_from_response or the encoding logic (for example 5855dd71 on JSON defaulting to UTF-8 in get_encoding_from_headers) concern different functions or behavior, and reviewer comments on the type-annotation commit (561e4b68) do not explain this code. No developer-tier rationale for this specific code was found.",
+      "citations": [],
+      "read_shas": [
+        "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 14741,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\", \"lines_owned\": 4, \"subject\": \"move encoding methods into utils for external consumption\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 1, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"055f7c1eb6172736e83012053"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\"}",
+          "result": "{\"sha\": \"8fbb1e6d97cda90d588d4263a18906a52d147fba\", \"developer\": \"move encoding methods into utils for external consumption\\n@mitsuhiko\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"get_unicode_from_response\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"1661bf654385c51c7a33e4fe9fd01c2873244df5\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"get_unicode_from_response returned str instead of unicode\"}, {\"repo\": \"psf/requests\", \"sha\": \"79f56e2e7e9cf1828da8287735751a998269a5f1\", \"source\": \"commit\", \"tier\": \"develop"
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"79f56e2e7e9cf1828da8287735751a998269a5f1\"}",
+          "result": "\"error: 79f56e2e7e9cf1828da8287735751a998269a5f1 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 3,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"1661bf654385c51c7a33e4fe9fd01c2873244df5\"}",
+          "result": "\"error: 1661bf654385c51c7a33e4fe9fd01c2873244df5 does not own any line in question; call blame_lines first\""
+        },
+        {
+          "step": 3,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"get_unicode_from_response encoding fallback charset content-type\"}",
+          "result": "[{\"repo\": \"psf/requests\", \"sha\": \"5855dd711f0ab9c9c4782574b8814b1e4c7f98cc\", \"source\": \"pr_body\", \"tier\": \"developer\", \"text\": \"This PR fixes #5667 by adding a small bit of code to `get_encoding_from_headers` that returns `utf-8` if the content type is set to `application/json` and `charset` is not "
+        },
+        {
+          "step": 4,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The history does not record a reason for these lines. Blame attributes the lines to commit 8fbb1e6d (\\\"move encoding methods into utils for external consumption\\\"), whose developer message",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "move encoding methods into utils for external consumption",
+      "citations": [
+        {
+          "sha": "8fbb1e6d97cda90d588d4263a18906a52d147fba",
+          "quote": "move encoding methods into utils for external consumption",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8fbb1e6d97cda90d588d4263a18906a52d147fba"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

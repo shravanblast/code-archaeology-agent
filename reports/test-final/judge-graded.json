@@ -1,0 +1,180 @@
+{
+  "graded": 100,
+  "unsure": 0,
+  "questions": 100,
+  "reason_prevalence": {
+    "value": 0.38,
+    "low": 0.291,
+    "high": 0.478,
+    "n": 100,
+    "hits": 38
+  },
+  "systems": {
+    "agent": {
+      "answers": 64,
+      "marks": {
+        "correct": 39,
+        "what_only": 15,
+        "wrong_lines": 5,
+        "wrong": 5
+      },
+      "unmarked_answers": 0,
+      "answer_precision": {
+        "value": 0.609,
+        "low": 0.487,
+        "high": 0.719,
+        "n": 64,
+        "hits": 39
+      },
+      "reason_recall": {
+        "value": 0.921,
+        "low": 0.792,
+        "high": 0.973,
+        "n": 38,
+        "hits": 35
+      },
+      "missed_reason_rate": {
+        "value": 0.079,
+        "low": 0.027,
+        "high": 0.208,
+        "n": 38,
+        "hits": 3
+      },
+      "abstention_accuracy": {
+        "value": 0.532,
+        "low": 0.41,
+        "high": 0.651,
+        "n": 62,
+        "hits": 33
+      }
+    },
+    "baseline": {
+      "answers": 100,
+      "marks": {
+        "correct": 1,
+        "what_only": 96,
+        "wrong_lines": 3,
+        "wrong": 0
+      },
+      "unmarked_answers": 0,
+      "answer_precision": {
+        "value": 0.01,
+        "low": 0.002,
+        "high": 0.054,
+        "n": 100,
+        "hits": 1
+      },
+      "reason_recall": {
+        "value": 0.026,
+        "low": 0.005,
+        "high": 0.135,
+        "n": 38,
+        "hits": 1
+      },
+      "missed_reason_rate": {
+        "value": 0.0,
+        "low": 0,
+        "high": 0.092,
+        "n": 38,
+        "hits": 0
+      },
+      "abstention_accuracy": {
+        "value": 0.0,
+        "low": 0,
+        "high": 0.058,
+        "n": 62,
+        "hits": 0
+      }
+    },
+    "always_abstain": {
+      "answers": 0,
+      "marks": {
+        "correct": 0,
+        "what_only": 0,
+        "wrong_lines": 0,
+        "wrong": 0
+      },
+      "unmarked_answers": 0,
+      "answer_precision": null,
+      "reason_recall": {
+        "value": 0.0,
+        "low": 0,
+        "high": 0.092,
+        "n": 38,
+        "hits": 0
+      },
+      "missed_reason_rate": {
+        "value": 1.0,
+        "low": 0.908,
+        "high": 1.0,
+        "n": 38,
+        "hits": 38
+      },
+      "abstention_accuracy": {
+        "value": 1.0,
+        "low": 0.942,
+        "high": 1,
+        "n": 62,
+        "hits": 62
+      }
+    }
+  },
+  "seen_commits": {
+    "graded": 49,
+    "agent": {
+      "answer_precision": {
+        "value": 0.571,
+        "low": 0.391,
+        "high": 0.735,
+        "n": 28,
+        "hits": 16
+      },
+      "missed_reason_rate": {
+        "value": 0.167,
+        "low": 0.058,
+        "high": 0.392,
+        "n": 18,
+        "hits": 3
+      },
+      "abstention_accuracy": {
+        "value": 0.581,
+        "low": 0.408,
+        "high": 0.736,
+        "n": 31,
+        "hits": 18
+      }
+    }
+  },
+  "unseen_commits": {
+    "graded": 51,
+    "agent": {
+      "answer_precision": {
+        "value": 0.639,
+        "low": 0.476,
+        "high": 0.775,
+        "n": 36,
+        "hits": 23
+      },
+      "missed_reason_rate": {
+        "value": 0.0,
+        "low": 0,
+        "high": 0.161,
+        "n": 20,
+        "hits": 0
+      },
+      "abstention_accuracy": {
+        "value": 0.484,
+        "low": 0.32,
+        "high": 0.652,
+        "n": 31,
+        "hits": 15
+      }
+    }
+  },
+  "complete": true,
+  "grader": {
+    "model": "claude-sonnet-5-5",
+    "tokens": 332572,
+    "step1_quotes_not_found": 0
+  }
+}

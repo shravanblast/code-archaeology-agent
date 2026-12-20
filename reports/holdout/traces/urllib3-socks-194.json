@@ -1,0 +1,114 @@
+{
+  "window": {
+    "id": "urllib3-socks-194",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/socks.py",
+    "start": 194,
+    "end": 201,
+    "owners": [
+      "2671352ee87811f4e0d7a2e343e8fb4453040981",
+      "5cf0247049a4baa02e830666de53431e5b575694",
+      "a019c5e9e8ac461111552fdf9aa97899977cccbf"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 7,
+      "kind": "answer",
+      "text": "The socks5 / socks5h split is there because the two schemes mean different things about where the hostname is resolved. The commit that introduced the split (a019c5e, \"Differentiate socks5h from socks5 and socks4a from socks4\", fixing #1035) says that socks5h:// means the hostname is resolved by the SOCKS server, while socks5:// means it is resolved locally. The code sets rdns = False for socks5 (local resolution) and handles socks5h separately, which is how that distinction is carried into the SOCKS client.\n\nThe username/password fallback on the first two lines of the snippet comes from a different commit, 5cf0247 (\"Add auth decoding properties to the URL class (#5055)\", resolving #4945). The developer message there only says it adds auth decoding properties to the URL class. It does not explain why the proxy code falls back to parsed.auth_decoded when no explicit credentials are passed, so I can only say that the property was added for this purpose, not why this particular fallback exists.",
+      "citations": [
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "socks5h:// and socks4a:// mean that the hostname is",
+          "tier": "developer"
+        },
+        {
+          "sha": "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+          "quote": "socks5:// and socks4:// mean the",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "a019c5e9e8ac461111552fdf9aa97899977cccbf",
+        "5cf0247049a4baa02e830666de53431e5b575694",
+        "2671352ee87811f4e0d7a2e343e8fb4453040981"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12781,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\", \"lines_owned\": 4, \"subject\": \"Add SOCKS support via contrib module.\"}, {\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"lines_owned\": 2, \"subject\": \"Add auth decoding properties to the URL class (#5055)\"}, {\"sha\": \"a019c5e9e8ac461111552fdf9aa9"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\"}",
+          "result": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"developer\": \"Differentiate socks5h from socks5 and socks4a from socks4\\nIn the proxy string, socks5h:// and socks4a:// mean that the hostname is\\nto be resolved by the socks server.  socks5:// and socks4:// mean the\\nhostname is to be resolved loc"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\"}",
+          "result": "{\"sha\": \"5cf0247049a4baa02e830666de53431e5b575694\", \"developer\": \"Add auth decoding properties to the URL class (#5055)\\nResolves #4945\\r\\n\", \"reviewers\": \"Should we keep the colon when the password is empty? While the latest RFC isn't clear about this, https://stackoverflow.com/questions/14247637/c"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\"}",
+          "result": "{\"sha\": \"2671352ee87811f4e0d7a2e343e8fb4453040981\", \"developer\": \"Add SOCKS support via contrib module.\\n@Anorov did fantastic work in #692 but did not have time to go back through and respond to code review, so I've adopted the work done there and refactored it. Credit should be joint between me an"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"socks5h:// and socks4a:// mean that the hostname is\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a019c5e9e8ac461111552fdf9aa97899977cccbf\", \"quote\": \"socks5:// and socks4:// mean the\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The socks5 / socks5h split is there because the two schemes mean different things about where the hostname is resolved. The commit that introduced the split (a019c5e, \\\"Differentiate socks5h",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add SOCKS support via contrib module.",
+      "citations": [
+        {
+          "sha": "2671352ee87811f4e0d7a2e343e8fb4453040981",
+          "quote": "Add SOCKS support via contrib module.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "2671352ee87811f4e0d7a2e343e8fb4453040981"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

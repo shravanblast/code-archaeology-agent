@@ -1,0 +1,83 @@
+{
+  "window": {
+    "id": "requests-adapters-130",
+    "repo": "psf/requests",
+    "path": "src/requests/adapters.py",
+    "start": 130,
+    "end": 137,
+    "owners": [
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "c73f65335268da9b7ee9a793d8923ab8ce710457"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "The lines are the parameter list and docstring opening of HTTPAdapter.send(). The only commit that owns them, 561e4b6 (\"Add inline types to Requests (#7272)\"), gives only a file-wide goal: adding inline type annotations to codify the type contract. That explains why annotations exist in general, not why these particular parameters are typed or ordered as they are, so it does not count as a recorded reason for these lines. The other owner, c73f653 (\"Add HTTPAdapter to API docs.\"), touches only one line and has no stated reason for this code. The history records no specific reason for lines 130-137.",
+      "citations": [],
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481",
+        "c73f65335268da9b7ee9a793d8923ab8ce710457"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 7347,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"lines_owned\": 7, \"subject\": \"Add inline types to Requests (#7272)\"}, {\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"lines_owned\": 1, \"subject\": \"Add HTTPAdapter to API docs.\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\"}",
+          "result": "{\"sha\": \"c73f65335268da9b7ee9a793d8923ab8ce710457\", \"developer\": \"Add HTTPAdapter to API docs.\\nA documentation Pull Request, from @Lukasa? How unexpected! :grin: \\n\\nThere comes a point where I should stop writing blog articles about Requests-y things and start actually adding some documentation to"
+        },
+        {
+          "step": 2,
+          "tool": "abstain",
+          "args": "{\"reason\": \"The lines are the parameter list and docstring opening of HTTPAdapter.send(). The only commit that owns them, 561e4b6 (\\\"Add inline types to Requests (#7272)\\\"), gives only a file-wide goa",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add inline types to Requests (#7272)",
+      "citations": [
+        {
+          "sha": "561e4b6889f53584c39a67f8794c53a414f68481",
+          "quote": "Add inline types to Requests (#7272)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "window": {
+    "id": "urllib3-fetch-311",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/contrib/emscripten/fetch.py",
+    "start": 311,
+    "end": 318,
+    "owners": [
+      "8b2474d32b57f096a815ab52f9b54a843d68c140"
+    ],
+    "seen_commit": false
+  },
+  "results": {
+    "agent": {
+      "stop": "abstain",
+      "steps": 4,
+      "kind": "abstain",
+      "text": "Lines 311-318 are docstring parameter descriptions (timeout, request, response) added in commit 8b2474d32b57f096a815ab52f9b54a843d68c140, \"Add support for JavaScript Promise Integration (#3427)\". Its developer-written description covers the JSPI feature and Node.js support but says nothing about these docstring lines or why they are worded or formatted this way. The only related context is a reviewer comment asking that the argument docs be moved to the class docstring and converted to Sphinx format, which is reviewer commentary and not a developer-stated reason. No other commit owns these lines, so the history records no reason for this specific wording.",
+      "citations": [],
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 10424,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"lines_owned\": 8, \"subject\": \"Add support for JavaScript Promise Integration (#3427)\"}]"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\"}",
+          "result": "{\"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"developer\": \"Add support for JavaScript Promise Integration (#3427)\\nCo-authored-by: Illia Volochii <illia.volochii@gmail.com>\\nThis PR adds support to the emscripten/pyodide backend for Javascript Promise Integration, a new feature in webassembly"
+        },
+        {
+          "step": 2,
+          "tool": "search_discussions",
+          "args": "{\"query\": \"emscripten fetch docstring Sphinx format param\"}",
+          "result": "[{\"repo\": \"urllib3/urllib3\", \"sha\": \"d7f52e573fee695281b4fb39980f503d3c471a86\", \"source\": \"commit\", \"tier\": \"developer\", \"text\": \"Converted docstrings to sphinx format, added more docs, minor fixes.\"}, {\"repo\": \"urllib3/urllib3\", \"sha\": \"8b2474d32b57f096a815ab52f9b54a843d68c140\", \"source\": \"pr_comme"
+        },
+        {
+          "step": 3,
+          "tool": "abstain",
+          "args": "{\"reason\": \"Lines 311-318 are docstring parameter descriptions (timeout, request, response) added in commit 8b2474d32b57f096a815ab52f9b54a843d68c140, \\\"Add support for JavaScript Promise Integration (",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Add support for JavaScript Promise Integration (#3427)",
+      "citations": [
+        {
+          "sha": "8b2474d32b57f096a815ab52f9b54a843d68c140",
+          "quote": "Add support for JavaScript Promise Integration (#3427)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "8b2474d32b57f096a815ab52f9b54a843d68c140"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "window": {
+    "id": "click-core-4084",
+    "repo": "pallets/click",
+    "path": "src/click/core.py",
+    "start": 4084,
+    "end": 4091,
+    "owners": [
+      "a6e0d2936891030f5092c9869c7391104f6721d9",
+      "02ea9ee7e864581258b4902d6e6c1264b0226b9f",
+      "144f3701b23186ac8b2277d8f224fd7090366db5",
+      "8645e70266479a4c3abd9b821eca608971a8c051",
+      "b64ea07128a6368b5f6f93035c75d5693c7ba572"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "The `show_default` block exists so that a `show_default=False` option does not reveal its default in the prompt. The developer's commit (#2509) says that before the change, a False `show_default` could still let the value appear in the prompt, and that removing this lets sensitive values stay hidden. A reviewer adds why the value is copied conditionally instead of passed straight through: `self.show_default` can be `bool | str | None`, but `termui.prompt` accepts only `bool`, so passing it directly gives a type error and mishandles string values. The `is not None` check leaves the kwarg out when unset, so `prompt()` uses its own default. The comment about `None` in the `prompt()` call is not explained by this commit and is outside what I can support.",
+      "citations": [
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values can be hidden from prompts.",
+          "tier": "developer"
+        },
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "In this class, `self.show_default` is a `Union[bool, str, None]`, but `termui.prompt` accepts only `bool`. Passing through show_default directly gives a type error, and also appears to do the wrong things for values of type `filenam`",
+          "tier": "reviewers"
+        }
+      ],
+      "read_shas": [
+        "a6e0d2936891030f5092c9869c7391104f6721d9",
+        "144f3701b23186ac8b2277d8f224fd7090366db5"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12115,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"lines_owned\": 3, \"subject\": \"Hide default value when show_default is False (#2509)\"}, {\"sha\": \"02ea9ee7e864581258b4902d6e6c1264b0226b9f\", \"lines_owned\": 2, \"subject\": \"Added list of choices to termui prompt for user data if the data requested is "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\"}",
+          "result": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"developer\": \"Hide default value when show_default is False (#2509)\\nCo-authored-by: Andreas Backx <andreas@backx.org>\\nPreviously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensit"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"144f3701b23186ac8b2277d8f224fd7090366db5\"}",
+          "result": "{\"sha\": \"144f3701b23186ac8b2277d8f224fd7090366db5\", \"developer\": \"Option.show_default now overrides Context.show_default\\nPreviously, it was the opposite.\\nFixes #1963. \\r\\n\\r\\nAfter this, a non-null `show_default` passed to an option overrides the corresponding context setting. \\r\\n\\r\\n### Implemen"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"Previously, when `show_default` was False on an `Option`, the value could still appear in the prompt. Remove this so that sensitive values",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"a6e0d2936891030f5092c9869c7391104f6721d9\", \"quote\": \"In this class, `self.show_default` is a `Union[bool, str, None]`, but `termui.prompt` accepts only `bool`. Passing through show_default di",
+          "result": "{\"accepted\": true, \"tier\": \"reviewers\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The `show_default` block exists so that a `show_default=False` option does not reveal its default in the prompt. The developer's commit (#2509) says that before the change, a False `show_def",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Hide default value when show_default is False (#2509)",
+      "citations": [
+        {
+          "sha": "a6e0d2936891030f5092c9869c7391104f6721d9",
+          "quote": "Hide default value when show_default is False (#2509)",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "a6e0d2936891030f5092c9869c7391104f6721d9"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

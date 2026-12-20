@@ -1,0 +1,131 @@
+{
+  "window": {
+    "id": "requests-sessions-439",
+    "repo": "psf/requests",
+    "path": "src/requests/sessions.py",
+    "start": 439,
+    "end": 446,
+    "owners": [
+      "0792acc1305b42a8d3f3160f1e23fd4751ec9dc8",
+      "c8baf881257ff3194879ad79bef81c27007b4dcf",
+      "b1f3a2dd66f1da05976d7f60261ce0665d4b6469",
+      "d60845303bf877dde69ae2077d695646fc2a4579",
+      "561e4b6889f53584c39a67f8794c53a414f68481",
+      "92355ada54a3a19341f7fbc65a8bc50816858c63"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 9,
+      "kind": "answer",
+      "text": "The attribute-name list ending in \"max_redirects\" (the Session's __attrs__ list) exists because of pickling. Sessions could not be pickled, which blocked multiprocessing use, so the __attrs__ list was added back to the Session class and is used to drive serialization of the session's state. A later commit removed \"timeout\" from that list because users can no longer set a timeout on the Session, so it was extraneous.\n\nNo recorded reason: The __init__ method and the self.headers = default_headers() assignment (and its comment) have no recorded reason in the history. The commits that own those lines only describe documentation updates or a general cleanup.",
+      "citations": [
+        {
+          "sha": "d60845303bf877dde69ae2077d695646fc2a4579",
+          "quote": "sessions cannot be pickled currently. I ran into this when implementing some multiprocessing functionality for a project.",
+          "tier": "developer"
+        },
+        {
+          "sha": "b1f3a2dd66f1da05976d7f60261ce0665d4b6469",
+          "quote": "We do not allow the user to set the timeout value on the Session any longer so\nthis is extraneous",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "0792acc1305b42a8d3f3160f1e23fd4751ec9dc8",
+        "d60845303bf877dde69ae2077d695646fc2a4579",
+        "b1f3a2dd66f1da05976d7f60261ce0665d4b6469",
+        "c8baf881257ff3194879ad79bef81c27007b4dcf",
+        "92355ada54a3a19341f7fbc65a8bc50816858c63"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 12985,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"0792acc1305b42a8d3f3160f1e23fd4751ec9dc8\", \"lines_owned\": 3, \"subject\": \"Update documentation on Sessions.\"}, {\"sha\": \"c8baf881257ff3194879ad79bef81c27007b4dcf\", \"lines_owned\": 1, \"subject\": \"Properly serialize RecentlyUsedContainers for cache\"}, {\"sha\": \"b1f3a2dd66f1da05976d7f60261ce0665d"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"0792acc1305b42a8d3f3160f1e23fd4751ec9dc8\"}",
+          "result": "{\"sha\": \"0792acc1305b42a8d3f3160f1e23fd4751ec9dc8\", \"developer\": \"Update documentation on Sessions.\\nThis resolves issue #870. Better documentation here should be considered\\nfor further work.\\nThis resolves issue #870.\\n\\nThis documentation isn't great, we should consider improving the API docs in "
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"d60845303bf877dde69ae2077d695646fc2a4579\"}",
+          "result": "{\"sha\": \"d60845303bf877dde69ae2077d695646fc2a4579\", \"developer\": \"Adds __attrs__ back to Session object\\nAs noted in #1088, sessions cannot be pickled currently. I ran into this when implementing some multiprocessing functionality for a project. \\n\\nHere, I'm just checking for `__attrs__` prior to t"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"b1f3a2dd66f1da05976d7f60261ce0665d4b6469\"}",
+          "result": "{\"sha\": \"b1f3a2dd66f1da05976d7f60261ce0665d4b6469\", \"developer\": \"Remove timeout from __attrs__\\nWe do not allow the user to set the timeout value on the Session any longer so\\nthis is extraneous\\nWe do not allow the user to set the timeout value on the Session any longer so\\nthis is extraneous\\n\"}"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"c8baf881257ff3194879ad79bef81c27007b4dcf\"}",
+          "result": "{\"sha\": \"c8baf881257ff3194879ad79bef81c27007b4dcf\", \"developer\": \"Properly serialize RecentlyUsedContainers for cache\\nRecentlyUsedContainers are threadsafe so they require a lock and as such\\ncannot be serialized with pickle directly. To handle it, we need to\\nconvert it to a dictionary first and t"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"92355ada54a3a19341f7fbc65a8bc50816858c63\"}",
+          "result": "{\"sha\": \"92355ada54a3a19341f7fbc65a8bc50816858c63\", \"developer\": \"cleanup\"}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"d60845303bf877dde69ae2077d695646fc2a4579\", \"quote\": \"sessions cannot be pickled currently. I ran into this when implementing some multiprocessing functionality for a project.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"b1f3a2dd66f1da05976d7f60261ce0665d4b6469\", \"quote\": \"We do not allow the user to set the timeout value on the Session any longer so\\nthis is extraneous\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"The attribute-name list ending in \\\"max_redirects\\\" (the Session's __attrs__ list) exists because of pickling. Sessions could not be pickled, which blocked multiprocessing use, so the __attr",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Update documentation on Sessions.",
+      "citations": [
+        {
+          "sha": "0792acc1305b42a8d3f3160f1e23fd4751ec9dc8",
+          "quote": "Update documentation on Sessions.",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "0792acc1305b42a8d3f3160f1e23fd4751ec9dc8"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

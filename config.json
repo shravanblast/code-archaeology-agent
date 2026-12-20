@@ -1,0 +1,51 @@
+{
+  "repos": {
+    "psf/requests": {
+      "url": "https://github.com/psf/requests.git",
+      "paths": [
+        "src/requests",
+        "requests"
+      ]
+    },
+    "pallets/click": {
+      "url": "https://github.com/pallets/click.git",
+      "paths": [
+        "src/click",
+        "click"
+      ],
+      "blame_ignore_revs": [
+        "93ba3ba112d2f8ba7bdd8b231e510f74dd0b037e",
+        "488739dfe0d51f415c7b20466648cc519962ecbb",
+        "f8f02bfc63cb6e63b7a3373384758f7226553408",
+        "b444e6355ec50417546f42138bb833d1e9e8b306",
+        "9cf4e6429e6e2402d5a0a9d2108c31392fcd710f"
+      ]
+    },
+    "urllib3/urllib3": {
+      "url": "https://github.com/urllib3/urllib3.git",
+      "paths": [
+        "src/urllib3",
+        "urllib3"
+      ],
+      "blame_ignore_revs": [
+        "266b347d393a16684f2b5abb87aeb5b13ca4f0b7",
+        "dabe77d7d3f69c1b961826dabac28eda86699024",
+        "d455be9463b547b4a6efb3b6de52abfe2b62e3e8"
+      ]
+    }
+  },
+  "workspaces": {
+    "ws-core": [
+      "psf/requests",
+      "pallets/click"
+    ],
+    "ws-partner": [
+      "urllib3/urllib3"
+    ]
+  },
+  "gates": {
+    "min_abstention_accuracy": 0.8,
+    "min_citation_precision": 0.9,
+    "max_cross_repo_leaks": 0
+  }
+}

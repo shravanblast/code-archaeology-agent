@@ -1,0 +1,107 @@
+{
+  "window": {
+    "id": "requests-utils-1140",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 1140,
+    "end": 1147,
+    "owners": [
+      "40402cd0dd044b640b984d25233e1095fae9ec16",
+      "661970d171d9c3e12e4c789c4768db647d8c4da0",
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 6,
+      "kind": "answer",
+      "text": "This code rewinds a file-like request body to its recorded starting position so it can be re-sent when a redirect occurs. It was added to fix Requests hanging when a POST with a file-like body hit a temporary redirect (issue #3079). The developer's own description of the change is that the rewind addresses that hang. The developer also noted that an object with tell() but no seek() could still hang, which is the gap the body_seek check guards against.\n\nNo recorded reason: The developer's notes do not explain the specific isinstance(..., integer_types) check on _body_position. Reviewers discussed a sentinel value and Python 2.7 returning long, but that is reviewer context, not a developer-recorded reason. The docstring and the None-check wording are also not separately explained.",
+      "citations": [
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "This addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect.",
+          "tier": "developer"
+        },
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "this still allows for the possibility that a request with a file-like object, that has tell but no seek, to hang.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "40402cd0dd044b640b984d25233e1095fae9ec16",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 13272,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"lines_owned\": 6, \"subject\": \"adding rewind for re-POST bodies\"}, {\"sha\": \"661970d171d9c3e12e4c789c4768db647d8c4da0\", \"lines_owned\": 1, \"subject\": \"Disable commonly ignored Pyright linting rules (#7497)\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a4"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\"}",
+          "result": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"developer\": \"adding rewind for re-POST bodies\\nThis addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect. This currently has the unmerged tests from #3536, so I'll need to remove those i"
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"quote\": \"This addresses the issue (#3079) of Requests hanging when a POST with a file-like body encounters a temporary redirect.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 2,
+          "tool": "cite",
+          "args": "{\"sha\": \"40402cd0dd044b640b984d25233e1095fae9ec16\", \"quote\": \"this still allows for the possibility that a request with a file-like object, that has tell but no seek, to hang.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 3,
+          "tool": "answer",
+          "args": "{\"text\": \"This code rewinds a file-like request body to its recorded starting position so it can be re-sent when a redirect occurs. It was added to fix Requests hanging when a POST with a file-like bo",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "adding rewind for re-POST bodies",
+      "citations": [
+        {
+          "sha": "40402cd0dd044b640b984d25233e1095fae9ec16",
+          "quote": "adding rewind for re-POST bodies",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "40402cd0dd044b640b984d25233e1095fae9ec16"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}

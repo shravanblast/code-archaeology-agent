@@ -1,0 +1,119 @@
+{
+  "window": {
+    "id": "requests-utils-982",
+    "repo": "psf/requests",
+    "path": "src/requests/utils.py",
+    "start": 982,
+    "end": 989,
+    "owners": [
+      "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+      "f123f89d32d3258429cdecf33fbd20e68a746042",
+      "561e4b6889f53584c39a67f8794c53a414f68481"
+    ],
+    "seen_commit": true
+  },
+  "results": {
+    "agent": {
+      "stop": "answer",
+      "steps": 8,
+      "kind": "answer",
+      "text": "The lines come from commit f3159ed4 (\"Added in a link handler as per issue #711\"). That commit introduced basic parsing of Link headers and documented the input shapes it must accept, including a bare URL with no parameters. The try/except around `val.split(\";\", 1)` covers that case: when there is no \";\", the split returns one element and unpacking into two names raises ValueError, so the except branch sets `url` to the whole value and `params` to an empty string. The developer's examples show that `parse_header_links('http:/.../front.jpeg')` should return `[{'url': 'http:/.../front.jpeg'}]`. The same commit notes the handling is very basic and \"might not cater for some cases.\" The commit does not discuss the `strip(\"<> '\\\"\")` call on the URL.",
+      "citations": [
+        {
+          "sha": "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+          "quote": "parse_header_links('http:/.../front.jpeg')",
+          "tier": "developer"
+        },
+        {
+          "sha": "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+          "quote": "So far has very basic error handling, and might not cater for some cases.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+        "561e4b6889f53584c39a67f8794c53a414f68481"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 2,
+      "injection_hits": 0,
+      "tokens": 14404,
+      "trace": [
+        {
+          "step": 0,
+          "tool": "blame_lines",
+          "args": "{}",
+          "result": "[{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"lines_owned\": 6, \"subject\": \"Added in a link handler as per issue #711\"}, {\"sha\": \"f123f89d32d3258429cdecf33fbd20e68a746042\", \"lines_owned\": 1, \"subject\": \"Added unit tests for utils module\"}, {\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{}",
+          "result": "\"error: bad arguments for read_commit: Session.read_commit() missing 1 required positional argument: 'sha'\""
+        },
+        {
+          "step": 1,
+          "tool": "read_commit",
+          "args": "{}",
+          "result": "\"error: bad arguments for read_commit: Session.read_commit() missing 1 required positional argument: 'sha'\""
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\"}",
+          "result": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"developer\": \"Added in a link handler as per issue #711\\nBasic Basic handling of links. So far has very basic error handling, and might not cater for some cases. Handles the syntax of link headers that are demonstrated below.\\n\\n> > > from requests"
+        },
+        {
+          "step": 2,
+          "tool": "read_commit",
+          "args": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\"}",
+          "result": "{\"sha\": \"561e4b6889f53584c39a67f8794c53a414f68481\", \"developer\": \"Add inline types to Requests (#7272)\\n# Add inline type annotations\\r\\n\\r\\n> [!IMPORTANT]\\r\\n> We want feedback from people who actively maintain projects that depend on Requests or use it heavily. Please share your experience testing"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"quote\": \"parse_header_links('http:/.../front.jpeg')\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+        },
+        {
+          "step": 3,
+          "tool": "cite",
+          "args": "{\"sha\": \"f3159ed4f619124ab4b47c4e0f06f96daed762ce\", \"quote\": \"So far has very basic error handling, and might not cater for some cases.\"}",
+          "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+        },
+        {
+          "step": 4,
+          "tool": "answer",
+          "args": "{\"text\": \"The lines come from commit f3159ed4 (\\\"Added in a link handler as per issue #711\\\"). That commit introduced basic parsing of Link headers and documented the input shapes it must accept, incl",
+          "result": "{\"done\": true}"
+        }
+      ]
+    },
+    "baseline": {
+      "stop": "answer",
+      "kind": "answer",
+      "text": "Added in a link handler as per issue #711",
+      "citations": [
+        {
+          "sha": "f3159ed4f619124ab4b47c4e0f06f96daed762ce",
+          "quote": "Added in a link handler as per issue #711",
+          "tier": "developer"
+        }
+      ],
+      "steps": 1,
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 0,
+      "tokens": 0,
+      "read_shas": [
+        "f3159ed4f619124ab4b47c4e0f06f96daed762ce"
+      ],
+      "trace": []
+    },
+    "always_abstain": {
+      "kind": "abstain",
+      "text": "",
+      "citations": []
+    }
+  }
+}
