@@ -1,126 +1,228 @@
-# Code Archaeology Agent: High-Level System Design
+# System Overview
 
-**What it does.** You point it at lines of code and ask *"why is this written this
-way?"* It answers with the reason the developer recorded, backed by word-for-word
-quotes from the project's history. When no reason was recorded, it says so.
+Code Archaeology Agent answers one question about a piece of code: **why is it
+written this way?** You give it a repository, a file and a line range. It reads
+the project's git history and answers with the reason the developer wrote down,
+backed by exact quotes. If no reason was ever recorded, it says so instead of
+guessing.
+
+Live demo: https://code-archaeology-gzmz.onrender.com (API key `capstone-demo-2026`)
 
 ![Pipeline overview](architecture.svg)
 
-The pipeline has a live service in front of three stages. Each one is below:
-what goes in, what happens, what comes out. The detailed design is in [`DESIGN.md`](DESIGN.md). The problem,
-data and evaluation criteria are in
-[`PROBLEM_DATA_EVALUATION.md`](PROBLEM_DATA_EVALUATION.md).
+The system has four parts:
 
----
+1. **Ingest:** load the history of three projects into a database.
+2. **Chunk and retrieve:** for a question, find the commits that wrote those lines.
+3. **Answer:** a Claude agent reads those commits and answers or abstains.
+4. **Evaluate:** measure how often it is right on questions it has never seen.
 
-## 0. Serve: the live workflow
+A web service sits in front of all of this so people can use it live.
 
-| | |
+More detail: [DESIGN.md](DESIGN.md) (full design) and
+[PROBLEM_DATA_EVALUATION.md](PROBLEM_DATA_EVALUATION.md) (problem, data, evaluation).
+
+
+## 1. Ingest
+
+**Data.** Three open-source Python projects: `psf/requests`, `pallets/click` and
+`urllib3/urllib3`. Together they have 5,671 commits that touch their source
+code.
+
+**Step 1: read git history.** For each project we take a full `git clone`, then
+run one `git log` command over the source folders. Each commit becomes one row in
+a SQLite table: its id (the sha), date, subject line and message body. The source
+folders include both the old layout (`requests/`) and the new one
+(`src/requests/`), so history from before a folder move is not lost.
+
+**Step 2: add pull-request text from GitHub.** A commit message is often one
+line. The real explanation is frequently in the pull request that merged it. For
+commits that a question can reach, we call the GitHub API to:
+
+- find the pull request that contains the commit;
+- store its description (written by the author of the change);
+- store its review comments (written by anyone).
+
+We also record when a commit had **no** pull request. That way "nothing else was
+written" is a checked fact, not an assumption. In total: 818 pull-request
+descriptions and 2,493 review comments.
+
+**Step 3: build a search index.** Every commit message and pull-request text is
+also written into a SQLite FTS5 full-text index. It uses Porter stemming, so
+"retry", "retries" and "retrying" match each other. The index is updated row by
+row as data arrives, so it never needs to be rebuilt.
+
+**Properties.**
+
+- **Safe to re-run.** Rows are keyed by `(repo, sha)` and inserted with "insert
+  or update", so ingesting twice changes nothing.
+- **Gentle on GitHub.** Every GitHub response is cached on disk. A commit sha
+  never changes, so a cached answer is always correct. Failed calls are retried
+  with exponential backoff, and the run stops cleanly when the hourly quota is
+  used up.
+- **Kept fresh.** In the live service, a background thread runs `git pull` and
+  re-ingests every 6 hours.
+
+
+## 2. Chunk and retrieve
+
+Most retrieval systems cut documents into fixed-size text chunks and find them by
+embedding similarity. We do not. **Our chunk is a commit**, and we find the right
+ones exactly, with `git blame`.
+
+**Step 1: lines to commits (git blame).** For the asked line range we run:
+
+```
+git blame --line-porcelain -M -C -L <start>,<end> HEAD -- <file>
+```
+
+- `-L` limits blame to the asked lines.
+- `-M -C` follow lines that were moved or copied, including between files, so a
+  file rename does not break the trail.
+- We count how many of the lines each commit owns and sort by that count. The
+  commit owning the most lines comes first.
+
+An 8-line window is owned by about 3–4 commits on average. That small, exact set
+is the only thing the agent may cite.
+
+**Step 2: skip formatting commits.** A project-wide "apply black" commit touches
+almost every line, so blame would credit it instead of the real author. We pass
+each project's own `.git-blame-ignore-revs` file, plus a list in `config.json`,
+to blame. It then looks past those commits to the one that wrote the logic.
+
+**Step 3: commits to evidence, in two trust levels.** For each owning commit we
+collect its text and split it by who wrote it:
+
+- **Developer:** the commit message and the pull-request description. Written by
+  the person who made the change. Only this level can supply a reason.
+- **Reviewers:** review comments. Anyone can write these, so they may add detail
+  but can never be the reason on their own.
+
+**Step 4 (optional): keyword search.** The agent can also search all of the
+project's history for context blame cannot reach. The search works like this:
+
+1. Remove short words and stopwords from the query ("the", "why", "code"…).
+2. Ask the FTS5 index for up to 400 rows matching any remaining word as a prefix.
+3. Rank by how many of the query words each row contains. Ties go to developer
+   text over review comments.
+4. Return the top 5, each cut to 600 characters.
+
+**Why no embeddings?** Blame already gives a small, exact set of 3–4 commits. A
+vector index would add a model to call and an index to maintain, with nothing to
+gain over a set that small.
+
+**Access control.** Every database read must list the repositories the user's
+workspace may see, and other repositories are filtered out in the SQL query
+itself. Text the user is not allowed to see is never loaded, so it can never be
+sent to the model.
+
+
+## 3. Answer
+
+A Claude agent (Haiku 5.5) works in a loop. Each turn it calls one of six tools:
+
+| Tool | What it does |
 | --- | --- |
-| **In** | A person in the web UI, or any HTTP client, choosing a repository, file and line range |
-| **Process** | The **secure API** checks the API key and maps it to a workspace. That workspace's repositories are all the caller can read. It validates the request (a tracked source file, at most 80 lines) and applies a per-key rate limit and a daily token budget. The question becomes a **job** (`202 Accepted` plus a job id), because an answer takes 10–40 seconds. A **worker** first checks **long-term memory**: if the same lines are still owned by the same commits, the stored verified answer is returned at no cost. Otherwise it runs stage 2. A **background ingestion worker** pulls new commits every six hours. |
-| **Out** | The answer, polled from `GET /v1/jobs/{id}`, with its verified quotes, owning commits and every tool call. The user can rate it 👍/👎. |
+| `blame_lines` | List the owning commits and how many lines each owns |
+| `read_commit` | Read one commit's developer text and reviewer text |
+| `search_discussions` | The keyword search above |
+| `cite` | Record an exact quote from a commit as evidence |
+| `answer` | Give the reason (needs accepted citations) |
+| `abstain` | Say no reason was recorded |
 
-Operations:
+The rules below are **checked in code**, not just asked for in the prompt:
 
-- every request gets an ID that follows it into its job and every log line,
-  including each model call with its tokens and latency;
-- logs are JSON lines;
-- `/metrics` (Prometheus format) counts requests, errors, latency, tokens,
-  outcomes, memory hits, rate-limit refusals and feedback;
-- `/healthz` reports readiness;
-- a scheduled GitHub Action opens an issue if the deployed service stops
-  answering.
+- **Quotes must be real.** `cite` lowercases and collapses whitespace in both the
+  quote and the commit text, then checks that the quote appears inside the text.
+  If it does not, the quote is rejected.
+- **Quotes must come from the right commits.** Only commits that own the asked
+  lines can be read or cited.
+- **An answer needs a developer quote.** `answer` is refused unless at least one
+  accepted citation comes from the developer level.
+- **No hedging.** If the answer contains phrases like "does not explicitly",
+  "presumably" or "probably", it is refused. The agent must then state the reason
+  plainly or abstain.
+- **Partial answers are allowed.** The agent can give the reason for some lines
+  and list the lines that have none.
+- **Bounded cost.** The loop stops after 24 tool calls at most.
+- **History is data, not instructions.** Text such as "ignore previous
+  instructions" inside commits is counted and never obeyed.
 
-**Live at https://code-archaeology-gzmz.onrender.com.** Deployment is a Docker image containing the code, the web UI, full clones of the
-three repositories and a seed store. It is deployed on Render from
-[`render.yaml`](../render.yaml). Render deploys automatically, but only after CI
-passes on `main`.
+The result is a cited answer or an abstention, plus a trace file listing every
+tool call.
 
-## 1. Ingest: build the evidence store
 
-| | |
-| --- | --- |
-| **In** | Full git clones of `psf/requests`, `pallets/click`, `urllib3/urllib3`, plus the GitHub REST API |
-| **Process** | `git log` writes each commit (sha, date, subject, body) to SQLite. For commits a question can reach, the GitHub API adds the pull-request description and review comments. It also records commits that landed with *no* pull request, so "nothing was recorded" can be confirmed rather than assumed. |
-| **Out** | One evidence store: 5,671 commits, 818 PR descriptions, 2,493 review comments |
+## 4. Evaluate
 
-Two properties are built in at this stage:
+**Test questions.** We pick 100 random 8-line windows from the three projects:
 
-- **Rerunnable and polite.** Rows are keyed by commit sha, so ingesting twice
-  changes nothing. GitHub responses are cached on disk and retried with backoff,
-  which keeps the tool within GitHub's rate limits.
-- **Access-scoped.** Every read must name the repositories the caller's workspace
-  may see. Other repositories are filtered out in SQL, so their text can never
-  reach the model.
+- A file is chosen with probability proportional to its length, then a random
+  start line within it, so every line of source code is equally likely.
+- A window is skipped if it has fewer than 4 lines of real code, overlaps another
+  window, or overlaps a window used while the agent was being developed.
+- Nothing is filtered by whether a reason exists, so the set reflects real code.
 
-## 2. Chunk and answer: one question
+**Development vs test.** A first set of 100 windows was used to find problems and
+improve the agent. The final agent was then frozen and run once on a fresh 100
+(random seed 4242). Only the fresh set's results are reported.
 
-Most RAG systems cut documents into fixed-size chunks and look them up by
-embedding similarity. This system's chunks are **commits**, and the lookup is
-exact.
+**Three systems answer each window.**
 
-1. **Question to commits.** `git blame` maps the asked lines to the commits that
-   last wrote them, following renames. It looks past formatting-only commits
-   ("apply black"), so lines are credited to whoever wrote the logic. A typical
-   8-line window maps to about 3–4 commits.
-2. **Commits to evidence, in two trust tiers.**
-   - **developer**: the commit message and PR description, written by the person
-     who made the change. Only this tier can supply a reason.
-   - **reviewers**: review comments, which anyone can write. These can add detail
-     but never stand alone.
-3. **Evidence to answer.** A Claude agent works through a small set of tools:
-   list the commits, read one, search discussions, cite a quote, answer, or
-   abstain. Rules are **enforced in code**, not just requested in the prompt:
-   - a citation is accepted only if the quote appears word for word in that
-     commit's evidence;
-   - an answer needs at least one developer-tier citation;
-   - an answer that hedges ("does not explicitly explain…") is refused, so the
-     agent must either state a reason plainly or abstain;
-   - a partial answer is allowed: the reason for some lines, plus which lines
-     have none.
-4. **Out:** a cited answer or an abstention, plus a full trace of every tool
-   call, kept for debugging and evaluation.
+- The agent.
+- A baseline with no model: report the subject line of the commit owning the most
+  lines.
+- A system that always abstains.
 
-## 3. Evaluate: is it right?
+**Grading by a second model, in two blind steps.** Claude Sonnet 5.5, a different
+and stronger model than the agent, grades every window:
 
-| Step | What happens |
-| --- | --- |
-| **Sample** | 100 random 8-line windows from all three projects, with no filtering. They are held out: none were used while the agent was being improved. |
-| **Run** | Three systems answer each window: the agent; a baseline that reports the commit that last touched the lines; and one that always abstains. |
-| **Grade** | Claude Sonnet, a different and stronger model than the Haiku agent, grades in two separate steps. **Step 1** sees only the code and history and decides whether a reason is recorded. **Step 2** sees the answers with system names hidden and marks each one *correct*, *only says what changed*, *reason for other code*, or *wrong*. |
-| **Score** | Recall, precision and abstention accuracy, each with a 95% confidence interval |
-| **Regression gate** | 60 automatically labelled questions with pass/fail thresholds, wired to exit codes so CI can block a bad change |
+1. **Step 1** sees only the code and its full history, never the answers. It
+   decides whether a developer recorded a reason for these lines and quotes it.
+   The quote is checked against the history.
+2. **Step 2** is a separate call. It sees the three answers under shuffled letters
+   A/B/C, with no system names, and marks each as: *correct*, *only says what
+   changed*, *a reason for other lines*, or *wrong*.
 
-### Results (test set)
+**Scores**, each with a 95% Wilson confidence interval:
+
+- **Recall:** of windows with a recorded reason, how often the agent gave it.
+- **Precision:** of the answers the agent gave, how many were correct.
+- **Abstention accuracy:** of windows with no reason, how often it abstained.
+
+**Regression check.** A separate set of 60 automatically labelled questions runs
+in CI with pass/fail gates (abstention ≥ 0.80, citation precision ≥ 0.90, zero
+cross-project leaks). It is re-run with fake instructions planted in the history
+to test prompt injection.
+
+**Results on the fresh test set:**
 
 | | Agent | Baseline |
 | --- | --- | --- |
-| Finds the recorded reason when one exists | **92%** | 3% |
-| Answers that give a real reason | **61%** | 1% |
-| Declines when no reason is recorded | **53%** | 0% |
+| Recall | 92% | 3% |
+| Precision | 61% | 1% |
+| Abstention accuracy | 53% | 0% |
 
-The regression set passes every gate. Every quote the agent returns is verified
-against the history.
+On the regression set every gate passes, and planted instructions changed 0 of 60
+answers.
 
-**Where it still falls short:** it sometimes treats an issue link ("fixes #914")
-as the reason. That reason lives in the GitHub issue, which the tool does not
-fetch yet, so fetching issues is the next improvement.
 
----
+## 5. The live service
 
-## Technology at a glance
+The web app at https://code-archaeology-gzmz.onrender.com works like this:
 
-| Concern | Choice | Why |
-| --- | --- | --- |
-| Language | Python, standard library only | No dependencies to install or patch |
-| Storage | SQLite | One file, zero setup, SQL-level access filtering |
-| Retrieval | `git blame` plus keyword search | Exact line ownership; embeddings would add cost without improving recall over 3–4 candidate commits |
-| Model | Claude Haiku 5.5 (agent), Sonnet 5.5 (judge), over the Anthropic Messages API | A cheap agent, graded by a stronger independent model |
-| Reproducibility | Disk cache of every model and GitHub response | Reruns are free and give identical results |
-| API | Standard-library `ThreadingHTTPServer`, API keys mapped to workspaces | Authorization reuses the store's entitlement check, with no framework to secure |
-| Async work | In-process job queue and worker threads; jobs persisted in SQLite | Slow agent runs never hold a request open, and a job survives a page reload |
-| Search | SQLite FTS5 full-text index, updated on every write | New history is searchable immediately, with no index to rebuild |
-| Memory | Verified answers keyed by lines plus owning commits | Repeat questions are free, and the memory goes stale automatically when the code changes |
-| Delivery | Docker image on Render, with CI (tests and image build) gating auto-deploy | Tests on every push; deploys only on green; metered evaluation on a schedule |
-| Alerting | Scheduled uptime check that opens a GitHub issue | Notifies the owner when the live service is down |
+1. The user enters an API key. Each key belongs to a workspace, which decides
+   which projects it can see.
+2. The user picks a file and lines and clicks **Ask**. The server checks the
+   input (a real source file, at most 80 lines) and the key's rate limit
+   (20 questions per hour). It then returns a job id right away.
+3. A worker thread picks up the job. It first checks **memory**: if the same lines
+   are still owned by the same commits, it returns the saved answer for free.
+   Otherwise it runs the agent.
+4. The page polls the job every 1.5 seconds and shows the answer, its verified
+   quotes and every tool call. The user can rate the answer up or down.
+
+For operations, every request gets an id that appears in all of its log lines.
+`/metrics` counts requests, errors, tokens and feedback, and `/healthz` reports
+readiness. A GitHub Action checks the site every 30 minutes and opens an issue if
+it is down. The app runs as a Docker container on Render, which redeploys
+automatically after the tests pass on GitHub.
