@@ -61,7 +61,7 @@ button,input,select{font:inherit;color:inherit}
 .hero{text-align:center;max-width:720px;margin:12px auto 4px}
 .hero h1{font-size:clamp(26px,3.4vw,36px);font-weight:700}
 .hero p{color:var(--mute);font-size:16px;line-height:1.65;margin:12px auto 0;max-width:60ch;text-wrap:balance}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:24px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:4px;align-items:start}
 @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
 .panel-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
@@ -177,10 +177,6 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
   </header>
 
   <main class="wrap">
-    <div class="hero">
-      <h1>Why is this code <span>written this way?</span></h1>
-      <p>Pick lines and ask. The agent reads the commits that wrote them and quotes the reason the developer recorded, or tells you no reason was recorded. Answers take 10–40 seconds.</p>
-    </div>
 
     <div class="grid">
       <section class="panel">
@@ -219,7 +215,7 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
           <p class="selinfo" id="selinfo" aria-live="polite"></p>
           <button class="btn primary" id="ask" disabled>Ask the agent</button>
         </div>
-        <p class="hint">Click the first line, then the last line, or drag across them. Up to 80 lines.</p>
+        <p class="hint">Click the first line, then the last line, or drag across them. Up to 80 lines. Answers take 10–40 seconds.</p>
       </section>
 
       <section class="panel" aria-live="polite">
