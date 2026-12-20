@@ -66,7 +66,12 @@ get "no recorded reason" for almost every question. If a check fails, the site
 says why and does not let the project run.
 
 A project that passes is cloned and indexed in the background, with a status bar
-(Check, Download, Index, Ready), and then appears in the Repository list. Any
+(Check, Download, Index, Ready), and then appears in the Repository list.
+The site also suggests up to three **example chips** for it, under "From your
+project": lines that a well-described pull request wrote and that still survive
+today (found with git blame, preferring pull requests whose description states
+a reason). These are the places most likely to have a recorded reason, picked at
+no model cost. Any
 common programming language works. Added projects are visible only in the
 browser that added them, at most three per browser, and are cleared when the
 server restarts. Accuracy was measured only on the three Python projects; on

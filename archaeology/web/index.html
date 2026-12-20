@@ -208,6 +208,10 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
         <div class="projects" id="projects"></div>
         <div class="ex-label">Try an example</div>
         <div class="examples" id="examples"></div>
+        <div id="myex" class="hidden">
+          <div class="ex-label">From your project <span>(lines written by pull requests that explain themselves)</span></div>
+          <div class="examples" id="myexamples"></div>
+        </div>
         <div class="own" id="own">
           <div class="ex-label">Or test a public GitHub project</div>
           <div class="own-row">
@@ -296,8 +300,7 @@ async function connect(silent) {
     const {repos, workspace, added} = await api("/v1/repos");
     try { localStorage.setItem("arch-key", key); } catch (e) {}
     showRepos(repos, workspace, null, added);
-    $("examples").innerHTML = EXAMPLES.filter(e => repos.includes(e[1])).map(e =>
-      `<button class="btn quiet" data-i="${EXAMPLES.indexOf(e)}" title="Fills in the file and lines below">${esc(e[0])}</button>`).join("");
+    renderExamples(repos, added);
     $("gate").classList.add("hidden");
     $("app").classList.remove("hidden");
     $("apikey").value = "";
@@ -323,6 +326,18 @@ function showRepos(repos, workspace, select, added) {
   $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
   if (repos.includes(current)) $("repo").value = current;
   markProject();
+}
+let exampleList = [];
+function renderExamples(repos, added) {
+  const fixed = EXAMPLES.filter(e => repos.includes(e[1]));
+  const mine = (added || []).filter(a => a.status === "ready").flatMap(a =>
+    (a.examples || []).map(x => [x.label, a.repo, x.path, x.start, x.end]));
+  exampleList = [...fixed, ...mine];
+  const chip = (e, i, title) => `<button class="btn quiet" data-i="${i}" title="${esc(title)}">${esc(e[0])}</button>`;
+  $("examples").innerHTML = fixed.map((e, i) => chip(e, i, "Fills in the file and lines below")).join("");
+  $("myexamples").innerHTML = mine.map((e, i) => chip(e, fixed.length + i,
+    `${e[1]} · ${e[2]} lines ${e[3]}–${e[4]}: ${e[0]}`)).join("");
+  $("myex").classList.toggle("hidden", !mine.length);
 }
 function markProject() {
   document.querySelectorAll(".proj").forEach(b => b.classList.toggle("on", b.dataset.repo === $("repo").value));
@@ -377,12 +392,16 @@ async function ownAdd(url, checked) {
     const me = (added || []).find(a => a.repo === r.repo);
     if (!me) return;
     if (me.status === "cloning") show(1, `<p class="own-msg">Downloading the full history…</p>`);
-    else if (me.status === "indexing") show(2, `<p class="own-msg">Reading the commit history…</p>`);
+    else if (me.status === "indexing") show(2, `<p class="own-msg">Indexing: ${esc(me.detail)}…</p>`);
     else {
       clearInterval(ownPoll); ownPoll = null;
       if (me.status === "failed") { show(1, `<p class="own-msg no">Could not add it: ${esc(me.detail)}</p>`, true); return; }
-      show(3, `<p class="own-msg ok">Ready: ${esc(me.detail)}. It is selected in the Repository list; pick a file below.</p>`);
+      const n = (me.examples || []).length;
+      show(3, `<p class="own-msg ok">Ready: ${esc(me.detail)}. ` + (n
+        ? `${n} suggested example${n > 1 ? "s" : ""} added under <b>From your project</b>, or pick any file below.</p>`
+        : `No well-described pull request still owns lines today, so there are no suggested examples; pick any file below.</p>`));
       showRepos(repos, null, r.repo, added);
+      renderExamples(repos, added);
       $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`;
       await loadFiles(); canAsk();
     }
@@ -562,12 +581,14 @@ document.addEventListener("mouseup", () => {
   if (pending !== null) { const a = pending; pending = null; anchor = a; setRange(a, from); }
   else { pending = from; anchor = from; setRange(from, from); }
 });
-$("examples").addEventListener("click", async e => {
+async function useExample(e) {
   const b = e.target.closest("[data-i]"); if (!b) return;
-  const [, repo, path, s, en] = EXAMPLES[+b.dataset.i];
+  const [, repo, path, s, en] = exampleList[+b.dataset.i];
   $("repo").value = repo; markProject(); await loadFiles(); $("path").value = path; anchor = s; pending = null;
   await loadCode(path, s, en);
-});
+}
+$("examples").addEventListener("click", useExample);
+$("myexamples").addEventListener("click", useExample);
 $("ask").addEventListener("click", ask);
 $("out").addEventListener("click", async e => {
   const b = e.target.closest("[data-r]"); if (!b || !lastJob) return;

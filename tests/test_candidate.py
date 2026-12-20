@@ -81,6 +81,45 @@ def git(path, *args):
                           capture_output=True, text=True).stdout.strip()
 
 
+class SuggestExamplesTest(unittest.TestCase):
+    """Examples come from lines a well-described pull request still owns."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.repo = Path(self.dir.name)
+        git(self.repo, "init", "-q", "-b", "main")
+        git(self.repo, "config", "user.email", "t@example.com")
+        git(self.repo, "config", "user.name", "T")
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def commit(self, path, text, message):
+        (self.repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (self.repo / path).write_text(text)
+        git(self.repo, "add", ".")
+        git(self.repo, "commit", "-qm", message)
+        return git(self.repo, "rev-parse", "HEAD")
+
+    def test_lines_a_described_pull_request_still_owns_become_an_example(self):
+        self.commit("src/a.py", "x = 1\n", "start")
+        kept = self.commit("src/a.py", "x = 1\n" + "".join(f"y{i} = {i}\n" for i in range(6)),
+                           "Cap retries (#12)")
+        gone = self.commit("src/b.py", "".join(f"z{i} = {i}\n" for i in range(6)), "Old code (#13)")
+        self.commit("src/b.py", "".join(f"w{i} = {i}\n" for i in range(6)), "Rewrite b")
+        prs = [{"number": 13, "title": "Old code", "body": "because", "merge_sha": gone},
+               {"number": 12, "title": "Cap retries", "body": "x" * 120, "merge_sha": kept}]
+        examples = candidate.suggest_examples(FakeGitHub(GOOD, []), "acme/widget", self.repo, prs,
+                                              ["src/a.py", "src/b.py"])
+        self.assertEqual(examples, [{"label": "#12 Cap retries", "path": "src/a.py", "start": 2, "end": 7}])
+
+    def test_files_outside_the_allowed_list_are_never_suggested(self):
+        sha = self.commit("tests/t.py", "".join(f"t{i} = {i}\n" for i in range(6)), "Tests (#5)")
+        prs = [{"number": 5, "title": "Tests", "body": "x" * 120, "merge_sha": sha}]
+        self.assertEqual(candidate.suggest_examples(FakeGitHub(GOOD, []), "acme/widget", self.repo,
+                                                    prs, ["src/a.py"]), [])
+
+
 class AddFlowTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

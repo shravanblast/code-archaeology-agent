@@ -317,14 +317,15 @@ class App:
             if mine.get(repo, {}).get("status") in ("cloning", "indexing", "ready"):
                 return result
             mine[repo] = {"status": "cloning", "detail": "downloading the full history"}
-        threading.Thread(target=self._clone_and_index, args=(owner, repo), daemon=True).start()
+        threading.Thread(target=self._clone_and_index, args=(owner, repo, result.get("_prs", [])),
+                         daemon=True).start()
         return result
 
-    def _set_added(self, owner, repo, status, detail):
+    def _set_added(self, owner, repo, status, detail, examples=()):
         with self.added_lock:
-            self.added[owner][repo] = {"status": status, "detail": detail}
+            self.added[owner][repo] = {"status": status, "detail": detail, "examples": list(examples)}
 
-    def _clone_and_index(self, owner, repo):
+    def _clone_and_index(self, owner, repo, prs=()):
         """One clone at a time, so a large project cannot starve the questions."""
         REQUEST_ID.set("add-repo")
         path = self.repo_path(repo)
@@ -340,9 +341,16 @@ class App:
                 result = ingest_repo(self.store, repo, path, ["."])
                 self._files.pop(repo, None)
                 files = len(self.files(repo))
-            if not files:
-                raise ValueError("no source files found")
-            self._set_added(owner, repo, "ready", f"{result['commits']:,} commits · {files:,} source files")
+                if not files:
+                    raise ValueError("no source files found")
+                self._set_added(owner, repo, "indexing", "finding lines written by described pull requests")
+                try:                                    # best effort: the project works without them
+                    examples = candidate.suggest_examples(self.github(), repo, path, prs, self.files(repo))
+                except Exception as err:
+                    examples = []
+                    log("added_examples_failed", "warning", repo=repo, error=str(err)[:200])
+            self._set_added(owner, repo, "ready", f"{result['commits']:,} commits · {files:,} source files",
+                            examples)
             log("added_repo_ready", repo=repo, commits=result["commits"], files=files)
         except subprocess.TimeoutExpired:
             self._set_added(owner, repo, "failed", "downloading took too long")
@@ -657,6 +665,7 @@ class Handler(BaseHTTPRequestHandler):
             log("repo_check_failed", "warning", error=str(err)[:200])
             return self._error(502, "could not reach GitHub to check this repository; try again")
         app.metrics.inc("repo_checks_total", outcome="pass" if result["ok"] else "fail")
+        result = {k: v for k, v in result.items() if not k.startswith("_")}
         if add and result["ok"]:
             return self._send(202, {**result, "status": "cloning"})
         return self._send(200 if result["ok"] else 422, result)

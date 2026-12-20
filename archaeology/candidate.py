@@ -12,6 +12,10 @@ not measured cut-offs.
 """
 import re
 
+from .config import REASON_MARKERS
+from .evaluate import line_runs
+from .ingest import git
+
 MIN_MERGED_PRS = 20          # of the most recent closed pull requests looked at
 PRS_SAMPLED = 50
 MIN_DESCRIBED_SHARE = 0.5    # share of merged PRs with a real description
@@ -94,4 +98,62 @@ def assess(github, repo, known=()):
                       "\"no recorded reason\" to almost every question.")
     checks.append(_check("Pull requests explain themselves", True,
                          f"{share:.0%} have a real description; {len(linking) / len(merged):.0%} link an issue"))
-    return result()
+    out = result()
+    # Kept server-side to pick example lines after indexing; never sent to the page.
+    out["_prs"] = [{"number": p.get("number"), "title": p.get("title") or "",
+                    "body": p.get("body") or "", "merge_sha": p.get("merge_commit_sha")}
+                   for p in described]
+    return out
+
+
+MAX_EXAMPLES = 3
+MAX_EXAMPLE_LINES = 12
+PRS_TRIED = 12
+
+
+def suggest_examples(github, repo, repo_path, prs, files, limit=MAX_EXAMPLES):
+    """Line ranges written by well-described pull requests that still survive today.
+
+    For the three evaluated projects the examples were picked by hand; for a
+    project a user adds, they are picked like this, at no model cost:
+    take the merged pull requests whose description is real (those stating a
+    reason first), find the commits they landed, and keep a run of lines one of
+    those commits still owns according to blame. One example per pull request,
+    each in a different file where possible.
+    """
+    allowed = set(files)
+    ranked = sorted(prs, key=lambda p: not any(m in p["body"].lower() for m in REASON_MARKERS))
+    runs_cache, examples, used_files = {}, [], set()
+
+    def runs(path):
+        if path not in runs_cache:
+            runs_cache[path] = line_runs(repo_path, path)
+        return runs_cache[path]
+
+    for pr in ranked[:PRS_TRIED]:
+        shas = [pr["merge_sha"]] if pr.get("merge_sha") else []
+        shas += [c.get("sha") for c in (github.get(f"/repos/{repo}/pulls/{pr['number']}/commits") or [])[:20]]
+        found = None
+        for sha in [s for s in shas if s]:
+            try:
+                changed = git(repo_path, "show", "--format=", "--name-only", sha).splitlines()
+            except Exception:                        # a commit not on the default branch
+                continue
+            for path in sorted((f for f in changed if f in allowed), key=lambda f: f in used_files)[:4]:
+                if sha not in runs(path):
+                    continue
+                start, end, _ = runs(path)[sha]
+                end = min(end, start + MAX_EXAMPLE_LINES - 1)
+                text = git(repo_path, "show", f"HEAD:{path}").splitlines()[start - 1:end]
+                if sum(1 for line in text if line.strip()) >= 3:
+                    found = {"label": f"#{pr['number']} {pr['title']}".strip(), "path": path,
+                             "start": start, "end": end}
+                    break
+            if found:
+                break
+        if found:
+            examples.append(found)
+            used_files.add(found["path"])
+            if len(examples) == limit:
+                break
+    return examples

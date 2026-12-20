@@ -242,7 +242,10 @@ among the last 50 closed), and do at least half of them have a real description.
 These rules exist because reasons live in pull requests: in the evaluated projects
 only 2–4% of commit messages give one. A failing project is refused with the
 reason. A passing one is cloned and indexed by a background thread (one at a
-time, with a time limit), and the page shows its progress. Added projects are
+time, with a time limit), and the page shows its progress. It then suggests up to three
+example ranges: for the well-described pull requests found by the check (those
+stating a reason first), it finds the commits they landed and uses blame to keep
+a run of lines one of those commits still owns. Added projects are
 visible only to the browser that added them (a random id kept in the browser),
 up to three per browser, and are kept in memory, so a restart clears them.
 
