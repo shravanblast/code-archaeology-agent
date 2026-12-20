@@ -34,6 +34,12 @@ button:disabled{opacity:.45;cursor:default}
 .code div{display:flex;white-space:pre;color:var(--mute);cursor:pointer;padding-right:12px}
 .code div:hover{background:#2a1a31}
 .code div.sel{background:#3a2040;color:var(--ink)}
+.code div.anchor{background:#5a2a4a;color:var(--ink);box-shadow:inset 3px 0 0 var(--rose)}
+.code.dragging{user-select:none}
+.code.dragging div{cursor:ns-resize}
+.selinfo{font-size:14px;color:var(--soft);margin:8px 0 0;min-height:20px}
+.selinfo b{color:var(--ink)}
+.selinfo.warn{color:var(--warn)}
 .code span{width:52px;flex:none;text-align:right;padding-right:14px;color:var(--dusk);user-select:none}
 .hint{font-size:14px;color:var(--mute);margin:8px 0 0}
 .status{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft);margin-bottom:10px}
@@ -84,7 +90,8 @@ ol.steps{margin:4px 0 0;padding-left:22px;font:13px/1.6 "JetBrains Mono",monospa
       <div><label for="end">To line</label><input id="end" type="number" min="1" inputmode="numeric"></div>
     </div>
     <div class="code" id="code"><div class="empty" style="cursor:default;padding:8px 14px">Connect, then pick a file.</div></div>
-    <p class="hint">Click a line to start the range, Shift-click to end it. Up to 80 lines.</p>
+    <p class="selinfo" id="selinfo" aria-live="polite"></p>
+    <p class="hint">Click the first line, then click the last line. Or drag across the lines. Up to 80 lines.</p>
     <p style="margin-top:12px"><button class="go" id="ask" disabled>Ask the agent</button></p>
   </section>
 
@@ -141,7 +148,7 @@ async function loadFiles() {
 async function loadCode(path, start, end) {
   try {
     const r = await api(`/v1/code?repo=${encodeURIComponent($("repo").value)}&path=${encodeURIComponent(path)}`);
-    lines = r.lines;
+    lines = r.lines; pending = null; $("selinfo").textContent = "";
     $("code").innerHTML = lines.map((t, i) => `<div data-n="${i + 1}"><span>${i + 1}</span>${esc(t)}</div>`).join("");
     if (start) setRange(start, end, true);
   } catch (err) {
@@ -151,12 +158,45 @@ async function loadCode(path, start, end) {
   canAsk();
 }
 
-function setRange(a, b, scroll) {
-  const s = Math.min(a, b), e = Math.max(a, b);
-  $("start").value = s; $("end").value = e;
-  [...$("code").children].forEach(d => d.classList.toggle("sel", +d.dataset.n >= s && +d.dataset.n <= e));
+const MAX_LINES = 80;
+let pending = null;   // first line clicked, waiting for the second click
+
+// Highlight a range and, unless the user is typing in a box, write it to the boxes.
+function setRange(a, b, scroll, fromBox) {
+  let s = Math.min(a, b), e = Math.max(a, b);
+  if (lines.length) { s = Math.max(1, Math.min(s, lines.length)); e = Math.max(1, Math.min(e, lines.length)); }
+  if (!fromBox) { $("start").value = s; $("end").value = e; }
+  paint(s, e);
   if (scroll) $("code").querySelector(`[data-n="${s}"]`)?.scrollIntoView({block: "center"});
   canAsk();
+}
+
+function paint(s, e) {
+  [...$("code").children].forEach(d => {
+    const n = +d.dataset.n;
+    d.classList.toggle("sel", n >= s && n <= e);
+    d.classList.toggle("anchor", pending !== null && n === pending);
+  });
+  const info = $("selinfo"), count = e - s + 1;
+  info.classList.remove("warn");
+  if (!lines.length || !s) { info.textContent = ""; return; }
+  if (pending !== null) { info.innerHTML = `Start: line <b>${pending}</b>. Now click the last line.`; return; }
+  if (count > MAX_LINES) { info.classList.add("warn"); info.textContent = `${count} lines selected. Pick at most ${MAX_LINES}.`; return; }
+  info.innerHTML = `Selected lines <b>${s}–${e}</b> (${count} line${count === 1 ? "" : "s"})`;
+}
+
+// While typing, only highlight valid values; tidy the boxes once the user leaves them.
+function fromBoxes(tidy) {
+  pending = null;
+  const s = +$("start").value, e = +$("end").value;
+  if (!tidy) {
+    if (s >= 1 && e >= s) paint(s, e); else paint(0, 0);
+    canAsk();
+    return;
+  }
+  if (s >= 1 && !(e >= 1)) setRange(s, s);
+  else if (e >= 1 && !(s >= 1)) setRange(e, e);
+  else if (s >= 1 && e >= 1) setRange(s, e);
 }
 
 function canAsk() {
@@ -212,17 +252,43 @@ $("usedemo").addEventListener("click", () => { $("apikey").value = "capstone-dem
 $("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
 $("repo").addEventListener("change", () => { $("path").value = ""; lines = []; loadFiles(); canAsk(); });
 $("path").addEventListener("change", () => loadCode($("path").value));
-$("start").addEventListener("input", () => setRange(+$("start").value, +$("end").value || +$("start").value));
-$("end").addEventListener("input", () => setRange(+$("start").value, +$("end").value));
-$("code").addEventListener("click", e => {
+["start", "end"].forEach(id => {
+  $(id).addEventListener("input", () => fromBoxes(false));
+  $(id).addEventListener("change", () => fromBoxes(true));
+});
+
+// Click first line, click last line. Or press and drag. Shift-click extends.
+let dragFrom = null, dragged = false;
+$("code").addEventListener("mousedown", e => {
+  const d = e.target.closest("[data-n]"); if (!d || e.button !== 0) return;
+  const n = +d.dataset.n;
+  e.preventDefault();
+  if (e.shiftKey && anchor) { pending = null; setRange(anchor, n); return; }
+  dragFrom = n; dragged = false;
+  $("code").classList.add("dragging");
+});
+$("code").addEventListener("mouseover", e => {
+  if (dragFrom === null) return;
   const d = e.target.closest("[data-n]"); if (!d) return;
   const n = +d.dataset.n;
-  if (e.shiftKey && anchor) setRange(anchor, n); else { anchor = n; setRange(n, n); }
+  if (n !== dragFrom) dragged = true;
+  if (dragged) { pending = null; anchor = dragFrom; setRange(dragFrom, n); }
+});
+document.addEventListener("mouseup", e => {
+  if (dragFrom === null) return;
+  const from = dragFrom; dragFrom = null;
+  $("code").classList.remove("dragging");
+  if (dragged) return;                       // a drag already set the range
+  if (pending !== null) {                    // second click: finish the range
+    const a = pending; pending = null; anchor = a; setRange(a, from);
+  } else {                                   // first click: start a new range
+    pending = from; anchor = from; setRange(from, from);
+  }
 });
 $("examples").addEventListener("click", async e => {
   const b = e.target.closest("[data-i]"); if (!b) return;
   const [, repo, path, s, en] = EXAMPLES[+b.dataset.i];
-  $("repo").value = repo; await loadFiles(); $("path").value = path; anchor = s;
+  $("repo").value = repo; await loadFiles(); $("path").value = path; anchor = s; pending = null;
   await loadCode(path, s, en);
 });
 $("ask").addEventListener("click", ask);
