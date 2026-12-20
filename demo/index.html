@@ -21,6 +21,10 @@ h1{font-weight:300;font-size:clamp(32px,5vw,52px);max-width:22ch}
 h1 b{font-weight:700}
 .lede{color:var(--soft);max-width:68ch;margin:14px 0 0;font-size:17px}
 .links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:15px}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--rose);color:#2a0d18;border-radius:12px;padding:14px 18px;margin-top:18px}
+.live b{font-size:17px}
+.live a{color:#2a0d18;font-weight:700}
+.live code{background:#2a0d18;color:#fff;padding:3px 8px;border-radius:6px;font-size:15px}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
 .fig{background:var(--panel);border-radius:12px;padding:16px 18px}
 .fig .n{font:300 44px/1 "Inter Tight",sans-serif}
@@ -95,6 +99,12 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
     <a href="https://github.com/shravanblast/code-archaeology-agent">Code on GitHub</a>
     <a href="https://github.com/shravanblast/code-archaeology-agent/blob/main/docs/SYSTEM_OVERVIEW.md">System design</a>
     <a href="https://github.com/shravanblast/code-archaeology-agent/blob/main/docs/PROBLEM_DATA_EVALUATION.md">Problem, data and evaluation</a>
+  </div>
+  <div class="live">
+    <b>Try it live</b>
+    <a href="https://code-archaeology-gzmz.onrender.com">code-archaeology-gzmz.onrender.com</a>
+    <span>API key: <code>capstone-demo-2026</code></span>
+    <span style="font-size:14px">Click <i>Use demo key</i>, pick an example, then <i>Ask the agent</i>. The first load after idle takes about a minute.</span>
   </div>
   <div class="figs" id="figs"></div>
   <p class="note">Agent: Claude Haiku 5.5. Judge: Claude Sonnet 5.5. Baseline: the subject of the commit that last touched the lines. 95% intervals in brackets.</p>

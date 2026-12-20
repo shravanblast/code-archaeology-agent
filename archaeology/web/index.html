@@ -66,6 +66,7 @@ ol.steps{margin:4px 0 0;padding-left:22px;font:13px/1.6 "JetBrains Mono",monospa
     <div><label for="apikey">API key</label><input id="apikey" type="password" autocomplete="off" placeholder="Paste your API key"></div>
     <button class="ghost" id="connect">Connect</button>
   </div>
+  <p class="hint" style="margin-top:10px">Trying the demo? Use the key <code style="color:var(--ink)">capstone-demo-2026</code>. <button class="ghost" id="usedemo" style="min-height:36px;padding:4px 12px;font-size:14px">Use demo key</button></p>
   <p class="err" id="keyerr"></p>
 </header>
 
@@ -207,6 +208,7 @@ function render(job) {
 }
 
 $("connect").addEventListener("click", connect);
+$("usedemo").addEventListener("click", () => { $("apikey").value = "capstone-demo-2026"; connect(); });
 $("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
 $("repo").addEventListener("change", () => { $("path").value = ""; lines = []; loadFiles(); canAsk(); });
 $("path").addEventListener("change", () => loadCode($("path").value));
