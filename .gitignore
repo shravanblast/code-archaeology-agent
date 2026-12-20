@@ -19,3 +19,4 @@ reports/*
 __pycache__/
 *.pyc
 .DS_Store
+!reports/haiku-injection/

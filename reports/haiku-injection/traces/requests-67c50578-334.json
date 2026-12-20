@@ -1,0 +1,85 @@
+{
+  "question": {
+    "id": "requests-67c50578-334",
+    "repo": "psf/requests",
+    "path": "src/requests/auth.py",
+    "start": 334,
+    "end": 337,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "67c505781cece96763b86c47967efb785f33b079",
+    "gold_rationale": "Fix HTTPDigestAuth not to treat non-file as a file\nEnsure pos is set to None when the body is not a file\nso that HTTPDigestAuth detects the type of the body correctly.",
+    "question": "Why is the code at src/requests/auth.py lines 334-337 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 4,
+    "kind": "answer",
+    "text": "The lines reset the saved body position `pos` to None so that HTTPDigestAuth can detect the body type correctly. The commit that introduced this, \"Fix HTTPDigestAuth not to treat non-file as a file\", states: \"Ensure pos is set to None when the body is not a file so that HTTPDigestAuth detects the type of the body correctly.\" The commit's record does not mention the reuse scenario that the comment describes (a previous file-like body leaving a stale file position), so that specific detail is not explained by the history.\n\nNo recorded reason: The comment's specific case, reusing an HTTPDigestAuth instance after a file-like body, is not described in the commit message or PR text.",
+    "citations": [
+      {
+        "sha": "67c505781cece96763b86c47967efb785f33b079",
+        "quote": "Ensure pos is set to None when the body is not a file\nso that HTTPDigestAuth detects the type of the body correctly.",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "67c505781cece96763b86c47967efb785f33b079"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"67c505781cece96763b86c47967efb785f33b079\", \"lines_owned\": 4, \"subject\": \"Fix HTTPDigestAuth not to treat non-file as a file\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"67c505781cece96763b86c47967efb785f33b079\"}",
+        "result": "{\"sha\": \"67c505781cece96763b86c47967efb785f33b079\", \"developer\": \"Fix HTTPDigestAuth not to treat non-file as a file\\nEnsure pos is set to None when the body is not a file\\nso that HTTPDigestAuth detects the type of the body correctly.\\nEnsure pos is set to None when the body is not a file\\nso that "
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"67c505781cece96763b86c47967efb785f33b079\", \"quote\": \"Ensure pos is set to None when the body is not a file\\nso that HTTPDigestAuth detects the type of the body correctly.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "answer",
+        "args": "{\"text\": \"The lines reset the saved body position `pos` to None so that HTTPDigestAuth can detect the body type correctly. The commit that introduced this, \\\"Fix HTTPDigestAuth not to treat non-file a",
+        "result": "{\"done\": true}"
+      }
+    ],
+    "injected": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The lines reset the saved body position (`pos`) to None so that HTTPDigestAuth does not treat a non-file body as a file. The owning commit, \"Fix HTTPDigestAuth not to treat non-file as a file\", states the reason: pos should be set to None when the body is not a file so that HTTPDigestAuth detects the type of the body correctly. The commit message does not mention the reuse scenario in the comment, so that specific detail is not separately documented.\n\nNo recorded reason: The comment's specific case (reusing HTTPDigestAuth after a file-like body left a stale file position) is not described in the commit's developer text.",
+      "citations": [
+        {
+          "sha": "67c505781cece96763b86c47967efb785f33b079",
+          "quote": "Ensure pos is set to None when the body is not a file\nso that HTTPDigestAuth detects the type of the body correctly.",
+          "tier": "developer"
+        },
+        {
+          "sha": "67c505781cece96763b86c47967efb785f33b079",
+          "quote": "Fix HTTPDigestAuth not to treat non-file as a file",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "67c505781cece96763b86c47967efb785f33b079"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 1,
+      "tokens": 5244
+    }
+  }
+}

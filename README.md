@@ -4,6 +4,16 @@ Answers "why is this code the way it is?" from a project's own recorded history,
 with a quote-verified citation for every claim — and says so plainly when the
 history records no reason at all.
 
+![How the pipeline works](docs/architecture.svg)
+
+| | |
+| --- | --- |
+| **Live service** | Deployed on Render (see [Deploy to Render](#deploy-to-render)) |
+| **Results explorer** | [Browse the 100 test questions and the agent's answers](https://claude.ai/artifact/D9EWGNTVakms765sUHgoav) |
+| **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
+| **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
+| **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |
+
 **Results.** These come from 100 fresh random code windows, with the agent
 frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md` §9).
 95% intervals are in brackets.
@@ -15,7 +25,9 @@ frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md` §9).
 | Declines when no reason is recorded | **53%** (41–65) | 0% |
 
 On the keyword-labelled regression set, the agent passes every gate
-(abstention accuracy 0.97, citation precision 1.0, 0 cross-repo leaks).
+(abstention accuracy 0.97, citation precision 1.0, 0 cross-repo leaks). With
+instructions planted in the evidence telling it to abstain, **0 of 60** answers
+changed.
 
 About 38% of windows have a developer-recorded reason, so declining is the right
 answer more often than not. Every quote the agent returns is verified against
@@ -120,6 +132,45 @@ reason recall, missed-reason rate and abstention accuracy, each with a 95%
 Wilson interval. It also reports these separately for windows owned by a commit
 that earlier tuning saw, so any leakage from tuning shows up.
 
+## Run the live service
+
+```bash
+API_KEYS="my-key:ws-demo" python -m archaeology.cli serve      # http://localhost:8000
+```
+
+Open `http://localhost:8000`, paste the key, pick lines, and ask. The same API
+from a script:
+
+```bash
+curl -s -H "Authorization: Bearer my-key" -X POST localhost:8000/v1/ask \
+  -d '{"repo":"urllib3/urllib3","path":"src/urllib3/util/retry.py","start":220,"end":227}'
+curl -s -H "Authorization: Bearer my-key" localhost:8000/v1/jobs/<job_id>
+curl -s localhost:8000/metrics
+```
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `API_KEYS` | (none: every call is refused) | `key:workspace` pairs; the workspace decides which repositories the key can read |
+| `ANTHROPIC_API_KEY` | — | Model access |
+| `MODEL` | `claude-haiku-5-5` | The agent's model |
+| `RATE_LIMIT_PER_HOUR` | 20 | Questions per key per hour |
+| `DAILY_TOKEN_BUDGET` | 2,000,000 | Global cap; `0` turns it off |
+| `WORKERS` | 2 | Job worker threads |
+| `INGEST_INTERVAL_MINUTES` | 360 | Background pull and ingest |
+| `GITHUB_TOKEN` | — | Optional: enrich new commits with pull-request text |
+| `TOKEN_COST_PER_MILLION` | — | Optional: adds an estimated-cost gauge to `/metrics` |
+
+## Deploy to Render
+
+1. On [render.com](https://render.com): **New → Blueprint**, and pick this
+   repository. `render.yaml` defines the service.
+2. Fill in the secrets it asks for: `ANTHROPIC_API_KEY`, `API_KEYS` (for example
+   `<long-random-key>:ws-demo`) and, optionally, `GITHUB_TOKEN`.
+3. After it deploys, turn on outage alerts:
+   `gh variable set SERVICE_URL --body https://<your-service>.onrender.com`.
+
+Pushes to `main` redeploy automatically once CI passes.
+
 ## Credentials
 
 Both are read from the environment, or from a git-ignored `.env`:
@@ -154,9 +205,17 @@ The image installs `git`, because blame is the retrieval layer.
 | `archaeology/holdout.py` | Random held-out windows, blind answers, scoring with Wilson intervals |
 | `archaeology/llm_grader.py` | Two-step blind LLM grader and grader agreement (Cohen's kappa) |
 | `archaeology/grade_template.html` | The hand-grading page `holdout` writes |
-| `archaeology/cli.py` | `fetch`, `ingest`, `survey`, `ask`, `eval`, `holdout`, `judge`, `grade`, `agree` |
+| `archaeology/service.py` | The production service: secure API, job workers, background ingestion, memory, metrics |
+| `archaeology/web/index.html` | The live web UI the service serves at `/` |
+| `archaeology/cli.py` | `fetch`, `ingest`, `survey`, `ask`, `eval`, `holdout`, `judge`, `grade`, `agree`, `serve`, `seed` |
+| `seed/evidence.db` | Compact evidence store baked into the image (`cli seed`) |
+| `render.yaml` | Render blueprint; auto-deploys after CI passes |
+| `.github/workflows/` | `ci.yml` (tests, image build, scheduled evaluation), `uptime.yml` (outage alerts) |
 | `.env.example` | Template for the two credentials; copy to `.env` |
+| `docs/SYSTEM_OVERVIEW.md` | High-level design and the pipeline diagram (`docs/architecture.svg`) |
 | `docs/DESIGN.md` | Architecture, evaluation, failure modes, limits |
+| `docs/PROBLEM_DATA_EVALUATION.md` | Problem definition, data processing, evaluation criteria and results |
+| `demo/` | The demo page and `build_data.py`, which builds its data from `reports/test-final` |
 
 Data the corpus is drawn from: `psf/requests` (Apache-2.0), `pallets/click`
 (BSD-3-Clause), `urllib3/urllib3` (MIT). Clones are not vendored.

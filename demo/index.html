@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Archaeology Agent demo</title>
+<meta name="claude:search" content="An interactive demo of an AI agent that explains why code is written the way it is, using only a project's git history. Browse 100 held-out test questions from three Python projects, each showing the code, the agent's cited answer or abstention, and an independent judge's verdict. Dark results explorer with headline metrics and a pipeline diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--raise:#2e1d36;--ink:#fff;--soft:#d9cfe0;--mute:#a897b5;--line:#3d2a47;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#7ee0b0;--warn:#ffc46b;--dev:#8fd3ff;--rev:#d2a8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 18px}
+.kicker{color:var(--dusk);font-size:15px;margin:0 0 10px}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);max-width:22ch}
+h1 b{font-weight:700}
+.lede{color:var(--soft);max-width:68ch;margin:14px 0 0;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 8px}
+.fig{background:var(--panel);border-radius:12px;padding:16px 18px}
+.fig .n{font:300 44px/1 "Inter Tight",sans-serif}
+.fig .n small{font-size:15px;color:var(--mute);margin-left:6px}
+.fig p{margin:6px 0 12px;color:var(--soft);font-size:15px}
+.bar{height:8px;background:var(--raise);border-radius:4px;margin:5px 0;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--rose)}
+.bar.b i{background:var(--dusk)}
+.blab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin:6px 0 0}
+#explore{padding:22px 0 36px}
+.ex{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px;align-items:start}
+.side{background:var(--panel);border-radius:12px;padding:12px;position:sticky;top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font:600 13px Inter,sans-serif;color:var(--soft);background:var(--raise);border:1px solid var(--line);border-radius:20px;padding:8px 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rose);color:#2a0d18;border-color:var(--rose)}
+input[type=search]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+input:focus-visible,button:focus-visible,.item:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.list{max-height:68vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;color:var(--ink);cursor:pointer;font:14px/1.35 Inter,sans-serif}
+.item:hover{background:var(--raise)}
+.item[aria-current=true]{background:var(--raise);box-shadow:inset 3px 0 0 var(--rose)}
+.item .p{font-family:"JetBrains Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+.item .o{font-size:13px;color:var(--mute)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.found{background:var(--ok)}.abstain{background:var(--dev)}.over{background:var(--rose)}.missed{background:var(--warn)}
+.main{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:16px 18px}
+.card h3{font-size:19px;font-weight:500;margin-bottom:10px}
+.loc{font-family:"JetBrains Mono",monospace;font-size:15px;overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;font-size:14px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--raise);margin-top:8px}
+.code{font:13px/1.55 "JetBrains Mono",monospace;background:var(--bg);border-radius:8px;padding:8px 0;overflow-x:auto}
+.code div{display:flex;padding:0 12px;color:var(--mute);white-space:pre}
+.code div.hit{color:var(--ink);background:#3a2040}
+.code span{width:44px;flex:none;text-align:right;padding-right:14px;color:var(--dusk);user-select:none}
+.text{white-space:pre-wrap;margin:0;color:var(--soft)}
+.quote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--dev);background:var(--raise);border-radius:0 8px 8px 0;font-size:15px}
+.quote.reviewers{border-color:var(--rev)}
+.quote small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.verdict h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.verdict p{margin:0;color:var(--soft);font-size:15px}
+.mark{font-weight:600;color:var(--ink)}
+details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.commit{border-top:1px solid var(--line);padding:10px 0}
+.commit .m{font-size:13px;color:var(--mute);font-family:"JetBrains Mono",monospace}
+.commit .s{font-weight:600;margin:2px 0}
+.commit pre{white-space:pre-wrap;font:13px/1.5 "JetBrains Mono",monospace;color:var(--soft);background:var(--bg);padding:8px 10px;border-radius:6px;margin:6px 0 0;max-height:240px;overflow:auto}
+.tag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;border:1px solid currentColor;margin-right:6px}
+.tag.d{color:var(--dev)}.tag.r{color:var(--rev)}
+section.how{padding:30px 0 40px;border-top:1px solid var(--line)}
+section.how h2{font-size:clamp(26px,3.5vw,38px);font-weight:300;margin-bottom:8px}
+section.how>.wrap>p{color:var(--soft);max-width:70ch}
+figure{margin:18px 0 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block;background:#fff}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px;max-width:80ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.steps div{background:var(--panel);border-radius:12px;padding:16px}
+.steps h3{font-size:18px;font-weight:500;margin-bottom:6px}
+.steps p{margin:0;color:var(--soft);font-size:15px}
+footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}.side{position:static}.list{max-height:300px}}
+@media(max-width:700px){.figs,.steps,.verdict{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">Code Archaeology Agent · capstone demo</p>
+  <h1>Finds <b>92%</b> of the reasons developers wrote down, and never invents a quote.</h1>
+  <p class="lede">Ask why a piece of code is written the way it is. The agent answers only from the project's git history and pull requests, quoting the developer word for word, or says that no reason was recorded. Below are its real outputs on 100 held-out test questions, each graded by an independent judge.</p>
+  <div class="links">
+    <a href="https://github.com/shravanblast/code-archaeology-agent">Code on GitHub</a>
+    <a href="https://github.com/shravanblast/code-archaeology-agent/blob/main/docs/SYSTEM_OVERVIEW.md">System design</a>
+    <a href="https://github.com/shravanblast/code-archaeology-agent/blob/main/docs/PROBLEM_DATA_EVALUATION.md">Problem, data and evaluation</a>
+  </div>
+  <div class="figs" id="figs"></div>
+  <p class="note">Agent: Claude Haiku 5.5. Judge: Claude Sonnet 5.5. Baseline: the subject of the commit that last touched the lines. 95% intervals in brackets.</p>
+</header>
+
+<main id="explore" class="wrap">
+  <div class="ex">
+    <aside class="side">
+      <div class="chips" id="chips"></div>
+      <input type="search" id="q" placeholder="Filter by file or repo" aria-label="Filter questions by file or repository">
+      <div class="list" id="list" role="listbox" aria-label="Test questions"><p class="note">Loading 100 questions…</p></div>
+    </aside>
+    <div class="main" id="detail"></div>
+  </div>
+</main>
+
+<section class="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p>History goes into a store; a question's lines are mapped by <code>git blame</code> to the commits that wrote them; the agent reads those commits and must quote verified developer text or abstain; a separate model grades the outputs on questions the agent never saw.</p>
+    <figure>
+      <img src="architecture.svg" alt="Pipeline diagram: ingest git history and pull requests into an access-scoped store; map a question's lines to owning commits with git blame; split evidence into developer and reviewer tiers for the agent, which must cite verified quotes or abstain; evaluate on 100 random held-out windows against two baselines, graded blind by a Sonnet judge.">
+      <figcaption>The commits that own the asked lines are the "chunks" of history the agent works from; only developer-written text can supply a reason.</figcaption>
+    </figure>
+    <div class="steps">
+      <div><h3>Ingest</h3><p>5,671 commits from requests, click and urllib3, plus 818 pull-request descriptions and 2,493 review comments, cached and access-scoped.</p></div>
+      <div><h3>Answer</h3><p>Quotes are checked word for word against the evidence. Answers need developer text, hedged answers are refused, and abstaining is a normal outcome.</p></div>
+      <div><h3>Evaluate</h3><p>100 random held-out windows. The judge decides from the history alone whether a reason exists, then marks the answers blind, without system names.</p></div>
+    </div>
+  </div>
+</section>
+<footer class="wrap">Data: <code>reports/test-final</code> in the repository, built by <code>demo/build_data.py</code>. Source projects: psf/requests (Apache-2.0), pallets/click (BSD-3-Clause), urllib3 (MIT).</footer>
+
+<script>
+{
+const OUT = {
+  found: ["Correct answer", "The agent gave a reason the history really records."],
+  over: ["Wrong answer", "The agent answered, but its quote only says what changed, or explains other code."],
+  abstain: ["Right to decline", "No reason is recorded, and the agent said so."],
+  missed: ["Missed a reason", "A reason was recorded, but the agent declined."],
+};
+const MARK = {correct: "Correct reason", what_only: "Only says what changed", wrong_lines: "A reason, but for other code", wrong: "Wrong or unsupported"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = v => Math.round(v * 100);
+const hashOf = id => "q-" + id.replace(/[^A-Za-z0-9-]/g, "-");
+let data, filter = "all", current;
+
+function figs(s) {
+  const rows = [
+    ["reason_recall", "find the recorded reason when one exists"],
+    ["answer_precision", "of answers give a real reason"],
+    ["abstention_accuracy", "decline when no reason is recorded"],
+  ];
+  document.getElementById("figs").innerHTML = rows.map(([k, label]) => {
+    const a = s.agent[k], b = s.baseline[k];
+    return `<div class="fig"><div class="n">${pct(a.value)}%<small>(${pct(a.low)}–${pct(a.high)})</small></div>
+      <p>${label}</p>
+      <div class="blab"><span>Agent</span><span>${pct(a.value)}%</span></div><div class="bar"><i style="width:${pct(a.value)}%"></i></div>
+      <div class="blab"><span>Baseline</span><span>${pct(b.value)}%</span></div><div class="bar b"><i style="width:${Math.max(pct(b.value), 0.5)}%"></i></div></div>`;
+  }).join("");
+}
+
+function shown() {
+  const term = document.getElementById("q").value.trim().toLowerCase();
+  return data.questions.filter(q => (filter === "all" || q.outcome === filter) &&
+    (!term || (q.path + " " + q.repo).toLowerCase().includes(term)));
+}
+
+function chips() {
+  const counts = {all: data.questions.length};
+  data.questions.forEach(q => counts[q.outcome] = (counts[q.outcome] || 0) + 1);
+  const opts = [["all", "All"], ...Object.entries(OUT).map(([k, v]) => [k, v[0]])];
+  document.getElementById("chips").innerHTML = opts.map(([k, label]) =>
+    `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${k === "all" ? "" : `<span class="dot ${k}"></span>`}${esc(label)} ${counts[k] || 0}</button>`).join("");
+}
+
+function list() {
+  const rows = shown();
+  const el = document.getElementById("list");
+  el.innerHTML = rows.length ? rows.map(q =>
+    `<button class="item" role="option" data-id="${esc(q.id)}" aria-current="${current && q.id === current.id}">
+      <div class="p">${esc(q.path.replace(/^src\//, ""))}:${q.start}–${q.end}</div>
+      <div class="o"><span class="dot ${q.outcome}"></span>${esc(OUT[q.outcome][0])} · ${esc(q.repo)}</div></button>`).join("")
+    : `<p class="note">No questions match.</p>`;
+}
+
+function detail(q) {
+  current = q;
+  const a = q.agent, j = q.judge;
+  const code = q.code.map(l => `<div class="${l.asked ? "hit" : ""}"><span>${l.n}</span>${esc(l.text)}</div>`).join("");
+  const cites = a.citations.map(c => `<blockquote class="quote ${esc(c.tier)}"><small>${esc(c.sha)} · verified in ${c.tier === "reviewers" ? "a review comment" : "the developer's own words"}</small>${esc(c.quote)}</blockquote>`).join("");
+  const history = q.history.map(c => `<div class="commit"><div class="m">${esc(c.sha)} · ${esc(c.date)} · owns ${c.lines} of these lines</div>
+      <div class="s">${esc(c.subject)}</div>${c.body ? `<pre>${esc(c.body)}</pre>` : ""}
+      ${c.pull ? `<div style="margin-top:8px"><span class="tag d">developer</span>Pull request #${esc(c.pull)}${c.pr ? `<pre>${esc(c.pr)}</pre>` : " (empty description)"}</div>` : ""}
+      ${c.reviews ? `<div class="note"><span class="tag r">reviewers</span>${c.reviews} review comment${c.reviews > 1 ? "s" : ""}</div>` : ""}</div>`).join("");
+  document.getElementById("detail").innerHTML = `
+    <div class="card"><div class="loc">${esc(q.path)} · lines ${q.start}–${q.end}</div>
+      <div class="note">${esc(q.repo)}</div>
+      <div class="badge"><span class="dot ${q.outcome}"></span>${esc(OUT[q.outcome][0])}: ${esc(OUT[q.outcome][1])}</div></div>
+    <div class="card"><h3>Code under question</h3><div class="code">${code}</div></div>
+    <div class="card"><h3>${a.kind === "answer" ? "Agent's answer" : "Agent declined"}</h3>
+      <p class="text">${esc(a.text || "(no text)")}</p>${cites}
+      <p class="note">${a.steps} tool calls${a.rejected ? ` · ${a.rejected} quote${a.rejected > 1 ? "s" : ""} rejected by the citation check` : ""}</p></div>
+    <div class="card"><h3>Judge's verdict</h3><div class="verdict">
+      <div><h4>Step 1: from the history alone, is a reason recorded?</h4>
+        <p><span class="mark">${j.reason === "yes" ? "Yes" : j.reason === "no" ? "No" : "Unsure"}</span>${j.quote ? ` · <q>${esc(j.quote)}</q>` : ""}</p>
+        <p class="note">${esc(j.why)}</p></div>
+      <div><h4>Step 2: the agent's answer, graded blind</h4>
+        ${a.kind === "answer" ? `<p><span class="mark">${esc(MARK[j.mark] || "Not marked")}</span></p><p class="note">${esc(j.critique)}</p>`
+          : `<p class="note">Declines are not marked. ${j.reason === "yes" ? "A reason existed, so this counts as a miss." : "No reason existed, so declining was right."}</p>`}</div></div></div>
+    <div class="card"><h3>Baseline said</h3><p class="text">“${esc(q.baseline)}”</p><p class="note">The subject of the commit that owns most of these lines. The baseline always answers.</p></div>
+    <div class="card"><details><summary>History of these lines: ${q.history.length} commit${q.history.length > 1 ? "s" : ""}</summary>${history}</details></div>`;
+  list();
+  if (location.hash !== "#" + hashOf(q.id)) history_replace(hashOf(q.id));
+}
+function history_replace(h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} }
+
+function fromHash() {
+  const h = location.hash.slice(1);
+  return data.questions.find(q => hashOf(q.id) === h);
+}
+
+function start(d) {
+  data = d;
+  figs(d.summary);
+  chips();
+  const first = fromHash() || d.questions.find(q => q.id === "urllib3-pyopenssl-522") || d.questions.find(q => q.outcome === "found");
+  detail(first);
+  document.getElementById("chips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    filter = b.dataset.f; chips(); list();
+    const rows = shown(); if (rows.length && !rows.includes(current)) detail(rows[0]);
+  });
+  document.getElementById("q").addEventListener("input", list);
+  document.getElementById("list").addEventListener("click", e => {
+    const b = e.target.closest(".item"); if (!b) return;
+    detail(data.questions.find(q => q.id === b.dataset.id));
+    if (innerWidth <= 900) document.getElementById("detail").scrollIntoView({behavior: "smooth"});
+  });
+  addEventListener("hashchange", () => { const q = fromHash(); if (q && q !== current) detail(q); });
+  addEventListener("claude:export", e => e.detail.setRows("#list", data.questions.map(q => ({
+    "Question": `${q.path}:${q.start}-${q.end}`, "Repository": q.repo, "Outcome": OUT[q.outcome][0],
+    "Agent": q.agent.kind === "answer" ? q.agent.text : "Declined: " + q.agent.text,
+    "Judge: reason recorded": q.judge.reason, "Judge: mark": MARK[q.judge.mark] || "", "Judge: critique": q.judge.critique || q.judge.why }))));
+}
+
+fetch("data.json").then(r => r.json()).then(start).catch(() => {
+  document.getElementById("list").innerHTML = `<p class="note">Could not load the test results.</p>`;
+});
+}
+</script>
+</body>
+</html>

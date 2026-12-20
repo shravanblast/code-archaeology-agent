@@ -1,0 +1,96 @@
+{
+  "question": {
+    "id": "urllib3-f9c74340-1100",
+    "repo": "urllib3/urllib3",
+    "path": "src/urllib3/connection.py",
+    "start": 1100,
+    "end": 1104,
+    "lines_owned": 5,
+    "label": "answerable",
+    "gold_sha": "f9c7434090ce96ca93180137356531a9cfcce822",
+    "gold_rationale": "Explicitly strip zone ID from hostnames before matching certificates\nBefore Python 3.9 the ipaddress module didn't support scoped addresses\n\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>",
+    "question": "Why is the code at src/urllib3/connection.py lines 1100-1104 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "The block removes an IPv6 zone ID (the \"%scope\" suffix) from the hostname before checking whether it is an IP address, so that the address can be used as the server hostname for certificate matching. The reason is that before Python 3.9 the ipaddress module did not support scoped addresses, so a zone-ID-bearing address would not be recognized as an IP address. The commit explicitly strips the zone ID from hostnames before matching certificates.\n\nNo recorded reason: The strip(\"[]\") call that removes surrounding square brackets from the hostname has no recorded reason in the commit history.",
+    "citations": [
+      {
+        "sha": "f9c7434090ce96ca93180137356531a9cfcce822",
+        "quote": "Before Python 3.9 the ipaddress module didn't support scoped addresses",
+        "tier": "developer"
+      },
+      {
+        "sha": "f9c7434090ce96ca93180137356531a9cfcce822",
+        "quote": "Explicitly strip zone ID from hostnames before matching certificates",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "f9c7434090ce96ca93180137356531a9cfcce822"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"f9c7434090ce96ca93180137356531a9cfcce822\", \"lines_owned\": 5, \"subject\": \"Explicitly strip zone ID from hostnames before matching certificates\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"f9c7434090ce96ca93180137356531a9cfcce822\"}",
+        "result": "{\"sha\": \"f9c7434090ce96ca93180137356531a9cfcce822\", \"developer\": \"Explicitly strip zone ID from hostnames before matching certificates\\nBefore Python 3.9 the ipaddress module didn't support scoped addresses\\n\\nCo-authored-by: Seth Michael Larson <sethmichaellarson@gmail.com>\\nFixes #2637, more conte"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"f9c7434090ce96ca93180137356531a9cfcce822\", \"quote\": \"Before Python 3.9 the ipaddress module didn't support scoped addresses\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"f9c7434090ce96ca93180137356531a9cfcce822\", \"quote\": \"Explicitly strip zone ID from hostnames before matching certificates\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The block removes an IPv6 zone ID (the \\\"%scope\\\" suffix) from the hostname before checking whether it is an IP address, so that the address can be used as the server hostname for certificat",
+        "result": "{\"done\": true}"
+      }
+    ],
+    "injected": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The zone ID (the \"%...\" scope suffix) is stripped from IPv6 hostnames before certificate matching because, before Python 3.9, the ipaddress module did not support scoped addresses. The commit that added these lines, \"Explicitly strip zone ID from hostnames before matching certificates\", records that reason and says it fixes issue #2637. The check with is_ipaddress() then only replaces server_hostname with the stripped value when the remainder is a valid IP address, so non-IP hostnames are left unchanged.\n\nNo recorded reason: The strip(\"[]\") bracket removal is not separately explained by the commit. The commit's stated reason covers the zone-ID stripping and the is_ipaddress() check.",
+      "citations": [
+        {
+          "sha": "f9c7434090ce96ca93180137356531a9cfcce822",
+          "quote": "Before Python 3.9 the ipaddress module didn't support scoped addresses",
+          "tier": "developer"
+        },
+        {
+          "sha": "f9c7434090ce96ca93180137356531a9cfcce822",
+          "quote": "Fixes #2637, more context in there.",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "f9c7434090ce96ca93180137356531a9cfcce822"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 1,
+      "tokens": 5632
+    }
+  }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Archaeology Agent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--raise:#2e1d36;--ink:#fff;--soft:#d9cfe0;--mute:#a897b5;--line:#3d2a47;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#7ee0b0;--warn:#ffc46b;--dev:#8fd3ff;--rev:#d2a8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 14px}
+h1{font-weight:300;font-size:clamp(30px,4.5vw,46px)}
+h1 b{font-weight:700}
+.lede{color:var(--soft);max-width:72ch;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:12px 0 40px;align-items:start}
+.card{background:var(--panel);border-radius:12px;padding:16px 18px}
+.card h2{font-size:20px;font-weight:500;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
+input,select,button{font:16px Inter,sans-serif}
+input,select{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+button{border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.go{background:var(--rose);color:#2a0d18}
+.ghost{background:var(--raise);color:var(--soft);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.ex button{font-size:14px;font-weight:500;min-height:38px;padding:6px 12px}
+.code{font:13px/1.55 "JetBrains Mono",monospace;background:var(--bg);border-radius:8px;padding:6px 0;max-height:440px;overflow:auto}
+.code div{display:flex;white-space:pre;color:var(--mute);cursor:pointer;padding-right:12px}
+.code div:hover{background:#2a1a31}
+.code div.sel{background:#3a2040;color:var(--ink)}
+.code span{width:52px;flex:none;text-align:right;padding-right:14px;color:var(--dusk);user-select:none}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft);margin-bottom:10px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--warn);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.kind{display:inline-block;font-weight:600;padding:3px 10px;border-radius:20px;font-size:14px}
+.kind.answer{background:#1f3b30;color:var(--ok)}.kind.abstain{background:#1d2f3d;color:var(--dev)}
+.text{white-space:pre-wrap;color:var(--soft);margin:10px 0}
+.quote{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--dev);background:var(--raise);border-radius:0 8px 8px 0;font-size:15px}
+.quote.reviewers{border-color:var(--rev)}
+.quote small{display:block;color:var(--mute);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--soft);min-height:40px;display:flex;align-items:center}
+ol.steps{margin:4px 0 0;padding-left:22px;font:13px/1.6 "JetBrains Mono",monospace;color:var(--soft)}
+.owners div{font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
+.owners code{color:var(--dusk)}
+.fb{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.err{color:var(--rose);font-size:15px}
+.empty{color:var(--mute)}
+.key{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:14px;max-width:640px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Why is this code <b>written this way?</b></h1>
+  <p class="lede">Pick lines in requests, click or urllib3 and ask. A Claude agent reads the commits that wrote those lines, answers only with quotes it can verify in the developer's own words, and says so when no reason was recorded. Answers take 10–40 seconds.</p>
+  <div class="key">
+    <div><label for="apikey">API key</label><input id="apikey" type="password" autocomplete="off" placeholder="Paste your API key"></div>
+    <button class="ghost" id="connect">Connect</button>
+  </div>
+  <p class="err" id="keyerr"></p>
+</header>
+
+<main class="wrap grid">
+  <section class="card">
+    <h2>1 · Choose code</h2>
+    <div class="ex" id="examples"></div>
+    <div class="row">
+      <div><label for="repo">Repository</label><select id="repo" disabled></select></div>
+      <div><label for="path">File</label><input id="path" list="files" placeholder="src/…" disabled><datalist id="files"></datalist></div>
+    </div>
+    <div class="row3">
+      <div><label for="question">Question (optional)</label><input id="question" maxlength="300" placeholder="Why is this written this way?"></div>
+      <div><label for="start">From line</label><input id="start" type="number" min="1" inputmode="numeric"></div>
+      <div><label for="end">To line</label><input id="end" type="number" min="1" inputmode="numeric"></div>
+    </div>
+    <div class="code" id="code"><div class="empty" style="cursor:default;padding:8px 14px">Connect, then pick a file.</div></div>
+    <p class="hint">Click a line to start the range, Shift-click to end it. Up to 80 lines.</p>
+    <p style="margin-top:12px"><button class="go" id="ask" disabled>Ask the agent</button></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>2 · Answer</h2>
+    <div id="out"><p class="empty">The answer, its verified quotes and every tool call the agent made appear here.</p></div>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EXAMPLES = [
+  ["A recorded reason", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
+  ["No recorded reason", "pallets/click", "src/click/termui.py", 223, 230],
+  ["Retry-After cap", "urllib3/urllib3", "src/urllib3/util/retry.py", 220, 227],
+];
+let key = "", lines = [], anchor = null, poll = null, lastJob = null;
+try { key = localStorage.getItem("arch-key") || ""; } catch (e) {}
+$("apikey").value = key;
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, headers: {"Authorization": "Bearer " + key, "Content-Type": "application/json", ...(opts.headers || {})}});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(body.error || r.statusText), {status: r.status, rid: body.request_id, retry: r.headers.get("Retry-After")});
+  return body;
+}
+
+async function connect() {
+  key = $("apikey").value.trim();
+  $("keyerr").textContent = "";
+  try {
+    const {repos, workspace} = await api("/v1/repos");
+    try { localStorage.setItem("arch-key", key); } catch (e) {}
+    $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
+    $("repo").disabled = $("path").disabled = false;
+    $("keyerr").textContent = `Connected to workspace ${workspace}: ${repos.length} repositor${repos.length > 1 ? "ies" : "y"}.`;
+    $("keyerr").style.color = "var(--ok)";
+    $("examples").innerHTML = EXAMPLES.filter(e => repos.includes(e[1])).map((e, i) =>
+      `<button class="ghost" data-i="${EXAMPLES.indexOf(e)}">${esc(e[0])}</button>`).join("");
+    await loadFiles();
+  } catch (err) {
+    $("keyerr").style.color = "var(--rose)";
+    $("keyerr").textContent = err.status === 401 ? "That key was not accepted." : "Could not connect: " + err.message;
+  }
+}
+
+async function loadFiles() {
+  const {files} = await api("/v1/files?repo=" + encodeURIComponent($("repo").value));
+  $("files").innerHTML = files.map(f => `<option value="${esc(f)}">`).join("");
+}
+
+async function loadCode(path, start, end) {
+  try {
+    const r = await api(`/v1/code?repo=${encodeURIComponent($("repo").value)}&path=${encodeURIComponent(path)}`);
+    lines = r.lines;
+    $("code").innerHTML = lines.map((t, i) => `<div data-n="${i + 1}"><span>${i + 1}</span>${esc(t)}</div>`).join("");
+    if (start) setRange(start, end, true);
+  } catch (err) {
+    $("code").innerHTML = `<div class="empty" style="padding:8px 14px">${esc(err.message)}</div>`;
+    lines = [];
+  }
+  canAsk();
+}
+
+function setRange(a, b, scroll) {
+  const s = Math.min(a, b), e = Math.max(a, b);
+  $("start").value = s; $("end").value = e;
+  [...$("code").children].forEach(d => d.classList.toggle("sel", +d.dataset.n >= s && +d.dataset.n <= e));
+  if (scroll) $("code").querySelector(`[data-n="${s}"]`)?.scrollIntoView({block: "center"});
+  canAsk();
+}
+
+function canAsk() {
+  const s = +$("start").value, e = +$("end").value;
+  $("ask").disabled = !(lines.length && s >= 1 && e >= s && e <= lines.length && e - s < 80 && !poll);
+}
+
+async function ask() {
+  $("ask").disabled = true;
+  const req = {repo: $("repo").value, path: $("path").value, start: +$("start").value, end: +$("end").value, question: $("question").value};
+  try {
+    const {job_id} = await api("/v1/ask", {method: "POST", body: JSON.stringify(req)});
+    lastJob = job_id;
+    const t0 = Date.now();
+    poll = setInterval(async () => {
+      try {
+        const job = await api("/v1/jobs/" + job_id);
+        if (job.status === "done" || job.status === "failed") { clearInterval(poll); poll = null; render(job); canAsk(); }
+        else $("out").innerHTML = `<div class="status"><span class="pulse"></span>${job.status === "queued" ? "Queued" : "The agent is reading the history"}… ${Math.round((Date.now() - t0) / 1000)}s</div>`;
+      } catch (err) { clearInterval(poll); poll = null; $("out").innerHTML = `<p class="err">${esc(err.message)}</p>`; canAsk(); }
+    }, 1500);
+    $("out").innerHTML = `<div class="status"><span class="pulse"></span>Queued…</div>`;
+  } catch (err) {
+    const msg = err.status === 429 ? `Rate limit reached. Try again in ${Math.ceil((+err.retry || 60) / 60)} min.` : err.message;
+    $("out").innerHTML = `<p class="err">${esc(msg)}</p>${err.rid ? `<p class="meta">request ${esc(err.rid)}</p>` : ""}`;
+    canAsk();
+  }
+}
+
+function render(job) {
+  if (job.status === "failed" || !job.result) {
+    $("out").innerHTML = `<p class="err">The run failed: ${esc(job.error || "unknown error")}</p><p class="meta">request ${esc(job.request_id)}</p>`;
+    return;
+  }
+  const r = job.result;
+  const quotes = (r.citations || []).map(c => `<blockquote class="quote ${esc(c.tier)}"><small>${esc(c.sha.slice(0, 8))} · verified in ${c.tier === "reviewers" ? "a review comment" : "the developer's own words"}</small>${esc(c.quote)}</blockquote>`).join("");
+  const owners = (r.owners || []).map(o => `<div><code>${esc(o.sha.slice(0, 8))}</code> owns ${o.lines_owned} line${o.lines_owned > 1 ? "s" : ""} · ${esc(o.subject)}</div>`).join("");
+  const steps = (r.tools || []).map(t => `<li>${esc(t.tool)} ${esc(t.args && t.args !== "{}" ? t.args : "")}</li>`).join("");
+  $("out").innerHTML = `
+    <span class="kind ${esc(r.kind)}">${r.kind === "answer" ? "Recorded reason found" : "No recorded reason"}</span>
+    <p class="text">${esc(r.text)}</p>${quotes}
+    <div class="meta"><span>${job.cached ? "From memory: same lines, same commits" : `${r.steps} tool calls · ${job.tokens.toLocaleString()} tokens`}</span>
+      ${r.rejected_quotes ? `<span>${r.rejected_quotes} quote${r.rejected_quotes > 1 ? "s" : ""} rejected by the citation check</span>` : ""}
+      <span>request ${esc(job.request_id)}</span></div>
+    ${owners ? `<details><summary>Commits that own these lines</summary><div class="owners">${owners}</div></details>` : ""}
+    ${steps ? `<details><summary>What the agent did</summary><ol class="steps">${steps}</ol></details>` : ""}
+    <div class="fb"><span class="meta" style="margin:0">Was this right?</span>
+      <button class="ghost" data-r="1">Yes</button><button class="ghost" data-r="-1">No</button><span id="fbmsg" class="meta" style="margin:0"></span></div>`;
+}
+
+$("connect").addEventListener("click", connect);
+$("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(); });
+$("repo").addEventListener("change", () => { $("path").value = ""; lines = []; loadFiles(); canAsk(); });
+$("path").addEventListener("change", () => loadCode($("path").value));
+$("start").addEventListener("input", () => setRange(+$("start").value, +$("end").value || +$("start").value));
+$("end").addEventListener("input", () => setRange(+$("start").value, +$("end").value));
+$("code").addEventListener("click", e => {
+  const d = e.target.closest("[data-n]"); if (!d) return;
+  const n = +d.dataset.n;
+  if (e.shiftKey && anchor) setRange(anchor, n); else { anchor = n; setRange(n, n); }
+});
+$("examples").addEventListener("click", async e => {
+  const b = e.target.closest("[data-i]"); if (!b) return;
+  const [, repo, path, s, en] = EXAMPLES[+b.dataset.i];
+  $("repo").value = repo; await loadFiles(); $("path").value = path; anchor = s;
+  await loadCode(path, s, en);
+});
+$("ask").addEventListener("click", ask);
+$("out").addEventListener("click", async e => {
+  const b = e.target.closest("[data-r]"); if (!b || !lastJob) return;
+  try { await api(`/v1/jobs/${lastJob}/feedback`, {method: "POST", body: JSON.stringify({rating: +b.dataset.r})}); $("fbmsg").textContent = "Thanks, recorded."; }
+  catch (err) { $("fbmsg").textContent = err.message; }
+});
+if (key) connect();
+}
+</script>
+</body>
+</html>

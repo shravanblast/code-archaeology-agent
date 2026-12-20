@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 770" role="img" aria-label="Pipeline: a live web UI or API client calls a secure API that maps each key to a workspace and queues questions for workers, which serve remembered answers or run the agent; git history and GitHub pull requests are ingested into an access-scoped store; a question's line range is mapped by git blame to the commits that own it, whose evidence is split into developer and reviewer tiers for a Claude agent that must quote verified text or abstain; the agent is evaluated on 100 random held-out windows against two baselines, graded blind by a separate Sonnet judge." font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#44403c"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="770" fill="#ffffff"/>
+  <rect x="0" y="0" width="1000" height="150" fill="#fff7ed"/>
+  <text x="20" y="24" font-size="12" font-weight="700" fill="#9a3412" letter-spacing="0.5">0 · SERVE: the live workflow (deployed on Render)</text>
+  <g fill="#ffffff" stroke="#44403c" stroke-width="1.4">
+    <rect x="40" y="44" width="170" height="80" rx="8"/>
+    <rect x="250" y="44" width="210" height="80" rx="8"/>
+    <rect x="500" y="44" width="210" height="80" rx="8"/>
+    <rect x="750" y="44" width="210" height="80" rx="8"/>
+  </g>
+  <g fill="#1c1917" font-size="13" text-anchor="middle">
+    <text x="125" y="72" font-weight="700">Web UI / client</text>
+    <text x="125" y="92" font-size="11.5" fill="#57534e">pick lines, ask,</text>
+    <text x="125" y="108" font-size="11.5" fill="#57534e">rate the answer</text>
+    <text x="355" y="72" font-weight="700">Secure API</text>
+    <text x="355" y="92" font-size="11.5" fill="#57534e">API key → workspace</text>
+    <text x="355" y="108" font-size="11.5" fill="#57534e">validation · rate limit · budget</text>
+    <text x="605" y="72" font-weight="700">Job queue + workers</text>
+    <text x="605" y="92" font-size="11.5" fill="#57534e">memory first (same lines,</text>
+    <text x="605" y="108" font-size="11.5" fill="#57534e">same commits), else stage 2</text>
+    <text x="855" y="72" font-weight="700">Observability</text>
+    <text x="855" y="92" font-size="11.5" fill="#57534e">request IDs · JSON logs</text>
+    <text x="855" y="108" font-size="11.5" fill="#57534e">/metrics · /healthz · alerts</text>
+  </g>
+  <g fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)">
+    <path d="M210 84 H246"/>
+    <path d="M460 84 H496"/>
+    <path d="M710 84 H746"/>
+  </g>
+  <g transform="translate(0,160)">
+
+  <!-- band backgrounds -->
+  <rect x="0" y="0" width="1000" height="190" fill="#f5f5f4"/>
+  <rect x="0" y="200" width="1000" height="190" fill="#fafaf9"/>
+  <rect x="0" y="400" width="1000" height="210" fill="#f5f5f4"/>
+  <g font-size="12" font-weight="700" fill="#78716c" letter-spacing="0.5">
+    <text x="20" y="24">1 · INGEST: build the evidence store</text>
+    <text x="20" y="224">2 · CHUNK &amp; ANSWER: one question</text>
+    <text x="20" y="424">3 · EVALUATE: held-out, graded blind</text>
+  </g>
+
+  <g fill="#ffffff" stroke="#44403c" stroke-width="1.4">
+    <!-- row 1 -->
+    <rect x="40" y="44" width="220" height="56" rx="8"/>
+    <rect x="40" y="116" width="220" height="56" rx="8"/>
+    <rect x="390" y="66" width="240" height="84" rx="8"/>
+    <rect x="740" y="66" width="220" height="84" rx="8"/>
+    <!-- row 2 -->
+    <rect x="40" y="252" width="170" height="80" rx="8"/>
+    <rect x="250" y="252" width="190" height="80" rx="8"/>
+    <rect x="480" y="236" width="210" height="116" rx="8"/>
+    <!-- row 3 -->
+    <rect x="40" y="452" width="190" height="80" rx="8"/>
+    <rect x="270" y="452" width="190" height="80" rx="8"/>
+    <rect x="500" y="436" width="230" height="116" rx="8"/>
+    <rect x="770" y="452" width="190" height="80" rx="8"/>
+  </g>
+  <!-- the agent, the thing under test -->
+  <rect x="730" y="236" width="230" height="116" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+
+  <!-- evidence tiers -->
+  <rect x="494" y="266" width="182" height="34" rx="5" fill="#e0f2fe" stroke="#0369a1"/>
+  <rect x="494" y="308" width="182" height="34" rx="5" fill="#f3e8ff" stroke="#7e22ce"/>
+
+  <g fill="#1c1917" font-size="13" text-anchor="middle">
+    <text x="150" y="68" font-weight="700">Git history</text>
+    <text x="150" y="87" font-size="11.5" fill="#57534e">3 Python repos · 5,671 commits</text>
+    <text x="150" y="140" font-weight="700">GitHub pull requests</text>
+    <text x="150" y="159" font-size="11.5" fill="#57534e">descriptions · review comments</text>
+
+    <text x="510" y="92" font-weight="700">Evidence store (SQLite)</text>
+    <text x="510" y="112" font-size="11.5" fill="#57534e">commits, PR text, "no PR" checks</text>
+    <text x="510" y="130" font-size="11.5" fill="#57534e">every read scoped to the workspace</text>
+
+    <text x="850" y="92" font-weight="700">Formatting commits</text>
+    <text x="850" y="112" font-size="11.5" fill="#57534e">"apply black", "pyupgrade"…</text>
+    <text x="850" y="130" font-size="11.5" fill="#57534e">listed so blame looks past them</text>
+
+    <text x="125" y="282" font-weight="700">Question</text>
+    <text x="125" y="302" font-size="11.5" fill="#57534e">file + line range</text>
+    <text x="125" y="318" font-size="11.5" fill="#57534e">"why is this written so?"</text>
+
+    <text x="345" y="282" font-weight="700">git blame</text>
+    <text x="345" y="302" font-size="11.5" fill="#57534e">lines → owning commits</text>
+    <text x="345" y="318" font-size="11.5" fill="#57534e">(the "chunks" of history)</text>
+
+    <text x="585" y="256" font-weight="700">Evidence per commit</text>
+    <text x="585" y="288" font-size="11.5" fill="#0c4a6e">developer: message + PR</text>
+    <text x="585" y="330" font-size="11.5" fill="#581c87">reviewers: support only</text>
+
+    <text x="845" y="258" font-weight="700" fill="#9a3412">Claude agent (tool loop)</text>
+    <text x="845" y="280" font-size="11.5" fill="#57534e">read · search · cite</text>
+    <text x="845" y="298" font-size="11.5" fill="#57534e">quote must match evidence</text>
+    <text x="845" y="316" font-size="11.5" fill="#57534e">hedged answers refused</text>
+    <text x="845" y="338" font-size="11.5" font-weight="700">→ cited answer, or abstain</text>
+
+    <text x="135" y="482" font-weight="700">100 random windows</text>
+    <text x="135" y="502" font-size="11.5" fill="#57534e">held out, unfiltered</text>
+    <text x="135" y="518" font-size="11.5" fill="#57534e">8 lines each, 3 repos</text>
+
+    <text x="365" y="482" font-weight="700">3 systems</text>
+    <text x="365" y="502" font-size="11.5" fill="#57534e">agent · baseline ·</text>
+    <text x="365" y="518" font-size="11.5" fill="#57534e">always-abstain</text>
+
+    <text x="615" y="458" font-weight="700">Sonnet judge</text>
+    <text x="615" y="480" font-size="11.5" fill="#57534e">Step 1, history only:</text>
+    <text x="615" y="496" font-size="11.5" fill="#57534e">is a reason recorded?</text>
+    <text x="615" y="518" font-size="11.5" fill="#57534e">Step 2, answers blind:</text>
+    <text x="615" y="534" font-size="11.5" fill="#57534e">correct · what-only · wrong</text>
+
+    <text x="865" y="478" font-weight="700">Scores, 95% CI</text>
+    <text x="865" y="498" font-size="11.5" fill="#57534e">recall 92% · precision 61%</text>
+    <text x="865" y="514" font-size="11.5" fill="#57534e">abstains right 53%</text>
+  </g>
+
+  <g fill="none" stroke="#44403c" stroke-width="1.4" marker-end="url(#a)">
+    <path d="M260 72 H330 V96 H386"/>
+    <path d="M260 144 H330 V120 H386"/>
+    <path d="M850 150 V206 H345 V248"/>
+    <path d="M210 292 H246"/>
+    <path d="M440 292 H476"/>
+    <path d="M690 294 H726"/>
+    <path d="M510 150 V232"/>
+    <path d="M230 492 H266"/>
+    <path d="M460 492 H496"/>
+    <path d="M730 492 H766"/>
+  </g>
+  <path d="M845 352 V392 H365 V448" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#b)"/>
+
+  <g font-size="11" fill="#57534e">
+    <text x="270" y="40">git log · background worker</text>
+    <text x="270" y="168">REST, cached</text>
+    <text x="600" y="200">blame looks past these</text>
+    <text x="518" y="196">fetch, scoped</text>
+    <text x="835" y="384" fill="#c2410c" text-anchor="end">same agent, frozen before the test</text>
+  </g>
+  <text x="40" y="584" font-size="11.5" fill="#57534e">Regression check: 60 keyword-labelled questions with gates (abstention ≥ 0.80, citation precision ≥ 0.90, 0 cross-repo leaks), wired to exit codes for CI.</text>
+  </g>
+</svg>

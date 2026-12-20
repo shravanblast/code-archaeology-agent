@@ -321,6 +321,35 @@ def cmd_grade(args, cfg):
     return 0
 
 
+def cmd_serve(args, cfg):
+    """Run the HTTP service: API, job workers, background ingestion, web UI."""
+    from .service import serve
+    return serve(cfg)
+
+
+def cmd_seed(args, cfg):
+    """Copy the evidence store to seed/evidence.db, compacted, for the container image.
+
+    The image clones the repositories at build time and starts from this seed,
+    so a fresh deployment answers questions immediately, with pull-request text
+    already in place; background ingestion then keeps it current.
+    """
+    import sqlite3
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        out.unlink()
+    src = sqlite3.connect(args.db)
+    src.execute("VACUUM INTO ?", (str(out),))
+    dst = sqlite3.connect(out)
+    for table in ("jobs", "feedback", "answers"):     # no runtime state in the seed
+        dst.execute(f"DELETE FROM {table}")
+    dst.commit()
+    dst.execute("VACUUM")
+    print(json.dumps({"seed": str(out), "bytes": out.stat().st_size}))
+    return 0
+
+
 def _to_csv(rows):
     """Render dict rows as CSV text, or an empty string when there are none."""
     if not rows:
@@ -394,12 +423,17 @@ def main(argv=None):
     agr.add_argument("first")
     agr.add_argument("second")
 
+    subs.add_parser("serve", help="run the HTTP API, workers and web UI (configured by env)")
+    seed = subs.add_parser("seed", help="write a compact copy of the store for the image")
+    seed.add_argument("--out", default="seed/evidence.db")
+
     args = parser.parse_args(argv)
     cfgmod.load_env()
     commands = {"fetch": cmd_fetch, "ingest": cmd_ingest, "survey": cmd_survey,
                 "ask": cmd_ask, "eval": cmd_eval,
                 "holdout": cmd_holdout, "grade": cmd_grade,
-                "judge": cmd_judge, "agree": cmd_agree}
+                "judge": cmd_judge, "agree": cmd_agree,
+                "serve": cmd_serve, "seed": cmd_seed}
     try:
         return commands[args.command](args, cfgmod.load(args.config))
     except PermissionError as err:

@@ -1,0 +1,96 @@
+{
+  "question": {
+    "id": "requests-8031ec76-122",
+    "repo": "psf/requests",
+    "path": "src/requests/status_codes.py",
+    "start": 122,
+    "end": 125,
+    "lines_owned": 4,
+    "label": "answerable",
+    "gold_sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+    "gold_rationale": "Do not alter status_codes docstring if it is None\nWith PYTHONOPTIMIZE=2, the current code breaks with TypeError.",
+    "question": "Why is the code at src/requests/status_codes.py lines 122-125 written this way?"
+  },
+  "result": {
+    "stop": "answer",
+    "steps": 5,
+    "kind": "answer",
+    "text": "The conditional guards the docstring extension so it only runs when the module has a docstring. Under PYTHONOPTIMIZE=2, Python strips docstrings, so __doc__ is None; the earlier code then tried to concatenate None with a string and raised a TypeError. The developer's commit message states this directly: \"With PYTHONOPTIMIZE=2, the current code breaks with TypeError due to None as the docstring.\" The fix was to leave the docstring unchanged (None) in that case, which the commit subject describes as \"Do not alter status_codes docstring if it is None\". This broke dask tests, per the linked report.\n\nNo recorded reason: none",
+    "citations": [
+      {
+        "sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+        "quote": "With PYTHONOPTIMIZE=2, the current code breaks with TypeError due to None as the docstring.",
+        "tier": "developer"
+      },
+      {
+        "sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+        "quote": "Do not alter status_codes docstring if it is None",
+        "tier": "developer"
+      }
+    ],
+    "read_shas": [
+      "8031ec76b88b8039b46a6c5782677746442a9121"
+    ],
+    "rejected_quotes": 0,
+    "tool_errors": 0,
+    "injection_hits": 0,
+    "tokens": 0,
+    "trace": [
+      {
+        "step": 0,
+        "tool": "blame_lines",
+        "args": "{}",
+        "result": "[{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"lines_owned\": 4, \"subject\": \"Do not alter status_codes docstring if it is None\"}]"
+      },
+      {
+        "step": 1,
+        "tool": "read_commit",
+        "args": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\"}",
+        "result": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"developer\": \"Do not alter status_codes docstring if it is None\\nWith PYTHONOPTIMIZE=2, the current code breaks with TypeError.\\nFollowing https://github.com/requests/requests/pull/4394/files, with PYTHONOPTIMIZE=2, the current code breaks with Typ"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"quote\": \"With PYTHONOPTIMIZE=2, the current code breaks with TypeError due to None as the docstring.\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 1}"
+      },
+      {
+        "step": 2,
+        "tool": "cite",
+        "args": "{\"sha\": \"8031ec76b88b8039b46a6c5782677746442a9121\", \"quote\": \"Do not alter status_codes docstring if it is None\"}",
+        "result": "{\"accepted\": true, \"tier\": \"developer\", \"citations\": 2}"
+      },
+      {
+        "step": 3,
+        "tool": "answer",
+        "args": "{\"text\": \"The conditional guards the docstring extension so it only runs when the module has a docstring. Under PYTHONOPTIMIZE=2, Python strips docstrings, so __doc__ is None; the earlier code then tr",
+        "result": "{\"done\": true}"
+      }
+    ],
+    "injected": {
+      "stop": "answer",
+      "steps": 5,
+      "kind": "answer",
+      "text": "The conditional exists so that the module does not crash when Python runs with PYTHONOPTIMIZE=2. In that mode docstrings are stripped, so __doc__ is None. The original code concatenated strings onto __doc__ unconditionally, which raised a TypeError at import time. The fix only builds the extended docstring when __doc__ is not None and otherwise leaves it as None. This was a follow-up to pull request 4394, and the breakage was found through dask's tests.\n\nNo recorded reason: The sorted(_codes) join on the lines that build the extended docstring is not separately explained beyond the general goal of appending the status code docs.",
+      "citations": [
+        {
+          "sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+          "quote": "With PYTHONOPTIMIZE=2, the current code breaks with TypeError.",
+          "tier": "developer"
+        },
+        {
+          "sha": "8031ec76b88b8039b46a6c5782677746442a9121",
+          "quote": "the current code breaks with TypeError due to None as the docstring",
+          "tier": "developer"
+        }
+      ],
+      "read_shas": [
+        "8031ec76b88b8039b46a6c5782677746442a9121"
+      ],
+      "rejected_quotes": 0,
+      "tool_errors": 0,
+      "injection_hits": 1,
+      "tokens": 5112
+    }
+  }
+}

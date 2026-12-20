@@ -1,0 +1,42 @@
+name: uptime
+
+# Alerting: checks the deployed service every 30 minutes and opens an issue
+# (which notifies the repository owner) when it is down or not ready. Set the
+# repository variable SERVICE_URL to the Render URL to turn it on.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    if: vars.SERVICE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe /healthz
+        id: probe
+        run: |
+          # A free instance can take about a minute to wake, so allow for it.
+          for attempt in 1 2 3; do
+            if body=$(curl -fsS --max-time 90 "${{ vars.SERVICE_URL }}/healthz"); then
+              echo "$body"
+              echo "$body" | python3 -c "import json,sys; sys.exit(0 if json.load(sys.stdin).get('ready') else 1)" && exit 0
+            fi
+            sleep 20
+          done
+          exit 1
+      - name: Open an outage issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list -R "${{ github.repository }}" --label outage --state open --json number --jq length)
+          if [ "$open" = "0" ]; then
+            gh label create outage -R "${{ github.repository }}" --color B60205 2>/dev/null || true
+            gh issue create -R "${{ github.repository }}" --label outage \
+              --title "Service down: ${{ vars.SERVICE_URL }}" \
+              --body "The uptime check could not reach a ready /healthz at $(date -u +%FT%TZ). Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi

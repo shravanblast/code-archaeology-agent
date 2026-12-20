@@ -1,0 +1,25 @@
+# Render blueprint: New > Blueprint, pick this repository, fill in the secrets.
+services:
+  - type: web
+    name: code-archaeology
+    runtime: docker
+    plan: free                  # spins down when idle; starter + a disk keeps memory and jobs
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass   # deploy only after the CI checks on main pass
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false             # secret: set in the dashboard
+      - key: API_KEYS
+        sync: false             # secret: key:workspace pairs, e.g. demo-key:ws-demo
+      - key: GITHUB_TOKEN
+        sync: false             # optional: enriches commits newer than the seed
+      - key: MODEL
+        value: claude-haiku-5-5
+      - key: RATE_LIMIT_PER_HOUR
+        value: "20"
+      - key: DAILY_TOKEN_BUDGET
+        value: "2000000"
+      - key: WORKERS
+        value: "2"
+      - key: INGEST_INTERVAL_MINUTES
+        value: "360"

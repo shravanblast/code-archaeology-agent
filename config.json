@@ -41,6 +41,11 @@
     ],
     "ws-partner": [
       "urllib3/urllib3"
+    ],
+    "ws-demo": [
+      "psf/requests",
+      "pallets/click",
+      "urllib3/urllib3"
     ]
   },
   "gates": {
