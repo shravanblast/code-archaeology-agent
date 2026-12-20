@@ -216,9 +216,10 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
           </div>
           <div id="ownstat" aria-live="polite"></div>
           <table class="rules">
-            <caption>A project can run only if it passes all four checks</caption>
+            <caption>A project can run only if it passes all five checks</caption>
             <tr><th>Public repository</th><td>Exists, is public, isn't a fork</td></tr>
             <tr><th>Small enough to index</th><td>Under 250 MB</td></tr>
+            <tr><th>Written in a language we can read</th><td>At least half the code in a supported language</td></tr>
             <tr><th>Uses pull requests</th><td>At least 20 merged among the 50 most recent closed</td></tr>
             <tr><th>Pull requests explain themselves</th><td>At least half have a real description</td></tr>
           </table>

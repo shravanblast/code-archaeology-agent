@@ -56,6 +56,7 @@ GitHub API calls, and shows each check with a pass or fail:
 | --- | --- |
 | Public repository | Exists on GitHub and is public; not a fork |
 | Small enough to index | Under 250 MB |
+| Written in a language we can read | At least half the code (by GitHub's language count) in a supported language: Python, JavaScript/TypeScript, C/C++, Java/Kotlin, Go, Rust, C#, Ruby, PHP, CodeQL and about 30 more |
 | Uses pull requests | At least 20 merged among its 50 most recent closed pull requests |
 | Pull requests explain themselves | At least half of those have a real description (100+ characters) |
 

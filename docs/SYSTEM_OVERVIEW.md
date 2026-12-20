@@ -237,7 +237,8 @@ The web app at https://code-archaeology-gzmz.onrender.com works like this:
 
 **Testing your own project.** A user can paste a public GitHub link. Before
 anything is downloaded, the server asks GitHub a few free questions: is it public
-and not a fork, is it under 250 MB, does it use pull requests (at least 20 merged
+and not a fork, is it under 250 MB, is at least half its code in a language the
+site can list files for (from GitHub's language breakdown), does it use pull requests (at least 20 merged
 among the last 50 closed), and do at least half of them have a real description.
 These rules exist because reasons live in pull requests: in the evaluated projects
 only 2–4% of commit messages give one. A failing project is refused with the

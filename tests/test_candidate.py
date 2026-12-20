@@ -22,11 +22,14 @@ def pr(merged=True, body="x" * 150):
 
 
 class FakeGitHub:
-    def __init__(self, meta=None, pulls=()):
+    def __init__(self, meta=None, pulls=(), languages=None):
         self.meta, self.pulls, self.paths = meta, list(pulls), []
+        self.languages = {"Python": 90_000, "HTML": 10_000} if languages is None else languages
 
     def get(self, path):
         self.paths.append(path)
+        if path.endswith("/languages"):
+            return self.languages
         return self.meta if "/pulls" not in path else self.pulls
 
 
@@ -68,6 +71,15 @@ class AssessTest(unittest.TestCase):
             self.assertFalse(result["ok"], name)
             self.assertTrue(result["reason"], name)
             self.assertFalse(result["checks"][-1]["ok"], name)
+
+    def test_a_project_mostly_in_an_unreadable_language_is_refused(self):
+        for languages, detail in (({"Fortran": 80_000, "Python": 20_000}, "mostly Fortran"), ({}, "no code")):
+            result = candidate.assess(FakeGitHub(GOOD, [pr()] * 30, languages), "acme/widget")
+            self.assertFalse(result["ok"])
+            self.assertEqual(result["checks"][-1]["label"], "Written in a language we can read")
+            self.assertIn(detail, result["checks"][-1]["detail"])
+        result = candidate.assess(FakeGitHub(GOOD, [pr()] * 30, {"CodeQL": 70, "C++": 30}), "acme/widget")
+        self.assertTrue(result["ok"])
 
     def test_a_project_already_on_the_site_is_not_rechecked(self):
         github = FakeGitHub(GOOD, [pr()] * 30)

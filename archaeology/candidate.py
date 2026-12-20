@@ -41,6 +41,17 @@ def _check(label, ok, detail):
     return {"label": label, "ok": bool(ok), "detail": detail}
 
 
+# GitHub's names for the languages the site can list files in (service.SOURCE_EXTENSIONS).
+READABLE_LANGUAGES = {
+    "Python", "JavaScript", "TypeScript", "Vue", "Svelte", "C", "C++", "Objective-C", "Objective-C++",
+    "Java", "Kotlin", "Scala", "Groovy", "Go", "Rust", "Swift", "C#", "F#", "Visual Basic .NET",
+    "Ruby", "PHP", "Perl", "Lua", "R", "Julia", "Dart", "Elixir", "Erlang", "Clojure", "Haskell",
+    "OCaml", "Elm", "PureScript", "Zig", "Nim", "Shell", "PowerShell", "SQL", "PLpgSQL", "TSQL",
+    "CodeQL", "Protocol Buffer", "HCL",
+}
+MIN_READABLE_SHARE = 0.5
+
+
 def assess(github, repo, known=()):
     """Run the checks in order and stop at the first failure.
 
@@ -76,6 +87,23 @@ def assess(github, repo, known=()):
         checks.append(_check("Small enough to index", False, f"{size_mb} MB (limit {MAX_SIZE_MB} MB)"))
         return result(f"The repository is {size_mb} MB; the limit is {MAX_SIZE_MB} MB.")
     checks.append(_check("Small enough to index", True, f"{size_mb} MB"))
+
+    languages = github.get(f"/repos/{repo}/languages") or {}
+    total = sum(languages.values())
+    readable = sum(n for lang, n in languages.items() if lang in READABLE_LANGUAGES)
+    main = max(languages, key=languages.get) if languages else None
+    stats["main_language"] = main
+    if not total:
+        checks.append(_check("Written in a language we can read", False, "GitHub finds no code here"))
+        return result("GitHub finds no source code in this repository.")
+    if readable / total < MIN_READABLE_SHARE:
+        unread = [lang for lang in sorted(languages, key=languages.get, reverse=True)
+                  if lang not in READABLE_LANGUAGES][:2]
+        checks.append(_check("Written in a language we can read", False,
+                             f"mostly {' and '.join(unread)} ({1 - readable / total:.0%} of the code)"))
+        return result(f"Most of the code is in {' and '.join(unread)}, which this site cannot read yet.")
+    checks.append(_check("Written in a language we can read", True,
+                         f"mostly {main}" + (f"; {readable / total:.0%} readable" if readable / total < 0.995 else "")))
 
     closed = github.get(f"/repos/{repo}/pulls?state=closed&per_page={PRS_SAMPLED}") or []
     merged = [p for p in closed if p.get("merged_at")]
