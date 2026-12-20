@@ -58,8 +58,9 @@ button,input,select{font:inherit;color:inherit}
 .spacer{flex:1}
 .top .btn{min-height:34px;padding:5px 12px;font-size:14px}
 .wrap{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
-.hero h1{font-size:clamp(24px,3vw,32px);font-weight:700}
-.hero p{color:var(--mute);max-width:70ch;margin:8px 0 0}
+.hero{text-align:center;max-width:720px;margin:12px auto 4px}
+.hero h1{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+.hero p{color:var(--mute);font-size:16px;line-height:1.65;margin:12px auto 0;max-width:60ch;text-wrap:balance}
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:24px;align-items:start}
 @media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -68,7 +69,15 @@ button,input,select{font:inherit;color:inherit}
 .panel-h h2{font-size:16px;font-weight:600}
 .ex-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .ex-label span{font-weight:400;color:var(--mute)}
-.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:18px}
+.proj{display:block;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.proj:hover{border-color:var(--line2);background:var(--sunk)}
+.proj b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);font-family:"JetBrains Mono",monospace}
+.proj small{display:block;font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.proj.on{border-color:var(--blue);background:var(--blue-tint)}
+.proj.on b{color:var(--blue-dark)}
+.proj .yours{display:inline-block;font-size:10.5px;font-weight:600;color:var(--blue-dark);background:var(--blue-sel);border-radius:999px;padding:0 7px;margin-left:6px;font-family:Inter,system-ui,sans-serif;vertical-align:1px}
 .examples .btn{min-height:32px;padding:4px 12px;font-size:13px;font-weight:500;border-radius:999px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-bottom:12px}
 .row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.7fr) minmax(0,.7fr);gap:12px;margin-bottom:14px}
@@ -174,7 +183,9 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
 
     <div class="grid">
       <section class="panel">
-        <div class="panel-h"><span class="num">1</span><h2>Choose code</h2><span class="chip" id="wschip" style="margin-left:auto"></span></div>
+        <div class="panel-h"><span class="num">1</span><h2>Choose code</h2></div>
+        <div class="ex-label" id="wschip">Projects you can ask about</div>
+        <div class="projects" id="projects"></div>
         <div class="ex-label">Try an example</div>
         <div class="examples" id="examples"></div>
         <div class="own" id="own">
@@ -222,6 +233,11 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ABOUT = {
+  "psf/requests": "The most popular Python library for web requests",
+  "pallets/click": "A Python library for building command-line tools",
+  "urllib3/urllib3": "The low-level HTTP library that requests is built on",
+};
 const EXAMPLES = [
   ["urllib3: loading a private key", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
   ["click: docstring version notes", "pallets/click", "src/click/termui.py", 223, 230],
@@ -278,15 +294,18 @@ function showRepos(repos, workspace, select, added) {
   const chip = $("wschip");
   if (workspace) chip.dataset.ws = workspace;
   const ws = chip.dataset.ws || "";
-  const name = ws === "ws-demo" ? "Demo workspace" : "Workspace " + ws.replace(/^ws-/, "");
-  const mine = new Set((added || []).filter(a => a.status === "ready").map(a => a.repo));
-  const theirs = repos.filter(r => !mine.has(r));
-  const plural = n => `${n} project${n === 1 ? "" : "s"}`;
-  chip.textContent = `${name} · ${plural(theirs.length)}` + (mine.size ? ` + ${mine.size} of yours` : "");
-  chip.title = `Your access key belongs to this workspace, and the workspace decides which projects you can read: ${theirs.join(", ")}.`
-    + (mine.size ? ` Projects you added (${[...mine].join(", ")}) are visible only in this browser.` : " Projects you add are visible only in this browser.");
+  const name = ws === "ws-demo" ? "the demo workspace" : "workspace " + ws.replace(/^ws-/, "");
+  const mine = new Map((added || []).filter(a => a.status === "ready").map(a => [a.repo, a.detail]));
+  chip.textContent = `Projects you can ask about (${repos.length})`;
+  chip.title = `Your access key belongs to ${name}, which decides which projects you can read. Projects you add are visible only in this browser.`;
+  $("projects").innerHTML = repos.map(r => `<button class="proj" data-repo="${esc(r)}"><b>${esc(r)}${mine.has(r) ? '<span class="yours">yours</span>' : ""}</b>`
+    + `<small>${esc(ABOUT[r] || (mine.has(r) ? "Added by you · " + mine.get(r) : "A project in your workspace"))}</small></button>`).join("");
   $("repo").innerHTML = repos.map(r => `<option>${esc(r)}</option>`).join("");
   if (repos.includes(current)) $("repo").value = current;
+  markProject();
+}
+function markProject() {
+  document.querySelectorAll(".proj").forEach(b => b.classList.toggle("on", b.dataset.repo === $("repo").value));
 }
 
 /* ---------- your own project: check, then download and index ---------- */
@@ -486,6 +505,11 @@ $("owncheck").addEventListener("click", ownCheck);
 $("ownurl").addEventListener("keydown", e => { if (e.key === "Enter") ownCheck(); });
 $("apikey").addEventListener("keydown", e => { if (e.key === "Enter") connect(false); });
 $("signout").addEventListener("click", signOut);
+$("projects").addEventListener("click", e => {
+  const b = e.target.closest("[data-repo]"); if (!b || b.dataset.repo === $("repo").value) return;
+  $("repo").value = b.dataset.repo; $("repo").dispatchEvent(new Event("change"));
+});
+$("repo").addEventListener("change", markProject);
 $("repo").addEventListener("change", () => { $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`; loadFiles(); canAsk(); });
 $("path").addEventListener("change", () => loadCode($("path").value));
 ["start", "end"].forEach(id => {
@@ -521,7 +545,7 @@ document.addEventListener("mouseup", () => {
 $("examples").addEventListener("click", async e => {
   const b = e.target.closest("[data-i]"); if (!b) return;
   const [, repo, path, s, en] = EXAMPLES[+b.dataset.i];
-  $("repo").value = repo; await loadFiles(); $("path").value = path; anchor = s; pending = null;
+  $("repo").value = repo; markProject(); await loadFiles(); $("path").value = path; anchor = s; pending = null;
   await loadCode(path, s, en);
 });
 $("ask").addEventListener("click", ask);
