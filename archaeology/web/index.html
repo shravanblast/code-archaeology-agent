@@ -228,7 +228,7 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
         </div>
         <div class="row">
           <div><label class="field" for="repo">Repository</label><select class="input" id="repo"></select></div>
-          <div><label class="field" for="path">File</label><input class="input" id="path" list="files" placeholder="Start typing a path…"><datalist id="files"></datalist></div>
+          <div><label class="field" for="path">File</label><select class="input" id="path"><option value="">Choose a file…</option></select></div>
         </div>
         <div class="row3">
           <div><label class="field" for="question">Question <span style="color:var(--faint)">(optional)</span></label><input class="input" id="question" maxlength="300" placeholder="Why is this written this way?"></div>
@@ -420,8 +420,8 @@ async function ownAdd(url, checked) {
         : `No well-described pull request still owns lines today, so there are no suggested examples; pick any file below.</p>`));
       showRepos(repos, null, r.repo, added);
       renderExamples(repos, added);
-      $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`;
-      await loadFiles(); canAsk();
+      clearSelection();
+      await loadFiles();
     }
   }, 2000);
 }
@@ -440,13 +440,27 @@ function signOut() {
 }
 
 async function loadFiles() {
-  const {files} = await api("/v1/files?repo=" + encodeURIComponent($("repo").value));
-  $("files").innerHTML = files.map(f => `<option value="${esc(f)}">`).join("");
+  const repo = $("repo").value;
+  $("path").innerHTML = `<option value="">Loading files…</option>`;
+  const {files} = await api("/v1/files?repo=" + encodeURIComponent(repo));
+  if ($("repo").value !== repo) return;            // the user switched project meanwhile
+  $("path").innerHTML = `<option value="">Choose a file (${files.length})…</option>`
+    + files.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+}
+
+// Forget the file and lines picked in the previous project.
+function clearSelection() {
+  $("path").value = ""; lines = []; pending = null; anchor = null;
+  $("code").innerHTML = `<div class="empty">Choose a file, or try an example above.</div>`;
+  $("start").value = $("end").value = ""; $("selinfo").textContent = "";
+  markExample(); canAsk();
 }
 
 async function loadCode(path, start, end) {
   try {
-    const r = await api(`/v1/code?repo=${encodeURIComponent($("repo").value)}&path=${encodeURIComponent(path)}`);
+    const repo = $("repo").value;
+    const r = await api(`/v1/code?repo=${encodeURIComponent(repo)}&path=${encodeURIComponent(path)}`);
+    if ($("repo").value !== repo || $("path").value !== path) return;   // superseded by a newer choice
     lines = r.lines; pending = null; $("selinfo").textContent = "";
     $("code").innerHTML = lines.map((t, i) => `<div data-n="${i + 1}"><span>${i + 1}</span>${esc(t)}</div>`).join("");
     if (start) setRange(start, end, true);
@@ -568,8 +582,12 @@ $("projects").addEventListener("click", e => {
   $("repo").value = b.dataset.repo; $("repo").dispatchEvent(new Event("change"));
 });
 $("repo").addEventListener("change", markProject);
-$("repo").addEventListener("change", () => { $("path").value = ""; lines = []; $("code").innerHTML = `<div class="empty">Choose a file.</div>`; loadFiles(); canAsk(); });
-$("path").addEventListener("change", () => { markExample(); loadCode($("path").value); });
+$("repo").addEventListener("change", () => { clearSelection(); loadFiles(); });
+$("path").addEventListener("change", () => {
+  $("start").value = $("end").value = ""; $("selinfo").textContent = ""; pending = null; anchor = null;
+  markExample();
+  if ($("path").value) loadCode($("path").value); else clearSelection();
+});
 ["start", "end"].forEach(id => {
   $(id).addEventListener("input", () => fromBoxes(false, id));
   $(id).addEventListener("change", () => fromBoxes(true, id));
@@ -631,7 +649,8 @@ document.addEventListener("mouseup", () => {
 async function useExample(e) {
   const b = e.target.closest("[data-i]"); if (!b) return;
   const [, repo, path, s, en] = exampleList[+b.dataset.i];
-  $("repo").value = repo; markProject(); await loadFiles(); $("path").value = path; anchor = s; pending = null;
+  if ($("repo").value !== repo || $("path").options.length < 2) { $("repo").value = repo; markProject(); await loadFiles(); }
+  $("path").value = path; anchor = s; pending = null;
   await loadCode(path, s, en);
 }
 $("examples").addEventListener("click", useExample);
