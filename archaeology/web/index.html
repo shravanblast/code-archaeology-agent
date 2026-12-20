@@ -81,8 +81,8 @@ button,input,select{font:inherit;color:inherit}
 .panel-h h2{font-size:16px;font-weight:600}
 .ex-label{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
 .ex-label span{font-weight:400;color:var(--mute)}
-.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
-@media(max-width:560px){.examples{grid-template-columns:minmax(0,1fr)}}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.examples .btn{max-width:100%}
 .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:18px}
 .proj{display:block;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .proj:hover{border-color:var(--line2);background:var(--sunk)}
@@ -206,12 +206,8 @@ ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",mon
         <div class="panel-h"><span class="num">1</span><h2>Choose code</h2></div>
         <div class="ex-label" id="wschip">Projects you can ask about</div>
         <div class="projects" id="projects"></div>
-        <div class="ex-label">Try an example</div>
+        <div class="ex-label" id="exlabel">Try an example</div>
         <div class="examples" id="examples"></div>
-        <div id="myex" class="hidden">
-          <div class="ex-label">From your project <span>(lines written by pull requests that explain themselves)</span></div>
-          <div class="examples" id="myexamples"></div>
-        </div>
         <div class="own" id="own">
           <div class="ex-label">Or test a public GitHub project</div>
           <div class="own-row">
@@ -262,10 +258,14 @@ const ABOUT = {
   "pallets/click": "A Python library for building command-line tools",
   "urllib3/urllib3": "The low-level HTTP library that requests is built on",
 };
+// Hand-picked: each was answered with a verified quote in the graded runs.
 const EXAMPLES = [
-  ["urllib3: private key loading", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
-  ["click: version notes", "pallets/click", "src/click/termui.py", 223, 230],
-  ["urllib3: retry wait limit", "urllib3/urllib3", "src/urllib3/util/retry.py", 218, 220],
+  ["Unzipping a path inside a zip", "psf/requests", "src/requests/utils.py", 291, 298],
+  ["Lower-casing only the scheme", "psf/requests", "src/requests/adapters.py", 504, 511],
+  ["Version notes in docstrings", "pallets/click", "src/click/termui.py", 223, 230],
+  ["Printing with no stdout", "pallets/click", "src/click/utils.py", 285, 292],
+  ["Loading a private key", "urllib3/urllib3", "src/urllib3/contrib/pyopenssl.py", 522, 529],
+  ["The 6-hour retry wait limit", "urllib3/urllib3", "src/urllib3/util/retry.py", 218, 220],
 ];
 let key = "", lines = [], anchor = null, poll = null, lastJob = null, ownPoll = null;
 let browserId = "";
@@ -331,16 +331,23 @@ let exampleList = [];
 function renderExamples(repos, added) {
   const fixed = EXAMPLES.filter(e => repos.includes(e[1]));
   const mine = (added || []).filter(a => a.status === "ready").flatMap(a =>
-    (a.examples || []).map(x => [x.label, a.repo, x.path, x.start, x.end]));
+    (a.examples || []).map(x => [x.label, a.repo, x.path, x.start, x.end, true]));
   exampleList = [...fixed, ...mine];
-  const chip = (e, i, title) => `<button class="btn quiet" data-i="${i}" title="${esc(title)}">${esc(e[0])}</button>`;
-  $("examples").innerHTML = fixed.map((e, i) => chip(e, i, "Fills in the file and lines below")).join("");
-  $("myexamples").innerHTML = mine.map((e, i) => chip(e, fixed.length + i,
-    `${e[1]} · ${e[2]} lines ${e[3]}–${e[4]}: ${e[0]}`)).join("");
-  $("myex").classList.toggle("hidden", !mine.length);
+  showExamples();
+}
+function showExamples() {
+  const repo = $("repo").value;
+  const list = exampleList.map((e, i) => [e, i]).filter(([e]) => e[1] === repo);
+  const suggested = list.some(([e]) => e[5]);
+  $("exlabel").innerHTML = list.length
+    ? `Try an example from <b>${esc(repo)}</b>` + (suggested ? ` <span>(lines written by pull requests that explain themselves)</span>` : "")
+    : `No examples for <b>${esc(repo)}</b>; pick a file below`;
+  $("examples").innerHTML = list.map(([e, i]) =>
+    `<button class="btn quiet" data-i="${i}" title="${esc(e[2])} lines ${e[3]}–${e[4]}">${esc(e[0])}</button>`).join("");
 }
 function markProject() {
   document.querySelectorAll(".proj").forEach(b => b.classList.toggle("on", b.dataset.repo === $("repo").value));
+  if (exampleList.length) showExamples();
 }
 
 /* ---------- your own project: check, then download and index ---------- */
@@ -398,7 +405,7 @@ async function ownAdd(url, checked) {
       if (me.status === "failed") { show(1, `<p class="own-msg no">Could not add it: ${esc(me.detail)}</p>`, true); return; }
       const n = (me.examples || []).length;
       show(3, `<p class="own-msg ok">Ready: ${esc(me.detail)}. ` + (n
-        ? `${n} suggested example${n > 1 ? "s" : ""} added under <b>From your project</b>, or pick any file below.</p>`
+        ? `${n} suggested example${n > 1 ? "s" : ""} added under <b>Try an example</b>, or pick any file below.</p>`
         : `No well-described pull request still owns lines today, so there are no suggested examples; pick any file below.</p>`));
       showRepos(repos, null, r.repo, added);
       renderExamples(repos, added);
@@ -588,7 +595,6 @@ async function useExample(e) {
   await loadCode(path, s, en);
 }
 $("examples").addEventListener("click", useExample);
-$("myexamples").addEventListener("click", useExample);
 $("ask").addEventListener("click", ask);
 $("out").addEventListener("click", async e => {
   const b = e.target.closest("[data-r]"); if (!b || !lastJob) return;
