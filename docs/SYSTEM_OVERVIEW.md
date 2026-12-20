@@ -23,6 +23,15 @@ More detail: [DESIGN.md](DESIGN.md) (full design) and
 [PROBLEM_DATA_EVALUATION.md](PROBLEM_DATA_EVALUATION.md) (problem, data, evaluation).
 
 
+**Who chooses the lines?** The user does. In the live app you click a line range
+in a file (or send `start` and `end` to the API). The system never picks or
+guesses lines. Its job starts after that: `git blame` finds the commits that
+wrote exactly those lines. The only place lines are chosen at random is the
+evaluation (section 4). There, random windows stand in for "any code a user
+might ask about", so the agent is tested fairly instead of on hand-picked easy
+cases.
+
+
 ## 1. Ingest
 
 **Data.** Three open-source Python projects: `psf/requests`, `pallets/click` and
