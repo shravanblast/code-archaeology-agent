@@ -67,8 +67,8 @@ says why and does not let the project run.
 
 A project that passes is cloned and indexed in the background, with a status bar
 (Check, Download, Index, Ready), and then appears in the Repository list.
-The site also suggests up to three **example chips** for it, under "From your
-project": lines that a well-described pull request wrote and that still survive
+The site also suggests up to three **example chips** for it, shown when the
+project is selected: lines that a well-described pull request wrote and that still survive
 today (found with git blame, preferring pull requests whose description states
 a reason). These are the places most likely to have a recorded reason, picked at
 no model cost. Any
