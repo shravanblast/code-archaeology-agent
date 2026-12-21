@@ -533,6 +533,10 @@ function canAsk() {
 
 async function ask() {
   $("ask").disabled = true;
+  // Back up to the answer: the top of the page on a wide screen, the Answer panel on a phone.
+  const panel = $("out").closest(".panel") || $("out");
+  if (innerWidth > 960) scrollTo({top: 0, behavior: "smooth"});
+  else panel.scrollIntoView({behavior: "smooth", block: "start"});
   const req = {repo: $("repo").value, path: $("path").value, start: +$("start").value, end: +$("end").value, question: $("question").value};
   try {
     const {job_id} = await api("/v1/ask", {method: "POST", body: JSON.stringify(req)});
