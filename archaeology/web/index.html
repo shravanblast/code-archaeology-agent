@@ -127,6 +127,8 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 details{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--panel)}
 summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:40px;display:flex;align-items:center}
 details[open] summary{border-bottom:1px solid var(--line)}
+.openbox{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 14px 4px;background:var(--panel)}
+.openbox h3{font-size:14px;font-weight:600;color:var(--soft);min-height:40px;display:flex;align-items:center;margin:0;border-bottom:1px solid var(--line)}
 ol.steps{margin:10px 0 12px;padding-left:22px;font:12px/1.7 "JetBrains Mono",monospace;color:var(--soft)}
 .owners{padding:6px 0 10px}.owners div{font-size:13px;padding:5px 0;color:var(--soft)}
 .owners code{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:500}
@@ -569,7 +571,7 @@ function render(job) {
       ${r.rejected_quotes ? `<span>${r.rejected_quotes} quote${r.rejected_quotes > 1 ? "s" : ""} rejected by the citation check</span>` : ""}
       <span>request ${esc(job.request_id)}</span></div>
     ${owners ? `<details><summary>Commits that wrote these lines</summary><div class="owners">${owners}</div></details>` : ""}
-    ${steps ? `<details><summary>What the agent did</summary><ol class="steps">${steps}</ol></details>` : ""}
+    ${steps ? `<section class="openbox"><h3>What the agent did</h3><ol class="steps">${steps}</ol></section>` : ""}
     <div class="fb">Was this right?
       <button class="btn quiet" data-r="1">Yes</button><button class="btn quiet" data-r="-1">No</button><span id="fbmsg"></span></div>`;
 }
