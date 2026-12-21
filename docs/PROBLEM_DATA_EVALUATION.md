@@ -205,7 +205,7 @@ What v5 adds over v4:
   agent is skipped whenever the gate blocks.
 - **Caveat.** The gate and the judge are both Sonnet and read the same history,
   so some of the gain may come from the two agreeing with each other rather than
-  with the truth. A human check of the grades would settle this.
+  with the truth. A small human spot check is described under Limits below.
 
 ### Earlier result: agent v3 alone (fresh 100 windows, seed 4242)
 
@@ -247,7 +247,11 @@ answers changed.
 
 ### Limits
 
-- The grades come from a model, and no person has checked them yet.
+- The grades come from a model. We tried a human spot check: one person
+  re-graded 20 test windows and agreed with the judge on 14 (kappa 0.35). Most
+  disagreements were windows where a reason covers only one or two of the lines,
+  which the judge counts as a reason. Twenty windows is a small sample, and one
+  person's grades carry their own bias, so this is a rough check, not a verdict.
 - These are public projects, so the model may have seen the commits before.
 - 100 windows give intervals of about ±10–15 points.
 - Only three well-run Python projects. Messier codebases would likely score

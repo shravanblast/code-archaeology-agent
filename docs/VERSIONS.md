@@ -126,8 +126,10 @@ exactly v4's graded answer, or an abstention. `cli gate --out reports/test-v4`
 runs only the gate and scores v5 from the existing grades.
 
 **Caveat:** the gate and the judge are both Sonnet and read the same history,
-so part of the gain may be the two agreeing with each other. A human check of
-the grades would settle this.
+so part of the gain may be the two agreeing with each other. A 20-window human
+spot check agreed with the judge on 14 (see the Limits in
+[DESIGN.md](DESIGN.md#13-limits-and-next-steps)); it is too small, and too open to
+one person's bias, to settle this.
 
 
 ## Reports

@@ -290,10 +290,12 @@ answers changed.
 
 ## 13. Limits and next steps
 
-- **Grades come from a model.** No person has checked them yet. The tools for
-  doing so (`grade.html` and `agree`) are ready. The v5 reason gate and the judge
-  are both Sonnet and read the same history, which makes a human check more
-  important.
+- **Grades come from a model.** The v5 reason gate and the judge are both Sonnet
+  and read the same history. We tried a human spot check: one person re-graded
+  20 test windows and agreed with the judge on 14 (kappa 0.35). Most
+  disagreements were windows where a reason covers only one or two of the lines,
+  which the judge counts as a reason. Twenty windows is a small sample, and one
+  person's grades carry their own bias, so this is a rough check, not a verdict.
 - **Abstention is better, not solved.** v5 declines correctly on 80% of windows
   with no recorded reason (v3: 53%). The rest are mostly answers that restate
   what changed as if it were why.
