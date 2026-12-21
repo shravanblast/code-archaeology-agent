@@ -136,7 +136,9 @@ one person's bias, to settle this.
 
 | Run | Folder |
 | --- | --- |
+| v1, v2, v3 on the development set | `reports/holdout`, `reports/holdout-v2`, `reports/holdout-v3` |
 | v3 test (seed 4242) | `reports/test-final` |
 | v4 vs v3, development | `reports/dev-v4` (also the gate and Sonnet-check replays) |
 | Stricter check experiment, development | `reports/dev-v4b` |
 | v5, v4 and v3, test (seed 9090) | `reports/test-v4` (`gate-v5.json` holds v5's scores) |
+| Regression set (60 questions): agent, injection run, no-model baseline | `reports/haiku-final`, `reports/haiku-injection`, `reports/baseline` |

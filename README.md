@@ -116,10 +116,12 @@ Ask one question:
 python -m archaeology.cli ask psf/requests src/requests/adapters.py 120 150
 ```
 
-The key is read from the environment. Either export it, or paste it into `.env`:
+The key is read from the environment. Either export it, or put it in a file
+named `.env` in the project folder:
 
 ```bash
-cp .env.example .env     # then paste the key after ANTHROPIC_API_KEY=
+ANTHROPIC_API_KEY=your-key-here
+GITHUB_TOKEN=optional-github-token
 ```
 
 `.env` is git-ignored. A variable exported in your shell takes precedence over
@@ -268,7 +270,6 @@ The image installs `git`, because blame is the retrieval layer.
 | `seed/evidence.db` | Compact evidence store baked into the image (`cli seed`) |
 | `render.yaml` | Render blueprint; auto-deploys after CI passes |
 | `.github/workflows/` | `ci.yml` (tests and image build on every push; the paid evaluation only when started by hand), `uptime.yml` (outage alerts) |
-| `.env.example` | Template for the two credentials; copy to `.env` |
 | `docs/SYSTEM_OVERVIEW.md` | High-level design and the pipeline diagram (`docs/architecture.svg`) |
 | `docs/DESIGN.md` | Architecture, evaluation, failure modes, limits |
 | `docs/VERSIONS.md` | Every agent version and experiment, with scores, and the version-history diagram (`docs/architecture-history.svg`) |

@@ -12,7 +12,7 @@ WORKDIR /app
 COPY archaeology/ ./archaeology/
 COPY tests/ ./tests/
 COPY seed/ ./seed/
-COPY config.json requirements.txt ./
+COPY config.json ./
 
 # Full clones of every configured repository, taken at build time.
 RUN python -c "import json,subprocess; [subprocess.run(['git','clone','--quiet',s['url'],'/opt/repos/'+r.split('/')[1]],check=True) for r,s in json.load(open('config.json'))['repos'].items()]"

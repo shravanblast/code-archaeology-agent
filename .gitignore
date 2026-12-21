@@ -9,7 +9,6 @@ cache/
 # Evaluation output: keep only the runs the documentation cites
 reports/*
 !reports/baseline/
-!reports/haiku-pr-descriptions/
 !reports/haiku-final/
 !reports/holdout/
 !reports/holdout-v2/
