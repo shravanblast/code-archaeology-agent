@@ -3,9 +3,7 @@ name: ci
 on:
   push:
   pull_request:
-  workflow_dispatch:       # run the metered evaluation by hand
-  schedule:
-    - cron: "37 6 * * 1"   # weekly, for the metered evaluation job
+  workflow_dispatch:       # the metered evaluation runs only when started by hand
 
 jobs:
   tests:
@@ -29,8 +27,8 @@ jobs:
       - run: docker build -t code-archaeology .
 
   evaluation:
-    # Metered: needs ANTHROPIC_API_KEY, so it runs on a schedule or by hand, not per push.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # Metered: spends ANTHROPIC_API_KEY credit, so it runs only when started by hand.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

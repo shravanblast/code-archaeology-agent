@@ -267,7 +267,7 @@ The image installs `git`, because blame is the retrieval layer.
 | `archaeology/cli.py` | `fetch`, `ingest`, `survey`, `ask`, `eval`, `holdout`, `judge`, `gate`, `grade`, `agree`, `serve`, `seed` |
 | `seed/evidence.db` | Compact evidence store baked into the image (`cli seed`) |
 | `render.yaml` | Render blueprint; auto-deploys after CI passes |
-| `.github/workflows/` | `ci.yml` (tests, image build, scheduled evaluation), `uptime.yml` (outage alerts) |
+| `.github/workflows/` | `ci.yml` (tests and image build on every push; the paid evaluation only when started by hand), `uptime.yml` (outage alerts) |
 | `.env.example` | Template for the two credentials; copy to `.env` |
 | `docs/SYSTEM_OVERVIEW.md` | High-level design and the pipeline diagram (`docs/architecture.svg`) |
 | `docs/DESIGN.md` | Architecture, evaluation, failure modes, limits |
