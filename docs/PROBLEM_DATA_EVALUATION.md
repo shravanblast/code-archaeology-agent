@@ -35,9 +35,11 @@ with exact quotes from the history, or clearly say that no reason was recorded.
 - **Users:** developers and code reviewers.
 - **Input:** repository, file, line range.
 - **Output:** a cited answer, or an abstention.
-- **In scope:** three open-source Python projects, non-test source files.
-- **Out of scope:** explaining what code does, private repositories, other
-  languages.
+- **In scope:** three open-source Python projects, non-test source files. These
+  are what the results measure.
+- **Also available, but not measured:** public GitHub projects that users add on
+  the website, in about 40 languages.
+- **Out of scope:** explaining what code does, private repositories.
 
 ### What success means
 
@@ -56,7 +58,7 @@ with exact quotes from the history, or clearly say that no reason was recorded.
 | --- | --- | --- |
 | psf/requests (git history) | 2,482 commits | Apache-2.0 |
 | pallets/click (git history) | 1,335 commits | BSD-3-Clause |
-| urllib3/urllib3 (git history) | 1,854 commits | MIT |
+| urllib3/urllib3 (git history) | 1,855 commits | MIT |
 | GitHub API (pull requests) | 818 descriptions, 2,493 review comments | same as above |
 
 These projects were chosen because they are mature, widely used, and have long
@@ -151,7 +153,8 @@ to test prompt injection.
 ### Main evaluation: v5, v4 and v3 (fresh 100 windows, seed 9090)
 
 v4 and v3 answered the same 100 new windows, and the judge graded them together
-without knowing which answer came from which.
+without knowing which answer came from which. v5 was scored from the same grades
+(explained below the table).
 
 | | Agent v5 (final) | Agent v4 | Agent v3 | Baseline |
 | --- | --- | --- | --- | --- |

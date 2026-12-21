@@ -6,7 +6,7 @@ the project's git history and answers with the reason the developer wrote down,
 backed by exact quotes. If no reason was ever recorded, it says so instead of
 guessing.
 
-Live demo: https://code-archaeology-gzmz.onrender.com (API key `capstone-demo-2026`)
+Live demo: https://code-archaeology-gzmz.onrender.com (access key `capstone-demo-2026`)
 
 ![Architecture of agent v5: interface, answering one question, data](architecture.svg)
 
@@ -35,7 +35,7 @@ cases.
 ## 1. Ingest
 
 **Data.** Three open-source Python projects: `psf/requests`, `pallets/click` and
-`urllib3/urllib3`. Together they have 5,671 commits that touch their source
+`urllib3/urllib3`. Together they have 5,672 commits that touch their source
 code.
 
 **Step 1: read git history.** For each project we take a full `git clone`, then
@@ -160,6 +160,20 @@ The rules below are **checked in code**, not just asked for in the prompt:
 The result is a cited answer or an abstention, plus a trace file listing every
 tool call.
 
+**Two extra checks around the agent** (added in v4 and v5, see
+[VERSIONS.md](VERSIONS.md)):
+
+- **Before: the reason gate.** A Claude Sonnet call reads the code and the full
+  history of its commits, and decides whether a reason is recorded for most of
+  the lines, a minor part, or none. On "none" the tool abstains and the agent
+  never runs. This raised correct abstention from 68% to 80%.
+- **After: the answer check.** A separate Claude Haiku call reads each draft
+  answer and refuses it if the quotes only describe the change or explain other
+  lines. After two refusals the agent must abstain.
+
+The agent also sees more than commit text: the issues a commit links to
+("fixes #914"), and the exact change (diff) that produced the selected lines.
+
 
 ## 4. Evaluate
 
@@ -231,24 +245,31 @@ The web app at https://code-archaeology-gzmz.onrender.com works like this:
    (20 questions per hour). It then returns a job id right away.
 3. A worker thread picks up the job. It first checks **memory**: if the same lines
    are still owned by the same commits, it returns the saved answer for free.
-   Otherwise it runs the agent.
+   Otherwise it runs the reason gate, and then the agent if the gate finds a
+   reason.
 4. The page polls the job every 1.5 seconds and shows the answer, its verified
    quotes and every tool call. The user can rate the answer up or down.
 
 **Testing your own project.** A user can paste a public GitHub link. Before
-anything is downloaded, the server asks GitHub a few free questions: is it public
-and not a fork, is it under 250 MB, is at least half its code in a language the
-site can list files for (from GitHub's language breakdown), does it use pull requests (at least 20 merged
-among the last 50 closed), and do at least half of them have a real description.
-These rules exist because reasons live in pull requests: in the evaluated projects
-only 2–4% of commit messages give one. A failing project is refused with the
-reason. A passing one is cloned and indexed by a background thread (one at a
-time, with a time limit), and the page shows its progress. It then suggests up to three
-example ranges: for the well-described pull requests found by the check (those
-stating a reason first), it finds the commits they landed and uses blame to keep
-a run of lines one of those commits still owns. Added projects are
-visible only to the browser that added them (a random id kept in the browser),
-up to three per browser, and are kept in memory, so a restart clears them.
+anything is downloaded, the server asks GitHub five free questions:
+
+1. Is it public, and not a fork?
+2. Is it under 250 MB?
+3. Is at least half its code in a language the site can read?
+4. Does it use pull requests (at least 20 merged among the last 50 closed)?
+5. Do at least half of those pull requests have a real description?
+
+These rules exist because reasons live in pull requests: in the evaluated
+projects only 2–4% of commit messages give one. A project that fails is refused
+with the reason. A project that passes:
+
+- is cloned and indexed by a background thread (one at a time, with a time
+  limit), while the page shows its progress;
+- gets up to three suggested examples: lines that a well-described pull request
+  wrote and that `git blame` shows still exist today;
+- is visible only to the browser that added them (a random id kept in the
+  browser), up to three per browser, and is kept in memory, so a restart clears
+  it.
 
 For operations, every request gets an id that appears in all of its log lines.
 `/metrics` counts requests, errors, tokens and feedback, and `/healthz` reports

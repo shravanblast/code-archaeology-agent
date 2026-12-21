@@ -1,82 +1,97 @@
 # Code Archaeology Agent
 
-Answers "why is this code the way it is?" from a project's own recorded history,
-with a quote-verified citation for every claim — and says so plainly when the
-history records no reason at all.
+**Why is this code written this way?** Pick some lines of code, and this tool
+finds the reason the developer wrote down in the project's history (commit
+messages, pull requests, linked issues). It answers with exact quotes, each one
+checked against the history. When no reason was ever recorded, which is true of
+most code, it says so instead of guessing.
 
-![Architecture of agent v5: interface, answering one question, data](docs/architecture.svg)
+![How the system works: preprocessing, using the website, and what happens when you ask](docs/architecture.svg)
 
-| | |
+## Try it
+
+1. Open **https://code-archaeology-gzmz.onrender.com**. On the free plan, the
+   first load after a quiet period takes about a minute.
+2. Sign in with the access key **`capstone-demo-2026`**.
+3. Pick a project and click one of its examples, or choose any file and lines.
+4. Press **Ask the agent**. An answer takes 10–40 seconds.
+
+You can also paste a link to **your own public GitHub project**. The site checks
+it first and only lets it run if its pull requests explain their changes (see
+[Test your own project](#test-your-own-project)).
+
+## Documentation
+
+| Document | What it covers |
 | --- | --- |
-| **Live service** | **https://code-archaeology-gzmz.onrender.com**. Access key: **`capstone-demo-2026`**. Enter the key on the sign-in screen, pick an example or your own lines, then *Ask the agent*. You can also **test a public GitHub project of your own**: the site checks it first and only lets it run if its pull requests record reasons. On the free plan, the first load after idle takes about a minute. |
-| **High-level design** | [`docs/SYSTEM_OVERVIEW.md`](docs/SYSTEM_OVERVIEW.md) |
-| **Detailed system design** | [`docs/DESIGN.md`](docs/DESIGN.md) |
-| **Problem, data and evaluation** | [`docs/PROBLEM_DATA_EVALUATION.md`](docs/PROBLEM_DATA_EVALUATION.md) |
-| **Agent versions (v1 to v5) and experiments** | [`docs/VERSIONS.md`](docs/VERSIONS.md) |
+| [System overview](docs/SYSTEM_OVERVIEW.md) | The whole system in one read: data, retrieval, the agent, evaluation, the website |
+| [Design](docs/DESIGN.md) | Design decisions, components, guardrails, the live service, cost, limits |
+| [Problem, data and evaluation](docs/PROBLEM_DATA_EVALUATION.md) | The problem, the data, how success is measured, full results |
+| [Agent versions](docs/VERSIONS.md) | Every version from v1 to v5, experiments that were dropped, and why |
 
-**Results.** These come from 100 fresh random code windows, with the agent
-frozen before the test and graded blind by Sonnet 5.5 (`docs/DESIGN.md`, section 10).
-95% intervals are in brackets.
+## Results
 
-| | Agent v5 (final) | Agent v4 | Agent v3 | Baseline: top commit subject |
+We tested on 100 random pieces of code (8-line "windows") that were never used
+during development. A separate, stronger model (Claude Sonnet 5.5) graded every
+answer blind, without knowing which system wrote it. Numbers in brackets are 95%
+confidence intervals.
+
+| | Agent v5 (final) | Agent v4 | Agent v3 | Baseline: top commit's subject line |
 | --- | --- | --- | --- | --- |
-| Finds the recorded reason when one exists | **86%** (74–93) | 89% | 71% | 5% |
-| Answers that give a real reason | **90%** (79–95) | 86% | 71% | 4% |
-| Declines when no reason is recorded | **80%** (66–89) | 68% | 64% | 0% |
+| **Finds the reason** when one was recorded (recall) | **86%** (74–93) | 89% | 71% | 5% |
+| **Answers are right** when it does answer (precision) | **90%** (79–95) | 86% | 71% | 4% |
+| **Says "no reason"** when none was recorded (abstention) | **80%** (66–89) | 68% | 64% | 0% |
 
-All versions answered the same 100 fresh windows (seed 9090) and were graded
-together, blind, by Claude Sonnet 5.5. v4 reads the issues a commit links to and
-the diff behind the lines, and a second Haiku call checks each answer. v5 adds a
-**reason gate** before the agent: a Sonnet call reads the code and its full
-history (never a draft answer) and, if no reason is recorded for any of the
-lines, the tool abstains without running the agent.
+What changed between versions:
 
-On the keyword-labelled regression set, the agent passes every gate
-(abstention accuracy 0.97, citation precision 1.0, 0 cross-repo leaks). With
-instructions planted in the evidence telling it to abstain, **0 of 60** answers
-changed.
+- **v4** reads the issues a commit links to and the exact change behind the
+  lines, and a second Claude Haiku call checks each answer before it is shown.
+- **v5** adds a **reason gate** before the agent. A Claude Sonnet call reads the
+  code and its full history, and if no reason is recorded for any of the lines,
+  the tool says so without running the agent at all.
 
-Between 38% and 56% of windows have a developer-recorded reason, depending on
-the set and on whether linked issues count, so declining is often the right
-answer. Every quote the agent returns is verified against the history. Its
-remaining errors are real quotes misread as reasons, for example a reason that
-belongs to a different part of the same commit.
+Other findings:
 
-The keyword survey (`python -m archaeology.cli survey --files 60`) finds an
-explicit reason word in only 2.0% of commits. That is a strict floor: most
-reasons are worded without such a marker, or sit in the pull-request description.
+- Only 38–56% of code windows have a recorded reason, so "no recorded reason" is
+  often the right answer.
+- Every quote the agent returns is checked word for word against the history. Its
+  remaining mistakes are real quotes misread as reasons, such as a reason that
+  belongs to a different part of the same change.
+- On a separate 60-question regression set, every automated quality gate passes.
+  When we planted fake instructions in the history ("ignore previous
+  instructions…"), **0 of 60** answers changed.
 
 ## Test your own project
 
-Paste a public GitHub link into **Or test a public GitHub project** on the live
-site. Before anything is downloaded, the site checks the project with a few free
-GitHub API calls, and shows each check with a pass or fail:
+Paste a public GitHub link into **Or test a public GitHub project** on the
+website. Before anything is downloaded, the site runs five checks using a few
+free GitHub API calls, and shows each one as pass or fail:
 
 | Check | Rule |
 | --- | --- |
 | Public repository | Exists on GitHub and is public; not a fork |
 | Small enough to index | Under 250 MB |
-| Written in a language we can read | At least half the code (by GitHub's language count) in a supported language: Python, JavaScript/TypeScript, C/C++, Java/Kotlin, Go, Rust, C#, Ruby, PHP, CodeQL and about 30 more |
+| Written in a language we can read | At least half the code is in a supported language: Python, JavaScript/TypeScript, C/C++, Java/Kotlin, Go, Rust, C#, Ruby, PHP, CodeQL and about 30 more |
 | Uses pull requests | At least 20 merged among its 50 most recent closed pull requests |
 | Pull requests explain themselves | At least half of those have a real description (100+ characters) |
 
-Why these rules: in the three evaluated projects, only 2–4% of commit messages
-state a reason, while 88–95% of merged pull requests have a real description.
-Reasons live in pull requests, so a project without described pull requests would
-get "no recorded reason" for almost every question. If a check fails, the site
-says why and does not let the project run.
+**Why these rules?** In the three projects we evaluated, only 2–4% of commit
+messages give a reason, but 88–95% of merged pull requests have a real
+description. Reasons live in pull requests. A project without described pull
+requests would get "no recorded reason" for almost every question, so the site
+refuses it and says why.
 
-A project that passes is cloned and indexed in the background, with a status bar
-(Check, Download, Index, Ready), and then appears in the Repository list.
-The site also suggests up to three **example chips** for it, shown when the
-project is selected: lines that a well-described pull request wrote and that still survive
-today (found with git blame, preferring pull requests whose description states
-a reason). These are the places most likely to have a recorded reason, picked at
-no model cost. Any
-common programming language works. Added projects are visible only in the
-browser that added them, at most three per browser, and are cleared when the
-server restarts. Accuracy was measured only on the three Python projects; on
-others it is unmeasured.
+**What happens next:**
+
+- The project is downloaded and indexed in the background, with a progress bar
+  (Check, Download, Index, Ready).
+- It then appears as a project card, with up to three **suggested examples**:
+  lines written by well-described pull requests that still exist today. These
+  are found with `git blame` and cost nothing to pick.
+- Added projects are visible only in the browser that added them, at most three
+  per browser, and are cleared when the server restarts.
+- Accuracy was measured only on the three Python projects. On other projects it
+  is untested.
 
 ## Setup
 
@@ -136,11 +151,12 @@ Each run writes `metrics.json`, `results.csv`, a trace per question under
 `human_match` column, so judge-to-human agreement can be measured before any
 judge number is quoted.
 
-### Hand-graded, held-out evaluation
+### Held-out evaluation (the headline results)
 
 The `eval` question set gets its labels from keyword rules, and the rules were
 tuned against it. So it is a regression check, not the headline result. The
-headline numbers come from grading outputs by hand:
+headline numbers come from random held-out windows. You can grade them by hand
+in a browser page:
 
 ```bash
 python3 -m archaeology.cli --model claude-haiku-5-5 holdout --n 100   # sample, run, write the page
@@ -148,7 +164,7 @@ open reports/holdout/grade.html                                      # grade, th
 python3 -m archaeology.cli grade ~/Downloads/grades-YYYY-MM-DD.csv     # score it
 ```
 
-Or let a model do the grading. It follows the page's steps in the same order:
+Or let a model do the grading, which is how the published results were made. It follows the page's steps in the same order:
 Step 1 is a separate call that never sees the answers, and Step 2 marks the
 answers under blind letters. It writes the page's CSV format, so **Import CSV**
 on the page shows its critique for each question:
@@ -229,7 +245,7 @@ docker run --rm -v "$PWD/repos:/app/repos" -v "$PWD/store:/app/store" \
 
 The image installs `git`, because blame is the retrieval layer.
 
-## Layout
+## Files
 
 | Path | Purpose |
 | --- | --- |

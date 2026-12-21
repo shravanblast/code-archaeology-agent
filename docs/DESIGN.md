@@ -49,7 +49,9 @@ nothing to install or patch.
 | `github.py` | GitHub API client with disk cache, retries and rate-limit handling |
 | `store.py` | SQLite database: commits, pull-request text, search index, jobs, memory, feedback |
 | `retrieve.py` | `git blame` for a line range; build the evidence for a question |
-| `agent.py` | The Claude agent loop and its six tools |
+| `agent.py` | The Claude agent loop, its six tools, and the answer check |
+| `gate.py` | The reason gate that runs before the agent |
+| `candidate.py` | The five checks for a project a user wants to add, and its suggested examples |
 | `models.py` | The only file that talks to the Anthropic API |
 | `evaluate.py` | Regression question set, metrics and pass/fail gates |
 | `holdout.py` | Random held-out windows and scoring |
@@ -68,11 +70,14 @@ nothing to install or patch.
 3. **Memory.** A worker runs `git blame` on the lines. If an answer was already
    saved for the same lines owned by the same commits, it is returned for free.
 4. **Evidence.** Otherwise the worker collects each owning commit's text, split
-   into developer text and reviewer text.
-5. **Agent.** Claude Haiku works through its tools: read commits, search, cite,
-   then answer or abstain.
-6. **Save.** The result is stored with the job and saved to memory.
-7. **Display.** The web page polls the job and shows the answer, quotes and
+   into developer text and reviewer text, plus linked issues and the diff behind
+   the lines.
+5. **Reason gate.** Claude Sonnet reads the code and that history. If no reason
+   is recorded for any of the lines, the job ends here as an abstention.
+6. **Agent.** Claude Haiku works through its tools: read commits, search, cite,
+   then answer or abstain. A separate Haiku call checks each draft answer.
+7. **Save.** The result is stored with the job and saved to memory.
+8. **Display.** The web page polls the job and shows the answer, quotes and
    tool calls.
 
 
@@ -122,6 +127,8 @@ developer text), and the top 5 are returned.
 | No hedging | `answer` refuses phrases like "does not explicitly" or "presumably" | Disguised guesses |
 | Partial answers | The agent can answer for some lines and name the lines with no reason | Over-claiming, or giving up too early |
 | Access control | Every database read must list the allowed repositories, filtered in SQL | Leaking one project's history to another workspace |
+| Reason gate | Sonnet reads the history before the agent runs and stops it when no reason is recorded | Answers invented where nothing was written |
+| Answer check | A separate Haiku call refuses answers whose quotes only describe the change or explain other lines | "What changed" passed off as "why" |
 | Step limit | At most 24 tool calls per question | Runaway cost |
 | Injection handling | Instruction-like text in the history is counted, never obeyed | Commit text steering the agent |
 
@@ -136,6 +143,8 @@ developer text), and the top 5 are returned.
 | `GET /v1/jobs/{id}` | Get a job's status and answer |
 | `POST /v1/jobs/{id}/feedback` | Rate an answer |
 | `GET /v1/repos`, `/v1/files`, `/v1/code` | What the user can ask about |
+| `POST /v1/repos/check` | Run the five checks on a public GitHub project |
+| `POST /v1/repos/add` | Check, then download and index the project in the background |
 | `GET /healthz` | Is the service ready |
 | `GET /metrics` | Counters in Prometheus format |
 | `GET /` | The web page |
@@ -243,8 +252,10 @@ answers changed.
 
 | Step | Cost |
 | --- | --- |
-| Ingest 5,671 commits | Under a second, no API calls |
-| One question | About 16,000 Haiku tokens with v3, about 22,500 with v4; v5 adds about 5,700 Sonnet tokens for the gate (and skips the agent when it blocks); 10–40 seconds |
+| Ingest 5,672 commits | Under a second, no API calls |
+| One question, v5 | About 5,700 Sonnet tokens for the gate, plus about 22,500 Haiku tokens for the agent (skipped when the gate blocks); 10–40 seconds |
+| One question, earlier versions | About 16,000 Haiku tokens with v3, about 22,500 with v4 |
+| Checking a project a user adds | A few GitHub API calls; no model calls |
 | Repeat question (memory hit) | Free |
 | 100-window test run | About 1.6 million Haiku tokens |
 | Grading 100 windows | About 0.3–1 million Sonnet tokens |
@@ -264,7 +275,7 @@ answers changed.
 | 2 | Guardrails | Input validation, verified quotes, hedging refused, injection counted |
 | 3 | Evaluation datasets | 100-window held-out set, 60-question regression set, a trace of every tool call |
 | 3 | LLM judge vs human | Two-step blind Sonnet judge; a browser grading page plus Cohen's kappa |
-| 3 | Regression tests | Pass/fail gates in CI; 92 automated tests |
+| 3 | Regression tests | Pass/fail gates in CI; 120 automated tests |
 | 3 | Prompt injection, unauthorized tools | Injection run: 0 of 60 changed. Tests for unknown tools and blocked reads |
 | 4 | Secure API, packaging | API keys mapped to workspaces, input checks, Docker |
 | 4 | Database and workers | SQLite; job workers and an ingest worker |
